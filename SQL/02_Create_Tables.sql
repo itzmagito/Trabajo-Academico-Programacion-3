@@ -1,5 +1,5 @@
 -- ================================
--- SCRIPT 01: CREACIÓN DE TABLAS
+-- SCRIPT 02: CREACIÓN DE TABLAS
 -- ================================
 
 -- Tabla Especialidad
@@ -141,18 +141,16 @@ CREATE TABLE HistorialClinico (
 
 -- Tabla Diagnostico
 CREATE TABLE Diagnostico (
-    idDiagnostico INT AUTO_INCREMENT PRIMARY KEY,
-    descripcionDiagnostico VARCHAR(200),
+    idDiagnostico INT PRIMARY KEY,
+    descripcionDiagnostico VARCHAR(255),
     fecha DATE,
-    idCitaMedica INT UNIQUE,
-    FOREIGN KEY (idCitaMedica) REFERENCES CitaMedica(idCitaMedica)
+    FOREIGN KEY (idDiagnostico) REFERENCES CitaMedica(idCitaMedica)
 ) ENGINE=InnoDB;
 
 -- Tabla Tratamiento
 CREATE TABLE Tratamiento (
-	idTratamiento INT AUTO_INCREMENT PRIMARY KEY,
-    descripcionTratamiento VARCHAR(200),
-    idCitaMedica INT UNIQUE,
-    FOREIGN KEY (idCitaMedica) REFERENCES CitaMedica(idCitaMedica)
+    idTratamiento INT PRIMARY KEY,
+    descripcionTratamiento VARCHAR(255),
+    FOREIGN KEY (idTratamiento) REFERENCES CitaMedica(idCitaMedica)
 ) ENGINE=InnoDB;
 

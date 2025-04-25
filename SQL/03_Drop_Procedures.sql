@@ -1,0 +1,130 @@
+-- =============================================
+-- SCRIPT 03: Elimina Procedimientos Almacenados
+-- =============================================
+
+-- Persona
+DROP PROCEDURE IF EXISTS insertar_persona;
+DROP PROCEDURE IF EXISTS actualizar_persona;
+DROP PROCEDURE IF EXISTS eliminar_persona;
+DROP PROCEDURE IF EXISTS obtener_persona_por_id;
+DROP PROCEDURE IF EXISTS listar_personas;
+
+-- Usuario
+DROP PROCEDURE IF EXISTS insertar_usuario;
+DROP PROCEDURE IF EXISTS actualizar_usuario;
+DROP PROCEDURE IF EXISTS eliminar_usuario;
+DROP PROCEDURE IF EXISTS obtener_usuario_por_username;
+DROP PROCEDURE IF EXISTS listar_usuarios;
+
+-- Medico
+DROP PROCEDURE IF EXISTS insertar_medico;
+DROP PROCEDURE IF EXISTS actualizar_medico;
+DROP PROCEDURE IF EXISTS eliminar_medico;
+DROP PROCEDURE IF EXISTS obtener_medico_por_id;
+DROP PROCEDURE IF EXISTS listar_medicos;
+
+-- Paciente
+DROP PROCEDURE IF EXISTS insertar_paciente;
+DROP PROCEDURE IF EXISTS actualizar_paciente;
+DROP PROCEDURE IF EXISTS eliminar_paciente;
+DROP PROCEDURE IF EXISTS obtener_paciente_por_id;
+DROP PROCEDURE IF EXISTS listar_pacientes;
+
+-- Administrador
+DROP PROCEDURE IF EXISTS insertar_administrador;
+DROP PROCEDURE IF EXISTS actualizar_administrador;
+DROP PROCEDURE IF EXISTS eliminar_administrador;
+DROP PROCEDURE IF EXISTS obtener_administrador_por_id;
+DROP PROCEDURE IF EXISTS listar_administradores;
+
+-- Cita Médica
+DROP PROCEDURE IF EXISTS insertar_cita_medica;
+DROP PROCEDURE IF EXISTS actualizar_cita_medica;
+DROP PROCEDURE IF EXISTS eliminar_cita_medica;
+DROP PROCEDURE IF EXISTS obtener_cita_medica_por_id;
+DROP PROCEDURE IF EXISTS listar_citas_medicas;
+-- Reprogramar Cita
+DROP PROCEDURE IF EXISTS reprogramar_cita;
+
+-- Diagnostico
+DROP PROCEDURE IF EXISTS insertar_diagnostico;
+DROP PROCEDURE IF EXISTS actualizar_diagnostico;
+DROP PROCEDURE IF EXISTS eliminar_diagnostico;
+DROP PROCEDURE IF EXISTS obtener_diagnostico_por_id;
+DROP PROCEDURE IF EXISTS listar_diagnosticos;
+
+-- Tratamiento
+DROP PROCEDURE IF EXISTS insertar_tratamiento;
+DROP PROCEDURE IF EXISTS actualizar_tratamiento;
+DROP PROCEDURE IF EXISTS eliminar_tratamiento;
+DROP PROCEDURE IF EXISTS obtener_tratamiento_por_id;
+DROP PROCEDURE IF EXISTS listar_tratamientos;
+
+-- Local
+DROP PROCEDURE IF EXISTS insertar_local;
+DROP PROCEDURE IF EXISTS actualizar_local;
+DROP PROCEDURE IF EXISTS eliminar_local;
+DROP PROCEDURE IF EXISTS obtener_local_por_id;
+DROP PROCEDURE IF EXISTS listar_locales;
+
+-- Empresa
+DROP PROCEDURE IF EXISTS insertar_empresa;
+DROP PROCEDURE IF EXISTS actualizar_empresa;
+DROP PROCEDURE IF EXISTS obtener_empresa_por_id;
+DROP PROCEDURE IF EXISTS listar_empresas;
+
+-- Historial Clínico
+DROP PROCEDURE IF EXISTS insertar_historial_clinico;
+DROP PROCEDURE IF EXISTS actualizar_historial_clinico;
+DROP PROCEDURE IF EXISTS eliminar_historial_clinico;
+DROP PROCEDURE IF EXISTS obtener_historial_por_id;
+DROP PROCEDURE IF EXISTS listar_historiales_paciente;
+
+-- Disponibilidad
+DROP PROCEDURE IF EXISTS insertar_disponibilidad;
+DROP PROCEDURE IF EXISTS actualizar_disponibilidad;
+DROP PROCEDURE IF EXISTS obtener_disponibilidad_por_id;
+DROP PROCEDURE IF EXISTS listar_todas_disponibilidades;
+
+-- Consultorio
+DROP PROCEDURE IF EXISTS insertar_consultorio;
+DROP PROCEDURE IF EXISTS actualizar_consultorio;
+DROP PROCEDURE IF EXISTS eliminar_consultorio;
+DROP PROCEDURE IF EXISTS obtener_consultorio_por_id;
+DROP PROCEDURE IF EXISTS listar_consultorios;
+
+-- Local-Especialidad
+DROP PROCEDURE IF EXISTS insertar_local_especialidad;
+DROP PROCEDURE IF EXISTS eliminar_local_especialidad;
+DROP PROCEDURE IF EXISTS listar_especialidades_por_local;
+
+-- ========================================================================================================================
+-- 													EXTRA
+-- ========================================================================================================================
+
+-- Funcionalidad Login
+DROP PROCEDURE IF EXISTS login_usuario;
+
+-- Roles de Usuario en Login
+DROP PROCEDURE IF EXISTS obtener_roles_usuario;
+
+-- Reportes por fechas
+DROP PROCEDURE IF EXISTS reporte_citas_por_fecha;
+DROP PROCEDURE IF EXISTS reporte_diagnosticos_por_fecha;
+
+-- Citas por Local y Consultorio
+DROP PROCEDURE IF EXISTS obtener_citas_por_local_y_consultorio;
+
+-- Diagnostico por Cita Médica
+DROP PROCEDURE IF EXISTS obtener_diagnostico_por_cita;
+
+-- Tratamiento por Cita Médica
+DROP PROCEDURE IF EXISTS obtener_tratamiento_por_cita;
+
+-- Citas de Médicos y Pacientes
+DROP PROCEDURE IF EXISTS listar_citas_por_medico;
+DROP PROCEDURE IF EXISTS listar_citas_por_paciente;
+DROP PROCEDURE IF EXISTS obtener_proxima_cita_por_paciente;
+DROP PROCEDURE IF EXISTS obtener_proxima_cita_por_medico;
+DROP PROCEDURE IF EXISTS listar_citas_futuras_por_paciente;
+DROP PROCEDURE IF EXISTS listar_citas_futuras_por_medico;

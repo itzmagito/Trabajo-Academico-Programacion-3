@@ -1,3 +1,7 @@
+-- ==========================
+-- SCRIPT 01: Elimina Tablas
+-- ==========================
+
 DROP TABLE IF EXISTS HistorialClinico;
 DROP TABLE IF EXISTS Diagnostico;
 DROP TABLE IF EXISTS Tratamiento;
