@@ -43,6 +43,18 @@ public class Principal {
         INSERT INTO Empresa (nombre, ruc, telefonoDeContacto, logo, linkInstagram, linkFacebook)
         VALUES ('Clinica 123', '20512345679', '999999999', NULL, 'https://instagram.com/clinica123', 'https://facebook.com/clinica123');
          */
+        Rol r1=Rol.PACIENTE;
+        Usuario us=new Usuario("prueba1","12345",r1);
+        Paciente pacFoto=new Paciente();
+        byte[] fotoPaciente = pacFoto.cargarFotos("C:/Users/kotem/Downloads/AltF4/TACOMPLETO/foto.png");
+        System.out.println("Tamaño de la foto: " + fotoPaciente.length + " bytes");
+        Paciente paciente1= new Paciente("10045678","CARLOS","HUAYTA","RIVERA",
+        "123356789","Av los gatitos 1123","CarloHR@hotmail.com",
+               LocalDate.of(1997,12,03),'M',fotoPaciente,us,"o-",90.4,1.90);
+        
+        PacienteDAO daoPaciente=new PacienteMySQL();
+        daoPaciente.insertar(paciente1);
+        /* 
         EspecialidadDAO daoEspecialidad = new EspecialidadMySQL();
         
         Especialidad espe = new Especialidad("GERIATRIA PREVENTIVA");
@@ -101,6 +113,8 @@ public class Principal {
        daoAdministrador.insertar(admin1);
        daoPaciente.insertar(paciente2);
        daoPaciente.insertar(pacientex);
+       
+     
        //PROBAR 2DO
        Administrador adminModificado = new Administrador("51251251", "JULIO 2DO NOMBRE ANADIDO",
         "RAMIREZ", "TORRES", "+41 9999999", "Nueva dirección 123",
@@ -113,9 +127,9 @@ public class Principal {
         System.out.println("Filas eliminadas (desactivadas): " + filasEliminadas);
         
         // probar listar 
-        Administrador admin2 = new Administrador("11111111", "MARIA", "LOPEZ", "GARCIA", "999999999", "Calle 1",
+        Administrador admin2 = new Administrador("00225999", "MARIA", "LOPEZ", "GARCIA", "999999999", "Calle 1",
         "maria@email.com", LocalDate.of(1995, 5, 15), 'F', us4);
-        Administrador admin3 = new Administrador("22222222", "CARLOS", "RAMIREZ", "MORALES", "888888888", "Calle 2",
+        Administrador admin3 = new Administrador("20052222", "CARLOS", "RAMIREZ", "MORALES", "888888888", "Calle 2",
                 "carlos@email.com", LocalDate.of(1988, 8, 10), 'M', us4);
         daoAdministrador.insertar(admin2);
         daoAdministrador.insertar(admin3);
@@ -126,7 +140,7 @@ public class Principal {
         for (Administrador a : daoAdministrador.listarTodas()) {
             System.out.println("- " + a);
         }
-        
+        /*
         //obtener id
         
         System.out.println("\nBUSCAR ADMIN POR ID");
@@ -261,9 +275,9 @@ public class Principal {
         for(Local l: locales){
             System.out.println(l);
         }
-        /*
-        INSERT INTO Consultorio(numConsultorio,piso,idLocal) values (19,2,1);
-        */
+        
+        //INSERT INTO Consultorio(numConsultorio,piso,idLocal) values (19,2,1);
+        
         Consultorio con1 = new Consultorio(1, 21, 2);//debe haber un consultorio en la bd tambien 
         CitaMedica cita1 = new CitaMedica( LocalDate.now(),  LocalTime.now(), 
         EstadoCita.PROGRAMADA, 1500.50, Modalidad.PRESENCIAL);
@@ -295,6 +309,7 @@ public class Principal {
         diag.setDescripcionDiagnostico("Tiene tuberculosis");
         daoTratamiento.modificar(trat, cita1.getIdCita());
         daoDiagnostico.modificar(diag, cita1.getIdCita());
+        */
     }
 
 }

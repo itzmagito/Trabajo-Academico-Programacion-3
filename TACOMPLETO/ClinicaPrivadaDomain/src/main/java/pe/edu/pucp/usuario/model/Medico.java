@@ -28,10 +28,10 @@ public class Medico extends Persona {
     }
 
     public Medico(String docIdentidad, String nombres, String apellidoPaterno, String apellidoMaterno,
-                    String telefono, String direccion, String email, LocalDate fechaNacimiento, char genero,
+                    String telefono, String direccion, String email, LocalDate fechaNacimiento, char genero,byte[] foto,
                     Usuario usuario, Especialidad especialidad,String numeroColegiatura){
         super(docIdentidad, nombres, apellidoPaterno, apellidoMaterno, telefono, direccion, 
-                email, fechaNacimiento, genero, usuario);
+                email, fechaNacimiento, genero,foto, usuario);
         this.codigoMedico = getDocIdentidad();
         this.especialidad=especialidad;
         this.numeroColegiatura = numeroColegiatura;

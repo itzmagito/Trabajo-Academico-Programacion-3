@@ -1,5 +1,9 @@
 package pe.edu.pucp.usuario.model;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import pe.edu.pucp.cita.model.HistorialClinico;
@@ -24,7 +28,7 @@ public abstract class Persona implements PConsultable{
     public Persona(){}
 
     public Persona(String docIdentidad, String nombre, String apellidoPaterno, String apellidoMaterno, String telefono, 
-        String direccion, String email, LocalDate fechaNacimiento, char sexo, Usuario usuario){
+        String direccion, String email, LocalDate fechaNacimiento, char sexo,byte[] foto, Usuario usuario){
         this.docIdentidad = docIdentidad;
         this.nombre = nombre;
         this.apellidoPaterno = apellidoPaterno;
@@ -34,7 +38,9 @@ public abstract class Persona implements PConsultable{
         this.email = email;
         this.fechaNacimiento = fechaNacimiento;
         this.sexo = sexo;
+        this.foto=foto;
         this.usuario = usuario;
+       
     }
 
     //Getters y Setters
@@ -109,7 +115,14 @@ public abstract class Persona implements PConsultable{
     public void setSexo(char sexo) {
         this.sexo = sexo;
     }
-    
+    public byte[] cargarFotos(String ruta) {
+        try {
+            return Files.readAllBytes(Path.of(ruta));
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
     public byte[] getFoto() {
         return this.foto;
     }

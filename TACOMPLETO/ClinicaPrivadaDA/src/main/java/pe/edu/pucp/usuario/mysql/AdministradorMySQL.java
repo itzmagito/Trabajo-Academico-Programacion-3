@@ -31,7 +31,7 @@ public class AdministradorMySQL implements AdministradorDAO{
 
                     sql=" INSERT INTO Persona(docIdentidad,nombres,"
                             + "apellidoPaterno, apellidoMaterno,telefono,direccion,email,"
-                            + "fechaNacimiento,genero,foto) VALUES(?,?,?,?,?,?,?,?,?,?)";
+                            + "fechaNacimiento,genero,foto,username) VALUES(?,?,?,?,?,?,?,?,?,?,?)";
 
                     pst=con.prepareStatement(sql);
                     pst.setString(1,admin.getDocIdentidad());
@@ -44,6 +44,7 @@ public class AdministradorMySQL implements AdministradorDAO{
                     pst.setDate(8,Date.valueOf(admin.getFechaNacimiento()));
                     pst.setString(9,String.valueOf(admin.getSexo()));
                     pst.setBytes(10,admin.getFoto());
+                    pst.setString(11,admin.getUsuario().getUsername());
                     pst.executeUpdate();
                 }
 

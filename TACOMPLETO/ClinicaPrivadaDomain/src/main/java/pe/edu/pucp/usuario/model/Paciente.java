@@ -22,9 +22,9 @@ public class Paciente extends Persona {
     }
 	
     public Paciente(String docIdentidad, String nombres, String apellidoPaterno, String apellidoMaterno,
-                    String telefono, String direccion, String email, LocalDate fechaNacimiento, char genero,
+                    String telefono, String direccion, String email, LocalDate fechaNacimiento, char genero,byte[] foto,
                     Usuario usuario, String tipoSangre, double peso, double altura) {
-        super(docIdentidad, nombres, apellidoPaterno, apellidoMaterno, telefono, direccion, email, fechaNacimiento, genero, usuario);
+        super(docIdentidad, nombres, apellidoPaterno, apellidoMaterno, telefono, direccion, email, fechaNacimiento, genero, foto,usuario);
         this.codigoPaciente = getDocIdentidad();
         this.tipoSangre = tipoSangre;
         this.peso = peso;

@@ -12,9 +12,9 @@ public class Administrador extends Persona {
     public Administrador(){}
     
     public Administrador(String docIdentidad, String nombres, String apellidoPaterno, String apellidoMaterno,
-                        String telefono, String direccion, String email, LocalDate fechaNacimiento, char genero,
+                        String telefono, String direccion, String email, LocalDate fechaNacimiento, char genero,byte[] foto,
                         Usuario usuario){
-        super(docIdentidad, nombres, apellidoPaterno, apellidoMaterno, telefono, direccion, email, fechaNacimiento, genero, usuario);
+        super(docIdentidad, nombres, apellidoPaterno, apellidoMaterno, telefono, direccion, email, fechaNacimiento, genero,foto ,usuario);
         this.codigoAdministrador = getDocIdentidad();
         
     }

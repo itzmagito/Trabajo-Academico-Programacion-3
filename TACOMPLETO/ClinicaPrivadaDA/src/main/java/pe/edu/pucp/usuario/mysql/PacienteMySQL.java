@@ -8,6 +8,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import pe.edu.pucp.config.DBManager;
 import pe.edu.pucp.usuario.dao.PacienteDAO;
 import pe.edu.pucp.usuario.dao.PersonaDAO;
@@ -21,55 +23,31 @@ public class PacienteMySQL implements PacienteDAO{
 
     @Override
     public String insertar(Paciente paciente) {
-              String sql; 
-            String resultado="";
-            PersonaDAO daoPersona=new PersonaMySQL();
+        Map<Integer, Object> parametrosPersona = new HashMap<>(); 
+        parametrosPersona.put(1,paciente.getDocIdentidad());
+        parametrosPersona.put(2,paciente.getNombre());
+        parametrosPersona.put(3,paciente.getApellidoPaterno());
+        parametrosPersona.put(4,paciente.getApellidoMaterno());
+        parametrosPersona.put(5,paciente.getTelefono());
+        parametrosPersona.put(6,paciente.getDireccion());
+        parametrosPersona.put(7,paciente.getEmail());
+        parametrosPersona.put(8,paciente.getFechaNacimiento());
+        parametrosPersona.put(9,String.valueOf(paciente.getSexo()));
+        parametrosPersona.put(10,paciente.getFoto());
+        parametrosPersona.put(11,paciente.getUsuario().getUsername());
+        
+        DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosPersona, null);
+        
+        Map<Integer, Object> parametrosPaciente = new HashMap<>();
+        parametrosPaciente.put(1, paciente.getTipoSangre());
+        parametrosPaciente.put(2, paciente.getPeso());
+        parametrosPaciente.put(3, paciente.getAltura());
+        parametrosPaciente.put(4, paciente.getDocIdentidad());
+        DBManager.getInstance().ejecutarProcedimiento("insertar_paciente", parametrosPaciente, null);
 
-            try{
-                int pacienteExiste=daoPersona.obtenerPorIdPadre(paciente.getDocIdentidad());
-                con=DBManager.getInstance().getConnection();
-                if(pacienteExiste==0){
-                    sql=" INSERT INTO Persona(docIdentidad,nombres,"
-                            + "apellidoPaterno, apellidoMaterno,telefono,direccion,email,"
-                            + "fechaNacimiento,genero,foto) VALUES(?,?,?,?,?,?,?,?,?,?)";
-
-                    pst=con.prepareStatement(sql);
-                    pst.setString(1,paciente.getDocIdentidad());
-                    pst.setString(2,paciente.getNombre());
-                    pst.setString(3,paciente.getApellidoPaterno());
-                    pst.setString(4,paciente.getApellidoMaterno()); 
-                    pst.setString(5,paciente.getTelefono());
-                    pst.setString(6,paciente.getDireccion());
-                    pst.setString(7,paciente.getEmail());
-                    pst.setDate(8,Date.valueOf(paciente.getFechaNacimiento()));
-                    pst.setString(9,String.valueOf(paciente.getSexo()));
-                    pst.setBytes(10,paciente.getFoto());
-                    pst.executeUpdate();
-
-                }
-
-
-                paciente.setCodigoPaciente(paciente.getDocIdentidad());
-                sql="INSERT INTO Paciente(codigoPaciente,tipoSangre,peso,altura,activo)"
-                        + " VALUES(?,?,?,?,1)";
-                pst=con.prepareStatement(sql);
-                pst.setString(1,paciente.getCodigoPaciente());
-                pst.setString(2,paciente.getTipoSangre());
-                pst.setDouble(3,paciente.getPeso());
-                pst.setDouble(4,paciente.getAltura());
-                pst.executeUpdate();
-                resultado=paciente.getCodigoPaciente();
-                System.out.println("Se ha registrado el paciente");
-            }catch(SQLException ex){
-                System.out.println(ex.getMessage());
-            }finally{
-            //cerramos la conexion
-              try{con.close();}catch (SQLException ex){System.out.println(ex.getMessage());}
-            }
-
-            return resultado;
-
-        }
+        System.out.println("Se ha realizado el registro del paciente");
+        return paciente.getDocIdentidad();
+    }
 
     @Override
     public int modificar(Paciente paciente) {
