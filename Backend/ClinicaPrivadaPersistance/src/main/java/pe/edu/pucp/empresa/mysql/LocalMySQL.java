@@ -1,0 +1,124 @@
+package pe.edu.pucp.empresa.mysql;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Types;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import pe.edu.pucp.config.DBManager;
+import pe.edu.pucp.empresa.dao.LocalDAO;
+import pe.edu.pucp.empresa.model.Empresa;
+import pe.edu.pucp.empresa.model.Local;
+
+public class LocalMySQL implements LocalDAO {
+
+    private ResultSet rs;
+
+    @Override
+    public int insertar(Local local) {
+        Map<Integer, Object> parametrosSalida = new HashMap<>();
+        Map<Integer, Object> parametrosEntrada = new HashMap<>();
+
+        parametrosSalida.put(1, Types.INTEGER);
+        parametrosEntrada.put(2, local.getDireccion());
+        parametrosEntrada.put(3, local.getUbigeo());
+        parametrosEntrada.put(4, local.getCiudad());
+        parametrosEntrada.put(5, local.getDepartamento());
+        parametrosEntrada.put(6, local.getEmpresa().getIdEmpresa());
+
+        DBManager.getInstance().ejecutarProcedimiento("insertar_local", parametrosEntrada, parametrosSalida);
+        local.setIdLocal((int) parametrosSalida.get(1));
+
+        System.out.println("Se ha insertado el local correctamente.");
+        return local.getIdLocal();
+    }
+
+    @Override
+    public int modificar(Local local) {
+        Map<Integer, Object> parametrosEntrada = new HashMap<>();
+        parametrosEntrada.put(1, local.getIdLocal());
+        parametrosEntrada.put(2, local.getDireccion());
+        parametrosEntrada.put(3, local.getUbigeo());
+        parametrosEntrada.put(4, local.getCiudad());
+        parametrosEntrada.put(5, local.getDepartamento());
+
+        int resultado = DBManager.getInstance().ejecutarProcedimiento("actualizar_local", parametrosEntrada, null);
+        System.out.println("Se ha modificado el local correctamente.");
+        return resultado;
+    }
+
+    @Override
+    public int eliminar(int idLocal) {
+        Map<Integer, Object> parametrosEntrada = new HashMap<>();
+        parametrosEntrada.put(1, idLocal);
+
+        int resultado = DBManager.getInstance().ejecutarProcedimiento("eliminar_local", parametrosEntrada, null);
+        System.out.println("Se ha eliminado el local correctamente.");
+        return resultado;
+    }
+
+    @Override
+    public ArrayList<Local> listarTodos() {
+        ArrayList<Local> locales = new ArrayList<>();
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_locales", null);
+        System.out.println("Lectura de locales...");
+
+        try {
+            while (rs.next()) {
+                Local local = new Local();
+                local.setIdLocal(rs.getInt("idLocal"));
+                local.setDireccion(rs.getString("direccion"));
+                local.setUbigeo(rs.getString("ubigeo"));
+                local.setCiudad(rs.getString("ciudad"));
+                local.setDepartamento(rs.getString("departamento"));
+                local.setActivo(rs.getBoolean("activo"));
+
+                Empresa empresa = new Empresa();
+                empresa.setIdEmpresa(rs.getInt("idEmpresa"));
+                local.setEmpresa(empresa);
+
+                locales.add(local);
+            }
+        } catch (SQLException ex) {
+            System.out.println("ERROR: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+
+        return locales;
+    }
+
+    @Override
+    public Local obtenerLocalPorId(int idLocal) {
+        Map<Integer, Object> parametrosEntrada = new HashMap<>();
+        parametrosEntrada.put(1, idLocal);
+
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("obtener_local_por_id", parametrosEntrada);
+        System.out.println("Lectura de local por ID...");
+
+        Local local = null;
+
+        try {
+            if (rs.next()) {
+                local = new Local();
+                local.setIdLocal(rs.getInt("idLocal"));
+                local.setDireccion(rs.getString("direccion"));
+                local.setUbigeo(rs.getString("ubigeo"));
+                local.setCiudad(rs.getString("ciudad"));
+                local.setDepartamento(rs.getString("departamento"));
+                local.setActivo(rs.getBoolean("activo"));
+
+                Empresa empresa = new Empresa();
+                empresa.setIdEmpresa(rs.getInt("idEmpresa"));
+                local.setEmpresa(empresa);
+            }
+        } catch (SQLException ex) {
+            System.out.println("ERROR: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+
+        return local;
+    }
+}

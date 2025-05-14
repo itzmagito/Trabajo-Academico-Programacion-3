@@ -2,16 +2,17 @@
 -- | SCRIPT 04: Procedimientos Almacenados |
 -- =========================================
 
--- ===========
--- | PERSONA | -----------------------------------------------------------------------------------------------------------------
--- ===========
+-- ===========================
+-- | PROCEDIMIENTOS: PERSONA |
+-- ===========================
 
 DELIMITER $$
+
 CREATE PROCEDURE insertar_persona (
     IN p_docIdentidad VARCHAR(20),
     IN p_nombres VARCHAR(100),
-    IN p_apellidoPaterno VARCHAR(50),
-    IN p_apellidoMaterno VARCHAR(50),
+    IN p_primerApellido VARCHAR(50),
+    IN p_segundoApellido VARCHAR(50),
     IN p_telefono VARCHAR(20),
     IN p_direccion VARCHAR(255),
     IN p_email VARCHAR(100),
@@ -21,56 +22,14 @@ CREATE PROCEDURE insertar_persona (
     IN p_username VARCHAR(50)
 )
 BEGIN
-    INSERT INTO Persona (docIdentidad, nombres, apellidoPaterno, apellidoMaterno, telefono, direccion, email, fechaNacimiento, genero, foto, username)
-    VALUES (p_docIdentidad, p_nombres, p_apellidoPaterno, p_apellidoMaterno, p_telefono, p_direccion, p_email, p_fechaNacimiento, p_genero, p_foto, p_username);
-END$$
-
-CREATE PROCEDURE actualizar_persona (
-    IN p_docIdentidad VARCHAR(20),
-    /*
-    IN p_nombres VARCHAR(100),
-    IN p_apellidoPaterno VARCHAR(50),
-    IN p_apellidoMaterno VARCHAR(50),
-    */
-    IN p_telefono VARCHAR(20),
-    IN p_direccion VARCHAR(255),
-    IN p_email VARCHAR(100)
-    /*
-    IN p_fechaNacimiento DATE,
-    IN p_genero CHAR(1)
-    */
-)
-BEGIN
-    UPDATE Persona
-    SET /*nombres = p_nombres,
-        apellidoPaterno = p_apellidoPaterno,
-        apellidoMaterno = p_apellidoMaterno,*/
-        telefono = p_telefono,
-        direccion = p_direccion,
-        email = p_email
-        /*fechaNacimiento = p_fechaNacimiento,
-        genero = p_genero*/
-    WHERE docIdentidad = p_docIdentidad;
-END$$
-
-CREATE PROCEDURE eliminar_persona (
-    IN p_docIdentidad VARCHAR(20)
-)
-BEGIN
-    DELETE FROM Persona WHERE docIdentidad = p_docIdentidad;
-END$$
-
-CREATE PROCEDURE obtener_persona_por_id (
-    IN p_docIdentidad VARCHAR(20)
-)
-BEGIN
-    SELECT * FROM Persona WHERE docIdentidad = p_docIdentidad;
-END$$
-
-CREATE PROCEDURE listar_personas()
-BEGIN
-    SELECT * FROM Persona;
-END$$
+    INSERT INTO Persona (
+        docIdentidad, nombres, primerApellido, segundoApellido, telefono,
+        direccion, email, fechaNacimiento, genero, foto, username
+    ) VALUES (
+        p_docIdentidad, p_nombres, p_primerApellido, p_segundoApellido, p_telefono,
+        p_direccion, p_email, p_fechaNacimiento, p_genero, p_foto, p_username
+    );
+END $$
 
 -- ===========
 -- | USUARIO | -----------------------------------------------------------------------------------------------------------------
@@ -99,7 +58,9 @@ CREATE PROCEDURE eliminar_usuario (
     IN p_username VARCHAR(50)
 )
 BEGIN
-    DELETE FROM Usuario WHERE username = p_username;
+    UPDATE Usuario 
+    SET activo = FALSE 
+    WHERE username = p_username;
 END$$
 
 CREATE PROCEDURE obtener_usuario_por_username (
@@ -115,98 +76,178 @@ BEGIN
 END$$
 
 -- ==========
--- | MEDICO | -----------------------------------------------------------------------------------------------------------------
+-- | MÉDICO |-----------------------------------------------------------------------------------------------------------------
 -- ==========
 
 CREATE PROCEDURE insertar_medico (
-    IN p_numeroColegiatura VARCHAR(20),
-    IN p_docIdentidad VARCHAR(20)
-)
-BEGIN
-    INSERT INTO Medico (numeroColegiatura, docIdentidad, activo)
-    VALUES (p_numeroColegiatura, p_docIdentidad, 1);
-END$$
-
--- Pq se actualizaria la colegiatura?
-CREATE PROCEDURE actualizar_medico (
-    IN p_codigoMedico INT,
+    IN p_codigoMedico VARCHAR(20),
+    IN p_idEspecialidad INT,
     IN p_numeroColegiatura VARCHAR(20)
 )
 BEGIN
+    INSERT INTO Medico (codigoMedico, idEspecialidad, numeroColegiatura, activo)
+    VALUES (p_codigoMedico, p_idEspecialidad, p_numeroColegiatura, TRUE);
+END $$
+
+CREATE PROCEDURE modificar_medico (
+    IN p_docIdentidad VARCHAR(20),
+    IN p_nombres VARCHAR(100),
+    IN p_primerApellido VARCHAR(50),
+    IN p_segundoApellido VARCHAR(50),
+    IN p_telefono VARCHAR(20),
+    IN p_direccion VARCHAR(255),
+    IN p_email VARCHAR(100),
+    IN p_fechaNacimiento DATE,
+    IN p_genero CHAR(1),
+    IN p_foto MEDIUMBLOB,
+    IN p_idEspecialidad INT,
+    IN p_numeroColegiatura VARCHAR(20)
+)
+BEGIN
+    UPDATE Persona
+    SET 
+        nombres = p_nombres,
+        primerApellido = p_primerApellido,
+        segundoApellido = p_segundoApellido,
+        telefono = p_telefono,
+        direccion = p_direccion,
+        email = p_email,
+        fechaNacimiento = p_fechaNacimiento,
+        genero = p_genero,
+        foto = p_foto
+    WHERE docIdentidad = p_docIdentidad;
+
     UPDATE Medico
-    SET numeroColegiatura = p_numeroColegiatura
-    WHERE codigoMedico = p_codigoMedico;
-END$$
-
-
-CREATE PROCEDURE eliminar_medico (
-    IN p_codigoMedico INT
-)
-BEGIN
-    UPDATE Medico SET activo = 0 WHERE codigoMedico = p_codigoMedico;
-END$$
-
-CREATE PROCEDURE obtener_medico_por_id (
-    IN p_codigoMedico INT
-)
-BEGIN
-    SELECT * FROM Medico WHERE codigoMedico = p_codigoMedico;
-END$$
+    SET 
+        idEspecialidad = p_idEspecialidad,
+        numeroColegiatura = p_numeroColegiatura
+    WHERE codigoMedico = p_docIdentidad;
+END $$
 
 CREATE PROCEDURE listar_medicos()
 BEGIN
-    SELECT * FROM Medico WHERE activo = 1;
-END$$
+    SELECT 
+        p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
+        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
+        m.codigoMedico, m.numeroColegiatura, m.activo,
+        e.nombre AS nombreEspecialidad
+    FROM Persona p
+    INNER JOIN Medico m ON p.docIdentidad = m.codigoMedico
+    INNER JOIN Especialidad e ON m.idEspecialidad = e.idEspecialidad
+    WHERE m.activo = TRUE;
+END $$
+
+CREATE PROCEDURE obtener_medico_por_id (
+    IN p_codigoMedico VARCHAR(20)
+)
+BEGIN
+    SELECT 
+        p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
+        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
+        m.codigoMedico, m.numeroColegiatura, m.activo,
+        e.nombre AS nombreEspecialidad
+    FROM Persona p
+    INNER JOIN Medico m ON p.docIdentidad = m.codigoMedico
+    INNER JOIN Especialidad e ON m.idEspecialidad = e.idEspecialidad
+    WHERE m.codigoMedico = p_codigoMedico;
+END $$
+
+CREATE PROCEDURE eliminar_medico (
+    IN p_codigoMedico VARCHAR(20)
+)
+BEGIN
+    UPDATE Medico
+    SET activo = FALSE
+    WHERE codigoMedico = p_codigoMedico;
+END $$
 
 -- ============
 -- | PACIENTE | -----------------------------------------------------------------------------------------------------------------
 -- ============
 
 CREATE PROCEDURE insertar_paciente (
-    IN p_tipoSangre VARCHAR(10),
+    IN p_tipoSangre VARCHAR(20),
     IN p_peso DOUBLE,
     IN p_altura DOUBLE,
-    IN p_docIdentidad VARCHAR(20)
+    IN p_codigoPaciente VARCHAR(20)
 )
 BEGIN
-    INSERT INTO Paciente (tipoSangre, peso, altura, docIdentidad, activo)
-    VALUES (p_tipoSangre, p_peso, p_altura, p_docIdentidad, 1);
-END$$
-CREATE PROCEDURE actualizar_paciente (
-    IN p_codigoPaciente INT,
-    -- IN p_tipoSangre VARCHAR(10),
+    INSERT INTO Paciente (tipoSangre, peso, altura, codigoPaciente, activo)
+    VALUES (p_tipoSangre, p_peso, p_altura, p_codigoPaciente, TRUE);
+END $$
+
+CREATE PROCEDURE modificar_paciente (
+    IN p_docIdentidad VARCHAR(20),
+    IN p_nombres VARCHAR(100),
+    IN p_primerApellido VARCHAR(50),
+    IN p_segundoApellido VARCHAR(50),
+    IN p_telefono VARCHAR(20),
+    IN p_direccion VARCHAR(255),
+    IN p_email VARCHAR(100),
+    IN p_fechaNacimiento DATE,
+    IN p_genero CHAR(1),
+    IN p_foto MEDIUMBLOB,
+    IN p_tipoSangre VARCHAR(20),
     IN p_peso DOUBLE,
     IN p_altura DOUBLE
 )
 BEGIN
+    UPDATE Persona
+    SET 
+        nombres = p_nombres,
+        primerApellido = p_primerApellido,
+        segundoApellido = p_segundoApellido,
+        telefono = p_telefono,
+        direccion = p_direccion,
+        email = p_email,
+        fechaNacimiento = p_fechaNacimiento,
+        genero = p_genero,
+        foto = p_foto
+    WHERE docIdentidad = p_docIdentidad;
+
     UPDATE Paciente
-    SET -- tipoSangre = p_tipoSangre,
+    SET 
+        tipoSangre = p_tipoSangre,
         peso = p_peso,
         altura = p_altura
-    WHERE codigoPaciente = p_codigoPaciente;
-END$$
+    WHERE codigoPaciente = p_docIdentidad;
+END $$
 
 CREATE PROCEDURE eliminar_paciente (
-    IN p_codigoPaciente INT
+    IN p_codigoPaciente VARCHAR(20)
 )
 BEGIN
-    UPDATE Paciente SET activo = 0 WHERE codigoPaciente = p_codigoPaciente;
-END$$
-
-CREATE PROCEDURE obtener_paciente_por_id (
-    IN p_codigoPaciente INT
-)
-BEGIN
-    SELECT * FROM Paciente WHERE codigoPaciente = p_codigoPaciente;
-END$$
+    UPDATE Paciente
+    SET activo = FALSE
+    WHERE codigoPaciente = p_codigoPaciente;
+END $$
 
 CREATE PROCEDURE listar_pacientes()
 BEGIN
-    SELECT * FROM Paciente WHERE activo = 1;
-END$$
+    SELECT 
+        p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
+        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
+        pa.codigoPaciente, pa.tipoSangre, pa.peso, pa.altura, pa.activo
+    FROM Persona p
+    INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente
+    WHERE pa.activo = TRUE;
+END $$
+
+CREATE PROCEDURE obtener_paciente_por_id (
+    IN p_codigoPaciente VARCHAR(20)
+)
+BEGIN
+    SELECT 
+        p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
+        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
+        pa.codigoPaciente, pa.tipoSangre, pa.peso, pa.altura, pa.activo
+    FROM Persona p
+    INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente
+    WHERE pa.codigoPaciente = p_codigoPaciente;
+END $$
 
 -- =================
--- | ADMINISTRADOR | -----------------------------------------------------------------------------------------------------------------
+-- | ADMINISTRADOR |
 -- =================
 
 CREATE PROCEDURE insertar_administrador (
@@ -214,44 +255,74 @@ CREATE PROCEDURE insertar_administrador (
 )
 BEGIN
     INSERT INTO Administrador (codigoAdministrador, activo)
-    VALUES (p_codigoAdministrador, 1);
-END$$
+    VALUES (p_codigoAdministrador, TRUE);
+END $$
 
--- Que actualizaria???
-CREATE PROCEDURE actualizar_administrador (
-    IN p_codigoAdministrador INT
+CREATE PROCEDURE modificar_administrador (
+    IN p_docIdentidad VARCHAR(20),
+    IN p_nombres VARCHAR(100),
+    IN p_primerApellido VARCHAR(50),
+    IN p_segundoApellido VARCHAR(50),
+    IN p_telefono VARCHAR(20),
+    IN p_direccion VARCHAR(255),
+    IN p_email VARCHAR(100),
+    IN p_fechaNacimiento DATE,
+    IN p_genero CHAR(1),
+    IN p_foto MEDIUMBLOB
 )
 BEGIN
-    UPDATE Administrador
-    SET activo = 1
-    WHERE codigoAdministrador = p_codigoAdministrador;
-END$$
-
-CREATE PROCEDURE eliminar_administrador (
-    IN p_codigoAdministrador INT
-)
-BEGIN
-    UPDATE Administrador SET activo = 0 WHERE codigoAdministrador = p_codigoAdministrador;
-END$$
-
-CREATE PROCEDURE obtener_administrador_por_id (
-    IN p_codigoAdministrador INT
-)
-BEGIN
-    SELECT * FROM Administrador WHERE codigoAdministrador = p_codigoAdministrador;
-END$$
+    UPDATE Persona
+    SET 
+        nombres = p_nombres,
+        primerApellido = p_primerApellido,
+        segundoApellido = p_segundoApellido,
+        telefono = p_telefono,
+        direccion = p_direccion,
+        email = p_email,
+        fechaNacimiento = p_fechaNacimiento,
+        genero = p_genero,
+        foto = p_foto
+    WHERE docIdentidad = p_docIdentidad;
+END $$
 
 CREATE PROCEDURE listar_administradores()
 BEGIN
-    SELECT * FROM Administrador WHERE activo = 1;
-END$$
+    SELECT 
+        p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
+        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
+        a.activo
+    FROM Persona p
+    INNER JOIN Administrador a ON p.docIdentidad = a.codigoAdministrador
+    WHERE a.activo = 1;
+END $$
+
+CREATE PROCEDURE obtener_administrador_por_id (
+    IN p_codigoAdministrador VARCHAR(20)
+)
+BEGIN
+    SELECT 
+        p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
+        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
+        a.activo
+    FROM Persona p
+    INNER JOIN Administrador a ON p.docIdentidad = a.codigoAdministrador
+    WHERE a.codigoAdministrador = p_codigoAdministrador AND a.activo = 1;
+END $$
+
+CREATE PROCEDURE eliminar_administrador (
+    IN p_codigoAdministrador VARCHAR(20)
+)
+BEGIN
+    UPDATE Administrador 
+    SET activo = FALSE 
+    WHERE codigoAdministrador = p_codigoAdministrador;
+END $$
 
 -- ===============
 -- | CITA MÉDICA | -----------------------------------------------------------------------------------------------------------------
 -- ===============
 
 CREATE PROCEDURE insertar_cita_medica (
-	OUT idCita INT,
     IN p_fecha DATE,
     IN p_hora TIME,
     IN p_precio DOUBLE,
@@ -259,25 +330,89 @@ CREATE PROCEDURE insertar_cita_medica (
     IN p_modalidad ENUM('PRESENCIAL', 'VIRTUAL'),
     IN p_codigoPaciente VARCHAR(20),
     IN p_codigoMedico VARCHAR(20),
-    IN p_idConsultorio INT
+    IN p_idConsultorio INT,
+    IN p_idHistorial INT
 )
 BEGIN
-    INSERT INTO CitaMedica (fecha, hora, precio, estado, modalidad, codigoPaciente, codigoMedico, idConsultorio)
-    VALUES (p_fecha, p_hora, p_precio, p_estado, p_modalidad, p_codigoPaciente, p_codigoMedico, p_idConsultorio);
-    SET idCita = @@last_insert_id;
+    INSERT INTO CitaMedica (fecha, hora, precio, estado, modalidad, codigoPaciente, codigoMedico, idConsultorio, idHistorial, activo)
+    VALUES (p_fecha, p_hora, p_precio, p_estado, p_modalidad, p_codigoPaciente, p_codigoMedico, p_idConsultorio, p_idHistorial, TRUE);
 END$$
 
-CREATE PROCEDURE actualizar_cita_medica (
+-- Modificar General
+CREATE PROCEDURE modificar_cita_medica_administrador (
     IN p_idCitaMedica INT,
-    IN p_estado ENUM('PROGRAMADA', 'CANCELADA', 'REALIZADA')
+    IN p_fecha DATE,
+    IN p_hora TIME,
+    IN p_precio DOUBLE,
+    IN p_estado ENUM('PROGRAMADA', 'CANCELADA', 'REALIZADA'),
+    IN p_modalidad ENUM('PRESENCIAL', 'VIRTUAL'),
+    IN p_codigoPaciente VARCHAR(20),
+    IN p_codigoMedico VARCHAR(20),
+    IN p_idConsultorio INT,
+    IN p_idHistorial INT,
+    IN p_activo BOOLEAN
 )
 BEGIN
     UPDATE CitaMedica
-    SET estado = p_estado
+    SET 
+        fecha = p_fecha,
+        hora = p_hora,
+        precio = p_precio,
+        estado = p_estado,
+        modalidad = p_modalidad,
+        codigoPaciente = p_codigoPaciente,
+        codigoMedico = p_codigoMedico,
+        idConsultorio = p_idConsultorio,
+        idHistorial = p_idHistorial,
+        activo = p_activo
     WHERE idCitaMedica = p_idCitaMedica;
 END$$
 
+CREATE PROCEDURE modificar_cita_medica_medico (
+    IN p_idCitaMedica INT,
+    IN p_hora TIME,
+    IN p_estado ENUM('PROGRAMADA', 'CANCELADA', 'REALIZADA'),
+    IN p_modalidad ENUM('PRESENCIAL', 'VIRTUAL'),
+    IN p_activo BOOLEAN
+)
+BEGIN
+    UPDATE CitaMedica
+    SET 
+        hora = p_hora,
+        estado = p_estado,
+        modalidad = p_modalidad,
+        activo = p_activo
+    WHERE idCitaMedica = p_idCitaMedica
+    AND codigoMedico = (SELECT codigoMedico FROM CitaMedica WHERE idCitaMedica = p_idCitaMedica);
+END$$
+
+CREATE PROCEDURE modificar_cita_medica_paciente (
+    IN p_idCitaMedica INT,
+    IN p_hora TIME,
+    IN p_modalidad ENUM('PRESENCIAL', 'VIRTUAL'),
+    IN p_activo BOOLEAN
+)
+BEGIN
+    UPDATE CitaMedica
+    SET 
+        hora = p_hora,
+        modalidad = p_modalidad,
+        activo = p_activo
+    WHERE idCitaMedica = p_idCitaMedica
+    AND codigoPaciente = (SELECT codigoPaciente FROM CitaMedica WHERE idCitaMedica = p_idCitaMedica);
+END$$
+
+
 CREATE PROCEDURE eliminar_cita_medica (
+    IN p_idCitaMedica INT
+)
+BEGIN
+    UPDATE CitaMedica 
+    SET activo = FALSE 
+    WHERE idCitaMedica = p_idCitaMedica AND activo = TRUE;
+END$$
+
+CREATE PROCEDURE cancelar_cita (
     IN p_idCitaMedica INT
 )
 BEGIN
@@ -286,32 +421,9 @@ BEGIN
     WHERE idCitaMedica = p_idCitaMedica AND estado = 'PROGRAMADA';
 END$$
 
-CREATE PROCEDURE obtener_cita_medica_por_id (
-    IN p_idCitaMedica INT
-)
-BEGIN
-    SELECT * FROM CitaMedica WHERE idCitaMedica = p_idCitaMedica;
-END$$
-
 CREATE PROCEDURE listar_citas_medicas()
 BEGIN
     SELECT * FROM CitaMedica;
-END$$
-
--- ====================
--- | REPROGRAMAR CITA | -----------------------------------------------------------------------------------------------------------------
--- ====================
-
-CREATE PROCEDURE reprogramar_cita (
-    IN p_idCitaMedica INT,
-    IN p_nuevaFecha DATE,
-    IN p_nuevaHora TIME
-)
-BEGIN
-    UPDATE CitaMedica
-    SET fecha = p_nuevaFecha,
-        hora = p_nuevaHora
-    WHERE idCitaMedica = p_idCitaMedica AND estado = 'PROGRAMADA';
 END$$
 
 -- ===============
@@ -328,7 +440,7 @@ BEGIN
     VALUES (p_idCitaMedica, p_descripcion, p_fecha);
 END$$
 
-CREATE PROCEDURE actualizar_diagnostico (
+CREATE PROCEDURE modificar_diagnostico (
     IN p_idDiagnostico INT,
     IN p_descripcion VARCHAR(255),
     IN p_fecha DATE
@@ -340,12 +452,13 @@ BEGIN
     WHERE idDiagnostico = p_idDiagnostico;
 END$$
 
--- Pq se eliminaria?
 CREATE PROCEDURE eliminar_diagnostico (
     IN p_idDiagnostico INT
 )
 BEGIN
-    DELETE FROM Diagnostico WHERE idDiagnostico = p_idDiagnostico;
+    UPDATE Diagnostico 
+    SET activo = FALSE 
+    WHERE idDiagnostico = p_idDiagnostico;
 END$$
 
 -- Listamos por id o mejor por citamedica
@@ -374,7 +487,7 @@ BEGIN
     VALUES (p_idCitaMedica, p_descripcion);
 END$$
 
-CREATE PROCEDURE actualizar_tratamiento (
+CREATE PROCEDURE modificar_tratamiento (
     IN p_idTratamiento INT,
     IN p_descripcion VARCHAR(255)
 )
@@ -384,15 +497,15 @@ BEGIN
     WHERE idTratamiento = p_idTratamiento;
 END$$
 
--- Pq se eliminaria?
 CREATE PROCEDURE eliminar_tratamiento (
     IN p_idTratamiento INT
 )
 BEGIN
-    DELETE FROM Tratamiento WHERE idTratamiento = p_idTratamiento;
+    UPDATE Tratamiento 
+    SET activo = FALSE 
+    WHERE idTratamiento = p_idTratamiento;
 END$$
 
--- Listamos por id o mejor por citamedica
 CREATE PROCEDURE obtener_tratamiento_por_id (
     IN p_idTratamiento INT
 )
@@ -423,7 +536,7 @@ BEGIN
     SET _idLocal = @@last_insert_id;
 END$$
 
-CREATE PROCEDURE actualizar_local (
+CREATE PROCEDURE modificar_local (
     IN _idLocal INT,
     IN _direccion VARCHAR(255),
     IN _ubigeo VARCHAR(10),
@@ -443,7 +556,9 @@ CREATE PROCEDURE eliminar_local (
     IN _idLocal INT
 )
 BEGIN
-    UPDATE Local SET activo = 0 WHERE idLocal = _idLocal;
+    UPDATE Local 
+    SET activo = FALSE 
+    WHERE idLocal = _idLocal;
 END$$
 
 CREATE PROCEDURE obtener_local_por_id (
@@ -458,13 +573,46 @@ BEGIN
     SELECT * FROM Local WHERE activo = 1;
 END$$
 
+-- ==========
+-- | CIUDAD | ------------------------------------------------------------------------------------------------------------
+-- ==========
+
+CREATE PROCEDURE listar_ciudades()
+BEGIN
+    SELECT 
+        c.id AS idCiudad,
+        c.nombre AS nombreCiudad,
+        c.departamento_id,
+        d.nombre AS nombreDepartamento,
+        c.activo
+    FROM Ciudad c
+    INNER JOIN Departamento d ON c.departamento_id = d.id
+    WHERE c.activo = TRUE;
+END$$
+
+CREATE PROCEDURE obtener_ciudad_por_id(
+	IN _idCiudad INT
+)
+BEGIN
+    SELECT 
+        c.id AS idCiudad,
+        c.nombre AS nombreCiudad,
+        c.departamento_id,
+        d.nombre AS nombreDepartamento,
+        c.activo
+    FROM Ciudad c
+    INNER JOIN Departamento d ON c.departamento_id = d.id
+    WHERE c.id = _idCiudad;
+END$$
+
+
 -- ===========
 -- | EMPRESA | --------------------------------------------------------------------------------------------------------
 -- ===========
 
 CREATE PROCEDURE insertar_empresa (
     OUT _idEmpresa INT,
-    IN _nombre VARCHAR(100),
+    IN _razonSocial VARCHAR(100),
     IN _ruc VARCHAR(20),
     IN _telefonoDeContacto VARCHAR(20),
     IN _logo MEDIUMBLOB,
@@ -472,37 +620,41 @@ CREATE PROCEDURE insertar_empresa (
     IN _linkFacebook VARCHAR(255)
 )
 BEGIN
-    INSERT INTO Empresa (nombre, ruc, telefonoDeContacto, logo, linkInstagram, linkFacebook)
-    VALUES (_nombre, _ruc, _telefonoDeContacto, _logo, _linkInstagram, _linkFacebook);
+    INSERT INTO Empresa (razonSocial, ruc, telefonoDeContacto, logo, linkInstagram, linkFacebook)
+    VALUES (_razonSocial, _ruc, _telefonoDeContacto, _logo, _linkInstagram, _linkFacebook);
     SET _idEmpresa = @@last_insert_id;
 END$$
 
-CREATE PROCEDURE actualizar_empresa (
+CREATE PROCEDURE modificar_empresa (
     IN _idEmpresa INT,
     -- IN _nombre VARCHAR(100),
     -- IN _ruc VARCHAR(20),
     IN _telefonoDeContacto VARCHAR(20),
+    IN _logo MEDIUMBLOB,
     IN _linkInstagram VARCHAR(255),
     IN _linkFacebook VARCHAR(255)
 )
 BEGIN
     UPDATE Empresa
-    SET -- nombre = _nombre,
+    SET -- razonSocial = _razonSocial,
         -- ruc = _ruc,
         telefonoDeContacto = _telefonoDeContacto,
+        logo = _logo,
         linkInstagram = _linkInstagram,
         linkFacebook = _linkFacebook
     WHERE idEmpresa = _idEmpresa;
 END$$
 
-CREATE PROCEDURE obtener_empresa_por_id (
+CREATE PROCEDURE eliminar_empresa (
     IN _idEmpresa INT
 )
 BEGIN
-    SELECT * FROM Empresa WHERE idEmpresa = _idEmpresa;
+    UPDATE Empresa 
+    SET activo = FALSE 
+    WHERE idEmpresa = _idEmpresa;
 END$$
 
-CREATE PROCEDURE listar_empresas()
+CREATE PROCEDURE listar_empresa()
 BEGIN
     SELECT * FROM Empresa;
 END$$
@@ -524,7 +676,7 @@ BEGIN
     SET _idHistorial = @@last_insert_id;
 END$$
 
-CREATE PROCEDURE actualizar_historial_clinico (
+CREATE PROCEDURE modificar_historial_clinico (
     IN _idHistorial INT,
     IN _obsGenerales VARCHAR(200)
 )
@@ -534,27 +686,28 @@ BEGIN
     WHERE idHistorial = _idHistorial;
 END$$
 
--- se eliminaria?
 CREATE PROCEDURE eliminar_historial_clinico (
     IN _idHistorial INT
 )
 BEGIN
-    DELETE FROM HistorialClinico WHERE idHistorial = _idHistorial;
+    UPDATE HistorialClinico 
+    SET activo = FALSE 
+    WHERE idHistorial = _idHistorial;
 END$$
 
-CREATE PROCEDURE obtener_historial_por_id (
-    IN _idHistorial INT
-)
-BEGIN
-    SELECT * FROM HistorialClinico WHERE idHistorial = _idHistorial;
-END$$
-
-CREATE PROCEDURE listar_historiales_paciente (
+CREATE PROCEDURE listar_historial_paciente_con_citas (
     IN _codigoPaciente VARCHAR(20)
 )
 BEGIN
-    SELECT * FROM HistorialClinico WHERE codigoPaciente = _codigoPaciente;
+    -- Obtener el historial clínico del paciente
+    SELECT * FROM HistorialClinico 
+    WHERE codigoPaciente = _codigoPaciente;
+
+    -- Obtener las citas médicas del paciente
+    SELECT * FROM CitaMedica
+    WHERE codigoPaciente = _codigoPaciente;
 END$$
+
 
 -- ==================
 -- | DISPONIBILIDAD | -----------------------------------------------------------------------------------------------------------------
@@ -562,18 +715,28 @@ END$$
 
 CREATE PROCEDURE insertar_disponibilidad (
     OUT _idDisponibilidad INT,
-    IN _dia ENUM('LUNES','MARTES','MIERCOLES','JUEVES','VIERNES','SABADO','DOMINGO'),
+    IN _dia VARCHAR(10),  -- Cambiado a VARCHAR
     IN _horaInicio TIME,
     IN _horaFin TIME,
     IN _codigoMedico VARCHAR(20)
 )
 BEGIN
-    INSERT INTO Disponibilidad (dia, horaInicio, horaFin, codigoMedico)
-    VALUES (_dia, _horaInicio, _horaFin, _codigoMedico);
-    SET _idDisponibilidad = @@last_insert_id;
-END$
+    -- Validar si el día es válido (opcional)
+    IF _dia IN ('LUNES', 'MARTES', 'MIERCOLES', 'JUEVES', 'VIERNES', 'SABADO', 'DOMINGO') THEN
+        -- Insertar la disponibilidad
+        INSERT INTO Disponibilidad (dia, horaInicio, horaFin, codigoMedico)
+        VALUES (_dia, _horaInicio, _horaFin, _codigoMedico);
+        
+        -- Obtener el id de la disponibilidad insertada
+        SET _idDisponibilidad = @@last_insert_id;
+    ELSE
+        -- Si el día no es válido, devolver un error o un valor específico
+        SET _idDisponibilidad = -1;  -- Usamos -1 como ejemplo de error
+    END IF;
+END$$
 
-CREATE PROCEDURE actualizar_disponibilidad (
+
+CREATE PROCEDURE modificar_disponibilidad (
     IN _idDisponibilidad INT,
     IN _dia ENUM('LUNES','MARTES','MIERCOLES','JUEVES','VIERNES','SABADO','DOMINGO'),
     IN _horaInicio TIME,
@@ -584,6 +747,15 @@ BEGIN
     SET dia = _dia,
         horaInicio = _horaInicio,
         horaFin = _horaFin
+    WHERE idDisponibilidad = _idDisponibilidad;
+END$$
+
+CREATE PROCEDURE eliminar_disponibilidad (
+    IN _idDisponibilidad INT
+)
+BEGIN
+    UPDATE Disponibilidad 
+    SET activo = FALSE 
     WHERE idDisponibilidad = _idDisponibilidad;
 END$$
 
@@ -616,7 +788,6 @@ BEGIN
     SET _idConsultorio = @@last_insert_id;
 END$$
 
--- se actualiza? si está en remodelación o pasa algo nomás creo
 CREATE PROCEDURE actualizar_consultorio (
     IN _idConsultorio INT,
     IN _numConsultorio INT,
@@ -633,7 +804,9 @@ CREATE PROCEDURE eliminar_consultorio (
     IN _idConsultorio INT
 )
 BEGIN
-    UPDATE Consultorio SET activo = 0 WHERE idConsultorio = _idConsultorio;
+    UPDATE Consultorio 
+    SET activo = FALSE 
+    WHERE idConsultorio = _idConsultorio;
 END$$
 
 CREATE PROCEDURE obtener_consultorio_por_id (
@@ -647,6 +820,88 @@ CREATE PROCEDURE listar_consultorios()
 BEGIN
     SELECT * FROM Consultorio WHERE activo = 1;
 END$$
+
+-- ===============
+-- | ESPECIALIDAD | -----------------------------------------------------------------------------------------------------------------
+-- ===============
+CREATE PROCEDURE insertar_especialidad (
+	OUT _id_especialidad INT,
+    IN _nombre VARCHAR(100),
+    IN _activo BOOLEAN
+)
+BEGIN
+    INSERT INTO Especialidad (nombre, activo)
+    VALUES (_nombre, _activo);
+    SET _id_especialidad = @@last_insert_id;
+END$$
+
+CREATE PROCEDURE modificar_especialidad (
+    IN _id_especialidad INT,
+    IN _nombre VARCHAR(100),
+    IN _activo BOOLEAN
+)
+BEGIN
+    UPDATE Especialidad
+    SET nombre = _nombre,
+        activo = _activo
+    WHERE idEspecialidad = _id_especialidad;
+END$$
+
+CREATE PROCEDURE eliminar_especialidad (
+    IN _id_especialidad INT
+)
+BEGIN
+    UPDATE Especialidad
+    SET activo = FALSE
+    WHERE idEspecialidad = _id_especialidad;
+END$$
+
+CREATE PROCEDURE listar_especialidades()
+BEGIN
+    SELECT * FROM Especialidad;
+END$$
+
+-- ===============
+-- | DEPARTAMENTO | -----------------------------------------------------------------------------------------------------------------
+-- ===============
+
+CREATE PROCEDURE insertar_departamento (
+	OUT _id_departamento INT,
+    IN _nombre VARCHAR(100),
+    IN _activo BOOLEAN
+)
+BEGIN
+    INSERT INTO Especialidad (nombre, activo)
+    VALUES (_nombre, _activo);
+    SET _id_departamento = @@last_insert_id;
+END$$
+
+CREATE PROCEDURE modificar_departamento (
+    IN _id_departamento INT,
+    IN _nombre VARCHAR(100),
+    IN _activo BOOLEAN
+)
+BEGIN
+    UPDATE Departamento
+    SET nombre = _nombre,
+        activo = _activo
+    WHERE id = _id_departamento;
+END$$
+
+CREATE PROCEDURE eliminar_departamento (
+    IN _id_departamento INT
+)
+BEGIN
+    UPDATE Departamento
+    SET activo = FALSE
+    WHERE id = _id_departamento;
+END$$
+
+CREATE PROCEDURE listar_departamentos()
+BEGIN
+    SELECT * FROM Departamento;
+END$$
+
 
 -- ===========================================
 -- | LOCAL - ESPECIALIDAD (tabla intermedia) | -----------------------------------------------------------------------------------------------------------------
@@ -666,7 +921,8 @@ CREATE PROCEDURE eliminar_local_especialidad (
     IN _idEspecialidad INT
 )
 BEGIN
-    DELETE FROM LocalEspecialidad
+    UPDATE LocalEspecialidad 
+    SET activo = FALSE 
     WHERE idLocal = _idLocal AND idEspecialidad = _idEspecialidad;
 END$$
 
