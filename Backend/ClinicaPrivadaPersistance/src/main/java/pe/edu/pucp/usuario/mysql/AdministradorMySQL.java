@@ -72,16 +72,25 @@ public class AdministradorMySQL implements AdministradorDAO{
         return resultado;
     }
     @Override
-    public int eliminar(int codigoAsInt) {
-        String codigoAdministrador = String.valueOf(codigoAsInt);
-
+    public int eliminar(String codigoAdministrador) {
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
         parametrosEntrada.put(1, codigoAdministrador);
 
-        int resultado = DBManager.getInstance().ejecutarProcedimiento("eliminar_administrador", parametrosEntrada, null);
-        System.out.println("Administrador eliminado correctamente ");
-        return resultado;
+        try {
+            int resultado = DBManager.getInstance().ejecutarProcedimiento("eliminar_administrador", parametrosEntrada, null);
+            if (resultado > 0) {
+                System.out.println("Administrador eliminado ");
+                return 1;
+            } else {
+                System.out.println("No se encontro un administrador con dicho codigo");
+                return 0;
+            }
+        } catch (Exception ex) {
+            System.err.println("Error al eliminar administrador" + ex.getMessage());
+            return 0;
+        }
     }
+
 
 
 
@@ -163,6 +172,12 @@ public class AdministradorMySQL implements AdministradorDAO{
 
         return admin;
     }
+
+    @Override
+    public int eliminar(int idModelo) {
+        return eliminar(String.valueOf(idModelo));
+    }
+
 
 
 

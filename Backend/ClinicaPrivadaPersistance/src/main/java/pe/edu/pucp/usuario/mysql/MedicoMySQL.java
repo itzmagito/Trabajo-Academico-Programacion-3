@@ -88,15 +88,31 @@ import pe.edu.pucp.usuario.dao.PersonaDAO;
     }
 
 
-@Override
-public int eliminar(int codigoMedicoNumerico) {
-    String codigoMedico = String.valueOf(codigoMedicoNumerico);
+    @Override
+    public int eliminar(String codigoMedico) {
+        Map<Integer, Object> parametrosEntrada = new HashMap<>();
+        parametrosEntrada.put(1, codigoMedico);
 
-    Map<Integer, Object> parametrosEntrada = new HashMap<>();
-    parametrosEntrada.put(1, codigoMedico);
+        try {
+            int resultado = DBManager.getInstance().ejecutarProcedimiento("eliminar_medico", parametrosEntrada, null);
+            if (resultado > 0) {
+                System.out.println("Médico eliminado correctamente.");
+                return 1;
+            } else {
+                System.out.println("No se encontró un médico con el código indicado.");
+                return 0;
+            }
+        } catch (Exception ex) {
+            System.err.println("Error al eliminar médico: " + ex.getMessage());
+            return 0;
+        }
+    }
 
-    return DBManager.getInstance().ejecutarProcedimiento("eliminar_medico", parametrosEntrada, null);
-}
+    @Override
+    public int eliminar(int codigoMedicoNumerico) {
+        return eliminar(String.valueOf(codigoMedicoNumerico));
+    }
+
 
 
  

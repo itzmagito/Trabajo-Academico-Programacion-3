@@ -85,6 +85,21 @@ public class PacienteMySQL implements PacienteDAO{
             return 0;
         }
     }
+    
+    @Override
+    public int eliminar(String codigoPaciente) {
+        try {
+            Map<Integer, Object> parametros = new HashMap<>();
+            parametros.put(1, codigoPaciente);
+
+            int resultado = DBManager.getInstance().ejecutarProcedimiento("eliminar_paciente", parametros, null);
+            System.out.println("Paciente eliminado correctamente.");
+            return resultado;
+        } catch (Exception ex) {
+            System.err.println("Error al eliminar paciente: " + ex.getMessage());
+            return 0;
+        }
+    }
 
 
 
