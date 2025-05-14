@@ -1,0 +1,193 @@
+
+package pe.edu.pucp.usuario.mysql;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import pe.edu.pucp.config.DBManager;
+import pe.edu.pucp.usuario.dao.MedicoDAO;
+import pe.edu.pucp.usuario.model.Medico;
+import java.sql.Date;
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Map;
+import pe.edu.pucp.empresa.model.Especialidad;
+import pe.edu.pucp.usuario.dao.PersonaDAO;
+
+    public class MedicoMySQL implements MedicoDAO{
+        private Connection con;
+        private PreparedStatement pst;
+        private ResultSet rs;
+
+    @Override
+    public int insertar(Medico medico) {
+        PersonaDAO daoPersona = new PersonaMySQL();
+        int medicoExiste = daoPersona.obtenerPorIdPadre(medico.getDocIdentidad());
+
+        if (medicoExiste == 0) {
+            Map<Integer, Object> parametrosPersona = new HashMap<>();
+            parametrosPersona.put(1, medico.getDocIdentidad());
+            parametrosPersona.put(2, medico.getNombre());
+            parametrosPersona.put(3, medico.getPrimerApellido());
+            parametrosPersona.put(4, medico.getSegundoApellido());
+            parametrosPersona.put(5, medico.getTelefono());
+            parametrosPersona.put(6, medico.getDireccion());
+            parametrosPersona.put(7, medico.getEmail());
+            parametrosPersona.put(8, medico.getFechaNacimiento());
+            parametrosPersona.put(9, String.valueOf(medico.getSexo()));
+            parametrosPersona.put(10, medico.getFoto());
+            parametrosPersona.put(11, medico.getUsuario().getUsername());
+
+            DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosPersona, null);
+        }
+
+        try {
+            Map<Integer, Object> parametrosMedico = new HashMap<>();
+            parametrosMedico.put(1, medico.getCodigoMedico());
+            parametrosMedico.put(2, medico.getEspecialidad().getIdEspecialidad());
+            parametrosMedico.put(3, medico.getNumeroColegiatura());
+
+            DBManager.getInstance().ejecutarProcedimiento("insertar_medico", parametrosMedico, null);
+
+            System.out.println("medico insertado correctamente");
+            return 1;
+
+        } catch (Exception e) {
+            System.err.println("error al insertar medico: " + e.getMessage());
+            return 0;
+        }
+    }
+
+
+
+
+
+
+
+    @Override
+    public int modificar(Medico medico) {
+        Map<Integer, Object> parametrosEntrada = new HashMap<>();
+
+        parametrosEntrada.put(1, medico.getDocIdentidad());
+        parametrosEntrada.put(2, medico.getNombre());
+        parametrosEntrada.put(3, medico.getPrimerApellido());
+        parametrosEntrada.put(4, medico.getSegundoApellido());
+        parametrosEntrada.put(5, medico.getTelefono());
+        parametrosEntrada.put(6, medico.getDireccion());
+        parametrosEntrada.put(7, medico.getEmail());
+        parametrosEntrada.put(8, Date.valueOf(medico.getFechaNacimiento()));
+        parametrosEntrada.put(9, String.valueOf(medico.getSexo()));
+        parametrosEntrada.put(10, medico.getFoto());
+        parametrosEntrada.put(11, medico.getEspecialidad().getIdEspecialidad());
+        parametrosEntrada.put(12, medico.getNumeroColegiatura());
+
+        int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_medico", parametrosEntrada, null);
+        System.out.println("medico modificado correctamente.");
+        return resultado;
+    }
+
+
+@Override
+public int eliminar(int codigoMedicoNumerico) {
+    String codigoMedico = String.valueOf(codigoMedicoNumerico);
+
+    Map<Integer, Object> parametrosEntrada = new HashMap<>();
+    parametrosEntrada.put(1, codigoMedico);
+
+    return DBManager.getInstance().ejecutarProcedimiento("eliminar_medico", parametrosEntrada, null);
+}
+
+
+ 
+
+    
+    
+    @Override
+    public Medico obtenerPorId(String codigoMedico) {
+        Medico medico = null;
+        Map<Integer, Object> parametros = new HashMap<>();
+        parametros.put(1, codigoMedico);
+
+        ResultSet rs = null;
+
+        try {
+            rs = DBManager.getInstance().ejecutarProcedimientoLectura("obtener_medico_por_id", parametros);
+            System.out.println("Buscando médico por código...");
+
+            if (rs.next()) {
+                medico = new Medico();
+                medico.setCodigoMedico(rs.getString("codigoMedico"));
+                medico.setDocIdentidad(rs.getString("docIdentidad"));
+                medico.setNombre(rs.getString("nombres"));
+                medico.setPrimerApellido(rs.getString("primerApellido"));
+                medico.setSegundoApellido(rs.getString("segundoApellido"));
+                medico.setTelefono(rs.getString("telefono"));
+                medico.setDireccion(rs.getString("direccion"));
+                medico.setEmail(rs.getString("email"));
+                medico.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
+                medico.setSexo(rs.getString("genero").charAt(0));
+                medico.setFoto(rs.getBytes("foto"));
+                medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
+                medico.setActivo(rs.getBoolean("activo"));
+
+                Especialidad especialidad = new Especialidad();
+                especialidad.setNombre(rs.getString("nombreEspecialidad"));
+                medico.setEspecialidad(especialidad);
+            }
+
+            rs.close();
+        } catch (Exception ex) {
+            System.err.println("ERROR al obtener médico: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+
+        return medico;
+    }
+
+
+    @Override
+    public ArrayList<Medico> listarTodos() {
+        ArrayList<Medico> medicos = new ArrayList<>();
+        ResultSet rs = null;
+
+        try {
+            rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_medicos", null);
+            while (rs.next()) {
+                Medico medico = new Medico();
+                medico.setCodigoMedico(rs.getString("codigoMedico"));
+                medico.setDocIdentidad(rs.getString("docIdentidad"));
+                medico.setNombre(rs.getString("nombres"));
+                medico.setPrimerApellido(rs.getString("primerApellido"));
+                medico.setSegundoApellido(rs.getString("segundoApellido"));
+                medico.setTelefono(rs.getString("telefono"));
+                medico.setDireccion(rs.getString("direccion"));
+                medico.setEmail(rs.getString("email"));
+                medico.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
+                medico.setSexo(rs.getString("genero").charAt(0));
+                medico.setFoto(rs.getBytes("foto"));
+                medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
+                medico.setActivo(rs.getBoolean("activo"));
+
+                Especialidad especialidad = new Especialidad();
+                especialidad.setNombre(rs.getString("nombreEspecialidad"));
+                medico.setEspecialidad(especialidad);
+
+                medicos.add(medico);
+            }
+
+            rs.close();
+        } catch (Exception ex) {
+            System.err.println("Error al listar medicos: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+
+        return medicos;
+    }
+
+
+    
+    
+}
