@@ -6,10 +6,6 @@
 -- | Persona |
 -- ===========
 DROP PROCEDURE IF EXISTS insertar_persona;
-DROP PROCEDURE IF EXISTS actualizar_persona;
-DROP PROCEDURE IF EXISTS eliminar_persona;
-DROP PROCEDURE IF EXISTS obtener_persona_por_id;
-DROP PROCEDURE IF EXISTS listar_personas;
 
 -- ===========
 -- | Usuario |
@@ -24,7 +20,7 @@ DROP PROCEDURE IF EXISTS listar_usuarios;
 -- | Medico |
 -- ==========
 DROP PROCEDURE IF EXISTS insertar_medico;
-DROP PROCEDURE IF EXISTS actualizar_medico;
+DROP PROCEDURE IF EXISTS modificar_medico;
 DROP PROCEDURE IF EXISTS eliminar_medico;
 DROP PROCEDURE IF EXISTS obtener_medico_por_id;
 DROP PROCEDURE IF EXISTS listar_medicos;
@@ -33,7 +29,7 @@ DROP PROCEDURE IF EXISTS listar_medicos;
 -- | Paciente |
 -- ============
 DROP PROCEDURE IF EXISTS insertar_paciente;
-DROP PROCEDURE IF EXISTS actualizar_paciente;
+DROP PROCEDURE IF EXISTS modificar_paciente;
 DROP PROCEDURE IF EXISTS eliminar_paciente;
 DROP PROCEDURE IF EXISTS obtener_paciente_por_id;
 DROP PROCEDURE IF EXISTS listar_pacientes;
@@ -42,7 +38,7 @@ DROP PROCEDURE IF EXISTS listar_pacientes;
 -- | Administrador |
 -- =================
 DROP PROCEDURE IF EXISTS insertar_administrador;
-DROP PROCEDURE IF EXISTS actualizar_administrador;
+DROP PROCEDURE IF EXISTS modificar_administrador;
 DROP PROCEDURE IF EXISTS eliminar_administrador;
 DROP PROCEDURE IF EXISTS obtener_administrador_por_id;
 DROP PROCEDURE IF EXISTS listar_administradores;
@@ -80,18 +76,23 @@ DROP PROCEDURE IF EXISTS listar_tratamientos;
 -- | Local |
 -- =========
 DROP PROCEDURE IF EXISTS insertar_local;
-DROP PROCEDURE IF EXISTS actualizar_local;
+DROP PROCEDURE IF EXISTS modificar_local;
 DROP PROCEDURE IF EXISTS eliminar_local;
 DROP PROCEDURE IF EXISTS obtener_local_por_id;
 DROP PROCEDURE IF EXISTS listar_locales;
+
+-- ==========
+-- | Ciudad |
+-- ==========
+DROP PROCEDURE IF EXISTS listar_ciudades;
+DROP PROCEDURE IF EXISTS obtener_ciudad_por_id;
 
 -- ===========
 -- | Empresa |
 -- ===========
 DROP PROCEDURE IF EXISTS insertar_empresa;
-DROP PROCEDURE IF EXISTS actualizar_empresa;
-DROP PROCEDURE IF EXISTS obtener_empresa_por_id;
-DROP PROCEDURE IF EXISTS listar_empresas;
+DROP PROCEDURE IF EXISTS modificar_empresa;
+DROP PROCEDURE IF EXISTS listar_empresa;
 DROP PROCEDURE IF EXISTS eliminar_empresa;
 
 -- =====================
@@ -106,7 +107,7 @@ DROP PROCEDURE IF EXISTS listar_historial_paciente_con_citas;
 -- | Disponibilidad |
 -- ==================
 DROP PROCEDURE IF EXISTS insertar_disponibilidad;
-DROP PROCEDURE IF EXISTS actualizar_disponibilidad;
+DROP PROCEDURE IF EXISTS modificar_disponibilidad;
 DROP PROCEDURE IF EXISTS obtener_disponibilidad_por_id;
 DROP PROCEDURE IF EXISTS listar_todas_disponibilidades;
 DROP PROCEDURE IF EXISTS eliminar_disponibilidad;
@@ -120,6 +121,22 @@ DROP PROCEDURE IF EXISTS actualizar_consultorio;
 DROP PROCEDURE IF EXISTS eliminar_consultorio;
 DROP PROCEDURE IF EXISTS obtener_consultorio_por_id;
 DROP PROCEDURE IF EXISTS listar_consultorios;
+
+-- ===============
+-- | Especialidad |
+-- ===============
+DROP PROCEDURE IF EXISTS insertar_especialidad;
+DROP PROCEDURE IF EXISTS modificar_especialidad;
+DROP PROCEDURE IF EXISTS eliminar_especialidad;
+DROP PROCEDURE IF EXISTS listar_especialidades;
+
+-- ===============
+-- | Departamento |
+-- ===============
+DROP PROCEDURE IF EXISTS insertar_departamento;
+DROP PROCEDURE IF EXISTS modificar_departamento;
+DROP PROCEDURE IF EXISTS eliminar_departamento;
+DROP PROCEDURE IF EXISTS listar_departamentos;
 
 -- ======================
 -- | Local-Especialidad |
