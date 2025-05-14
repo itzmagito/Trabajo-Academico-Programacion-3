@@ -5,4 +5,5 @@ import pe.edu.pucp.usuario.model.Persona;
 
 public interface PersonaDAO extends ICrud<Persona>{
     int obtenerPorIdPadre(String docIdentidad);
+    int eliminar(String idModelo);
 }

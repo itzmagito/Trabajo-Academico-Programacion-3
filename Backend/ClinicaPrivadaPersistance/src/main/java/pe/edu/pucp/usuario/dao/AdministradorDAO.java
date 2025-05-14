@@ -5,5 +5,5 @@ import pe.edu.pucp.usuario.model.Administrador;
 
 public interface AdministradorDAO extends ICrud<Administrador>{
     Administrador obtenerPorId(String codigoAdministrador);
-
+    int eliminar(String codigoAdministrador);
 }

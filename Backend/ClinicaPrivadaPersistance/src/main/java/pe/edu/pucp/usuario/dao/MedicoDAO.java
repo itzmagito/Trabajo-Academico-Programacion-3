@@ -5,4 +5,5 @@ import pe.edu.pucp.usuario.model.Medico;
 
 public interface MedicoDAO extends ICrud<Medico>{
     public Medico obtenerPorId(String codigoMedico);
+    int eliminar(String codigoMedico);
 }
