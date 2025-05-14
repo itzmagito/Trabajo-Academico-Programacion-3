@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import pe.edu.pucp.config.DBManager;
 import pe.edu.pucp.usuario.dao.PersonaDAO;
 import pe.edu.pucp.usuario.model.Persona;
-
 public class PersonaMySQL implements PersonaDAO{
     private Connection con;
     private PreparedStatement pst;
@@ -61,6 +60,11 @@ public class PersonaMySQL implements PersonaDAO{
 
     @Override
     public ArrayList<Persona> listarTodos() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public int eliminar(String idModelo) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
