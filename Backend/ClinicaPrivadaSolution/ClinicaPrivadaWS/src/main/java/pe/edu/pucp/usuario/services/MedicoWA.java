@@ -1,0 +1,42 @@
+package pe.edu.pucp.usuario.services;
+
+import jakarta.jws.WebService;
+import jakarta.jws.WebMethod;
+import jakarta.jws.WebParam;
+import java.util.ArrayList;
+import pe.edu.pucp.usuario.bo.MedicoBO;
+import pe.edu.pucp.usuario.model.Medico;
+
+@WebService(serviceName = "MedicoWA")
+public class MedicoWA {
+
+    private MedicoBO boMedico;
+    
+    @WebMethod(operationName = "insertarMedico")
+    public int insertarMedico(@WebParam(name = "medico") Medico medico) {
+        return boMedico.insertar(medico);
+    }
+    
+    @WebMethod(operationName = "modificarMedico")
+    public int modificarMedico(@WebParam(name = "medico") Medico medico) {
+        return boMedico.modificar(medico);
+    }
+    
+    @WebMethod(operationName = "eliminarMedico")
+    public int eliminarMedico(@WebParam(name = "idMedico") String idMedico) {
+        return boMedico.eliminar(idMedico);
+    }
+    
+    @WebMethod(operationName = "listarMedico")
+    public ArrayList<Medico> listarMedico(){
+        boMedico = new MedicoBO();
+        return boMedico.listarTodos();
+    }
+    
+    @WebMethod(operationName = "obtenerMedicoPorId")
+    public Medico obtenerMedicoPorId(
+            @WebParam(name = "idMedico") String idMedico){
+        boMedico = new MedicoBO();
+        return boMedico.obtenerPorId(idMedico);
+    }
+}

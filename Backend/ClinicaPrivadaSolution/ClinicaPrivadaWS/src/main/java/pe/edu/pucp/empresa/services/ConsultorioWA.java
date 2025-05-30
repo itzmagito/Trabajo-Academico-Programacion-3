@@ -1,0 +1,42 @@
+package pe.edu.pucp.empresa.services;
+
+import jakarta.jws.WebService;
+import jakarta.jws.WebMethod;
+import jakarta.jws.WebParam;
+import java.util.ArrayList;
+import pe.edu.pucp.empresa.bo.ConsultorioBO;
+import pe.edu.pucp.empresa.model.Consultorio;
+
+@WebService(serviceName = "ConsultorioWA")
+public class ConsultorioWA {
+
+    private ConsultorioBO boConsultorio;
+    
+    @WebMethod(operationName = "insertarConsultorio")
+    public int insertarConsultorio(@WebParam(name = "consultorio") Consultorio consultorio) {
+        return boConsultorio.insertar(consultorio);
+    }
+    
+    @WebMethod(operationName = "modificarConsultorio")
+    public int modificarConsultorio(@WebParam(name = "consultorio") Consultorio consultorio) {
+        return boConsultorio.modificar(consultorio);
+    }
+    
+    @WebMethod(operationName = "eliminarConsultorio")
+    public int eliminarConsultorio(@WebParam(name = "idConsultorio") int idConsultorio) {
+        return boConsultorio.eliminar(idConsultorio);
+    }
+    
+    @WebMethod(operationName = "listarConsultorios")
+    public ArrayList<Consultorio> listarConsultorios(){
+        boConsultorio = new ConsultorioBO();
+        return boConsultorio.listarTodos();
+    }
+    
+    @WebMethod(operationName = "obtenerConsultorioPorId")
+    public Consultorio obtenerConsultorioPorId(
+            @WebParam(name = "idConsultorio") int idConsultorio){
+        boConsultorio = new ConsultorioBO();
+        return boConsultorio.obtenerPorId(idConsultorio);
+    }
+}
