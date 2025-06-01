@@ -14,16 +14,19 @@ public class TratamientoWS {
     
     @WebMethod(operationName = "insertarTratamiento")
     public int insertarTratamiento(@WebParam(name = "tratamiento") Tratamiento tratamiento) {
+        boTratamiento = new TratamientoBO();
         return boTratamiento.insertar(tratamiento);
     }
     
     @WebMethod(operationName = "modificarTratamiento")
     public int modificarTratamiento(@WebParam(name = "tratamiento") Tratamiento tratamiento) {
+        boTratamiento = new TratamientoBO();
         return boTratamiento.modificar(tratamiento);
     }
     
     @WebMethod(operationName = "eliminarTratamiento")
     public int eliminarTratamiento(@WebParam(name = "idTratamiento") int idTratamiento) {
+        boTratamiento = new TratamientoBO();
         return boTratamiento.eliminar(idTratamiento);
     }
     

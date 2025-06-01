@@ -14,16 +14,19 @@ public class LocalWS {
     
     @WebMethod(operationName = "insertarLocal")
     public int insertarLocal(@WebParam(name = "local") Local local) {
+        boLocal = new LocalBO();
         return boLocal.insertar(local);
     }
     
     @WebMethod(operationName = "modificarLocal")
     public int modificarLocal(@WebParam(name = "local") Local local) {
+        boLocal = new LocalBO();
         return boLocal.modificar(local);
     }
     
     @WebMethod(operationName = "eliminarLocal")
     public int eliminarLocal(@WebParam(name = "idLocal") int idLocal) {
+        boLocal = new LocalBO();
         return boLocal.eliminar(idLocal);
     }
     

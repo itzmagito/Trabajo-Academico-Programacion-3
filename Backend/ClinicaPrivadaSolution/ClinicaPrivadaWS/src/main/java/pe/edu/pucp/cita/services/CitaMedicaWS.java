@@ -15,16 +15,19 @@ public class CitaMedicaWS {
     
     @WebMethod(operationName = "insertarCitaMedica")
     public int insertarCitaMedica(@WebParam(name = "citaMedica") CitaMedica citaMedica) {
+        boCitaMedica = new CitaMedicaBO();
         return boCitaMedica.insertar(citaMedica);
     }
     
     @WebMethod(operationName = "modificarCitaMedica")
     public int modificarCitaMedica(@WebParam(name = "citaMedica") CitaMedica citaMedica) {
+        boCitaMedica = new CitaMedicaBO();
         return boCitaMedica.modificar(citaMedica);
     }
     
     @WebMethod(operationName = "eliminarCitaMedica")
     public int eliminarCitaMedica(@WebParam(name = "idCitaMedica") int idCitaMedica) {
+        boCitaMedica = new CitaMedicaBO();
         return boCitaMedica.eliminar(idCitaMedica);
     }
     
@@ -36,16 +39,19 @@ public class CitaMedicaWS {
 
     @WebMethod(operationName = "modificarCitaMedico")
     public int modificarCitaMedico(@WebParam(name = "citaMedica") CitaMedica citaMedica) {
+        boCitaMedica = new CitaMedicaBO();
         return boCitaMedica.modificarCitaMedico(citaMedica);
     }
     
     @WebMethod(operationName = "modificarCitaMedicaPaciente")
     public int modificarCitaMedicaPaciente(@WebParam(name = "citaMedica") CitaMedica citaMedica) {
+        boCitaMedica = new CitaMedicaBO();
         return boCitaMedica.modificarCitaPaciente(citaMedica);
     }
     
     @WebMethod(operationName = "cancelarCitaMedica")
     public int cancelarCitaMedica(@WebParam(name = "idCitaMedica") int idCitaMedica) {
+        boCitaMedica = new CitaMedicaBO();
         return boCitaMedica.cancelarCitaMedica(idCitaMedica);
     }
     

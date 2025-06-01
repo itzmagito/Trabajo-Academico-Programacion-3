@@ -14,16 +14,19 @@ public class EspecialidadWS {
     
     @WebMethod(operationName = "insertarEspecialidad")
     public int insertarEspecialidad(@WebParam(name = "especialidad") Especialidad especialidad) {
+        boEspecialidad = new EspecialidadBO();
         return boEspecialidad.insertar(especialidad);
     }
     
     @WebMethod(operationName = "modificarEspecialidad")
     public int modificarEspecialidad(@WebParam(name = "especialidad") Especialidad especialidad) {
+        boEspecialidad = new EspecialidadBO();
         return boEspecialidad.modificar(especialidad);
     }
     
     @WebMethod(operationName = "eliminarEspecialidad")
     public int eliminarEspecialidad(@WebParam(name = "idEspecialidad") int idEspecialidad) {
+        boEspecialidad = new EspecialidadBO();
         return boEspecialidad.eliminar(idEspecialidad);
     }
     

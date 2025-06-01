@@ -15,16 +15,19 @@ public class DiagnosticoWS {
     
     @WebMethod(operationName = "insertarDiagnostico")
     public int insertarDiagnostico(@WebParam(name = "diagnostico") Diagnostico diagnostico) {
+        boDiagnostico = new DiagnosticoBO();
         return boDiagnostico.insertar(diagnostico);
     }
     
     @WebMethod(operationName = "modificarDiagnostico")
     public int modificarDiagnostico(@WebParam(name = "diagnostico") Diagnostico diagnostico) {
+        boDiagnostico = new DiagnosticoBO();
         return boDiagnostico.modificar(diagnostico);
     }
     
     @WebMethod(operationName = "eliminarDiagnostico")
     public int eliminarDiagnostico(@WebParam(name = "idDiagnostico") int idDiagnostico) {
+        boDiagnostico = new DiagnosticoBO();
         return boDiagnostico.eliminar(idDiagnostico);
     }
     

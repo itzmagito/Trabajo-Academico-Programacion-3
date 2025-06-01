@@ -13,16 +13,19 @@ public class HistorialClinicoWS {
     
     @WebMethod(operationName = "insertarHistorialClinico")
     public int insertarHistorialClinico(@WebParam(name = "historialClinico") HistorialClinico historialClinico) {
+        boHistorialClinico = new HistorialClinicoBO();
         return boHistorialClinico.insertar(historialClinico);
     }
     
     @WebMethod(operationName = "modificarHistorialClinico")
     public int modificarDiagnostico(@WebParam(name = "historialClinico") HistorialClinico historialClinico) {
+        boHistorialClinico = new HistorialClinicoBO();
         return boHistorialClinico.modificar(historialClinico);
     }
     
     @WebMethod(operationName = "eliminarHistorialClinico")
     public int eliminarDiagnostico(@WebParam(name = "idHistorialClinico") int idHistorialClinico) {
+        boHistorialClinico = new HistorialClinicoBO();
         return boHistorialClinico.eliminar(idHistorialClinico);
     }
     

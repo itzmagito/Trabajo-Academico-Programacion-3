@@ -14,16 +14,19 @@ public class AdministradorWS {
     
     @WebMethod(operationName = "insertarAdministrador")
     public int insertarAdministrador(@WebParam(name = "administrador") Administrador administrador) {
+        boAdministrador = new AdministradorBO();
         return boAdministrador.insertar(administrador);
     }
     
     @WebMethod(operationName = "modificarAdministrador")
     public int modificarAdministrador(@WebParam(name = "administrador") Administrador administrador) {
+        boAdministrador = new AdministradorBO();
         return boAdministrador.modificar(administrador);
     }
     
     @WebMethod(operationName = "eliminarAdministrador")
     public int eliminarAdministrador(@WebParam(name = "idAdministrador") String idAdministrador) {
+        boAdministrador = new AdministradorBO();
         return boAdministrador.eliminar(idAdministrador);
     }
     

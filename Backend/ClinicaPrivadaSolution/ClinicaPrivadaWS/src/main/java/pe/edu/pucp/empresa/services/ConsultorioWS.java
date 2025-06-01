@@ -14,16 +14,19 @@ public class ConsultorioWS {
     
     @WebMethod(operationName = "insertarConsultorio")
     public int insertarConsultorio(@WebParam(name = "consultorio") Consultorio consultorio) {
+        boConsultorio = new ConsultorioBO();
         return boConsultorio.insertar(consultorio);
     }
     
     @WebMethod(operationName = "modificarConsultorio")
     public int modificarConsultorio(@WebParam(name = "consultorio") Consultorio consultorio) {
+        boConsultorio = new ConsultorioBO();
         return boConsultorio.modificar(consultorio);
     }
     
     @WebMethod(operationName = "eliminarConsultorio")
     public int eliminarConsultorio(@WebParam(name = "idConsultorio") int idConsultorio) {
+        boConsultorio = new ConsultorioBO();
         return boConsultorio.eliminar(idConsultorio);
     }
     

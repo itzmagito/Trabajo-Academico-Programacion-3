@@ -14,16 +14,19 @@ public class MedicoWS {
     
     @WebMethod(operationName = "insertarMedico")
     public int insertarMedico(@WebParam(name = "medico") Medico medico) {
+        boMedico = new MedicoBO();
         return boMedico.insertar(medico);
     }
     
     @WebMethod(operationName = "modificarMedico")
     public int modificarMedico(@WebParam(name = "medico") Medico medico) {
+        boMedico = new MedicoBO();
         return boMedico.modificar(medico);
     }
     
     @WebMethod(operationName = "eliminarMedico")
     public int eliminarMedico(@WebParam(name = "idMedico") String idMedico) {
+        boMedico = new MedicoBO();
         return boMedico.eliminar(idMedico);
     }
     

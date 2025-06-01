@@ -13,16 +13,19 @@ public class EmpresaWS {
     
     @WebMethod(operationName = "insertarEmpresa")
     public int insertarEmpresa(@WebParam(name = "empresa") Empresa empresa) {
+        boEmpresa = new EmpresaBO();
         return boEmpresa.insertar(empresa);
     }
     
     @WebMethod(operationName = "modificarEmpresa")
     public int modificarEmpresa(@WebParam(name = "diagnostico") Empresa empresa) {
+        boEmpresa = new EmpresaBO();
         return boEmpresa.modificar(empresa);
     }
     
     @WebMethod(operationName = "eliminarEmpresa")
     public int eliminarEmpresa(@WebParam(name = "idEmpresa") int idEmpresa) {
+        boEmpresa = new EmpresaBO();
         return boEmpresa.eliminar(idEmpresa);
     }
     
