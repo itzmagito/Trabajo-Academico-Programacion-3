@@ -30,7 +30,7 @@ public class DiagnosticoWS {
         boDiagnostico = new DiagnosticoBO();
         return boDiagnostico.eliminar(idDiagnostico);
     }
-    
+
     @WebMethod(operationName = "listarDiagnosticos")
     public ArrayList<Diagnostico> listarDiagnosticos(){
         boDiagnostico = new DiagnosticoBO();
