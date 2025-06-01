@@ -1,0 +1,13 @@
+pe\edu\pucp\cita\services\CitaMedicaWA.class
+pe\edu\pucp\empresa\services\LocalWA.class
+pe\edu\pucp\usuario\services\PacienteWA.class
+pe\edu\pucp\cita\services\TratamientoWA.class
+pe\edu\pucp\usuario\services\AdministradorWA.class
+pe\edu\pucp\empresa\services\EspecialidadWA.class
+pe\edu\pucp\usuario\services\MedicoWA.class
+pe\edu\pucp\cita\services\HistorialClinicoWA.class
+pe\edu\pucp\empresa\services\CiudadWA.class
+pe\edu\pucp\empresa\services\DepartamentoWA.class
+pe\edu\pucp\empresa\services\EmpresaWA.class
+pe\edu\pucp\empresa\services\ConsultorioWA.class
+pe\edu\pucp\cita\services\DiagnosticoWA.class
