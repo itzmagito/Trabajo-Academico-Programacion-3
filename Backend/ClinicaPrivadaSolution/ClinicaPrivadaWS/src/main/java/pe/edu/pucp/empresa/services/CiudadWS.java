@@ -7,8 +7,8 @@ import java.util.ArrayList;
 import pe.edu.pucp.empresa.bo.CiudadBO;
 import pe.edu.pucp.empresa.model.Ciudad;
 
-@WebService(serviceName = "CiudadWA")
-public class CiudadWA {
+@WebService(serviceName = "CiudadWS")
+public class CiudadWS {
 
     private CiudadBO boCiudad;
     

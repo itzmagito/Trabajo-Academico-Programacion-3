@@ -7,8 +7,8 @@ import java.util.ArrayList;
 import pe.edu.pucp.empresa.bo.LocalBO;
 import pe.edu.pucp.empresa.model.Local;
 
-@WebService(serviceName = "LocalWA")
-public class LocalWA {
+@WebService(serviceName = "LocalWS")
+public class LocalWS {
 
     private LocalBO boLocal;
     

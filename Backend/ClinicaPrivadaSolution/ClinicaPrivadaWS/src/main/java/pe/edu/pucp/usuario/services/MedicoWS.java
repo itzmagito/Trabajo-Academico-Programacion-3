@@ -7,8 +7,8 @@ import java.util.ArrayList;
 import pe.edu.pucp.usuario.bo.MedicoBO;
 import pe.edu.pucp.usuario.model.Medico;
 
-@WebService(serviceName = "MedicoWA")
-public class MedicoWA {
+@WebService(serviceName = "MedicoWS")
+public class MedicoWS {
 
     private MedicoBO boMedico;
     

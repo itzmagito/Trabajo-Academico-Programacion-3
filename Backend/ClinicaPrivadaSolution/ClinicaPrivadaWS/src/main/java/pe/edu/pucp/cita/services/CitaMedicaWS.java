@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import pe.edu.pucp.cita.bo.CitaMedicaBO;
 import pe.edu.pucp.cita.model.CitaMedica;
 
-@WebService(serviceName = "CitaMedicaWA")
-public class CitaMedicaWA {
+@WebService(serviceName = "CitaMedicaWS")
+public class CitaMedicaWS {
 
     private CitaMedicaBO boCitaMedica;
     

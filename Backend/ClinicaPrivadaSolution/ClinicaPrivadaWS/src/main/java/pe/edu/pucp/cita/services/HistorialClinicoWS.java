@@ -6,8 +6,8 @@ import jakarta.jws.WebParam;
 import pe.edu.pucp.cita.bo.HistorialClinicoBO;
 import pe.edu.pucp.cita.model.HistorialClinico;
 
-@WebService(serviceName = "HistorialClinicoWA")
-public class HistorialClinicoWA {
+@WebService(serviceName = "HistorialClinicoWS")
+public class HistorialClinicoWS {
 
     private HistorialClinicoBO boHistorialClinico;
     

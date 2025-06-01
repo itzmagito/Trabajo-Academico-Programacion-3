@@ -6,8 +6,8 @@ import jakarta.jws.WebParam;
 import pe.edu.pucp.empresa.bo.EmpresaBO;
 import pe.edu.pucp.empresa.model.Empresa;
 
-@WebService(serviceName = "EmpresaWA")
-public class EmpresaWA {
+@WebService(serviceName = "EmpresaWS")
+public class EmpresaWS {
 
     private EmpresaBO boEmpresa;
     
