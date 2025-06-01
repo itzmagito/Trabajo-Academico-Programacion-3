@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import pe.edu.pucp.usuario.bo.PacienteBO;
 import pe.edu.pucp.usuario.model.Paciente;
 
-@WebService(serviceName = "PacienteWS")
+@WebService(serviceName = "PacienteWS", targetNamespace = "http://services.pucp.edu.pe")
 public class PacienteWS {
 
     private PacienteBO boPaciente;

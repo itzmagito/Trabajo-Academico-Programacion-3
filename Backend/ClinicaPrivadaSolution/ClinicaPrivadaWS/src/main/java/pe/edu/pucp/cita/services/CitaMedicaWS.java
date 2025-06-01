@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import pe.edu.pucp.cita.bo.CitaMedicaBO;
 import pe.edu.pucp.cita.model.CitaMedica;
 
-@WebService(serviceName = "CitaMedicaWS")
+@WebService(serviceName = "CitaMedicaWS", targetNamespace = "http://services.pucp.edu.pe")
 public class CitaMedicaWS {
 
     private CitaMedicaBO boCitaMedica;

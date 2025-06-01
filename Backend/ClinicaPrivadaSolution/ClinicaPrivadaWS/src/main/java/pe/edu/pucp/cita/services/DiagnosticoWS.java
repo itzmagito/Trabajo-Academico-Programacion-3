@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import pe.edu.pucp.cita.bo.DiagnosticoBO;
 import pe.edu.pucp.cita.model.Diagnostico;
 
-@WebService(serviceName = "DiagnosticoWS")
+@WebService(serviceName = "DiagnosticoWS", targetNamespace = "http://services.pucp.edu.pe")
 public class DiagnosticoWS {
 
     private DiagnosticoBO boDiagnostico;

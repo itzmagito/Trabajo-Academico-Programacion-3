@@ -6,7 +6,7 @@ import jakarta.jws.WebParam;
 import pe.edu.pucp.empresa.bo.EmpresaBO;
 import pe.edu.pucp.empresa.model.Empresa;
 
-@WebService(serviceName = "EmpresaWS")
+@WebService(serviceName = "EmpresaWS", targetNamespace = "http://services.pucp.edu.pe")
 public class EmpresaWS {
 
     private EmpresaBO boEmpresa;

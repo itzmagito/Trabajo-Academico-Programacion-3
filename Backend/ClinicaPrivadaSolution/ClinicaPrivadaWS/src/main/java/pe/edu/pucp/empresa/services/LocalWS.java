@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import pe.edu.pucp.empresa.bo.LocalBO;
 import pe.edu.pucp.empresa.model.Local;
 
-@WebService(serviceName = "LocalWS")
+@WebService(serviceName = "LocalWS", targetNamespace = "http://services.pucp.edu.pe")
 public class LocalWS {
 
     private LocalBO boLocal;
