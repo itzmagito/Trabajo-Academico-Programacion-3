@@ -1,13 +1,13 @@
-D:\Católica\Cursos\Progra 3 - 25-1\TA-Progra 3\Cuarta Entrega - L10\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\HistorialClinicoWS.java
-D:\Católica\Cursos\Progra 3 - 25-1\TA-Progra 3\Cuarta Entrega - L10\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\PacienteWS.java
-D:\Católica\Cursos\Progra 3 - 25-1\TA-Progra 3\Cuarta Entrega - L10\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\LocalWS.java
-D:\Católica\Cursos\Progra 3 - 25-1\TA-Progra 3\Cuarta Entrega - L10\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EmpresaWS.java
-D:\Católica\Cursos\Progra 3 - 25-1\TA-Progra 3\Cuarta Entrega - L10\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\DiagnosticoWS.java
-D:\Católica\Cursos\Progra 3 - 25-1\TA-Progra 3\Cuarta Entrega - L10\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\CiudadWS.java
-D:\Católica\Cursos\Progra 3 - 25-1\TA-Progra 3\Cuarta Entrega - L10\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\AdministradorWS.java
-D:\Católica\Cursos\Progra 3 - 25-1\TA-Progra 3\Cuarta Entrega - L10\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\DepartamentoWS.java
-D:\Católica\Cursos\Progra 3 - 25-1\TA-Progra 3\Cuarta Entrega - L10\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EspecialidadWS.java
-D:\Católica\Cursos\Progra 3 - 25-1\TA-Progra 3\Cuarta Entrega - L10\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\TratamientoWS.java
-D:\Católica\Cursos\Progra 3 - 25-1\TA-Progra 3\Cuarta Entrega - L10\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\ConsultorioWS.java
-D:\Católica\Cursos\Progra 3 - 25-1\TA-Progra 3\Cuarta Entrega - L10\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\CitaMedicaWS.java
-D:\Católica\Cursos\Progra 3 - 25-1\TA-Progra 3\Cuarta Entrega - L10\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\MedicoWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\HistorialClinicoWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\TratamientoWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\CiudadWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\DiagnosticoWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EspecialidadWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\AdministradorWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\CitaMedicaWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\DepartamentoWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\ConsultorioWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\LocalWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\MedicoWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\PacienteWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EmpresaWS.java
