@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+    <form id="form1" runat="server">
     <div class="contenedor-medico">
         <!-- Sidebar -->
         <aside class="sidebar">
@@ -21,22 +22,22 @@
             <nav class="menu-medico">
                 <ul>
                     <li>
-                        <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrDashboard"><i class="fas fa-home"></i> Dashboard</asp:LinkButton>
                     </li>
                     <li>
-                        <a href="agenda.html"><i class="fas fa-calendar-alt"></i> Agenda</a>
+                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrAgenda"><i class="fas fa-calendar-alt"></i> Agenda</asp:LinkButton>
                     </li>
                     <li class="activo">
-                        <a href="pacientes.html"><i class="fas fa-users"></i> Pacientes</a>
+                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrPacientes"><i class="fas fa-users"></i> Pacientes</asp:LinkButton>
                     </li>
                     <li>
-                        <a href="horarios.html"><i class="fas fa-clock"></i> Horarios</a>
+                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrHorarios"><i class="fas fa-clock"></i> Horarios</asp:LinkButton>
                     </li>
                     <li>
-                        <a href="reportes.html"><i class="fas fa-chart-line"></i> Reportes</a>
+                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrReportes"><i class="fas fa-chart-line"></i> Reportes</asp:LinkButton>
                     </li>
                     <li>
-                        <a href="notificaciones.html"><i class="fas fa-bell"></i> Notificaciones</a>
+                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrNotificaciones"><i class="fas fa-bell"></i> Notificaciones</asp:LinkButton>
                     </li>
                 </ul>
             </nav>
@@ -49,14 +50,18 @@
                     <i class="fas fa-search"></i>
                     <input type="text" placeholder="Buscar paciente...">
                 </div>
-                <div class="perfil-medico">
+                <div class="perfil-medico dropdown-perfil-doctor">
                     <span class="notificaciones">
                         <i class="fas fa-bell"></i>
                         <span class="badge">2</span>
                     </span>
                     <div class="medico-info">
                         <img src="https://via.placeholder.com/40" alt="Médico">
-                        <span>Dr. García</span>
+                        <button type="button" class="btn-nombre-doctor" onclick="toggleDropdownPerfilDoctor(this)"><%: Session["NombreDoctor"] ?? "Dr. García" %> <i class="fas fa-caret-down"></i></button>
+                        <div class="dropdown-content-perfil-doctor">
+                            <asp:LinkButton runat="server" CssClass="dropdown-link" OnClick="IrConfiguracionCuenta">Configuración de cuenta</asp:LinkButton>
+                            <asp:LinkButton runat="server" CssClass="dropdown-link" OnClick="IrCerrarSesion">Cerrar sesión</asp:LinkButton>
+                        </div>
                     </div>
                 </div>
             </header>
@@ -205,5 +210,19 @@
             </div>
         </main>
     </div>
+    <script>
+    function toggleDropdownPerfilDoctor(btn) {
+        const container = btn.parentElement;
+        container.classList.toggle('active');
+    }
+    document.addEventListener('click', function(event) {
+        document.querySelectorAll('.dropdown-perfil-doctor.active').forEach(function(container) {
+            if (!container.contains(event.target)) {
+                container.classList.remove('active');
+            }
+        });
+    });
+    </script>
+    </form>
 </body>
 </html> 

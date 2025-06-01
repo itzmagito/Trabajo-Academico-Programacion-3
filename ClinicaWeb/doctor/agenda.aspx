@@ -1,6 +1,6 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="agenda.aspx.cs" Inherits="ClinicaWeb.doctor.agenda" %>
 
-<!DOCTYPE html>
+
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -9,8 +9,99 @@
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../styles/doctor.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+    .dropdown-perfil-doctor {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    .btn-nombre-doctor {
+        background: none;
+        border: none;
+        color: var(--color-texto);
+        font-size: 1rem;
+        cursor: pointer;
+        margin-left: 8px;
+        display: flex;
+        align-items: center;
+        font-weight: 500;
+        padding: 0;
+    }
+    .dropdown-content-perfil-doctor {
+        display: none;
+        position: absolute;
+        top: 110%;
+        right: 0;
+        background: #fff;
+        min-width: 180px;
+        box-shadow: 0 8px 24px rgba(44,62,80,0.15);
+        z-index: 2000;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--color-borde);
+        animation: fadeInPerfil 0.2s;
+    }
+    @keyframes fadeInPerfil {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .dropdown-content-perfil-doctor .dropdown-link {
+        color: var(--color-texto);
+        padding: 14px 20px;
+        text-decoration: none;
+        display: block;
+        font-size: 1rem;
+        transition: background 0.2s, color 0.2s;
+        border-bottom: 1px solid var(--color-borde);
+        cursor: pointer;
+        outline: none;
+    }
+    .dropdown-content-perfil-doctor .dropdown-link:last-child {
+        border-bottom: none;
+    }
+    .dropdown-content-perfil-doctor .dropdown-link:hover,
+    .dropdown-content-perfil-doctor .dropdown-link:focus {
+        background: var(--color-fondo-claro);
+        color: var(--color-principal);
+        outline: none;
+    }
+    .dropdown-content-perfil-doctor .dropdown-link:active {
+        background: var(--color-principal);
+        color: #fff;
+    }
+    .dropdown-perfil-doctor.active .dropdown-content-perfil-doctor {
+        display: block;
+    }
+    @media (max-width: 600px) {
+        .dropdown-content-perfil-doctor {
+            min-width: 140px;
+            right: 0;
+            left: auto;
+        }
+        .dropdown-content-perfil-doctor .dropdown-link {
+            font-size: 0.95rem;
+            padding: 12px 14px;
+        }
+    }
+    </style>
+    <script>
+    function toggleDropdownPerfilDoctor() {
+        const dropdown = document.getElementById('dropdownPerfilDoctor');
+        const container = dropdown.parentElement;
+        container.classList.toggle('active');
+    }
+    document.addEventListener('click', function(event) {
+        const dropdown = document.getElementById('dropdownPerfilDoctor');
+        if (!dropdown) return;
+        const container = dropdown.parentElement;
+        if (!container.contains(event.target)) {
+            container.classList.remove('active');
+        }
+    });
+    </script>
 </head>
 <body>
+    <form id="form1" runat="server">
     <div class="contenedor-medico">
         <!-- Sidebar -->
         <aside class="sidebar">
@@ -21,25 +112,26 @@
             <nav class="menu-medico">
                 <ul>
                     <li>
-                        <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrDashboard"><i class="fas fa-home"></i> Dashboard</asp:LinkButton>
                     </li>
                     <li class="activo">
-                        <a href="agenda.html"><i class="fas fa-calendar-alt"></i> Agenda</a>
+                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrAgenda"><i class="fas fa-calendar-alt"></i> Agenda</asp:LinkButton>
                     </li>
                     <li>
-                        <a href="pacientes.html"><i class="fas fa-users"></i> Pacientes</a>
+                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrPacientes"><i class="fas fa-users"></i> Pacientes</asp:LinkButton>
                     </li>
                     <li>
-                        <a href="horarios.html"><i class="fas fa-clock"></i> Horarios</a>
+                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrHorarios"><i class="fas fa-clock"></i> Horarios</asp:LinkButton>
                     </li>
                     <li>
-                        <a href="reportes.html"><i class="fas fa-chart-line"></i> Reportes</a>
+                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrReportes"><i class="fas fa-chart-line"></i> Reportes</asp:LinkButton>
                     </li>
                     <li>
-                        <a href="notificaciones.html"><i class="fas fa-bell"></i> Notificaciones</a>
+                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrNotificaciones"><i class="fas fa-bell"></i> Notificaciones</asp:LinkButton>
                     </li>
                 </ul>
             </nav>
+
         </aside>
 
         <!-- Contenido Principal -->
@@ -49,14 +141,12 @@
                     <i class="fas fa-search"></i>
                     <input type="text" placeholder="Buscar paciente...">
                 </div>
-                <div class="perfil-medico">
-                    <span class="notificaciones">
-                        <i class="fas fa-bell"></i>
-                        <span class="badge">2</span>
-                    </span>
-                    <div class="medico-info">
-                        <img src="https://via.placeholder.com/40" alt="Médico">
-                        <span>Dr. García</span>
+                <div class="perfil-medico dropdown-perfil-doctor">
+                    <img src="https://via.placeholder.com/40" alt="Médico">
+                    <button type="button" class="btn-nombre-doctor" onclick="toggleDropdownPerfilDoctor()"><%: Session["NombreDoctor"] ?? "Dr. García" %> <i class="fas fa-caret-down"></i></button>
+                    <div id="dropdownPerfilDoctor" class="dropdown-content-perfil-doctor">
+                        <a class="dropdown-link" href="configuracionCuenta.aspx">Configuración de cuenta</a>
+                        <a class="dropdown-link" href="../../logout.aspx">Cerrar sesión</a>
                     </div>
                 </div>
             </header>
@@ -199,5 +289,6 @@
             </div>
         </main>
     </div>
+    </form>
 </body>
 </html> 

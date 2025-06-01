@@ -12,6 +12,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
+    <form id="form1" runat="server">
     <div class="contenedor-admin">
         <!-- Sidebar -->
         <aside class="sidebar">
@@ -22,25 +23,25 @@
             <nav class="menu-admin">
                 <ul>
                     <li>
-                        <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
-                    </li>
-                    <li>
-                        <a href="usuarios.html"><i class="fas fa-users"></i> Usuarios</a>
-                    </li>
-                    <li>
-                        <a href="medicos.html"><i class="fas fa-user-md"></i> Médicos</a>
-                    </li>
-                    <li>
-                        <a href="especialidades.html"><i class="fas fa-stethoscope"></i> Especialidades</a>
-                    </li>
-                    <li>
-                        <a href="locales.html"><i class="fas fa-hospital"></i> Locales</a>
+                        <asp:LinkButton runat="server" ID="btnDashboard" OnClick="btnDashboard_Click"><i class="fas fa-home"></i> Dashboard</asp:LinkButton>
                     </li>
                     <li class="activo">
-                        <a href="reportes.html"><i class="fas fa-chart-bar"></i> Reportes</a>
+                        <asp:LinkButton runat="server" ID="btnUsuarios" OnClick="btnUsuarios_Click"><i class="fas fa-users"></i> Usuarios</asp:LinkButton>
                     </li>
                     <li>
-                        <a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a>
+                        <asp:LinkButton runat="server" ID="btnMedicos" OnClick="btnMedicos_Click"><i class="fas fa-user-md"></i> Médicos</asp:LinkButton>
+                    </li>
+                    <li>
+                        <asp:LinkButton runat="server" ID="btnEspecialidades" OnClick="btnEspecialidades_Click"><i class="fas fa-stethoscope"></i> Especialidades</asp:LinkButton>
+                    </li>
+                    <li>
+                        <asp:LinkButton runat="server" ID="btnLocales" OnClick="btnLocales_Click"><i class="fas fa-hospital"></i> Locales</asp:LinkButton>
+                    </li>
+                    <li>
+                        <asp:LinkButton runat="server" ID="btnReportes" OnClick="btnReportes_Click"><i class="fas fa-chart-bar"></i> Reportes</asp:LinkButton>
+                    </li>
+                    <li>
+                        <asp:LinkButton runat="server" ID="btnConfiguracion" OnClick="btnConfiguracion_Click"><i class="fas fa-cog"></i> Configuración</asp:LinkButton>
                     </li>
                 </ul>
             </nav>
@@ -250,5 +251,7 @@
             </div>
         </main>
     </div>
+    </form>
 </body>
+
 </html> 

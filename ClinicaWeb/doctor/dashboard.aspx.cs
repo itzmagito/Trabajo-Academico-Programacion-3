@@ -13,5 +13,40 @@ namespace ClinicaWeb.doctor
         {
 
         }
+
+        protected void IrConfiguracionCuenta(object sender, EventArgs e)
+        {
+            Response.Redirect("configuracionCuenta.aspx");
+        }
+
+        protected void IrCerrarSesion(object sender, EventArgs e)
+        {
+            //Response.Redirect("../../logout.aspx");
+        }
+
+        protected void IrDashboard(object sender, EventArgs e)
+        {
+            Response.Redirect("dashboard.aspx");
+        }
+        protected void IrAgenda(object sender, EventArgs e)
+        {
+            Response.Redirect("agenda.aspx");
+        }
+        protected void IrPacientes(object sender, EventArgs e)
+        {
+            Response.Redirect("pacientes.aspx");
+        }
+        protected void IrHorarios(object sender, EventArgs e)
+        {
+            Response.Redirect("horarios.aspx");
+        }
+        protected void IrReportes(object sender, EventArgs e)
+        {
+            Response.Redirect("reportes.aspx");
+        }
+        protected void IrNotificaciones(object sender, EventArgs e)
+        {
+            Response.Redirect("notificaciones.aspx");
+        }
     }
 }

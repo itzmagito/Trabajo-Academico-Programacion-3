@@ -1,46 +1,122 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\",
+  "WorkspaceRootPath": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\programaci\u00F3n 3\\ta\\clinicaweb\\iniciosesion.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:iniciosesion.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\configuracion.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\configuracion.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\programaci\u00F3n 3\\ta\\clinicaweb\\patient\\perfilpaciente.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:patient\\perfilpaciente.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\dashboard.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\dashboard.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\agendarcita.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:patient\\agendarcita.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\dashboard.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\dashboard.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\styles\\patient.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:styles\\patient.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\configuracion.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\configuracion.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\notificaciones.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:patient\\notificaciones.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\agregar-usuario.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\agregar-usuario.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\medicos.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:patient\\medicos.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\usuarios.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\usuarios.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\historial.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\reportes.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\reportes.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\medicos.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\medicos.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\locales.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\locales.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\especialidades.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\especialidades.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\agregar-usuario.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\agregar-usuario.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\medicos.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\medicos.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\reportes.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\reportes.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\locales.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\locales.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\admin\\especialidades.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\especialidades.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\doctor\\dashboard.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:doctor\\dashboard.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\historial.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
       "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:patient\\historial.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\dashboard.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:patient\\dashboard.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\citas.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:patient\\citas.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\doctor\\notificaciones.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\notificaciones.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
       "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:doctor\\notificaciones.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\doctor\\agenda.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:doctor\\agenda.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\doctor\\agenda.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:doctor\\agenda.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\patient\\medicos.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:patient\\medicos.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\perfilpaciente.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:patient\\perfilpaciente.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\doctor\\horarios.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:doctor\\horarios.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\doctor\\configuracioncuenta.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:doctor\\configuracioncuenta.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\doctor\\configuracioncuenta.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:doctor\\configuracioncuenta.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\styles\\doctor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:styles\\doctor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\patient\\historial.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:patient\\historial.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|c:\\users\\kotem\\downloads\\altf4\\clinicaweb\\patient\\citas.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:patient\\citas.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\notificaciones.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:patient\\notificaciones.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     }
   ],
   "DocumentGroupContainers": [
@@ -50,53 +126,293 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 17,
               "Title": "notificaciones.aspx",
-              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\doctor\\notificaciones.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\notificaciones.aspx",
               "RelativeDocumentMoniker": "doctor\\notificaciones.aspx",
-              "ToolTip": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\doctor\\notificaciones.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\notificaciones.aspx",
               "RelativeToolTip": "doctor\\notificaciones.aspx",
               "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
               "WhenOpened": "2025-05-14T07:39:06.042Z",
-              "IsPinned": true
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "agregar-usuario.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\agregar-usuario.aspx",
+              "RelativeDocumentMoniker": "admin\\agregar-usuario.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\agregar-usuario.aspx",
+              "RelativeToolTip": "admin\\agregar-usuario.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-06-01T18:47:22.729Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "InicioSesion.aspx",
-              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\InicioSesion.aspx",
-              "RelativeDocumentMoniker": "InicioSesion.aspx",
-              "ToolTip": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\InicioSesion.aspx",
-              "RelativeToolTip": "InicioSesion.aspx",
+              "Title": "configuracion.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\configuracion.aspx",
+              "RelativeDocumentMoniker": "admin\\configuracion.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\configuracion.aspx",
+              "RelativeToolTip": "admin\\configuracion.aspx",
               "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2025-05-14T08:14:05.652Z",
+              "WhenOpened": "2025-06-01T18:34:46.579Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "patient.css",
-              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\styles\\patient.css",
-              "RelativeDocumentMoniker": "styles\\patient.css",
-              "ToolTip": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\styles\\patient.css",
-              "RelativeToolTip": "styles\\patient.css",
-              "ViewState": "AgIAAPYDAAAAAAAAAAAIwA8EAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-05-14T07:52:16.647Z"
+              "Title": "configuracion.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\configuracion.aspx.cs",
+              "RelativeDocumentMoniker": "admin\\configuracion.aspx.cs",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\configuracion.aspx.cs",
+              "RelativeToolTip": "admin\\configuracion.aspx.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAkwC0AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T18:38:36.344Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "dashboard.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\dashboard.aspx",
+              "RelativeDocumentMoniker": "admin\\dashboard.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\dashboard.aspx",
+              "RelativeToolTip": "admin\\dashboard.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-06-01T18:35:03.276Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "dashboard.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\dashboard.aspx.cs",
+              "RelativeDocumentMoniker": "admin\\dashboard.aspx.cs",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\dashboard.aspx.cs",
+              "RelativeToolTip": "admin\\dashboard.aspx.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAUwDAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T18:39:12.378Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "usuarios.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\usuarios.aspx",
+              "RelativeDocumentMoniker": "admin\\usuarios.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\usuarios.aspx",
+              "RelativeToolTip": "admin\\usuarios.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-06-01T18:04:54.255Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "reportes.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\reportes.aspx",
+              "RelativeDocumentMoniker": "admin\\reportes.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\reportes.aspx",
+              "RelativeToolTip": "admin\\reportes.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-06-01T18:58:41.689Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "especialidades.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\especialidades.aspx",
+              "RelativeDocumentMoniker": "admin\\especialidades.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\especialidades.aspx",
+              "RelativeToolTip": "admin\\especialidades.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-06-01T19:11:53.301Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "locales.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\locales.aspx",
+              "RelativeDocumentMoniker": "admin\\locales.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\locales.aspx",
+              "RelativeToolTip": "admin\\locales.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-06-01T19:12:06.143Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "medicos.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\medicos.aspx",
+              "RelativeDocumentMoniker": "admin\\medicos.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\medicos.aspx",
+              "RelativeToolTip": "admin\\medicos.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-06-01T19:12:15.871Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "medicos.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\medicos.aspx.cs",
+              "RelativeDocumentMoniker": "admin\\medicos.aspx.cs",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\medicos.aspx.cs",
+              "RelativeToolTip": "admin\\medicos.aspx.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAowDAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T18:39:27.604Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "agregar-usuario.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\agregar-usuario.aspx.cs",
+              "RelativeDocumentMoniker": "admin\\agregar-usuario.aspx.cs",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\agregar-usuario.aspx.cs",
+              "RelativeToolTip": "admin\\agregar-usuario.aspx.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T17:52:01.668Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "locales.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\locales.aspx.cs",
+              "RelativeDocumentMoniker": "admin\\locales.aspx.cs",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\locales.aspx.cs",
+              "RelativeToolTip": "admin\\locales.aspx.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAIwDAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T18:39:22.916Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "especialidades.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\especialidades.aspx.cs",
+              "RelativeDocumentMoniker": "admin\\especialidades.aspx.cs",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\especialidades.aspx.cs",
+              "RelativeToolTip": "admin\\especialidades.aspx.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAIwDAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T18:39:17.301Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "reportes.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\reportes.aspx.cs",
+              "RelativeDocumentMoniker": "admin\\reportes.aspx.cs",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\admin\\reportes.aspx.cs",
+              "RelativeToolTip": "admin\\reportes.aspx.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAIwDAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T18:39:31.81Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "dashboard.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\dashboard.aspx",
+              "RelativeDocumentMoniker": "doctor\\dashboard.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\dashboard.aspx",
+              "RelativeToolTip": "doctor\\dashboard.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-05-31T20:23:42.385Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "horarios.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\horarios.aspx.cs",
+              "RelativeDocumentMoniker": "doctor\\horarios.aspx.cs",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\horarios.aspx.cs",
+              "RelativeToolTip": "doctor\\horarios.aspx.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T03:23:54.065Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "historial.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\historial.aspx",
+              "RelativeDocumentMoniker": "patient\\historial.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\historial.aspx",
+              "RelativeToolTip": "patient\\historial.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-05-14T07:41:19.006Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "agenda.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\agenda.aspx",
+              "RelativeDocumentMoniker": "doctor\\agenda.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\agenda.aspx",
+              "RelativeToolTip": "doctor\\agenda.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-05-31T00:29:22.943Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "agenda.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\agenda.aspx.cs",
+              "RelativeDocumentMoniker": "doctor\\agenda.aspx.cs",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\agenda.aspx.cs",
+              "RelativeToolTip": "doctor\\agenda.aspx.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAACgAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T05:18:57.613Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
               "Title": "perfilPaciente.aspx",
-              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\perfilPaciente.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\perfilPaciente.aspx",
               "RelativeDocumentMoniker": "patient\\perfilPaciente.aspx",
-              "ToolTip": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\perfilPaciente.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\perfilPaciente.aspx",
               "RelativeToolTip": "patient\\perfilPaciente.aspx",
               "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
@@ -105,75 +421,92 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "agendarCita.aspx",
-              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\agendarCita.aspx",
-              "RelativeDocumentMoniker": "patient\\agendarCita.aspx",
-              "ToolTip": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\agendarCita.aspx",
-              "RelativeToolTip": "patient\\agendarCita.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2025-05-14T07:40:27.262Z"
+              "DocumentIndex": 20,
+              "Title": "medicos.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\medicos.aspx.cs",
+              "RelativeDocumentMoniker": "patient\\medicos.aspx.cs",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\medicos.aspx.cs",
+              "RelativeToolTip": "patient\\medicos.aspx.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA8AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-31T22:04:14.382Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "notificaciones.aspx",
-              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\notificaciones.aspx",
-              "RelativeDocumentMoniker": "patient\\notificaciones.aspx",
-              "ToolTip": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\notificaciones.aspx",
-              "RelativeToolTip": "patient\\notificaciones.aspx",
+              "DocumentIndex": 23,
+              "Title": "configuracionCuenta.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\configuracionCuenta.aspx",
+              "RelativeDocumentMoniker": "doctor\\configuracionCuenta.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\configuracionCuenta.aspx",
+              "RelativeToolTip": "doctor\\configuracionCuenta.aspx",
               "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-06-01T03:20:12.253Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "configuracionCuenta.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\configuracionCuenta.aspx.cs",
+              "RelativeDocumentMoniker": "doctor\\configuracionCuenta.aspx.cs",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\doctor\\configuracionCuenta.aspx.cs",
+              "RelativeToolTip": "doctor\\configuracionCuenta.aspx.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAYwAsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-01T03:20:33.21Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "doctor.css",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\styles\\doctor.css",
+              "RelativeDocumentMoniker": "styles\\doctor.css",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\styles\\doctor.css",
+              "RelativeToolTip": "styles\\doctor.css",
+              "ViewState": "AgIAABIHAAAAAAAAAAAuwF4HAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-05-31T01:59:53.304Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "historial.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\historial.aspx.cs",
+              "RelativeDocumentMoniker": "patient\\historial.aspx.cs",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\historial.aspx.cs",
+              "RelativeToolTip": "patient\\historial.aspx.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAArwA8AAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-31T22:03:57.16Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "citas.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\citas.aspx.cs",
+              "RelativeDocumentMoniker": "patient\\citas.aspx.cs",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\citas.aspx.cs",
+              "RelativeToolTip": "patient\\citas.aspx.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAArwA8AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-31T22:00:36.345Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "notificaciones.aspx",
+              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\notificaciones.aspx",
+              "RelativeDocumentMoniker": "patient\\notificaciones.aspx",
+              "ToolTip": "C:\\Users\\kotem\\Downloads\\AltF4\\ClinicaWeb\\patient\\notificaciones.aspx",
+              "RelativeToolTip": "patient\\notificaciones.aspx",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
               "WhenOpened": "2025-05-14T07:41:56.092Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "medicos.aspx",
-              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\medicos.aspx",
-              "RelativeDocumentMoniker": "patient\\medicos.aspx",
-              "ToolTip": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\medicos.aspx",
-              "RelativeToolTip": "patient\\medicos.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2025-05-14T07:41:36.551Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "historial.aspx",
-              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\historial.aspx",
-              "RelativeDocumentMoniker": "patient\\historial.aspx",
-              "ToolTip": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\historial.aspx",
-              "RelativeToolTip": "patient\\historial.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2025-05-14T07:41:19.006Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "dashboard.aspx",
-              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\dashboard.aspx",
-              "RelativeDocumentMoniker": "patient\\dashboard.aspx",
-              "ToolTip": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\dashboard.aspx",
-              "RelativeToolTip": "patient\\dashboard.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2025-05-14T07:40:58.763Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "citas.aspx",
-              "DocumentMoniker": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\citas.aspx",
-              "RelativeDocumentMoniker": "patient\\citas.aspx",
-              "ToolTip": "C:\\Users\\kotem\\Downloads\\Programaci\u00F3n 3\\TA\\ClinicaWeb\\patient\\citas.aspx",
-              "RelativeToolTip": "patient\\citas.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2025-05-14T07:40:43.576Z"
             }
           ]
         }

@@ -1,4 +1,4 @@
-package pe.edu.pucp.main;
+ package pe.edu.pucp.main;
 
 import pe.edu.pucp.cita.model.Diagnostico;
 import pe.edu.pucp.cita.model.HistorialClinico;

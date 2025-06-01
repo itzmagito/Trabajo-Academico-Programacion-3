@@ -56,15 +56,15 @@
     margin-bottom: 2rem;
 }
 
-.logo-sidebar i {
-    font-size: 1.5rem;
-    color: var(--color-principal);
-}
+    .logo-sidebar i {
+        font-size: 1.5rem;
+        color: var(--color-principal);
+    }
 
-.logo-sidebar h2 {
-    font-size: 1.25rem;
-    font-weight: 600;
-}
+    .logo-sidebar h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
 
 .menu-medico ul {
     list-style: none;
@@ -87,10 +87,10 @@
     transition: var(--transition);
 }
 
-.menu-medico a:hover,
-.menu-medico li.activo a {
-    background-color: var(--color-sidebar-hover);
-}
+    .menu-medico a:hover,
+    .menu-medico li.activo a {
+        background-color: var(--color-sidebar-hover);
+    }
 
 .menu-medico i {
     width: 1.25rem;
@@ -127,13 +127,13 @@
     width: 300px;
 }
 
-.buscador input {
-    border: none;
-    background: none;
-    outline: none;
-    width: 100%;
-    margin-left: 0.5rem;
-}
+    .buscador input {
+        border: none;
+        background: none;
+        outline: none;
+        width: 100%;
+        margin-left: 0.5rem;
+    }
 
 .perfil-medico {
     display: flex;
@@ -165,12 +165,12 @@
     gap: 0.75rem;
 }
 
-.medico-info img {
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    object-fit: cover;
-}
+    .medico-info img {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
 
 /* Dashboard Contenido */
 .dashboard-contenido {
@@ -185,11 +185,11 @@
     margin-bottom: 2rem;
 }
 
-.encabezado-dashboard h1 {
-    font-size: 1.75rem;
-    color: var(--color-texto);
-    margin: 0;
-}
+    .encabezado-dashboard h1 {
+        font-size: 1.75rem;
+        color: var(--color-texto);
+        margin: 0;
+    }
 
 /* Acciones y Filtros */
 .acciones-reportes,
@@ -219,13 +219,13 @@
     gap: 0.5rem;
 }
 
-.btn-exportar:hover,
-.btn-marcar-todas:hover,
-.btn-limpiar:hover {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
-    border-color: var(--color-principal);
-}
+    .btn-exportar:hover,
+    .btn-marcar-todas:hover,
+    .btn-limpiar:hover {
+        background-color: var(--color-principal);
+        color: var(--color-blanco);
+        border-color: var(--color-principal);
+    }
 
 /* Grid de Métricas */
 .grid-metricas {
@@ -255,10 +255,10 @@
     justify-content: center;
 }
 
-.icono-metrica i {
-    font-size: 1.5rem;
-    color: var(--color-principal);
-}
+    .icono-metrica i {
+        font-size: 1.5rem;
+        color: var(--color-principal);
+    }
 
 .info-metrica h3 {
     font-size: 0.875rem;
@@ -282,13 +282,13 @@
     font-weight: 500;
 }
 
-.tendencia.positiva {
-    color: var(--color-exito);
-}
+    .tendencia.positiva {
+        color: var(--color-exito);
+    }
 
-.tendencia.negativa {
-    color: var(--color-cancelada);
-}
+    .tendencia.negativa {
+        color: var(--color-cancelada);
+    }
 
 /* Grid de Reportes */
 .grid-reportes {
@@ -311,11 +311,11 @@
     margin-bottom: 1.5rem;
 }
 
-.reporte-header h3 {
-    font-size: 1.125rem;
-    color: var(--color-texto);
-    margin: 0;
-}
+    .reporte-header h3 {
+        font-size: 1.125rem;
+        color: var(--color-texto);
+        margin: 0;
+    }
 
 .filtros-reporte {
     display: flex;
@@ -332,11 +332,11 @@
     transition: var(--transition);
 }
 
-.btn-filtro.activo {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
-    border-color: var(--color-principal);
-}
+    .btn-filtro.activo {
+        background-color: var(--color-principal);
+        color: var(--color-blanco);
+        border-color: var(--color-principal);
+    }
 
 .grafico-container {
     height: 300px;
@@ -352,33 +352,33 @@
     color: var(--color-texto-claro);
 }
 
-.placeholder-grafico i {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-}
+    .placeholder-grafico i {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
 
 /* Tabla de Diagnósticos */
 .tabla-diagnosticos {
     overflow-x: auto;
 }
 
-.tabla-diagnosticos table {
-    width: 100%;
-    border-collapse: collapse;
-}
+    .tabla-diagnosticos table {
+        width: 100%;
+        border-collapse: collapse;
+    }
 
-.tabla-diagnosticos th,
-.tabla-diagnosticos td {
-    padding: 0.75rem;
-    text-align: left;
-    border-bottom: 1px solid var(--color-borde);
-}
+    .tabla-diagnosticos th,
+    .tabla-diagnosticos td {
+        padding: 0.75rem;
+        text-align: left;
+        border-bottom: 1px solid var(--color-borde);
+    }
 
-.tabla-diagnosticos th {
-    font-weight: 600;
-    color: var(--color-texto);
-    background-color: var(--color-fondo-claro);
-}
+    .tabla-diagnosticos th {
+        font-weight: 600;
+        color: var(--color-texto);
+        background-color: var(--color-fondo-claro);
+    }
 
 /* Filtros de Notificaciones */
 .filtros-notificaciones {
@@ -390,21 +390,21 @@
     margin-bottom: 1rem;
 }
 
-.buscador-notificaciones input {
-    width: 100%;
-    padding: 0.75rem 1rem 0.75rem 2.5rem;
-    border: 1px solid var(--color-borde);
-    border-radius: 0.5rem;
-    outline: none;
-}
+    .buscador-notificaciones input {
+        width: 100%;
+        padding: 0.75rem 1rem 0.75rem 2.5rem;
+        border: 1px solid var(--color-borde);
+        border-radius: 0.5rem;
+        outline: none;
+    }
 
-.buscador-notificaciones i {
-    position: absolute;
-    left: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--color-texto-claro);
-}
+    .buscador-notificaciones i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--color-texto-claro);
+    }
 
 .categorias-notificaciones {
     display: flex;
@@ -421,11 +421,11 @@
     transition: var(--transition);
 }
 
-.btn-categoria.activo {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
-    border-color: var(--color-principal);
-}
+    .btn-categoria.activo {
+        background-color: var(--color-principal);
+        color: var(--color-blanco);
+        border-color: var(--color-principal);
+    }
 
 /* Lista de Notificaciones */
 .lista-notificaciones {
@@ -444,13 +444,13 @@
     transition: var(--transition);
 }
 
-.notificacion.no-leida {
-    border-left: 4px solid var(--color-principal);
-}
+    .notificacion.no-leida {
+        border-left: 4px solid var(--color-principal);
+    }
 
-.notificacion.leida {
-    opacity: 0.8;
-}
+    .notificacion.leida {
+        opacity: 0.8;
+    }
 
 .icono-notificacion {
     width: 2.5rem;
@@ -475,11 +475,11 @@
     margin-bottom: 0.5rem;
 }
 
-.encabezado-notificacion h3 {
-    font-size: 1rem;
-    color: var(--color-texto);
-    margin: 0;
-}
+    .encabezado-notificacion h3 {
+        font-size: 1rem;
+        color: var(--color-texto);
+        margin: 0;
+    }
 
 .tiempo {
     font-size: 0.875rem;
@@ -509,11 +509,11 @@
     gap: 0.375rem;
 }
 
-.btn-accion:hover {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
-    border-color: var(--color-principal);
-}
+    .btn-accion:hover {
+        background-color: var(--color-principal);
+        color: var(--color-blanco);
+        border-color: var(--color-principal);
+    }
 
 /* Paginación */
 .paginacion {
@@ -537,11 +537,11 @@
     transition: var(--transition);
 }
 
-.btn-pagina.activo {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
-    border-color: var(--color-principal);
-}
+    .btn-pagina.activo {
+        background-color: var(--color-principal);
+        color: var(--color-blanco);
+        border-color: var(--color-principal);
+    }
 
 /* Responsive */
 @media (max-width: 1024px) {
@@ -638,11 +638,11 @@
     font-weight: 500;
 }
 
-.btn-nueva-cita:hover,
-.btn-exportar:hover {
-    background-color: var(--color-acento);
-    transform: translateY(-1px);
-}
+    .btn-nueva-cita:hover,
+    .btn-exportar:hover {
+        background-color: var(--color-acento);
+        transform: translateY(-1px);
+    }
 
 .filtros-agenda {
     background-color: var(--color-blanco);
@@ -657,22 +657,22 @@
     margin-bottom: 1rem;
 }
 
-.busqueda-agenda input {
-    width: 100%;
-    padding: 0.75rem 1rem 0.75rem 2.5rem;
-    border: 1px solid var(--color-borde);
-    border-radius: 0.5rem;
-    outline: none;
-    font-size: 1rem;
-}
+    .busqueda-agenda input {
+        width: 100%;
+        padding: 0.75rem 1rem 0.75rem 2.5rem;
+        border: 1px solid var(--color-borde);
+        border-radius: 0.5rem;
+        outline: none;
+        font-size: 1rem;
+    }
 
-.busqueda-agenda i {
-    position: absolute;
-    left: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--color-texto-claro);
-}
+    .busqueda-agenda i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--color-texto-claro);
+    }
 
 .filtros-estado {
     display: flex;
@@ -694,11 +694,11 @@
     margin-bottom: 1.5rem;
 }
 
-.mes-selector h2 {
-    font-size: 1.25rem;
-    color: var(--color-texto);
-    margin: 0;
-}
+    .mes-selector h2 {
+        font-size: 1.25rem;
+        color: var(--color-texto);
+        margin: 0;
+    }
 
 .btn-mes {
     width: 2.5rem;
@@ -711,9 +711,9 @@
     transition: var(--transition);
 }
 
-.btn-mes:hover {
-    background-color: var(--color-fondo-claro);
-}
+    .btn-mes:hover {
+        background-color: var(--color-fondo-claro);
+    }
 
 .grid-agenda {
     display: grid;
@@ -753,20 +753,20 @@
     transition: var(--transition);
 }
 
-.dia-mes:hover:not(.inactivo) {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
-}
+    .dia-mes:hover:not(.inactivo) {
+        background-color: var(--color-principal);
+        color: var(--color-blanco);
+    }
 
-.dia-mes.activo {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
-}
+    .dia-mes.activo {
+        background-color: var(--color-principal);
+        color: var(--color-blanco);
+    }
 
-.dia-mes.inactivo {
-    color: var(--color-texto-claro);
-    cursor: not-allowed;
-}
+    .dia-mes.inactivo {
+        color: var(--color-texto-claro);
+        cursor: not-allowed;
+    }
 
 .lista-citas-dia {
     display: flex;
@@ -774,10 +774,10 @@
     gap: 1rem;
 }
 
-.lista-citas-dia h3 {
-    margin: 0 0 1rem 0;
-    color: var(--color-texto);
-}
+    .lista-citas-dia h3 {
+        margin: 0 0 1rem 0;
+        color: var(--color-texto);
+    }
 
 .citas-horario {
     display: flex;
@@ -794,9 +794,9 @@
     transition: var(--transition);
 }
 
-.cita-item:hover {
-    background-color: var(--color-fondo);
-}
+    .cita-item:hover {
+        background-color: var(--color-fondo);
+    }
 
 .hora-cita {
     min-width: 80px;
@@ -819,23 +819,23 @@
     gap: 1rem;
 }
 
-.paciente-cita img {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    object-fit: cover;
-}
+    .paciente-cita img {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
 
-.paciente-cita h4 {
-    margin: 0 0 0.25rem 0;
-    color: var(--color-texto);
-}
+    .paciente-cita h4 {
+        margin: 0 0 0.25rem 0;
+        color: var(--color-texto);
+    }
 
-.paciente-cita p {
-    margin: 0;
-    color: var(--color-texto-claro);
-    font-size: 0.875rem;
-}
+    .paciente-cita p {
+        margin: 0;
+        color: var(--color-texto-claro);
+        font-size: 0.875rem;
+    }
 
 .estado-cita {
     display: flex;
@@ -851,20 +851,20 @@
     font-weight: 500;
 }
 
-.estado.atendido {
-    background-color: #e3fcef;
-    color: var(--color-completada);
-}
+    .estado.atendido {
+        background-color: #e3fcef;
+        color: var(--color-completada);
+    }
 
-.estado.en-espera {
-    background-color: #fff7e6;
-    color: var(--color-advertencia);
-}
+    .estado.en-espera {
+        background-color: #fff7e6;
+        color: var(--color-advertencia);
+    }
 
-.estado.pendiente {
-    background-color: #e6f7ff;
-    color: var(--color-pendiente);
-}
+    .estado.pendiente {
+        background-color: #e6f7ff;
+        color: var(--color-pendiente);
+    }
 
 .acciones-cita {
     display: flex;
@@ -887,18 +887,18 @@
     gap: 0.5rem;
 }
 
-.btn-ver-historial:hover,
-.btn-notas:hover,
-.btn-atender:hover,
-.btn-confirmar:hover {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
-    border-color: var(--color-principal);
-}
+    .btn-ver-historial:hover,
+    .btn-notas:hover,
+    .btn-atender:hover,
+    .btn-confirmar:hover {
+        background-color: var(--color-principal);
+        color: var(--color-blanco);
+        border-color: var(--color-principal);
+    }
 
-.btn-cancelar:hover {
-    background-color: #fff1f0;
-}
+    .btn-cancelar:hover {
+        background-color: #fff1f0;
+    }
 
 /* Estilos para Pacientes */
 .acciones-pacientes {
@@ -920,10 +920,10 @@
     font-weight: 500;
 }
 
-.btn-nuevo-paciente:hover {
-    background-color: #27ae60;
-    transform: translateY(-1px);
-}
+    .btn-nuevo-paciente:hover {
+        background-color: #27ae60;
+        transform: translateY(-1px);
+    }
 
 .filtros-pacientes {
     background-color: var(--color-blanco);
@@ -938,22 +938,22 @@
     margin-bottom: 1rem;
 }
 
-.busqueda-pacientes input {
-    width: 100%;
-    padding: 0.75rem 1rem 0.75rem 2.5rem;
-    border: 1px solid var(--color-borde);
-    border-radius: 0.5rem;
-    outline: none;
-    font-size: 1rem;
-}
+    .busqueda-pacientes input {
+        width: 100%;
+        padding: 0.75rem 1rem 0.75rem 2.5rem;
+        border: 1px solid var(--color-borde);
+        border-radius: 0.5rem;
+        outline: none;
+        font-size: 1rem;
+    }
 
-.busqueda-pacientes i {
-    position: absolute;
-    left: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--color-texto-claro);
-}
+    .busqueda-pacientes i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--color-texto-claro);
+    }
 
 .filtros-categoria {
     display: flex;
@@ -981,12 +981,12 @@
     border-bottom: 1px solid var(--color-borde);
 }
 
-.paciente-header img {
-    width: 5rem;
-    height: 5rem;
-    border-radius: 50%;
-    object-fit: cover;
-}
+    .paciente-header img {
+        width: 5rem;
+        height: 5rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
 
 .info-paciente-principal h3 {
     margin: 0 0 0.5rem 0;
@@ -1012,10 +1012,10 @@
     color: var(--color-texto);
 }
 
-.info-item i {
-    color: var(--color-texto-claro);
-    width: 1.25rem;
-}
+    .info-item i {
+        color: var(--color-texto-claro);
+        width: 1.25rem;
+    }
 
 .diagnosticos h4 {
     margin: 1rem 0 0.5rem 0;
@@ -1058,23 +1058,23 @@
     text-align: center;
 }
 
-.btn-ver-historial:hover {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
-    border-color: var(--color-principal);
-}
+    .btn-ver-historial:hover {
+        background-color: var(--color-principal);
+        color: var(--color-blanco);
+        border-color: var(--color-principal);
+    }
 
-.btn-agendar:hover {
-    background-color: var(--color-exito);
-    color: var(--color-blanco);
-    border-color: var(--color-exito);
-}
+    .btn-agendar:hover {
+        background-color: var(--color-exito);
+        color: var(--color-blanco);
+        border-color: var(--color-exito);
+    }
 
-.btn-contactar:hover {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
-    border-color: var(--color-principal);
-}
+    .btn-contactar:hover {
+        background-color: var(--color-principal);
+        color: var(--color-blanco);
+        border-color: var(--color-principal);
+    }
 
 /* Estilos para Horarios */
 .acciones-horarios {
@@ -1127,10 +1127,10 @@
     padding: 1.5rem;
 }
 
-.seccion-horario h2 {
-    margin: 0 0 1.5rem 0;
-    color: var(--color-texto);
-}
+    .seccion-horario h2 {
+        margin: 0 0 1.5rem 0;
+        color: var(--color-texto);
+    }
 
 .grid-horario {
     display: grid;
@@ -1144,10 +1144,10 @@
     padding: 1rem;
 }
 
-.dia-horario h3 {
-    margin: 0 0 1rem 0;
-    color: var(--color-texto);
-}
+    .dia-horario h3 {
+        margin: 0 0 1rem 0;
+        color: var(--color-texto);
+    }
 
 .turno {
     background-color: var(--color-blanco);
@@ -1169,15 +1169,15 @@
     font-weight: 500;
 }
 
-.estado-turno.activo {
-    background-color: #e3fcef;
-    color: var(--color-exito);
-}
+    .estado-turno.activo {
+        background-color: #e3fcef;
+        color: var(--color-exito);
+    }
 
-.estado-turno.inactivo {
-    background-color: #f5f5f5;
-    color: var(--color-texto-claro);
-}
+    .estado-turno.inactivo {
+        background-color: #f5f5f5;
+        color: var(--color-texto-claro);
+    }
 
 .btn-toggle {
     background: none;
@@ -1188,9 +1188,9 @@
     transition: var(--transition);
 }
 
-.btn-toggle:hover {
-    color: var(--color-principal);
-}
+    .btn-toggle:hover {
+        color: var(--color-principal);
+    }
 
 .horas-turno {
     display: grid;
@@ -1205,17 +1205,17 @@
     gap: 0.5rem;
 }
 
-.hora-item label {
-    font-size: 0.875rem;
-    color: var(--color-texto-claro);
-}
+    .hora-item label {
+        font-size: 0.875rem;
+        color: var(--color-texto-claro);
+    }
 
-.hora-item input {
-    padding: 0.5rem;
-    border: 1px solid var(--color-borde);
-    border-radius: 0.375rem;
-    outline: none;
-}
+    .hora-item input {
+        padding: 0.5rem;
+        border: 1px solid var(--color-borde);
+        border-radius: 0.375rem;
+        outline: none;
+    }
 
 .duracion-cita {
     display: flex;
@@ -1223,24 +1223,24 @@
     gap: 0.5rem;
 }
 
-.duracion-cita label {
-    font-size: 0.875rem;
-    color: var(--color-texto-claro);
-}
+    .duracion-cita label {
+        font-size: 0.875rem;
+        color: var(--color-texto-claro);
+    }
 
-.duracion-cita select {
-    padding: 0.5rem;
-    border: 1px solid var(--color-borde);
-    border-radius: 0.375rem;
-    outline: none;
-    background-color: var(--color-blanco);
-}
+    .duracion-cita select {
+        padding: 0.5rem;
+        border: 1px solid var(--color-borde);
+        border-radius: 0.375rem;
+        outline: none;
+        background-color: var(--color-blanco);
+    }
 
-.horas-turno.deshabilitado,
-.duracion-cita.deshabilitado {
-    opacity: 0.5;
-    pointer-events: none;
-}
+    .horas-turno.deshabilitado,
+    .duracion-cita.deshabilitado {
+        opacity: 0.5;
+        pointer-events: none;
+    }
 
 .seccion-excepciones {
     background-color: var(--color-blanco);
@@ -1249,10 +1249,10 @@
     padding: 1.5rem;
 }
 
-.seccion-excepciones h2 {
-    margin: 0 0 1.5rem 0;
-    color: var(--color-texto);
-}
+    .seccion-excepciones h2 {
+        margin: 0 0 1.5rem 0;
+        color: var(--color-texto);
+    }
 
 .lista-excepciones {
     display: flex;
@@ -1278,10 +1278,10 @@
     color: var(--color-texto);
 }
 
-.fecha-excepcion i,
-.motivo-excepcion i {
-    color: var(--color-texto-claro);
-}
+    .fecha-excepcion i,
+    .motivo-excepcion i {
+        color: var(--color-texto-claro);
+    }
 
 .btn-eliminar {
     margin-left: auto;
@@ -1295,9 +1295,9 @@
     transition: var(--transition);
 }
 
-.btn-eliminar:hover {
-    background-color: #c0392b;
-}
+    .btn-eliminar:hover {
+        background-color: #c0392b;
+    }
 
 .btn-agregar-excepcion {
     width: 100%;
@@ -1314,10 +1314,10 @@
     gap: 0.5rem;
 }
 
-.btn-agregar-excepcion:hover {
-    border-color: var(--color-principal);
-    color: var(--color-principal);
-}
+    .btn-agregar-excepcion:hover {
+        border-color: var(--color-principal);
+        color: var(--color-principal);
+    }
 
 /* Responsive adicional */
 @media (max-width: 1024px) {
@@ -1384,11 +1384,11 @@
     align-items: center;
 }
 
-.seccion-header h2 {
-    font-size: 1.25rem;
-    color: var(--color-texto);
-    margin: 0;
-}
+    .seccion-header h2 {
+        font-size: 1.25rem;
+        color: var(--color-texto);
+        margin: 0;
+    }
 
 .seccion-contenido {
     padding: 1.5rem;
@@ -1421,9 +1421,9 @@
     color: var(--color-texto-claro);
 }
 
-.fecha-hora i {
-    color: var(--color-principal);
-}
+    .fecha-hora i {
+        color: var(--color-principal);
+    }
 
 .especialidad {
     color: var(--color-principal);
@@ -1451,9 +1451,9 @@
     border: none;
 }
 
-.btn-confirmar:hover {
-    background-color: var(--color-acento);
-}
+    .btn-confirmar:hover {
+        background-color: var(--color-acento);
+    }
 
 .btn-cancelar {
     background-color: var(--color-blanco);
@@ -1461,9 +1461,9 @@
     border: 1px solid var(--color-cancelada);
 }
 
-.btn-cancelar:hover {
-    background-color: #fff1f0;
-}
+    .btn-cancelar:hover {
+        background-color: #fff1f0;
+    }
 
 /* Resumen de Actividad */
 .resumen-actividad {
@@ -1481,9 +1481,9 @@
     border-bottom: 1px solid var(--color-borde);
 }
 
-.actividad-item:last-child {
-    border-bottom: none;
-}
+    .actividad-item:last-child {
+        border-bottom: none;
+    }
 
 .icono-actividad {
     width: 2.5rem;
@@ -1584,11 +1584,11 @@
     flex: 1;
 }
 
-.info-perfil h2 {
-    font-size: 1.5rem;
-    color: var(--color-texto);
-    margin-bottom: 0.5rem;
-}
+    .info-perfil h2 {
+        font-size: 1.5rem;
+        color: var(--color-texto);
+        margin-bottom: 0.5rem;
+    }
 
 .especialidad {
     color: var(--color-principal);
@@ -1617,10 +1617,10 @@
     align-items: center;
 }
 
-.agenda-header h2 {
-    font-size: 1.25rem;
-    color: var(--color-texto);
-}
+    .agenda-header h2 {
+        font-size: 1.25rem;
+        color: var(--color-texto);
+    }
 
 .agenda-contenido {
     padding: var(--espaciado-md);
@@ -1651,21 +1651,21 @@
     gap: var(--espaciado-sm);
 }
 
-.paciente-info img {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    object-fit: cover;
-}
+    .paciente-info img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
 
-.paciente-info h4 {
-    margin-bottom: 0.25rem;
-}
+    .paciente-info h4 {
+        margin-bottom: 0.25rem;
+    }
 
-.paciente-info p {
-    color: var(--color-texto-claro);
-    font-size: 0.875rem;
-}
+    .paciente-info p {
+        color: var(--color-texto-claro);
+        font-size: 0.875rem;
+    }
 
 .acciones-cita {
     display: flex;
@@ -1685,10 +1685,10 @@
     border-bottom: 1px solid var(--color-borde);
 }
 
-.horarios-header h2 {
-    font-size: 1.25rem;
-    color: var(--color-texto);
-}
+    .horarios-header h2 {
+        font-size: 1.25rem;
+        color: var(--color-texto);
+    }
 
 .horarios-lista {
     padding: var(--espaciado-md);
@@ -1702,9 +1702,9 @@
     border-bottom: 1px solid var(--color-borde);
 }
 
-.horario-item:last-child {
-    border-bottom: none;
-}
+    .horario-item:last-child {
+        border-bottom: none;
+    }
 
 .info-horario {
     display: flex;
@@ -1733,27 +1733,27 @@
     margin-bottom: var(--espaciado-md);
 }
 
-.form-grupo label {
-    display: block;
-    margin-bottom: 0.5rem;
-    color: var(--color-texto);
-    font-weight: 500;
-}
+    .form-grupo label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--color-texto);
+        font-weight: 500;
+    }
 
-.form-grupo input,
-.form-grupo select {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid var(--color-borde);
-    border-radius: var(--border-radius);
-    font-size: 1rem;
-}
+    .form-grupo input,
+    .form-grupo select {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid var(--color-borde);
+        border-radius: var(--border-radius);
+        font-size: 1rem;
+    }
 
-.form-grupo input:focus,
-.form-grupo select:focus {
-    outline: none;
-    border-color: var(--color-principal);
-}
+        .form-grupo input:focus,
+        .form-grupo select:focus {
+            outline: none;
+            border-color: var(--color-principal);
+        }
 
 /* Responsive */
 @media (max-width: 768px) {
@@ -1786,5 +1786,101 @@
         flex-direction: column;
         align-items: flex-start;
         gap: var(--espaciado-xs);
+    }
+}
+
+.btn-cerrar-sesion {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-borde);
+    background-color: var(--color-blanco);
+    color: var(--color-cancelada);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+    .btn-cerrar-sesion:hover {
+        background-color: var(--color-cancelada);
+        color: var(--color-blanco);
+        border-color: var(--color-cancelada);
+    }
+
+/* Dropdown perfil doctor global */
+.dropdown-perfil-doctor {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.btn-nombre-doctor {
+    background: none;
+    border: none;
+    color: var(--color-texto);
+    font-size: 1rem;
+    cursor: pointer;
+    margin-left: 8px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    padding: 0;
+}
+.dropdown-content-perfil-doctor {
+    display: none;
+    position: absolute;
+    top: 110%;
+    right: 0;
+    background: #fff;
+    min-width: 180px;
+    box-shadow: 0 8px 24px rgba(44,62,80,0.15);
+    z-index: 2000;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+    animation: fadeInPerfil 0.2s;
+}
+@keyframes fadeInPerfil {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.dropdown-content-perfil-doctor .dropdown-link {
+    color: var(--color-texto);
+    padding: 14px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 1rem;
+    transition: background 0.2s, color 0.2s;
+    border-bottom: 1px solid var(--color-borde);
+    cursor: pointer;
+    outline: none;
+}
+.dropdown-content-perfil-doctor .dropdown-link:last-child {
+    border-bottom: none;
+}
+.dropdown-content-perfil-doctor .dropdown-link:hover,
+.dropdown-content-perfil-doctor .dropdown-link:focus {
+    background: var(--color-fondo-claro);
+    color: var(--color-principal);
+    outline: none;
+}
+.dropdown-content-perfil-doctor .dropdown-link:active {
+    background: var(--color-principal);
+    color: #fff;
+}
+.dropdown-perfil-doctor.active .dropdown-content-perfil-doctor {
+    display: block;
+}
+@media (max-width: 600px) {
+    .dropdown-content-perfil-doctor {
+        min-width: 140px;
+        right: 0;
+        left: auto;
+    }
+    .dropdown-content-perfil-doctor .dropdown-link {
+        font-size: 0.95rem;
+        padding: 12px 14px;
     }
 }
