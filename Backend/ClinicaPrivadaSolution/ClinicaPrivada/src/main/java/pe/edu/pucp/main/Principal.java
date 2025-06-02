@@ -37,7 +37,7 @@ import pe.edu.pucp.empresa.model.Departamento;
 public class Principal {
     public static void main(String[] args) throws IOException, Exception{
         
-        String rutaFoto = "C:/Users/Mathias/Desktop/TA LAB 8/AltF4-main/Backend/foto.png";
+        String rutaFoto = "D:\\GitHub\\AltF4\\Backend\\ClinicaPrivadaSolution/foto.png";
             byte[] foto = Files.readAllBytes(Paths.get(rutaFoto));
         Usuario usuario = new Usuario("usuarioPaciente3", "clave1234", Rol.PACIENTE);
         Usuario usuario2 = new Usuario("usuarioAdmin3", "clave1234", Rol.ADMINISTRADOR);
@@ -51,7 +51,7 @@ public class Principal {
         pacienteBO.insertar((paciente));
         paciente.setAltura(1.95);
         pacienteBO.modificar(paciente);
-       // pacienteBO.eliminar(paciente.getCodigoPaciente());
+        pacienteBO.eliminar(paciente.getCodigoPaciente());
         ArrayList<Paciente> lista = pacienteBO.listarTodos();
         System.out.println("Lista de pacientes:");
         for(Paciente p: lista){
@@ -74,7 +74,7 @@ public class Principal {
         adminBO.insertar(admin);      
         admin.setDireccion("Nueva Direccion modificado");
         adminBO.modificar(admin);
-        //adminBO.eliminar(admin.getDocIdentidad());
+        adminBO.eliminar(admin.getDocIdentidad());
         admin.setActivo(true); // esto es para la lista ya que solo muestra activos
         
         ArrayList<Administrador> listaAdmins = adminBO.listarTodos();
@@ -155,88 +155,88 @@ public class Principal {
         
         
         
-//        System.out.println("Resultado de insertar paciente: " + resultado);
+        //System.out.println("Resultado de insertar paciente: " + resultado);
             
         // Crear los BOs necesarios
-//        CitaMedicaBO citaMedicaBO = new CitaMedicaBO();
-//        DiagnosticoBO diagnosticoBO = new DiagnosticoBO();
-//        HistorialClinicoBO historialClinicoBO = new HistorialClinicoBO();
-//        TratamientoBO tratamientoBO = new TratamientoBO();
-//
-//        // Crear un Médico (hereda de Persona)
-//        Medico medico = new Medico();
-//        medico.setDocIdentidad("DNI987654");
-//        medico.setNombre("Carlos");
-//        medico.setPrimerApellido("Lopez");
-//        medico.setSegundoApellido("Gonzales");
-//        medico.setTelefono("955532211");
-//        medico.setDireccion("Av. Siempre Viva 123");
-//        medico.setEmail("carlos.lopez@medico.com");
-//        medico.setSexo('M');
-//        medico.setCodigoMedico("M12345");
-//        medico.setNumeroColegiatura("123456789");
-//        medico.setEspecialidad(new Especialidad("Cardiología"));
-//
-//        // Crear un Paciente (hereda de Persona)
-//        Paciente paciente = new Paciente();
-//        paciente.setDocIdentidad("DNI12345");
-//        paciente.setNombre("Ana");
-//        paciente.setPrimerApellido("Martínez");
-//        paciente.setSegundoApellido("Sánchez");
-//        paciente.setTelefono("991122233");
-//        paciente.setDireccion("Calle Ficticia 456");
-//        paciente.setEmail("ana.martinez@paciente.com");
-//        paciente.setSexo('F');
-//        paciente.setCodigoPaciente("P12345");
-//
-//        // Crear una Cita Médica
-//        CitaMedica citaMedica = new CitaMedica();
-//        citaMedica.setIdCita(1);
-//        citaMedica.setFecha(LocalDate.of(2023, 9, 15));
-//        citaMedica.setHora(LocalTime.of(10, 30));
-//        citaMedica.setPrecio(150.0);
-//        citaMedica.setEstado(EstadoCita.PROGRAMADA);
-//        citaMedica.setModalidad(Modalidad.PRESENCIAL);
-//        citaMedica.setPaciente(paciente);
-//        citaMedica.setMedico(medico);
-//        citaMedica.setActivo(true);
-//
-//        // Insertar la Cita Médica
-//        int idCita = citaMedicaBO.insertar(citaMedica);
-//        System.out.println("Cita médica insertada con ID: " + idCita);
-//
-//        // Crear un Diagnóstico
-//        Diagnostico diagnostico = new Diagnostico();
-//        diagnostico.setDescripcionDiagnostico("Diagnóstico de prueba de Cardio");
-//        diagnostico.setFecha(LocalDate.of(2023, 9, 15));
-//        diagnostico.setActivo(true);
-//
-//        // Insertar el Diagnóstico
-//        int idDiagnostico = diagnosticoBO.insertar(diagnostico);
-//        System.out.println("Diagnóstico insertado con ID: " + idDiagnostico);
-//
-//        // Crear Historial Clínico
-//        HistorialClinico historialClinico = new HistorialClinico();
-//        historialClinico.setFechaCreacion(LocalDate.of(2023, 9, 15));
-//        historialClinico.setObsGenerales("Observación general para el paciente Ana Martínez.");
-//        historialClinico.setActivo(true);
-//
-//        ArrayList<CitaMedica> citas = new ArrayList<>();
-//        citas.add(citaMedica);
-//        historialClinico.setCitasMedicas(citas);
-//
-//        // Insertar Historial Clínico
-//        int idHistorial = historialClinicoBO.insertar(historialClinico);
-//        System.out.println("Historial clínico insertado con ID: " + idHistorial);
-//
-//        // Crear un Tratamiento
-//        Tratamiento tratamiento = new Tratamiento();
-//        tratamiento.setDescripcionTratamiento("Tratamiento inicial para enfermedad cardiovascular");
-//        tratamiento.setActivo(true);
-//
-//        // Insertar Tratamiento
-//        int idTratamiento = tratamientoBO.insertar(tratamiento);
-//        System.out.println("Tratamiento insertado con ID: " + idTratamiento);
+        CitaMedicaBO citaMedicaBO = new CitaMedicaBO();
+        DiagnosticoBO diagnosticoBO = new DiagnosticoBO();
+        HistorialClinicoBO historialClinicoBO = new HistorialClinicoBO();
+        TratamientoBO tratamientoBO = new TratamientoBO();
+
+        // Crear un Médico (hereda de Persona)
+        Medico medico = new Medico();
+        medico.setDocIdentidad("DNI987654");
+        medico.setNombre("Carlos");
+        medico.setPrimerApellido("Lopez");
+        medico.setSegundoApellido("Gonzales");
+        medico.setTelefono("955532211");
+        medico.setDireccion("Av. Siempre Viva 123");
+        medico.setEmail("carlos.lopez@medico.com");
+        medico.setSexo('M');
+        medico.setCodigoMedico("M12345");
+        medico.setNumeroColegiatura("123456789");
+        medico.setEspecialidad(new Especialidad("Cardiología"));
+
+        // Crear un Paciente (hereda de Persona)
+        paciente = new Paciente();
+        paciente.setDocIdentidad("DNI12345");
+        paciente.setNombre("Ana");
+        paciente.setPrimerApellido("Martínez");
+        paciente.setSegundoApellido("Sánchez");
+        paciente.setTelefono("991122233");
+        paciente.setDireccion("Calle Ficticia 456");
+        paciente.setEmail("ana.martinez@paciente.com");
+        paciente.setSexo('F');
+        paciente.setCodigoPaciente("P12345");
+
+        // Crear una Cita Médica
+        CitaMedica citaMedica = new CitaMedica();
+        citaMedica.setIdCita(1);
+        citaMedica.setFecha(LocalDate.of(2023, 9, 15));
+        citaMedica.setHora(LocalTime.of(10, 30));
+        citaMedica.setPrecio(150.0);
+        citaMedica.setEstado(EstadoCita.PROGRAMADA);
+        citaMedica.setModalidad(Modalidad.PRESENCIAL);
+        citaMedica.setPaciente(paciente);
+        citaMedica.setMedico(medico);
+        citaMedica.setActivo(true);
+
+        // Insertar la Cita Médica
+        int idCita = citaMedicaBO.insertar(citaMedica);
+        System.out.println("Cita médica insertada con ID: " + idCita);
+
+        // Crear un Diagnóstico
+        Diagnostico diagnostico = new Diagnostico();
+        diagnostico.setDescripcionDiagnostico("Diagnóstico de prueba de Cardio");
+        diagnostico.setFecha(LocalDate.of(2023, 9, 15));
+        diagnostico.setActivo(true);
+
+        // Insertar el Diagnóstico
+        int idDiagnostico = diagnosticoBO.insertar(diagnostico);
+        System.out.println("Diagnóstico insertado con ID: " + idDiagnostico);
+
+        // Crear Historial Clínico
+        HistorialClinico historialClinico = new HistorialClinico();
+        historialClinico.setFechaCreacion(LocalDate.of(2023, 9, 15));
+        historialClinico.setObsGenerales("Observación general para el paciente Ana Martínez.");
+        historialClinico.setActivo(true);
+
+        ArrayList<CitaMedica> citas = new ArrayList<>();
+        citas.add(citaMedica);
+        historialClinico.setCitasMedicas(citas);
+
+        // Insertar Historial Clínico
+        int idHistorial = historialClinicoBO.insertar(historialClinico);
+        System.out.println("Historial clínico insertado con ID: " + idHistorial);
+
+        // Crear un Tratamiento
+        Tratamiento tratamiento = new Tratamiento();
+        tratamiento.setDescripcionTratamiento("Tratamiento inicial para enfermedad cardiovascular");
+        tratamiento.setActivo(true);
+
+        // Insertar Tratamiento
+        int idTratamiento = tratamientoBO.insertar(tratamiento);
+        System.out.println("Tratamiento insertado con ID: " + idTratamiento);
     }
 }
 
