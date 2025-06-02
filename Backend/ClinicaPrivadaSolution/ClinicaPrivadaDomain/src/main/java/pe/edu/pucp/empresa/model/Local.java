@@ -6,8 +6,8 @@ public class Local {
     private int idLocal;
     private String direccion;
     private String ubigeo;
-    private int ciudad;
-    private int departamento;
+    private Ciudad ciudad;
+    private Departamento departamento;
     private boolean activo;
     
     //Relaciones
@@ -21,7 +21,7 @@ public class Local {
         this.consultorios = new ArrayList<Consultorio>();
     }
 
-    public Local(String direccion, String ubigeo, int ciudad, int departamento){
+    public Local(String direccion, String ubigeo, Ciudad ciudad, Departamento departamento){
         this.direccion = direccion;
         this.ubigeo = ubigeo;
         this.ciudad = ciudad;
@@ -56,19 +56,19 @@ public class Local {
         this.ubigeo = ubigeo;
     }
     
-    public int getCiudad() {
+    public Ciudad getCiudad() {
         return this.ciudad;
     }
 
-    public void setCiudad(int ciudad) {
+    public void setCiudad(Ciudad ciudad) {
         this.ciudad = ciudad;
     }
     
-    public int getDepartamento() {
+    public Departamento getDepartamento() {
         return this.departamento;
     }
 
-    public void setDepartamento(int departamento) {
+    public void setDepartamento(Departamento departamento) {
         this.departamento = departamento;
     }
     

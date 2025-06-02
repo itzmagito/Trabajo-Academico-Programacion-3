@@ -93,5 +93,13 @@ public class Paciente extends Persona {
         String cad = "";
         return cad;
     }
+
+    public int getTipoSangreID() {
+        return tipoSangreID;
+    }
+
+    public void setTipoSangreID(int tipoSangreID) {
+        this.tipoSangreID = tipoSangreID;
+    }
 }
 

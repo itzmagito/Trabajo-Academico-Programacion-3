@@ -7,3 +7,6 @@ EJM en Local no jalar int ciudad, jalar Ciudad ciudad
 verificar para otras clases
 
 Aparte verificar como se trabaja esto en la bd
+
+Porque sale error al intentar los listar?
+si ya hay datos por default en la bd?

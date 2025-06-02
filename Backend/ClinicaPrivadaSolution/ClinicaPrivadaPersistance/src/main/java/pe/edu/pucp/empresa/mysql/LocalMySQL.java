@@ -8,6 +8,8 @@ import java.util.HashMap;
 import java.util.Map;
 import pe.edu.pucp.config.DBManager;
 import pe.edu.pucp.empresa.dao.LocalDAO;
+import pe.edu.pucp.empresa.model.Ciudad;
+import pe.edu.pucp.empresa.model.Departamento;
 import pe.edu.pucp.empresa.model.Empresa;
 import pe.edu.pucp.empresa.model.Local;
 
@@ -70,8 +72,14 @@ public class LocalMySQL implements LocalDAO {
                 local.setIdLocal(rs.getInt("idLocal"));
                 local.setDireccion(rs.getString("direccion"));
                 local.setUbigeo(rs.getString("ubigeo"));
-                local.setCiudad(rs.getInt("ciudad"));
-                local.setDepartamento(rs.getInt("departamento"));
+                
+                Ciudad ciudad = new Ciudad();
+                ciudad.setId(rs.getInt("idCiudad"));
+                local.setCiudad(ciudad);
+                
+                Departamento departamento = new Departamento();
+                departamento.setId(rs.getInt("idDepartamento"));
+                local.setDepartamento(departamento);
                 local.setActivo(rs.getBoolean("activo"));
 
                 Empresa empresa = new Empresa();
@@ -105,8 +113,14 @@ public class LocalMySQL implements LocalDAO {
                 local.setIdLocal(rs.getInt("idLocal"));
                 local.setDireccion(rs.getString("direccion"));
                 local.setUbigeo(rs.getString("ubigeo"));
-                local.setCiudad(rs.getInt("ciudad"));
-                local.setDepartamento(rs.getInt("departamento"));
+                
+                Ciudad ciudad = new Ciudad();
+                ciudad.setId(rs.getInt("idCiudad"));
+                local.setCiudad(ciudad);
+                
+                Departamento departamento = new Departamento();
+                departamento.setId(rs.getInt("idDepartamento"));
+                local.setDepartamento(departamento);
                 local.setActivo(rs.getBoolean("activo"));
 
                 Empresa empresa = new Empresa();

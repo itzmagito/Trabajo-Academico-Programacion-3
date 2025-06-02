@@ -68,4 +68,20 @@ public class Especialidad {
     public void setActivo(boolean activo) {
         this.activo = activo;
     }
+
+    public ArrayList<Medico> getMedicos() {
+        return medicos;
+    }
+
+    public void setMedicos(ArrayList<Medico> medicos) {
+        this.medicos = medicos;
+    }
+
+    public ArrayList<Local> getLocales() {
+        return locales;
+    }
+
+    public void setLocales(ArrayList<Local> locales) {
+        this.locales = locales;
+    }
 }

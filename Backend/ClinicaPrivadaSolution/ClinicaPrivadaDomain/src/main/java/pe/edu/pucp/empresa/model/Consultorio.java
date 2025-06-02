@@ -69,4 +69,5 @@ public class Consultorio {
     public void setLocal(Local local) {
         this.local = local;
     }
+    
 }
