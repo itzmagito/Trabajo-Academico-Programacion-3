@@ -39,5 +39,21 @@ namespace ClinicaWeb.admin
         {
             Response.Redirect("configuracion.aspx");
         }
+
+        protected void IrConfiguracionCuenta(object sender, EventArgs e)
+        {
+            Response.Redirect("configuracion-cuenta.aspx"); // Cambia el nombre si tu página es diferente
+        }
+
+        protected void IrCerrarSesion(object sender, EventArgs e)
+        {
+            Session.Clear();
+            Response.Redirect("cerrarSesion.aspx");
+        }
+
+        protected void IrNuevoUsuario(object sender, EventArgs e)
+        {
+            Response.Redirect("agregar-usuario.aspx");
+        }
     }
 }

@@ -47,5 +47,9 @@ namespace ClinicaWeb.admin
         {
             Response.Redirect("configuracion.aspx");
         }
+        protected void IrNuevaEspecialidad(object sender, EventArgs e)
+        {
+            Response.Redirect("nueva-especialidad.aspx");
+        }
     }
 }

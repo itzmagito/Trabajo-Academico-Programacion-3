@@ -66,11 +66,11 @@
             </header>
 
             <div class="dashboard-contenido">
-                <div class="encabezado-dashboard">
+               <div class="encabezado-dashboard">
                     <h1>Gestión de Usuarios</h1>
-                    <a href="agregar-usuario.html" class="btn btn-principal">
+                    <asp:LinkButton runat="server" CssClass="btn btn-principal" OnClick="IrNuevoUsuario">
                         <i class="fas fa-plus"></i> Nuevo Usuario
-                    </a>
+                    </asp:LinkButton>
                 </div>
 
                 <!-- Filtros -->

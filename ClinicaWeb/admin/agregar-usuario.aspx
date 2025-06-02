@@ -53,25 +53,24 @@
                     <i class="fas fa-search"></i>
                     <input type="text" placeholder="Buscar usuario...">
                 </div>
-                <div class="perfil-admin">
-                    <span class="notificaciones">
-                        <i class="fas fa-bell"></i>
-                        <span class="badge">3</span>
-                    </span>
-                    <div class="admin-info">
-                        <img src="https://via.placeholder.com/40" alt="Admin">
-                        <span>Admin</span>
+                    <div class="perfil-admin">
+                        <span class="notificaciones">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge">3</span>
+                        </span>
+                        <div class="admin-info">
+                            <img src="https://via.placeholder.com/40" alt="Admin">
+                            <span><%: Session["NombreAdmin"] ?? "Admin" %></span>
+                        </div>
                     </div>
-                </div>
             </header>
 
-            <div class="dashboard-contenido">
-                <div class="encabezado-dashboard">
-                    <h1>Agregar Nuevo Usuario</h1>
-                    <asp:LinkButton runat="server" CssClass="btn btn-secundario" OnClick="btnUsuarios_Click">
-                        <i class="fas fa-arrow-left"></i> Volver a Usuarios
-                    </asp:LinkButton>
-                </div>
+          <div class="encabezado-dashboard">
+        <h1>Agregar Nuevo Usuario</h1>
+        <asp:LinkButton runat="server" CssClass="btn btn-secundario" OnClick="btnUsuarios_Click">
+            <i class="fas fa-arrow-left"></i> Volver a Usuarios
+        </asp:LinkButton>
+    </div>
 
                 <!-- Formulario de Agregar Usuario -->
                 <div class="tarjeta-gestion" style="max-width: 800px; margin: 0 auto;">
@@ -85,7 +84,7 @@
     </div>
     </form>
     <style>
-        /* ... (tus estilos igual que antes) ... */
+        
     </style>
 </body>
 </html>

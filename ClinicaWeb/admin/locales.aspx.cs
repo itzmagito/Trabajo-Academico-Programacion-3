@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using System.Web.Security;
 
 namespace ClinicaWeb.admin
 {
@@ -46,6 +47,10 @@ namespace ClinicaWeb.admin
         protected void btnConfiguracion_Click(object sender, EventArgs e)
         {
             Response.Redirect("configuracion.aspx");
+        }
+        protected void IrNuevoLocal(object sender, EventArgs e)
+        {
+            Response.Redirect("nuevo-local.aspx");   
         }
     }
 }

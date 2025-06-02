@@ -24,13 +24,13 @@
                     <li>
     <asp:LinkButton runat="server" ID="btnDashboard" OnClick="btnDashboard_Click"><i class="fas fa-home"></i> Dashboard</asp:LinkButton>
 </li>
-<li class="activo">
+<li>
     <asp:LinkButton runat="server" ID="btnUsuarios" OnClick="btnUsuarios_Click"><i class="fas fa-users"></i> Usuarios</asp:LinkButton>
 </li>
 <li>
     <asp:LinkButton runat="server" ID="btnMedicos" OnClick="btnMedicos_Click"><i class="fas fa-user-md"></i> Médicos</asp:LinkButton>
 </li>
-<li>
+<li class="activo"> 
     <asp:LinkButton runat="server" ID="btnEspecialidades" OnClick="btnEspecialidades_Click"><i class="fas fa-stethoscope"></i> Especialidades</asp:LinkButton>
 </li>
 <li>
@@ -70,9 +70,9 @@
                 <div class="encabezado-gestion">
                     <h1>Gestión de Especialidades</h1>
                     <div class="acciones-gestion">
-                        <button class="btn-nuevo">
+                        <asp:LinkButton runat="server" CssClass="btn btn-principal" OnClick="IrNuevaEspecialidad">
                             <i class="fas fa-plus"></i> Nueva Especialidad
-                        </button>
+                        </asp:LinkButton>
                         <button class="btn-filtro">
                             <i class="fas fa-filter"></i>
                         </button>

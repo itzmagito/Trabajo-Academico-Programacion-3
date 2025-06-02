@@ -21,10 +21,10 @@
             </div>
             <nav class="menu-admin">
                 <ul>
-                    <li>
+                    <li class="activo">
                         <asp:LinkButton runat="server" ID="btnDashboard" OnClick="btnDashboard_Click"><i class="fas fa-home"></i> Dashboard</asp:LinkButton>
                     </li>
-                    <li class="activo">
+                    <li>
                         <asp:LinkButton runat="server" ID="btnUsuarios" OnClick="btnUsuarios_Click"><i class="fas fa-users"></i> Usuarios</asp:LinkButton>
                     </li>
                     <li>

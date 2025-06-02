@@ -24,7 +24,7 @@
                     <li>
     <asp:LinkButton runat="server" ID="btnDashboard" OnClick="btnDashboard_Click"><i class="fas fa-home"></i> Dashboard</asp:LinkButton>
 </li>
-<li class="activo">
+<li >
     <asp:LinkButton runat="server" ID="btnUsuarios" OnClick="btnUsuarios_Click"><i class="fas fa-users"></i> Usuarios</asp:LinkButton>
 </li>
 <li>
@@ -33,7 +33,7 @@
 <li>
     <asp:LinkButton runat="server" ID="btnEspecialidades" OnClick="btnEspecialidades_Click"><i class="fas fa-stethoscope"></i> Especialidades</asp:LinkButton>
 </li>
-<li>
+<li class="activo">
     <asp:LinkButton runat="server" ID="btnLocales" OnClick="btnLocales_Click"><i class="fas fa-hospital"></i> Locales</asp:LinkButton>
 </li>
 <li>
@@ -70,9 +70,9 @@
                 <div class="encabezado-gestion">
                     <h1>Gestión de Locales</h1>
                     <div class="acciones-gestion">
-                        <button class="btn-nuevo">
+                        <asp:LinkButton ID="btnNuevoLocal" runat="server" CssClass="btn btn-principal" OnClick="IrNuevoLocal">
                             <i class="fas fa-plus"></i> Nuevo Local
-                        </button>
+                        </asp:LinkButton>
                         <button class="btn-filtro">
                             <i class="fas fa-filter"></i>
                         </button>

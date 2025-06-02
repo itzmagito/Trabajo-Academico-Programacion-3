@@ -106,6 +106,8 @@
     <Content Include="admin\especialidades.aspx" />
     <Content Include="admin\locales.aspx" />
     <Content Include="admin\medicos.aspx" />
+    <Content Include="admin\nueva-especialidad.aspx" />
+    <Content Include="admin\nuevo-local.aspx" />
     <Content Include="admin\reportes.aspx" />
     <Content Include="admin\usuarios.aspx" />
     <Content Include="Contact.aspx" />
@@ -251,6 +253,20 @@
     </Compile>
     <Compile Include="admin\medicos.aspx.designer.cs">
       <DependentUpon>medicos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\nueva-especialidad.aspx.cs">
+      <DependentUpon>nueva-especialidad.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\nueva-especialidad.aspx.designer.cs">
+      <DependentUpon>nueva-especialidad.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\nuevo-local.aspx.cs">
+      <DependentUpon>nuevo-local.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\nuevo-local.aspx.designer.cs">
+      <DependentUpon>nuevo-local.aspx</DependentUpon>
     </Compile>
     <Compile Include="admin\reportes.aspx.cs">
       <DependentUpon>reportes.aspx</DependentUpon>

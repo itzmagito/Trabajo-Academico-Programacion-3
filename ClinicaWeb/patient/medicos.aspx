@@ -113,10 +113,6 @@
                                 <span>+51 999 888 777</span>
                             </div>
                         </div>
-                        <div class="medico-acciones">
-                            <button class="btn-agendar" onclick="window.location.href='agendarCita.html'">Agendar Cita</button>
-                            <button class="btn-ver-perfil">Ver Perfil</button>
-                        </div>
                     </div>
 
                     <!-- Médico 2 -->
@@ -142,10 +138,7 @@
                                 <span>+51 999 777 666</span>
                             </div>
                         </div>
-                        <div class="medico-acciones">
-                            <button class="btn-agendar" onclick="window.location.href='agendarCita.html'">Agendar Cita</button>
-                            <button class="btn-ver-perfil">Ver Perfil</button>
-                        </div>
+
                     </div>
 
                     <!-- Médico 3 -->
@@ -171,10 +164,7 @@
                                 <span>+51 999 555 444</span>
                             </div>
                         </div>
-                        <div class="medico-acciones">
-                            <button class="btn-agendar" onclick="window.location.href='agendarCita.html'">Agendar Cita</button>
-                            <button class="btn-ver-perfil">Ver Perfil</button>
-                        </div>
+
                     </div>
                 </div>
             </div>

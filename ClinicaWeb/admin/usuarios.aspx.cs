@@ -67,5 +67,9 @@ namespace ClinicaWeb.admin
         {
             Response.Redirect("notificaciones.aspx");
         }
+        protected void IrNuevoUsuario(object sender, EventArgs e)
+        {
+            Response.Redirect("agregar-usuario.aspx");
+        }
     }
 }
