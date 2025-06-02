@@ -1,0 +1,9 @@
+Encriptar contraseña de los usuarios (Revisar clase pre parcial)
+
+Verificar no poner int en los id
+sino jalar clases
+
+EJM en Local no jalar int ciudad, jalar Ciudad ciudad
+verificar para otras clases
+
+Aparte verificar como se trabaja esto en la bd
