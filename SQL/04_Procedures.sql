@@ -227,7 +227,7 @@ BEGIN
     SELECT 
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
         p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
-        pa.codigoPaciente, pa.tipoSangre, pa.peso, pa.altura, pa.activo
+        pa.codigoPaciente, pa.tipoDeSangreID, pa.peso, pa.altura, pa.activo
     FROM Persona p
     INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente
     WHERE pa.activo = TRUE;
