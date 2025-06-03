@@ -53,9 +53,11 @@
                     </ul>
                     <ul class="navbar-nav">
                         <li class="nav-item">
+                            <%-- 
                             <asp:LinkButton ID="btnCerrarSesion" runat="server" CssClass="nav-link" OnClick="btnCerrarSesion_Click">
                                 <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
                             </asp:LinkButton>
+                            --%>
                         </li>
                     </ul>
                 </div>

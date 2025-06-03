@@ -1,3 +1,8 @@
+Link de la referencia con el archivo disco
+http://localhost:8080/ClinicaPrivadaWS/servicios.disco
+
+
+
 Encriptar contraseña de los usuarios (Revisar clase pre parcial)
 
 Verificar no poner int en los id

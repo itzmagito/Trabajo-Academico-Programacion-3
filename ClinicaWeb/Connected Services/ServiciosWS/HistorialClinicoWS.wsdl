@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsp="http://www.w3.org/ns/ws-policy" xmlns:wsp1_2="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://services.pucp.edu.pe" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" name="HistorialClinicoWS" targetNamespace="http://services.pucp.edu.pe" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <xsd:schema>
+      <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/HistorialClinicoWS?xsd=1" namespace="http://services.pucp.edu.pe" />
+    </xsd:schema>
+  </types>
+  <message name="obtenerHistorialConCitas">
+    <part name="parameters" element="tns:obtenerHistorialConCitas" />
+  </message>
+  <message name="obtenerHistorialConCitasResponse">
+    <part name="parameters" element="tns:obtenerHistorialConCitasResponse" />
+  </message>
+  <message name="eliminarHistorialClinico">
+    <part name="parameters" element="tns:eliminarHistorialClinico" />
+  </message>
+  <message name="eliminarHistorialClinicoResponse">
+    <part name="parameters" element="tns:eliminarHistorialClinicoResponse" />
+  </message>
+  <message name="modificarHistorialClinico">
+    <part name="parameters" element="tns:modificarHistorialClinico" />
+  </message>
+  <message name="modificarHistorialClinicoResponse">
+    <part name="parameters" element="tns:modificarHistorialClinicoResponse" />
+  </message>
+  <message name="insertarHistorialClinico">
+    <part name="parameters" element="tns:insertarHistorialClinico" />
+  </message>
+  <message name="insertarHistorialClinicoResponse">
+    <part name="parameters" element="tns:insertarHistorialClinicoResponse" />
+  </message>
+  <portType name="HistorialClinicoWS">
+    <operation name="obtenerHistorialConCitas">
+      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasRequest" message="tns:obtenerHistorialConCitas" />
+      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasResponse" message="tns:obtenerHistorialConCitasResponse" />
+    </operation>
+    <operation name="eliminarHistorialClinico">
+      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoRequest" message="tns:eliminarHistorialClinico" />
+      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoResponse" message="tns:eliminarHistorialClinicoResponse" />
+    </operation>
+    <operation name="modificarHistorialClinico">
+      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoRequest" message="tns:modificarHistorialClinico" />
+      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoResponse" message="tns:modificarHistorialClinicoResponse" />
+    </operation>
+    <operation name="insertarHistorialClinico">
+      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoRequest" message="tns:insertarHistorialClinico" />
+      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoResponse" message="tns:insertarHistorialClinicoResponse" />
+    </operation>
+  </portType>
+  <binding name="HistorialClinicoWSPortBinding" type="tns:HistorialClinicoWS">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="obtenerHistorialConCitas">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="eliminarHistorialClinico">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="modificarHistorialClinico">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="insertarHistorialClinico">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+  </binding>
+  <service name="HistorialClinicoWS">
+    <port name="HistorialClinicoWSPort" binding="tns:HistorialClinicoWSPortBinding">
+      <soap:address location="http://localhost:8080/ClinicaPrivadaWS/HistorialClinicoWS" />
+    </port>
+  </service>
+</definitions>
