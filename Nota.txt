@@ -1,6 +1,10 @@
 Link de la referencia con el archivo disco
 http://localhost:8080/ClinicaPrivadaWS/servicios.disco
 
+no cerrar la conexion del rs con close en el try,sino en finall
+ese error afecta a los listar, al menos afectó a mi listar usuarios para el c#
+
+
 
 
 Encriptar contraseña de los usuarios (Revisar clase pre parcial)
@@ -15,3 +19,6 @@ Aparte verificar como se trabaja esto en la bd
 
 Porque sale error al intentar los listar?
 si ya hay datos por default en la bd?
+
+no cerrar la conexion del rs con close en el try,sino en finall
+ese error afecta a los listar, al menos afectó a mi listar usuarios para el c#

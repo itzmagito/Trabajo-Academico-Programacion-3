@@ -373,13 +373,13 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.paciente.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.persona1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.tratamiento.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.usuario1.datasource">
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.persona.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.usuario.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Connected Services\ServiciosWS\ConsultorioWS.xsd">

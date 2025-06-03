@@ -68,30 +68,24 @@ public class UsuarioMySQL implements UsuarioDAO{
     
     @Override
     public ArrayList<Usuario> listarTodos() {
-        ArrayList<Usuario> usuarios = new ArrayList<>();
-        rs = null;
-
+        ArrayList<Usuario> usuarios = null;
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_usuarios", null);;
+        System.out.println("Lectura de usuarios...");
         try {
-            rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_usuarios", null);
-            System.out.println("Lectura de usuarios...");
-
             while (rs.next()) {
+                if(usuarios == null) usuarios = new ArrayList<>();
                 Usuario usuario = new Usuario();
                 usuario.setUsername(rs.getString("username"));
                 usuario.setPassword(rs.getString("password"));
                 usuario.setRol(Rol.valueOf(rs.getString("rol")));
                 usuario.setActivo(true);
-
                 usuarios.add(usuario);
             }
-
-            rs.close();
-        } catch (Exception ex) {
-            System.err.println("Error al listar usuarios: " + ex.getMessage());
-        } finally {
+        }catch(SQLException ex){
+            System.out.println("ERROR: " + ex.getMessage());
+        }finally{
             DBManager.getInstance().cerrarConexion();
         }
-
         return usuarios;
     }
     

@@ -12,10 +12,16 @@ namespace ClinicaWeb.admin
     public partial class usuarios : System.Web.UI.Page
     {
         private UsuarioWSClient boUsuario;
-        private BindingList<usuario> usuarios;
+        private BindingList<usuario> usuariosList;
         protected void Page_Load(object sender, EventArgs e)
         {
+            boUsuario = new UsuarioWSClient();
 
+            // Convert usuario1[] to IList<usuario> using a mapping function
+            var usuariosArray = boUsuario.listarUsuario();
+            usuariosList = new BindingList<usuario>(boUsuario.listarUsuario());
+            gvUsuarios.DataSource = usuariosList;
+            gvUsuarios.DataBind();
         }
 
         protected void btnDashboard_Click(object sender, EventArgs e)
