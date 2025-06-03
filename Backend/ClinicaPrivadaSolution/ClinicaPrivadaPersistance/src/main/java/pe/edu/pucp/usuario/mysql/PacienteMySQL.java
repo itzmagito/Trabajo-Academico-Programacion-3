@@ -17,8 +17,6 @@ import pe.edu.pucp.usuario.model.Paciente;
 
 
 public class PacienteMySQL implements PacienteDAO{
-    private Connection con;
-    private PreparedStatement pst;
     private ResultSet rs;
 
     @Override
@@ -36,6 +34,7 @@ public class PacienteMySQL implements PacienteDAO{
             parametrosPersona.put(9, String.valueOf(paciente.getSexo()));
             parametrosPersona.put(10, paciente.getFoto());
             parametrosPersona.put(11, paciente.getUsuario().getUsername());
+            parametrosPersona.put(12, paciente.isActivo());
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosPersona, null);
 
@@ -44,6 +43,7 @@ public class PacienteMySQL implements PacienteDAO{
             parametrosPaciente.put(2, paciente.getPeso());
             parametrosPaciente.put(3, paciente.getAltura());
             parametrosPaciente.put(4, paciente.getDocIdentidad());
+            parametrosPaciente.put(5, paciente.isActivo());
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_paciente", parametrosPaciente, null);
 
@@ -126,7 +126,7 @@ public class PacienteMySQL implements PacienteDAO{
     @Override
     public ArrayList<Paciente> listarTodos() {
         ArrayList<Paciente> pacientes = new ArrayList<>();
-        ResultSet rs = null;
+        rs = null;
 
         try {
             rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_pacientes", null);
@@ -170,7 +170,7 @@ public class PacienteMySQL implements PacienteDAO{
         Map<Integer, Object> parametros = new HashMap<>();
         parametros.put(1, codigoPaciente);
 
-        ResultSet rs = null;
+        rs = null;
 
         try {
             rs = DBManager.getInstance().ejecutarProcedimientoLectura("obtener_paciente_por_id", parametros);

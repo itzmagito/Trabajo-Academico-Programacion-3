@@ -44,7 +44,7 @@ BEGIN
     VALUES (p_username, p_password);
 END$$
 
-CREATE PROCEDURE actualizar_usuario (
+CREATE PROCEDURE modificar_usuario (
     IN p_username VARCHAR(50),
     IN p_password VARCHAR(100)
 )
@@ -788,7 +788,7 @@ BEGIN
     SET _idConsultorio = @@last_insert_id;
 END$$
 
-CREATE PROCEDURE actualizar_consultorio (
+CREATE PROCEDURE modificar_consultorio (
     IN _idConsultorio INT,
     IN _numConsultorio INT,
     IN _piso INT

@@ -4,5 +4,5 @@ import pe.edu.pucp.dao.ICrud;
 import pe.edu.pucp.usuario.model.Usuario;
 
 public interface UsuarioDAO extends ICrud<Usuario>{
-    
+    Usuario obtenerPorId(String username);
 }

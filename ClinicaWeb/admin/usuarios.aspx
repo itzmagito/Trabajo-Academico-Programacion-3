@@ -90,8 +90,22 @@
                         </select>
                     </div>
                 </div>
-
                 <!-- Tabla de Usuarios -->
+                <div class="container row">
+                    <asp:GridView ID="gvUsuarios" runat="server" CssClass="table table-hover table-responsive table-striped" AutoGenerateColumns="false" PageSize="4" AllowPaging="true" OnPageIndexChanging="gvUsuarios_PageIndexChanging">
+                        <Columns>
+                            <asp:BoundField HeaderText="Id. del Usuario" DataField="IdUsuario" />
+                            <asp:BoundField HeaderText="Nombre del Usuario" DataField="Nombre Completo" />
+                            <asp:TemplateField>
+                                <ItemTemplate>
+                                    <asp:LinkButton runat="server" Text="<i class='fa-solid fa-pen pe-4'></i>" OnClick="btnModificar_Click" CommandArgument='<%# Eval("IdUsuario") %>' />
+                                    <asp:LinkButton runat="server" Text="<i class='fa-solid fa-trash'></i>" OnClick="btnEliminar_Click" CommandArgument='<%# Eval("IdUsuario") %>'/>
+                                </ItemTemplate>
+                            </asp:TemplateField>
+                        </Columns>
+                    </asp:GridView>
+                </div>
+                <!-- Tabla de Usuarios 
                 <div class="tabla-contenedor">
                     <table class="tabla">
                         <thead>
@@ -164,7 +178,7 @@
                             </tr>
                         </tbody>
                     </table>
-                </div>
+                </div>-->
 
                 <!-- Paginación -->
                 <div class="paginacion">

@@ -1,0 +1,30 @@
+package pe.edu.pucp.usuario.bo;
+
+import java.util.ArrayList;
+import pe.edu.pucp.usuario.dao.UsuarioDAO;
+import pe.edu.pucp.usuario.model.Usuario;
+import pe.edu.pucp.usuario.mysql.UsuarioMySQL;
+
+public class UsuarioBO {
+    private UsuarioDAO daoUsuario = new UsuarioMySQL();
+
+    public int insertar(Usuario usuario) {
+        return daoUsuario.insertar(usuario);
+    }
+
+    public int modificar(Usuario usuario) {
+        return daoUsuario.modificar(usuario);
+    }
+
+    public int eliminar(String username) {
+        return daoUsuario.eliminar(username);
+    }
+
+    public ArrayList<Usuario> listarTodos() {
+        return daoUsuario.listarTodos();
+    }
+
+    public Usuario obtenerPorUsername(String username) {
+        return daoUsuario.obtenerPorId(username);
+    }
+}

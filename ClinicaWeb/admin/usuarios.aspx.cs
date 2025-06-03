@@ -1,5 +1,7 @@
-﻿using System;
+﻿using ClinicaWeb.ServiciosWS;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -9,6 +11,8 @@ namespace ClinicaWeb.admin
 {
     public partial class usuarios : System.Web.UI.Page
     {
+        private UsuarioWSClient boUsuario;
+        private BindingList<usuario> usuarios;
         protected void Page_Load(object sender, EventArgs e)
         {
 
