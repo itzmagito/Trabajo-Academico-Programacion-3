@@ -175,7 +175,13 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.eliminarPacienteResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.eliminarPersonaResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.eliminarTratamientoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.eliminarUsuarioResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.empresa.datasource">
@@ -220,7 +226,13 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.insertarPacienteResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.insertarPersonaResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.insertarTratamientoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.insertarUsuarioResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarAdministradorResponse.datasource">
@@ -256,7 +268,13 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarPacienteResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarPersonaResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarTratamientosResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarUsuarioResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.local.datasource">
@@ -304,7 +322,13 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.modificarPacienteResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.modificarPersonaResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.modificarTratamientoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.modificarUsuarioResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdResponse.datasource">
@@ -337,13 +361,25 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerPacientePorIdResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerTratamientoPorIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerUsuarioPorUsernameResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.paciente.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.persona1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.tratamiento.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.usuario1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Connected Services\ServiciosWS\ConsultorioWS.xsd">
@@ -368,6 +404,10 @@
     </None>
     <None Include="Connected Services\ServiciosWS\PacienteWS.wsdl" />
     <None Include="Connected Services\ServiciosWS\PacienteWS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ServiciosWS\PersonaWS.wsdl" />
+    <None Include="Connected Services\ServiciosWS\PersonaWS.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ServiciosWS\servicios.disco" />
@@ -458,6 +498,10 @@
     <None Include="Connected Services\ServiciosWS\LocalWS.wsdl" />
     <None Include="Connected Services\ServiciosWS\TratamientoWS.wsdl" />
     <None Include="Connected Services\ServiciosWS\TratamientoWS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ServiciosWS\UsuarioWS.wsdl" />
+    <None Include="Connected Services\ServiciosWS\UsuarioWS.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
