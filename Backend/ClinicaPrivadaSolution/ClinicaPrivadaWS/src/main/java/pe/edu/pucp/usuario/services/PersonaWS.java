@@ -1,0 +1,45 @@
+package pe.edu.pucp.usuario.services;
+
+import jakarta.jws.WebMethod;
+import jakarta.jws.WebParam;
+import jakarta.jws.WebService;
+import java.util.ArrayList;
+import pe.edu.pucp.usuario.bo.PersonaBO;
+import pe.edu.pucp.usuario.model.Persona;
+
+@WebService(serviceName = "PersonaWS")
+public class PersonaWS {
+
+    private PersonaBO boPersona;
+    
+    @WebMethod(operationName = "insertarPersona")
+    public int insertarPersona(@WebParam(name = "persona") Persona persona) {
+        boPersona = new PersonaBO();
+        return boPersona.insertar(persona);
+    }
+    
+    @WebMethod(operationName = "modificarPersona")
+    public int modificarPersona(@WebParam(name = "persona") Persona persona) {
+        boPersona = new PersonaBO();
+        return boPersona.modificar(persona);
+    }
+    
+    @WebMethod(operationName = "eliminarPersona")
+    public int eliminarPersona(@WebParam(name = "docIdentidad") String docIdentidad) {
+        boPersona = new PersonaBO();
+        return boPersona.eliminar(docIdentidad);
+    }
+    
+    @WebMethod(operationName = "listarPersona")
+    public ArrayList<Persona> listarPersona(){
+        boPersona = new PersonaBO();
+        return boPersona.listarTodos();
+    }
+    
+    @WebMethod(operationName = "obtenerPersonaPorDocIndentidad")
+    public int obtenerPersonaPorDocIndentidad(
+            @WebParam(name = "docIdentidad") String docIdentidad){
+        boPersona = new PersonaBO();
+        return boPersona.obtenerPorDocIdentidad(docIdentidad);
+    }
+}

@@ -13,41 +13,46 @@ import pe.edu.pucp.config.DBManager;
 import pe.edu.pucp.usuario.dao.AdministradorDAO;
 import pe.edu.pucp.usuario.dao.PersonaDAO;
 import pe.edu.pucp.usuario.model.Administrador;
+import pe.edu.pucp.usuario.model.Usuario;
 
 
 public class AdministradorMySQL implements AdministradorDAO{
-    private Connection con;
-    private PreparedStatement pst;
     private ResultSet rs;
-
+    
     @Override
-    public int insertar(Administrador admin) {
-        try {
+    public int insertar(Administrador administrador) {
+        PersonaDAO daoPersona = new PersonaMySQL();
+        int medicoExiste = daoPersona.obtenerPorDocIdentidad(administrador.getDocIdentidad());
+
+        if (medicoExiste == 0) {
             Map<Integer, Object> parametrosPersona = new HashMap<>();
-            parametrosPersona.put(1, admin.getDocIdentidad());
-            parametrosPersona.put(2, admin.getNombre());
-            parametrosPersona.put(3, admin.getPrimerApellido());
-            parametrosPersona.put(4, admin.getSegundoApellido());
-            parametrosPersona.put(5, admin.getTelefono());
-            parametrosPersona.put(6, admin.getDireccion());
-            parametrosPersona.put(7, admin.getEmail());
-            parametrosPersona.put(8, admin.getFechaNacimiento());
-            parametrosPersona.put(9, String.valueOf(admin.getSexo()));
-            parametrosPersona.put(10, admin.getFoto());
-            parametrosPersona.put(11, admin.getUsuario().getUsername());
+            parametrosPersona.put(1, administrador.getDocIdentidad());
+            parametrosPersona.put(2, administrador.getNombre());
+            parametrosPersona.put(3, administrador.getPrimerApellido());
+            parametrosPersona.put(4, administrador.getSegundoApellido());
+            parametrosPersona.put(5, administrador.getTelefono());
+            parametrosPersona.put(6, administrador.getDireccion());
+            parametrosPersona.put(7, administrador.getEmail());
+            parametrosPersona.put(8, administrador.getFechaNacimiento());
+            parametrosPersona.put(9, String.valueOf(administrador.getSexo()));
+            parametrosPersona.put(10, administrador.getFoto());
+            parametrosPersona.put(11, administrador.getUsuario().getUsername());
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosPersona, null);
+        }
 
-            Map<Integer, Object> parametrosAdmin = new HashMap<>();
-            parametrosAdmin.put(1, admin.getCodigoAdministrador());
+        try {
+            Map<Integer, Object> parametrosAdmin= new HashMap<>();
+            parametrosAdmin.put(1, administrador.getCodigoAdministrador());
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_administrador", parametrosAdmin, null);
 
-            System.out.println("Administrador insertado ");
-            return 1; 
-        } catch (Exception e) {  // aqui el crud taba en int
-            System.err.println("Error al insertar administrador: " + e.getMessage());
-            return 0; 
+            System.out.println("administrador insertado correctamente");
+            return 1;
+
+        } catch (Exception e) {
+            System.err.println("error al insertar administrador: " + e.getMessage());
+            return 0;
         }
     }
 
@@ -65,6 +70,7 @@ public class AdministradorMySQL implements AdministradorDAO{
         parametrosEntrada.put(8, Date.valueOf(admin.getFechaNacimiento()));
         parametrosEntrada.put(9, String.valueOf(admin.getSexo()));
         parametrosEntrada.put(10, admin.getFoto());
+        parametrosEntrada.put(11, admin.getUsuario().getUsername());
 
         int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_administrador", parametrosEntrada, null);
 
@@ -91,14 +97,10 @@ public class AdministradorMySQL implements AdministradorDAO{
         }
     }
 
-
-
-
-
     @Override
     public ArrayList<Administrador> listarTodos() {
         ArrayList<Administrador> administradores = new ArrayList<>();
-        ResultSet rs = null;
+        rs = null;
 
         try {
             rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_administradores", null);
@@ -117,6 +119,9 @@ public class AdministradorMySQL implements AdministradorDAO{
                 admin.setSexo(rs.getString("genero").charAt(0));
                 admin.setFoto(rs.getBytes("foto"));
                 admin.setActivo(rs.getBoolean("activo"));
+                Usuario usuario = new Usuario();
+                usuario.setUsername(rs.getString("username"));
+                admin.setUsuario(usuario);
 
                 admin.setCodigoAdministrador(rs.getString("docIdentidad")); 
 
@@ -140,7 +145,7 @@ public class AdministradorMySQL implements AdministradorDAO{
         Map<Integer, Object> parametros = new HashMap<>();
         parametros.put(1, codigoAdministrador);
 
-        ResultSet rs = null;
+        rs = null;
 
         try {
             rs = DBManager.getInstance().ejecutarProcedimientoLectura("obtener_administrador_por_id", parametros);
@@ -159,6 +164,9 @@ public class AdministradorMySQL implements AdministradorDAO{
                 admin.setSexo(rs.getString("genero").charAt(0));
                 admin.setFoto(rs.getBytes("foto"));
                 admin.setActivo(rs.getBoolean("activo"));
+                Usuario usuario = new Usuario();
+                usuario.setUsername(rs.getString("username"));
+                admin.setUsuario(usuario);
 
                 admin.setCodigoAdministrador(rs.getString("docIdentidad")); 
             }
@@ -177,10 +185,4 @@ public class AdministradorMySQL implements AdministradorDAO{
     public int eliminar(int idModelo) {
         return eliminar(String.valueOf(idModelo));
     }
-
-
-
-
-
-
 }

@@ -4,6 +4,7 @@ pe\edu\pucp\usuario\mysql\MedicoMySQL.class
 pe\edu\pucp\cita\dao\CitaMedicaDAO.class
 pe\edu\pucp\cita\mysql\TratamientoMySQL.class
 pe\edu\pucp\empresa\dao\DepartamentoDAO.class
+pe\edu\pucp\usuario\mysql\UsuarioMySQL.class
 pe\edu\pucp\cita\mysql\CitaMedicaMySQL.class
 pe\edu\pucp\empresa\dao\EspecialidadDAO.class
 pe\edu\pucp\cita\dao\DiagnosticoDAO.class
@@ -15,6 +16,7 @@ pe\edu\pucp\empresa\mysql\LocalMySQL.class
 pe\edu\pucp\usuario\mysql\PersonaMySQL.class
 pe\edu\pucp\cita\dao\TratamientoDAO.class
 pe\edu\pucp\empresa\dao\ConsultorioDAO.class
+pe\edu\pucp\usuario\mysql\PersonaMySQL$1.class
 pe\edu\pucp\usuario\dao\PersonaDAO.class
 pe\edu\pucp\usuario\dao\DisponibilidadDAO.class
 pe\edu\pucp\usuario\dao\MedicoDAO.class

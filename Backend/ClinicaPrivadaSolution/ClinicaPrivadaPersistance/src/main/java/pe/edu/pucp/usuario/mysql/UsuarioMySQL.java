@@ -96,7 +96,7 @@ public class UsuarioMySQL implements UsuarioDAO{
     }
     
     @Override
-    public Usuario obtenerPorId(String username) {
+    public Usuario obtenerPorUsername(String username) {
         Usuario usuario = null;
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
         parametrosEntrada.put(1, username);

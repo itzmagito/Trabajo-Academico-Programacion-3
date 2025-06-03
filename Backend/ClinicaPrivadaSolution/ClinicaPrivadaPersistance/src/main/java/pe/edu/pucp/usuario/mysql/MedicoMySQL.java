@@ -14,16 +14,15 @@ import java.util.HashMap;
 import java.util.Map;
 import pe.edu.pucp.empresa.model.Especialidad;
 import pe.edu.pucp.usuario.dao.PersonaDAO;
+import pe.edu.pucp.usuario.model.Usuario;
 
-    public class MedicoMySQL implements MedicoDAO{
-        private Connection con;
-        private PreparedStatement pst;
-        private ResultSet rs;
+public class MedicoMySQL implements MedicoDAO{
+    private ResultSet rs;
 
     @Override
     public int insertar(Medico medico) {
         PersonaDAO daoPersona = new PersonaMySQL();
-        int medicoExiste = daoPersona.obtenerPorIdPadre(medico.getDocIdentidad());
+        int medicoExiste = daoPersona.obtenerPorDocIdentidad(medico.getDocIdentidad());
 
         if (medicoExiste == 0) {
             Map<Integer, Object> parametrosPersona = new HashMap<>();
@@ -59,12 +58,6 @@ import pe.edu.pucp.usuario.dao.PersonaDAO;
         }
     }
 
-
-
-
-
-
-
     @Override
     public int modificar(Medico medico) {
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
@@ -79,10 +72,11 @@ import pe.edu.pucp.usuario.dao.PersonaDAO;
         parametrosEntrada.put(8, Date.valueOf(medico.getFechaNacimiento()));
         parametrosEntrada.put(9, String.valueOf(medico.getSexo()));
         parametrosEntrada.put(10, medico.getFoto());
+        parametrosEntrada.put(11, medico.getUsuario().getUsername());
         parametrosEntrada.put(11, medico.getEspecialidad().getIdEspecialidad());
         parametrosEntrada.put(12, medico.getNumeroColegiatura());
 
-        int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_medico", parametrosEntrada, null);
+        int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_administrador", parametrosEntrada, null);
         System.out.println("medico modificado correctamente.");
         return resultado;
     }
@@ -113,19 +107,13 @@ import pe.edu.pucp.usuario.dao.PersonaDAO;
         return eliminar(String.valueOf(codigoMedicoNumerico));
     }
 
-
-
- 
-
-    
-    
     @Override
     public Medico obtenerPorId(String codigoMedico) {
         Medico medico = null;
         Map<Integer, Object> parametros = new HashMap<>();
         parametros.put(1, codigoMedico);
 
-        ResultSet rs = null;
+        rs = null;
 
         try {
             rs = DBManager.getInstance().ejecutarProcedimientoLectura("obtener_medico_por_id", parametros);
@@ -144,9 +132,16 @@ import pe.edu.pucp.usuario.dao.PersonaDAO;
                 medico.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
                 medico.setSexo(rs.getString("genero").charAt(0));
                 medico.setFoto(rs.getBytes("foto"));
+                
+                
+                Usuario usuario = new Usuario();
+                usuario.setUsername(rs.getString("username"));
+                medico.setUsuario(usuario);
+                
                 medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
                 medico.setActivo(rs.getBoolean("activo"));
 
+                
                 Especialidad especialidad = new Especialidad();
                 especialidad.setNombre(rs.getString("nombreEspecialidad"));
                 medico.setEspecialidad(especialidad);
@@ -162,11 +157,10 @@ import pe.edu.pucp.usuario.dao.PersonaDAO;
         return medico;
     }
 
-
     @Override
     public ArrayList<Medico> listarTodos() {
         ArrayList<Medico> medicos = new ArrayList<>();
-        ResultSet rs = null;
+        rs = null;
 
         try {
             rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_medicos", null);
@@ -202,8 +196,4 @@ import pe.edu.pucp.usuario.dao.PersonaDAO;
 
         return medicos;
     }
-
-
-    
-    
 }

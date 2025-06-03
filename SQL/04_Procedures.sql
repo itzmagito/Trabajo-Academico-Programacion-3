@@ -31,6 +31,95 @@ BEGIN
     );
 END $$
 
+DELIMITER $$
+
+CREATE PROCEDURE modificar_persona (
+    IN p_docIdentidad VARCHAR(20),
+    IN p_nombres VARCHAR(100),
+    IN p_primerApellido VARCHAR(50),
+    IN p_segundoApellido VARCHAR(50),
+    IN p_telefono VARCHAR(20),
+    IN p_direccion VARCHAR(255),
+    IN p_email VARCHAR(100),
+    IN p_fechaNacimiento DATE,
+    IN p_genero CHAR(1),
+    IN p_foto MEDIUMBLOB,
+    IN p_username VARCHAR(50)
+)
+BEGIN
+    UPDATE Persona
+    SET 
+        nombres = p_nombres,
+        primerApellido = p_primerApellido,
+        segundoApellido = p_segundoApellido,
+        telefono = p_telefono,
+        direccion = p_direccion,
+        email = p_email,
+        fechaNacimiento = p_fechaNacimiento,
+        genero = p_genero,
+        foto = p_foto,
+        username = p_username
+    WHERE docIdentidad = p_docIdentidad;
+END $$
+
+DELIMITER $$
+
+CREATE PROCEDURE eliminar_persona (
+    IN p_docIdentidad VARCHAR(20)
+)
+BEGIN
+    UPDATE Persona
+    SET activo = FALSE
+    WHERE docIdentidad = p_docIdentidad;
+END $$
+
+DELIMITER $$
+
+CREATE PROCEDURE listar_personas()
+BEGIN
+    SELECT 
+        idPersona,
+        docIdentidad,
+        nombres,
+        primerApellido,
+        segundoApellido,
+        telefono,
+        direccion,
+        email,
+        fechaNacimiento,
+        genero,
+        foto,
+        username
+    FROM Persona
+    WHERE activo = TRUE;
+END $$
+
+DELIMITER $$
+
+CREATE PROCEDURE obtener_persona_por_docIdentidad (
+    IN p_docIdentidad VARCHAR(20)
+)
+BEGIN
+    SELECT 
+        idPersona,
+        docIdentidad,
+        nombres,
+        primerApellido,
+        segundoApellido,
+        telefono,
+        direccion,
+        email,
+        fechaNacimiento,
+        genero,
+        foto,
+        username
+    FROM Persona
+    WHERE docIdentidad = p_docIdentidad;
+END $$
+
+DELIMITER $$
+
+
 -- ===========
 -- | USUARIO | -----------------------------------------------------------------------------------------------------------------
 -- ===========
@@ -100,6 +189,7 @@ CREATE PROCEDURE modificar_medico (
     IN p_fechaNacimiento DATE,
     IN p_genero CHAR(1),
     IN p_foto MEDIUMBLOB,
+    IN p_username VARCHAR(50),
     IN p_idEspecialidad INT,
     IN p_numeroColegiatura VARCHAR(20)
 )
@@ -114,7 +204,8 @@ BEGIN
         email = p_email,
         fechaNacimiento = p_fechaNacimiento,
         genero = p_genero,
-        foto = p_foto
+        foto = p_foto,
+        username = p_username
     WHERE docIdentidad = p_docIdentidad;
 
     UPDATE Medico

@@ -1,10 +1,7 @@
 
 package pe.edu.pucp.usuario.mysql;
 
-
-import java.sql.Connection;
 import java.sql.Date;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -14,6 +11,7 @@ import pe.edu.pucp.config.DBManager;
 import pe.edu.pucp.usuario.dao.PacienteDAO;
 import pe.edu.pucp.usuario.dao.PersonaDAO;
 import pe.edu.pucp.usuario.model.Paciente;
+import pe.edu.pucp.usuario.model.Usuario;
 
 
 public class PacienteMySQL implements PacienteDAO{
@@ -72,6 +70,7 @@ public class PacienteMySQL implements PacienteDAO{
             parametros.put(8, Date.valueOf(paciente.getFechaNacimiento()));
             parametros.put(9, String.valueOf(paciente.getSexo()));
             parametros.put(10, paciente.getFoto());
+            parametros.put(11, paciente.getUsuario().getUsername());
             parametros.put(11, paciente.getTipoSangre());
             parametros.put(12, paciente.getPeso());
             parametros.put(13, paciente.getAltura());
@@ -145,6 +144,11 @@ public class PacienteMySQL implements PacienteDAO{
                 paciente.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
                 paciente.setSexo(rs.getString("genero").charAt(0));
                 paciente.setFoto(rs.getBytes("foto"));
+                
+                Usuario usuario = new Usuario();
+                usuario.setUsername(rs.getString("username"));
+                paciente.setUsuario(usuario);
+                
                 paciente.setTipoSangre(rs.getInt("tipoDeSangreID"));
                 paciente.setPeso(rs.getDouble("peso"));
                 paciente.setAltura(rs.getDouble("altura"));
@@ -189,6 +193,11 @@ public class PacienteMySQL implements PacienteDAO{
                 paciente.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
                 paciente.setSexo(rs.getString("genero").charAt(0));
                 paciente.setFoto(rs.getBytes("foto"));
+                
+                Usuario usuario = new Usuario();
+                usuario.setUsername(rs.getString("username"));
+                paciente.setUsuario(usuario);
+                
                 paciente.setTipoSangre(rs.getInt("tipoDeSangreID"));
                 paciente.setPeso(rs.getDouble("peso"));
                 paciente.setAltura(rs.getDouble("altura"));
