@@ -108,8 +108,8 @@ public class AdministradorMySQL implements AdministradorDAO{
                 Administrador admin = new Administrador();
                 admin.setDocIdentidad(rs.getString("docIdentidad"));
                 admin.setNombre(rs.getString("nombres"));
-                admin.setPrimerApellido(rs.getString("apellidoPaterno"));
-                admin.setSegundoApellido(rs.getString("apellidoMaterno"));
+                admin.setPrimerApellido(rs.getString("primerApellido"));
+                admin.setSegundoApellido(rs.getString("segundoApellido"));
                 admin.setTelefono(rs.getString("telefono"));
                 admin.setDireccion(rs.getString("direccion"));
                 admin.setEmail(rs.getString("email"));
