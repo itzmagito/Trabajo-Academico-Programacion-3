@@ -48,7 +48,7 @@
               "RelativeDocumentMoniker": "admin\\usuarios.aspx.cs",
               "ToolTip": "D:\\GitHub\\AltF4\\ClinicaWeb\\admin\\usuarios.aspx.cs",
               "RelativeToolTip": "admin\\usuarios.aspx.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAMwBQAAAAQAAAAAAAAAA==",
+              "ViewState": "AgIAAIkAAAAAAAAAAAAlwKMAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-06-03T13:21:18.121Z",
               "EditorCaption": ""
@@ -63,7 +63,8 @@
               "RelativeToolTip": "admin\\usuarios.aspx",
               "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2025-06-03T13:31:28.479Z"
+              "WhenOpened": "2025-06-03T13:31:28.479Z",
+              "EditorCaption": ""
             }
           ]
         }

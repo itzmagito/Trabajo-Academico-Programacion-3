@@ -15,9 +15,10 @@ namespace ClinicaWeb.admin
         private BindingList<usuario> usuariosList;
         protected void Page_Load(object sender, EventArgs e)
         {
+            boUsuario = new UsuarioWSClient();
+
             if (!IsPostBack)
             {
-                boUsuario = new UsuarioWSClient();
                 usuariosList = new BindingList<usuario>(boUsuario.listarUsuario());
                 Session["usuarios"] = usuariosList;
                 gvUsuarios.DataSource = usuariosList;
@@ -87,13 +88,23 @@ namespace ClinicaWeb.admin
         {
             gvUsuarios.PageIndex = e.NewPageIndex;
 
+            // Recuperar de sesión o volver a cargar
+            usuario[] lista;
             if (Session["usuarios"] != null)
             {
-                usuariosList = (BindingList<usuario>)Session["usuarios"];
-                gvUsuarios.DataSource = usuariosList;
-                gvUsuarios.DataBind();
+                lista = Session["usuarios"] as usuario[];
             }
+            else
+            {
+                boUsuario = new UsuarioWSClient();
+                lista = boUsuario.listarUsuario();
+                Session["usuarios"] = lista;
+            }
+
+            gvUsuarios.DataSource = lista;
+            gvUsuarios.DataBind();
         }
+
 
         protected void gvUsuarios_RowDataBound(object sender, GridViewRowEventArgs e)
         {
@@ -126,9 +137,30 @@ namespace ClinicaWeb.admin
 
         protected void btnEliminar_Click(object sender, EventArgs e)
         {
-            int idUsuario = Int32.Parse(((LinkButton)sender).CommandArgument);
-            boUsuario.eliminarUsuarioPorId(idUsuario);
-            Response.Redirect("usuarios.aspx");
+            var boton = (LinkButton)sender;
+            string arg = boton.CommandArgument;
+
+            if (string.IsNullOrEmpty(arg))
+            {
+                Response.Write("<script>alert('El CommandArgument está vacío');</script>");
+                return;
+            }
+
+            if (int.TryParse(arg, out int id))
+            {
+                boUsuario = new UsuarioWSClient();
+                boUsuario.eliminarUsuarioPorId(id);
+
+                // Recargar lista actualizada
+                var lista = boUsuario.listarUsuario();
+                Session["usuarios"] = lista;
+                gvUsuarios.DataSource = lista;
+                gvUsuarios.DataBind();
+            }
+            else
+            {
+                Response.Write("<script>alert('ID inválido: " + arg + "');</script>");
+            }
         }
     }
 }

@@ -77,7 +77,7 @@
                     </asp:LinkButton>
                 </div>
 
-                <!-- Filtros -->
+                <!-- Filtros 
                 <div class="filtros-contenedor">
                     <div class="filtros-grupo">
                         <select class="filtro-select">
@@ -93,20 +93,28 @@
                             <option value="bloqueado">Bloqueado</option>
                         </select>
                     </div>
-                </div>
+                </div
+                    -->
                 <!-- Tabla de Usuarios -->
                 <div class="container mt-4">
                     <div class="row">
-                        <asp:GridView ID="gvUsuarios" runat="server" PagerStyle-CssClass="pagination-container" PagerSettings-Mode="Numeric" CssClass="table table-hover table-responsive table-striped" AutoGenerateColumns="false" AllowPaging="true" PageSize="4" OnPageIndexChanging="gvUsuarios_PageIndexChanging">
+                        <asp:GridView ID="gvUsuarios" runat="server" PagerStyle-CssClass="pagination-container" PagerSettings-Mode="Numeric" CssClass="table table-hover table-striped" AutoGenerateColumns="false" AllowPaging="true" PageSize="4" OnPageIndexChanging="gvUsuarios_PageIndexChanging" EnableViewState="true">
                             <Columns>
                                 <asp:BoundField HeaderText="IdUsuario" DataField="IdUsuario" />
                                 <asp:BoundField HeaderText="Nombre del Usuario" DataField="Username" />
                                 <asp:BoundField HeaderText="Rol" DataField="Rol" />
                                 <asp:BoundField HeaderText="Estado" DataField="Activo" />
-                                <asp:TemplateField>
+                                <asp:TemplateField HeaderText="Acciones">
                                     <ItemTemplate>
                                         <asp:LinkButton runat="server" Text="<i class='fa-solid fa-pen pe-4'></i>" OnClick="btnModificar_Click" CommandArgument='<%# Eval("IdUsuario") %>' />
-                                        <asp:LinkButton runat="server" Text="<i class='fa-solid fa-trash'></i>" OnClick="btnEliminar_Click" CommandArgument='<%# Eval("IdUsuario") %>' />
+                                        <asp:LinkButton runat="server"
+                                            OnClick="btnEliminar_Click"
+                                            CommandArgument='<%# Eval("idUsuario") %>'
+                                            CausesValidation="false"
+                                            UseSubmitBehavior="false"
+                                            CssClass="btn btn-sm btn-danger">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </asp:LinkButton>
                                     </ItemTemplate>
                                 </asp:TemplateField>
                             </Columns>
