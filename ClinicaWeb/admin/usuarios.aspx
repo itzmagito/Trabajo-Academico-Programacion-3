@@ -9,6 +9,10 @@
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../styles/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
     <form runat="server">
@@ -91,64 +95,24 @@
                     </div>
                 </div>
                 <!-- Tabla de Usuarios -->
-                <div class="container row">
-                    <asp:GridView ID="gvUsuarios" runat="server" CssClass="table table-hover table-responsive table-striped" AutoGenerateColumns="false" AllowPaging="true" PageSize="4" OnPageIndexChanging="gvUsuarios_PageIndexChanging">
-                        <Columns>
-                            <asp:BoundField HeaderText="IdUsuario" DataField="IdUsuario" />
-                            <asp:BoundField HeaderText="Nombre del Usuario" DataField="Username" />
-                            <asp:BoundField HeaderText="Rol" DataField="Rol" />
-                            <asp:BoundField HeaderText="Estado" DataField="Activo" />
-                            <asp:TemplateField>
-                                <ItemTemplate>
-                                    <asp:LinkButton runat="server" Text="<i class='fa-solid fa-pen pe-4'></i>" OnClick="btnModificar_Click" CommandArgument='<%# Eval("IdUsuario") %>' />
-                                    <asp:LinkButton runat="server" Text="<i class='fa-solid fa-trash'></i>" OnClick="btnEliminar_Click" CommandArgument='<%# Eval("IdUsuario") %>' />
-                                </ItemTemplate>
-                            </asp:TemplateField>
-                        </Columns>
-                    </asp:GridView>
-                </div>
-                <!-- Tabla de Usuarios 
-                <div class="tabla-contenedor">
-                    <table class="tabla">
-                        <thead>
-                            <tr>
-                                <th>IdUsuario</th>
-                                <th>Nombre del Usuario</th>
-                                <th>Tipo</th>
-                                <th>Estado</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>
-                                    <div class="usuario-info">
-                                        <span>DataField="IdUsuario"</span>
-                                    </div>
-                                </td>
-                                <td>DataField="Username"</td>
-                                <td>DataField="Rol"</td>
-                                <td><DataField="Activo">Activo</span></td>
-                                <td>
-                                    <div class="acciones-tabla">
+                <div class="container mt-4">
+                    <div class="row">
+                        <asp:GridView ID="gvUsuarios" runat="server" PagerStyle-CssClass="pagination-container" PagerSettings-Mode="Numeric" CssClass="table table-hover table-responsive table-striped" AutoGenerateColumns="false" AllowPaging="true" PageSize="4" OnPageIndexChanging="gvUsuarios_PageIndexChanging">
+                            <Columns>
+                                <asp:BoundField HeaderText="IdUsuario" DataField="IdUsuario" />
+                                <asp:BoundField HeaderText="Nombre del Usuario" DataField="Username" />
+                                <asp:BoundField HeaderText="Rol" DataField="Rol" />
+                                <asp:BoundField HeaderText="Estado" DataField="Activo" />
+                                <asp:TemplateField>
+                                    <ItemTemplate>
                                         <asp:LinkButton runat="server" Text="<i class='fa-solid fa-pen pe-4'></i>" OnClick="btnModificar_Click" CommandArgument='<%# Eval("IdUsuario") %>' />
                                         <asp:LinkButton runat="server" Text="<i class='fa-solid fa-trash'></i>" OnClick="btnEliminar_Click" CommandArgument='<%# Eval("IdUsuario") %>' />
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                            </Columns>
+                        </asp:GridView>
+                    </div>
                 </div>
-
-                <!-- Paginación 
-                <div class="paginacion">
-                    <button class="btn-secundario"><i class="fas fa-chevron-left"></i></button>
-                    <button class="btn-secundario activo">1</button>
-                    <button class="btn-secundario">2</button>
-                    <button class="btn-secundario">3</button>
-                    <button class="btn-secundario"><i class="fas fa-chevron-right"></i></button>
-                </div>
-                -->
             </div>
         </main>
     </div>

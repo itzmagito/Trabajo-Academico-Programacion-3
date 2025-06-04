@@ -19,11 +19,11 @@ namespace ClinicaWeb.admin
             {
                 boUsuario = new UsuarioWSClient();
                 usuariosList = new BindingList<usuario>(boUsuario.listarUsuario());
+                Session["usuarios"] = usuariosList;
                 gvUsuarios.DataSource = usuariosList;
                 gvUsuarios.DataBind();
             }
         }
-
 
         protected void btnDashboard_Click(object sender, EventArgs e)
         {
@@ -86,7 +86,13 @@ namespace ClinicaWeb.admin
         protected void gvUsuarios_PageIndexChanging(object sender, GridViewPageEventArgs e)
         {
             gvUsuarios.PageIndex = e.NewPageIndex;
-            gvUsuarios.DataBind();
+
+            if (Session["usuarios"] != null)
+            {
+                usuariosList = (BindingList<usuario>)Session["usuarios"];
+                gvUsuarios.DataSource = usuariosList;
+                gvUsuarios.DataBind();
+            }
         }
 
         protected void gvUsuarios_RowDataBound(object sender, GridViewRowEventArgs e)

@@ -6,12 +6,16 @@
 -- | Persona |
 -- ===========
 DROP PROCEDURE IF EXISTS insertar_persona;
+DROP PROCEDURE IF EXISTS eliminar_persona;
+DROP PROCEDURE IF EXISTS listar_personas;
+DROP PROCEDURE IF EXISTS modificar_persona;
+DROP PROCEDURE IF EXISTS obtener_persona_por_docIdentidad;
 
 -- ===========
 -- | Usuario |
 -- ===========
 DROP PROCEDURE IF EXISTS insertar_usuario;
-DROP PROCEDURE IF EXISTS actualizar_usuario;
+DROP PROCEDURE IF EXISTS modificar_usuario;
 DROP PROCEDURE IF EXISTS eliminar_usuario;
 DROP PROCEDURE IF EXISTS eliminar_usuario_username;
 DROP PROCEDURE IF EXISTS obtener_usuario_por_id;
@@ -119,7 +123,7 @@ DROP PROCEDURE IF EXISTS eliminar_disponibilidad;
 -- | Consultorio |
 -- ===============
 DROP PROCEDURE IF EXISTS insertar_consultorio;
-DROP PROCEDURE IF EXISTS actualizar_consultorio;
+DROP PROCEDURE IF EXISTS modificar_consultorio;
 DROP PROCEDURE IF EXISTS eliminar_consultorio;
 DROP PROCEDURE IF EXISTS obtener_consultorio_por_id;
 DROP PROCEDURE IF EXISTS listar_consultorios;
