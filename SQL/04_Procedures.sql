@@ -124,25 +124,48 @@ DELIMITER $$
 -- | USUARIO | -----------------------------------------------------------------------------------------------------------------
 -- ===========
 
-CREATE PROCEDURE insertar_usuario (
-	OUT p_id_usuario INT,
+CREATE PROCEDURE insertar_usuario(
+    OUT p_id_usuario INT,
     IN p_username VARCHAR(50),
-    IN p_password VARCHAR(100)
+    IN p_password VARCHAR(100),
+    IN p_rol ENUM('ADMINISTRADOR', 'MEDICO', 'PACIENTE')
 )
 BEGIN
-    INSERT INTO Usuario (idUsuario, username, password)
-    VALUES (p_id_usuario, p_username, p_password);
+    INSERT INTO Usuario (username, password, rol, activo)
+    VALUES (p_username, MD5(p_password), p_rol, TRUE);
+    
+    SET p_id_usuario = LAST_INSERT_ID();
 END$$
 
+CREATE PROCEDURE verificar_usuario (
+    IN p_username VARCHAR(100),
+    IN p_password VARCHAR(100),
+    OUT p_existe BOOLEAN
+)
+BEGIN
+    DECLARE v_count INT;
+
+    SELECT COUNT(*) INTO v_count
+    FROM usuarios
+    WHERE username = p_username
+      AND password = MD5(p_password)
+      AND activo = TRUE;
+
+    SET p_existe = (v_count > 0);
+END$$
+
+
 CREATE PROCEDURE modificar_usuario (
-	IN p_id_usuario INT,
+    IN p_id_usuario INT,
     IN p_username VARCHAR(50),
-    IN p_password VARCHAR(100)
+    IN p_password VARCHAR(100),
+    IN p_rol ENUM('ADMINISTRADOR', 'MEDICO', 'PACIENTE')
 )
 BEGIN
     UPDATE Usuario
     SET username = p_username,
-		password = p_password
+        password = p_password,
+        rol = p_rol
     WHERE idUsuario = p_id_usuario;
 END$$
 
@@ -168,14 +191,18 @@ CREATE PROCEDURE obtener_usuario_por_username (
     IN p_username VARCHAR(50)
 )
 BEGIN
-    SELECT * FROM Usuario WHERE username = p_username;
+    SELECT *
+    FROM Usuario
+    WHERE username = p_username AND activo = TRUE;
 END$$
 
 CREATE PROCEDURE obtener_usuario_por_id (
-    IN p_id_usuario VARCHAR(50)
+    IN p_id_usuario INT
 )
 BEGIN
-    SELECT * FROM Usuario WHERE idUsuario = p_id_usuario;
+    SELECT *
+    FROM Usuario
+    WHERE idUsuario = p_id_usuario AND activo = TRUE;
 END$$
 
 CREATE PROCEDURE listar_usuarios()

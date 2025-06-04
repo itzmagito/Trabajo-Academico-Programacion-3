@@ -2,6 +2,7 @@ package pe.edu.pucp.usuario.mysql;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -17,12 +18,16 @@ public class UsuarioMySQL implements UsuarioDAO{
     public int insertar(Usuario usuario) {
         try {
             Map<Integer, Object> parametrosEntrada = new HashMap<>();
-            parametrosEntrada.put(1, usuario.getUsername());
-            parametrosEntrada.put(2, usuario.getPassword());
-            parametrosEntrada.put(3, usuario.getRol().toString());
-            parametrosEntrada.put(4, usuario.isActivo());
+            Map<Integer,Object> parametrosSalida = new HashMap<>();
+            parametrosSalida.put(1, Types.INTEGER);
+            parametrosEntrada.put(2, usuario.getIdUsuario());
+            parametrosEntrada.put(3, usuario.getUsername());
+            parametrosEntrada.put(4, usuario.getPassword());
+            parametrosEntrada.put(5, usuario.getRol().toString());
+            parametrosEntrada.put(6, usuario.isActivo());
 
-            DBManager.getInstance().ejecutarProcedimiento("insertar_consultorio", parametrosEntrada,null);
+            DBManager.getInstance().ejecutarProcedimiento("insertar_usuario", parametrosEntrada,parametrosSalida);
+            usuario.setIdUsuario((int) parametrosSalida.get(1));
 
             System.out.println("Se ha realizado el registro del usuario.");
             return 1;
@@ -37,9 +42,11 @@ public class UsuarioMySQL implements UsuarioDAO{
     public int modificar(Usuario usuario) {
         try {
             Map<Integer, Object> parametrosEntrada = new HashMap<>();
-            parametrosEntrada.put(1, usuario.getUsername());
-            parametrosEntrada.put(2, usuario.getPassword());
-            parametrosEntrada.put(3, usuario.getRol().toString());
+            parametrosEntrada.put(1, usuario.getIdUsuario());
+            parametrosEntrada.put(2, usuario.getUsername());
+            parametrosEntrada.put(3, usuario.getPassword());
+            parametrosEntrada.put(4, usuario.getRol().toString());
+            parametrosEntrada.put(6, usuario.isActivo());   
 
             int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_usuario", parametrosEntrada, null);
             System.out.println("Usuario modificado correctamente.");
@@ -75,6 +82,7 @@ public class UsuarioMySQL implements UsuarioDAO{
             while (rs.next()) {
                 if(usuarios == null) usuarios = new ArrayList<>();
                 Usuario usuario = new Usuario();
+                usuario.setIdUsuario(rs.getInt("idUsuario"));
                 usuario.setUsername(rs.getString("username"));
                 usuario.setPassword(rs.getString("password"));
                 usuario.setRol(Rol.valueOf(rs.getString("rol")));
@@ -99,6 +107,7 @@ public class UsuarioMySQL implements UsuarioDAO{
         try{
             if(rs.next()){
                 usuario = new Usuario();
+                usuario.setIdUsuario(rs.getInt("idUsuario"));
                 usuario.setUsername(rs.getString("username"));
                 usuario.setPassword(rs.getString("password"));
                 usuario.setRol(Rol.valueOf(rs.getString("rol")));
@@ -122,8 +131,16 @@ public class UsuarioMySQL implements UsuarioDAO{
         try{
             if(rs.next()){
                 usuario = new Usuario();
+                usuario.setIdUsuario(rs.getInt("idUsuario"));
                 usuario.setUsername(rs.getString("username"));
                 usuario.setPassword(rs.getString("password"));
+                /*
+                String rolStr = rs.getString("rol");
+                if (rolStr == null) {
+                    rolStr = "PACIENTE"; // Valor por defecto si no hay rol
+                }
+                usuario.setRol(Rol.valueOf(rolStr));
+                */
                 usuario.setRol(Rol.valueOf(rs.getString("rol")));
                 usuario.setActivo(true);
             }
