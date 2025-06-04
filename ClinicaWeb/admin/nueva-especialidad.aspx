@@ -83,8 +83,19 @@
                 <div class="formulario-gestion">
                     <div class="grid-formulario">
                         <div class="form-grupo">
+                            <label for="txtIdEspecialidad">ID de la Especialidad</label>
+                            <asp:TextBox ID="txtIdEspecialidad" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
+                        </div>
+                        <div class="form-grupo">
                             <label for="txtNombre">Nombre de la Especialidad</label>
                             <asp:TextBox ID="txtNombre" runat="server" CssClass="form-control" required></asp:TextBox>
+                        </div>
+                        <div class="form-grupo">
+                            <label for="ddlEstado">Estado</label>
+                            <asp:DropDownList ID="ddlEstado" runat="server" CssClass="form-control">
+                                <asp:ListItem Text="Activo" Value="1"></asp:ListItem>
+                                <asp:ListItem Text="No Activo" Value="0"></asp:ListItem>
+                            </asp:DropDownList>
                         </div>
                     </div>
                 </div>

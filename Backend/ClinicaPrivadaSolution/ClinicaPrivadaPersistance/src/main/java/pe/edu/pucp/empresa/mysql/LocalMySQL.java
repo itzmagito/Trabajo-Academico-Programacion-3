@@ -74,11 +74,11 @@ public class LocalMySQL implements LocalDAO {
                 local.setUbigeo(rs.getString("ubigeo"));
                 
                 Ciudad ciudad = new Ciudad();
-                ciudad.setId(rs.getInt("idCiudad"));
+                ciudad.setId(rs.getInt("ciudad_id"));
                 local.setCiudad(ciudad);
                 
                 Departamento departamento = new Departamento();
-                departamento.setId(rs.getInt("idDepartamento"));
+                departamento.setId(rs.getInt("departamento_id"));
                 local.setDepartamento(departamento);
                 local.setActivo(rs.getBoolean("activo"));
 

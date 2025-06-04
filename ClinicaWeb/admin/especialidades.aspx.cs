@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ClinicaWeb.ServiciosWS;
 
 namespace ClinicaWeb.admin
 {
@@ -11,8 +12,18 @@ namespace ClinicaWeb.admin
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            if (!IsPostBack)
+                CargarEspecialidades();
         }
+
+        private void CargarEspecialidades()
+        {
+            EspecialidadWSClient client = new EspecialidadWSClient();
+            var lista = client.listarEspecialidad();
+            rptEspecialidades.DataSource = lista;
+            rptEspecialidades.DataBind();
+        }
+
         protected void btnDashboard_Click(object sender, EventArgs e)
         {
             Response.Redirect("dashboard.aspx");
@@ -50,6 +61,15 @@ namespace ClinicaWeb.admin
         protected void IrNuevaEspecialidad(object sender, EventArgs e)
         {
             Response.Redirect("nueva-especialidad.aspx");
+        }
+
+        protected void rptEspecialidades_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName == "Editar")
+            {
+                string id = e.CommandArgument.ToString();
+                Response.Redirect("nueva-especialidad.aspx?id=" + id);
+            }
         }
     }
 }

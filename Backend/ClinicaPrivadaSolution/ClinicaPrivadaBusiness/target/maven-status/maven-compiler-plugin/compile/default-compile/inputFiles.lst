@@ -1,15 +1,15 @@
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\CitaMedicaBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\DiagnosticoBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\HistorialClinicoBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\TratamientoBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\CiudadBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\ConsultorioBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\DepartamentoBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\EmpresaBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\EspecialidadBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\LocalBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\AdministradorBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\MedicoBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\PacienteBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\PersonaBO.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\UsuarioBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\CitaMedicaBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\DiagnosticoBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\HistorialClinicoBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\TratamientoBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\CiudadBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\ConsultorioBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\DepartamentoBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\EmpresaBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\EspecialidadBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\LocalBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\AdministradorBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\MedicoBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\PacienteBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\PersonaBO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\UsuarioBO.java

@@ -104,158 +104,54 @@
                 </div>
 
                 <!-- Lista de Especialidades -->
-                <div class="grid-gestion">
-                    <!-- Tarjeta de Especialidad -->
-                    <div class="tarjeta-gestion">
-                        <div class="tarjeta-header">
-                            <div class="estado activo">Activo</div>
-                            <div class="acciones-rapidas">
-                                <button class="btn-accion" title="Editar">
-                                    <i class="fas fa-edit"></i>
-                                </button>
-                                <button class="btn-accion" title="Más opciones">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                </button>
+                <asp:Repeater ID="rptEspecialidades" runat="server" OnItemCommand="rptEspecialidades_ItemCommand">
+                    <HeaderTemplate>
+                        <div class="grid-gestion">
+                    </HeaderTemplate>
+                    <ItemTemplate>
+                        <div class="tarjeta-gestion">
+                            <div class="tarjeta-header">
+                                 <div class='<%# (Convert.ToBoolean(Eval("activo")) ? "estado activo" : "estado inactivo") %>'>
+                                    <%# (Convert.ToBoolean(Eval("activo")) ? "Activo" : "No Activo") %>
+                                </div>
+                                <div class="acciones-rapidas">
+                                    <asp:LinkButton 
+                                        runat="server" 
+                                        CssClass="btn-accion" 
+                                        CommandName="Editar" 
+                                        CommandArgument='<%# Eval("idEspecialidad") %>' 
+                                        ToolTip="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </asp:LinkButton>
+                                    <button class="btn-accion" title="Más opciones"><i class="fas fa-ellipsis-v"></i></button>
+                                </div>
+                            </div>
+                            <div class="tarjeta-contenido">
+                                <div class="especialidad-info-principal">
+                                    <div class="icono-especialidad">
+                                        <i class="fas fa-heartbeat"></i>
+                                    </div>
+                                    <div class="info-basica">
+                                        <h3><%# Eval("nombre") %></h3>
+                                    </div>
+                                </div>
+                                <div class="especialidad-detalles">
+                                    <div class="detalle-item">
+                                        <i class="fas fa-user-md"></i>
+                                        <span>- médicos</span>
+                                    </div>
+                                    <div class="detalle-item">
+                                        <i class="fas fa-calendar-check"></i>
+                                        <span>- citas hoy</span>
+                                    </div>
+                                </div>
+                                <div class="especialidad-acciones">
+                                    <button class="btn-accion-principal"><i class="fas fa-user-md"></i> Ver Médicos</button>
+                                </div>
                             </div>
                         </div>
-                        <div class="tarjeta-contenido">
-                            <div class="especialidad-info-principal">
-                                <div class="icono-especialidad">
-                                    <i class="fas fa-heartbeat"></i>
-                                </div>
-                                <div class="info-basica">
-                                    <h3>Cardiología</h3>
-                                    <p class="descripcion">Especialidad médica que se ocupa de las enfermedades del corazón y del aparato circulatorio.</p>
-                                </div>
-                            </div>
-                            <div class="especialidad-detalles">
-                                <div class="detalle-item">
-                                    <i class="fas fa-user-md"></i>
-                                    <span>12 médicos</span>
-                                </div>
-                                <div class="detalle-item">
-                                    <i class="fas fa-calendar-check"></i>
-                                    <span>45 citas hoy</span>
-                                </div>
-                            </div>
-                            <div class="especialidad-acciones">
-                                <button class="btn-accion-principal">
-                                    <i class="fas fa-user-md"></i>
-                                    Ver Médicos
-                                </button>
-                                <button class="btn-accion-secundario">
-                                    <i class="fas fa-calendar-alt"></i>
-                                    Ver Agenda
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tarjeta de Especialidad -->
-                    <div class="tarjeta-gestion">
-                        <div class="tarjeta-header">
-                            <div class="estado activo">Activo</div>
-                            <div class="acciones-rapidas">
-                                <button class="btn-accion" title="Editar">
-                                    <i class="fas fa-edit"></i>
-                                </button>
-                                <button class="btn-accion" title="Más opciones">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="tarjeta-contenido">
-                            <div class="especialidad-info-principal">
-                                <div class="icono-especialidad">
-                                    <i class="fas fa-brain"></i>
-                                </div>
-                                <div class="info-basica">
-                                    <h3>Neurología</h3>
-                                    <p class="descripcion">Especialidad médica que trata los trastornos del sistema nervioso.</p>
-                                </div>
-                            </div>
-                            <div class="especialidad-detalles">
-                                <div class="detalle-item">
-                                    <i class="fas fa-user-md"></i>
-                                    <span>8 médicos</span>
-                                </div>
-                                <div class="detalle-item">
-                                    <i class="fas fa-calendar-check"></i>
-                                    <span>28 citas hoy</span>
-                                </div>
-                            </div>
-                            <div class="especialidad-acciones">
-                                <button class="btn-accion-principal">
-                                    <i class="fas fa-user-md"></i>
-                                    Ver Médicos
-                                </button>
-                                <button class="btn-accion-secundario">
-                                    <i class="fas fa-calendar-alt"></i>
-                                    Ver Agenda
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tarjeta de Especialidad -->
-                    <div class="tarjeta-gestion">
-                        <div class="tarjeta-header">
-                            <div class="estado activo">Activo</div>
-                            <div class="acciones-rapidas">
-                                <button class="btn-accion" title="Editar">
-                                    <i class="fas fa-edit"></i>
-                                </button>
-                                <button class="btn-accion" title="Más opciones">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="tarjeta-contenido">
-                            <div class="especialidad-info-principal">
-                                <div class="icono-especialidad">
-                                    <i class="fas fa-bone"></i>
-                                </div>
-                                <div class="info-basica">
-                                    <h3>Ortopedia</h3>
-                                    <p class="descripcion">Especialidad médica que se dedica al diagnóstico y tratamiento de las enfermedades del sistema musculoesquelético.</p>
-                                </div>
-                            </div>
-                            <div class="especialidad-detalles">
-                                <div class="detalle-item">
-                                    <i class="fas fa-user-md"></i>
-                                    <span>10 médicos</span>
-                                </div>
-                                <div class="detalle-item">
-                                    <i class="fas fa-calendar-check"></i>
-                                    <span>35 citas hoy</span>
-                                </div>
-                            </div>
-                            <div class="especialidad-acciones">
-                                <button class="btn-accion-principal">
-                                    <i class="fas fa-user-md"></i>
-                                    Ver Médicos
-                                </button>
-                                <button class="btn-accion-secundario">
-                                    <i class="fas fa-calendar-alt"></i>
-                                    Ver Agenda
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Paginación -->
-                <div class="paginacion">
-                    <button class="btn-pagina">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button class="btn-pagina activo">1</button>
-                    <button class="btn-pagina">2</button>
-                    <button class="btn-pagina">3</button>
-                    <button class="btn-pagina">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
+                    </ItemTemplate>
+                </asp:Repeater>
             </div>
         </main>
     </div>

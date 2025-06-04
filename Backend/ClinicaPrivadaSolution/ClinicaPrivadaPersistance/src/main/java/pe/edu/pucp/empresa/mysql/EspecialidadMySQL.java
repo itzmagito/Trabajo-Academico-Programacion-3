@@ -21,9 +21,8 @@ public class EspecialidadMySQL implements EspecialidadDAO {
         Map<Integer, Object> parametrosSalida = new HashMap<>();
         parametrosSalida.put(1, Types.INTEGER);
         
-        parametrosEntrada.put(2, especialidad.getIdEspecialidad());
-        parametrosEntrada.put(3, especialidad.getNombre());
-        parametrosEntrada.put(4, especialidad.isActivo());
+        parametrosEntrada.put(2, especialidad.getNombre());
+        parametrosEntrada.put(3, especialidad.isActivo());
         
         DBManager.getInstance().ejecutarProcedimiento("insertar_especialidad", parametrosEntrada, parametrosSalida);
         
@@ -65,7 +64,7 @@ public class EspecialidadMySQL implements EspecialidadDAO {
                 
                 especialidad.setIdEspecialidad(rs.getInt("idEspecialidad"));
                 especialidad.setNombre(rs.getString("nombre"));
-                especialidad.setActivo(true);
+                especialidad.setActivo(rs.getBoolean("activo"));
                 especialidades.add(especialidad);
             }
         }catch(SQLException ex){
