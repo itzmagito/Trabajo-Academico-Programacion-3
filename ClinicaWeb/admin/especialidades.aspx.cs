@@ -16,10 +16,14 @@ namespace ClinicaWeb.admin
                 CargarEspecialidades();
         }
 
-        private void CargarEspecialidades()
+        private void CargarEspecialidades(string filtro = "")
         {
             EspecialidadWSClient client = new EspecialidadWSClient();
             var lista = client.listarEspecialidad();
+
+            if (!string.IsNullOrWhiteSpace(filtro))
+                lista = lista.Where(e => e.nombre.IndexOf(filtro, StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
+
             rptEspecialidades.DataSource = lista;
             rptEspecialidades.DataBind();
         }
@@ -70,6 +74,11 @@ namespace ClinicaWeb.admin
                 string id = e.CommandArgument.ToString();
                 Response.Redirect("nueva-especialidad.aspx?id=" + id);
             }
+        }
+
+        protected void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            CargarEspecialidades(txtBuscar.Text.Trim());
         }
     }
 }

@@ -51,7 +51,7 @@
             <header class="header-admin">
                 <div class="buscador">
                     <i class="fas fa-search"></i>
-                    <input type="text" placeholder="Buscar especialidad...">
+                    <asp:TextBox ID="txtBuscar" runat="server" placeholder="Buscar especialidad..." CssClass="input-buscar" AutoPostBack="true" OnTextChanged="txtBuscar_TextChanged" />
                 </div>
                 <div class="perfil-admin">
                     <span class="notificaciones">
