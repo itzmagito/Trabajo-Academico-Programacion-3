@@ -51,7 +51,7 @@
             <header class="header-admin">
                 <div class="buscador">
                     <i class="fas fa-search"></i>
-                    <input type="text" placeholder="Buscar local...">
+                    <asp:TextBox ID="txtBuscar" runat="server" placeholder="Buscar local..." CssClass="input-buscar" AutoPostBack="true" OnTextChanged="txtBuscar_TextChanged" />
                 </div>
                 <div class="perfil-admin">
                     <span class="notificaciones">
@@ -73,9 +73,6 @@
                         <asp:LinkButton ID="btnNuevoLocal" runat="server" CssClass="btn btn-principal" OnClick="IrNuevoLocal">
                             <i class="fas fa-plus"></i> Nuevo Local
                         </asp:LinkButton>
-                        <button class="btn-filtro">
-                            <i class="fas fa-filter"></i>
-                        </button>
                     </div>
                 </div>
 
@@ -85,19 +82,11 @@
                         <div class="grid-filtros">
                             <div class="form-grupo">
                                 <label>Estado</label>
-                                <select>
-                                    <option value="">Todos los estados</option>
-                                    <option value="activo">Activo</option>
-                                    <option value="inactivo">Inactivo</option>
-                                </select>
-                            </div>
-                            <div class="form-grupo">
-                                <label>Ordenar por</label>
-                                <select>
-                                    <option value="nombre">Nombre</option>
-                                    <option value="medicos">Cantidad de Médicos</option>
-                                    <option value="citas">Citas Programadas</option>
-                                </select>
+                                <asp:DropDownList ID="ddlEstado" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlEstado_SelectedIndexChanged">
+                                    <asp:ListItem Value="">Todos los estados</asp:ListItem>
+                                    <asp:ListItem Value="activo">Activo</asp:ListItem>
+                                    <asp:ListItem Value="inactivo">Inactivo</asp:ListItem>
+                                </asp:DropDownList>
                             </div>
                         </div>
                     </div>
@@ -106,192 +95,48 @@
                 <!-- Lista de Locales -->
                 <div class="grid-gestion">
                     <!-- Tarjeta de Local -->
-                    <div class="tarjeta-gestion">
-                        <div class="tarjeta-header">
-                            <div class="estado activo">Activo</div>
-                            <div class="acciones-rapidas">
-                                <button class="btn-accion" title="Editar">
-                                    <i class="fas fa-edit"></i>
-                                </button>
-                                <button class="btn-accion" title="Más opciones">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="tarjeta-contenido">
-                            <div class="local-info-principal">
-                                <div class="local-imagen">
-                                    <img src="https://via.placeholder.com/300x200" alt="Local Central">
+                    <asp:Repeater ID="rptLocales" runat="server">
+                        <ItemTemplate>
+                            <div class="tarjeta-gestion">
+                                <div class="tarjeta-header">
+                                    <div class='estado <%# ((bool)Eval("activo")) ? "activo" : "inactivo" %>'>
+                                        <%# ((bool)Eval("activo")) ? "Activo" : "Inactivo" %>
+                                    </div>
+                                    <div class="acciones-rapidas">
+                                        <button class="btn-accion" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
                                 </div>
-                                <div class="info-basica">
-                                    <h3>Local Central</h3>
-                                    <p class="direccion">
-                                        <i class="fas fa-map-marker-alt"></i>
-                                        Av. Principal 123, Ciudad
-                                    </p>
-                                    <p class="telefono">
-                                        <i class="fas fa-phone"></i>
-                                        (123) 456-7890
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="local-detalles">
-                                <div class="detalle-item">
-                                    <i class="fas fa-user-md"></i>
-                                    <span>25 médicos</span>
-                                </div>
-                                <div class="detalle-item">
-                                    <i class="fas fa-calendar-check"></i>
-                                    <span>120 citas hoy</span>
-                                </div>
-                                <div class="detalle-item">
-                                    <i class="fas fa-clock"></i>
-                                    <span>Lun-Vie: 8:00 - 20:00</span>
-                                </div>
-                            </div>
-                            <div class="local-acciones">
-                                <button class="btn-accion-principal">
-                                    <i class="fas fa-calendar-alt"></i>
-                                    Ver Agenda
-                                </button>
-                                <button class="btn-accion-secundario">
-                                    <i class="fas fa-map-marked-alt"></i>
-                                    Ver Ubicación
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                                <div class="tarjeta-contenido">
+                                    <div class="local-info-principal">
+                                        <div class="info-basica">
+                                            <p class="direccion">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                                <%# Eval("direccion") %>
+                                            </p>
+                                            <p class="direccion">
+                                                <i class="fas fa-map"></i>
+                                                <%# Eval("ubigeo") %>
+                                            </p>
+                                        </div>
+                                    </div>
 
-                    <!-- Tarjeta de Local -->
-                    <div class="tarjeta-gestion">
-                        <div class="tarjeta-header">
-                            <div class="estado activo">Activo</div>
-                            <div class="acciones-rapidas">
-                                <button class="btn-accion" title="Editar">
-                                    <i class="fas fa-edit"></i>
-                                </button>
-                                <button class="btn-accion" title="Más opciones">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="tarjeta-contenido">
-                            <div class="local-info-principal">
-                                <div class="local-imagen">
-                                    <img src="https://via.placeholder.com/300x200" alt="Local Norte">
-                                </div>
-                                <div class="info-basica">
-                                    <h3>Local Norte</h3>
-                                    <p class="direccion">
-                                        <i class="fas fa-map-marker-alt"></i>
-                                        Calle Norte 456, Ciudad
-                                    </p>
-                                    <p class="telefono">
-                                        <i class="fas fa-phone"></i>
-                                        (123) 456-7891
-                                    </p>
+                                    <div class="local-acciones">
+                                        <button class="btn-accion-principal">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            Ver Agenda
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="local-detalles">
-                                <div class="detalle-item">
-                                    <i class="fas fa-user-md"></i>
-                                    <span>15 médicos</span>
-                                </div>
-                                <div class="detalle-item">
-                                    <i class="fas fa-calendar-check"></i>
-                                    <span>85 citas hoy</span>
-                                </div>
-                                <div class="detalle-item">
-                                    <i class="fas fa-clock"></i>
-                                    <span>Lun-Vie: 8:00 - 20:00</span>
-                                </div>
-                            </div>
-                            <div class="local-acciones">
-                                <button class="btn-accion-principal">
-                                    <i class="fas fa-calendar-alt"></i>
-                                    Ver Agenda
-                                </button>
-                                <button class="btn-accion-secundario">
-                                    <i class="fas fa-map-marked-alt"></i>
-                                    Ver Ubicación
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                        </ItemTemplate>
+                    </asp:Repeater>
 
-                    <!-- Tarjeta de Local -->
-                    <div class="tarjeta-gestion">
-                        <div class="tarjeta-header">
-                            <div class="estado inactivo">Inactivo</div>
-                            <div class="acciones-rapidas">
-                                <button class="btn-accion" title="Editar">
-                                    <i class="fas fa-edit"></i>
-                                </button>
-                                <button class="btn-accion" title="Más opciones">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="tarjeta-contenido">
-                            <div class="local-info-principal">
-                                <div class="local-imagen">
-                                    <img src="https://via.placeholder.com/300x200" alt="Local Sur">
-                                </div>
-                                <div class="info-basica">
-                                    <h3>Local Sur</h3>
-                                    <p class="direccion">
-                                        <i class="fas fa-map-marker-alt"></i>
-                                        Av. Sur 789, Ciudad
-                                    </p>
-                                    <p class="telefono">
-                                        <i class="fas fa-phone"></i>
-                                        (123) 456-7892
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="local-detalles">
-                                <div class="detalle-item">
-                                    <i class="fas fa-user-md"></i>
-                                    <span>18 médicos</span>
-                                </div>
-                                <div class="detalle-item">
-                                    <i class="fas fa-calendar-check"></i>
-                                    <span>95 citas hoy</span>
-                                </div>
-                                <div class="detalle-item">
-                                    <i class="fas fa-clock"></i>
-                                    <span>Lun-Vie: 8:00 - 20:00</span>
-                                </div>
-                            </div>
-                            <div class="local-acciones">
-                                <button class="btn-accion-principal">
-                                    <i class="fas fa-calendar-alt"></i>
-                                    Ver Agenda
-                                </button>
-                                <button class="btn-accion-secundario">
-                                    <i class="fas fa-map-marked-alt"></i>
-                                    Ver Ubicación
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Paginación -->
-                <div class="paginacion">
-                    <button class="btn-pagina">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button class="btn-pagina activo">1</button>
-                    <button class="btn-pagina">2</button>
-                    <button class="btn-pagina">3</button>
-                    <button class="btn-pagina">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
                 </div>
             </div>
         </main>
     </div>
         </form>
 </body>
-</html> 
+</html>

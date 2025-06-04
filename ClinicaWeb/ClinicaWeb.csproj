@@ -110,6 +110,7 @@
     <Content Include="admin\medicos.aspx" />
     <Content Include="admin\nueva-especialidad.aspx" />
     <Content Include="admin\nuevo-local.aspx" />
+    <Content Include="admin\PerfilMedico.aspx" />
     <Content Include="admin\reportes.aspx" />
     <Content Include="admin\usuarios.aspx" />
     <None Include="Connected Services\ServiciosWS\AdministradorWS.wsdl" />
@@ -603,6 +604,13 @@
     </Compile>
     <Compile Include="admin\nuevo-local.aspx.designer.cs">
       <DependentUpon>nuevo-local.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\PerfilMedico.aspx.cs">
+      <DependentUpon>PerfilMedico.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\PerfilMedico.aspx.designer.cs">
+      <DependentUpon>PerfilMedico.aspx</DependentUpon>
     </Compile>
     <Compile Include="admin\reportes.aspx.cs">
       <DependentUpon>reportes.aspx</DependentUpon>

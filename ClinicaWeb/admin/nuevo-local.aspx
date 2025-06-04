@@ -90,54 +90,34 @@
                             <label for="txtUbigeo">Ubigeo</label>
                             <asp:TextBox ID="txtUbigeo" runat="server" CssClass="form-control" required></asp:TextBox>
                         </div>
+                        <asp:ScriptManager ID="ScriptManager1" runat="server" />
                         <div class="form-grupo">
                             <label for="ddlDepartamento">Departamento</label>
-                            <asp:DropDownList ID="ddlDepartamento" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlDepartamento_SelectedIndexChanged">
-                                <asp:ListItem Text="Seleccione un departamento" Value="" />
-                                <asp:ListItem Text="Amazonas" Value="Amazonas" />
-                                <asp:ListItem Text="Áncash" Value="Ancash" />
-                                <asp:ListItem Text="Apurímac" Value="Apurimac" />
-                                <asp:ListItem Text="Arequipa" Value="Arequipa" />
-                                <asp:ListItem Text="Ayacucho" Value="Ayacucho" />
-                                <asp:ListItem Text="Cajamarca" Value="Cajamarca" />
-                                <asp:ListItem Text="Callao" Value="Callao" />
-                                <asp:ListItem Text="Cusco" Value="Cusco" />
-                                <asp:ListItem Text="Huancavelica" Value="Huancavelica" />
-                                <asp:ListItem Text="Huánuco" Value="Huanuco" />
-                                <asp:ListItem Text="Ica" Value="Ica" />
-                                <asp:ListItem Text="Junín" Value="Junin" />
-                                <asp:ListItem Text="La Libertad" Value="La Libertad" />
-                                <asp:ListItem Text="Lambayeque" Value="Lambayeque" />
-                                <asp:ListItem Text="Lima" Value="Lima" />
-                                <asp:ListItem Text="Loreto" Value="Loreto" />
-                                <asp:ListItem Text="Madre de Dios" Value="Madre de Dios" />
-                                <asp:ListItem Text="Moquegua" Value="Moquegua" />
-                                <asp:ListItem Text="Pasco" Value="Pasco" />
-                                <asp:ListItem Text="Piura" Value="Piura" />
-                                <asp:ListItem Text="Puno" Value="Puno" />
-                                <asp:ListItem Text="San Martín" Value="San Martin" />
-                                <asp:ListItem Text="Tacna" Value="Tacna" />
-                                <asp:ListItem Text="Tumbes" Value="Tumbes" />
-                                <asp:ListItem Text="Ucayali" Value="Ucayali" />
-                            </asp:DropDownList>
-                        </div>
-                        <div class="form-grupo">
-                            <label for="ddlCiudad">Ciudad</label>
-                            <asp:DropDownList ID="ddlCiudad" runat="server" CssClass="form-control">
-                                <asp:ListItem Text="Seleccione una ciudad" Value=""></asp:ListItem>
-                            </asp:DropDownList>
+                           <asp:UpdatePanel ID="upDepartamentoCiudad" runat="server">
+                                <ContentTemplate>
+                                    <asp:DropDownList ID="ddlDepartamento" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlDepartamento_SelectedIndexChanged">
+                                        <asp:ListItem Text="Seleccione un departamento" Value="" />
+                                    </asp:DropDownList>
+                                    <br />
+                                    <label for="ddlCiudad">Ciudad</label>
+                                    <asp:DropDownList ID="ddlCiudad" runat="server" CssClass="form-control">
+                                        <asp:ListItem Text="Seleccione una ciudad" Value=""></asp:ListItem>
+                                    </asp:DropDownList>
+                                </ContentTemplate>
+                            </asp:UpdatePanel>
                         </div>
                         <div class="form-grupo">
                             <label for="lstEspecialidades">Especialidades</label>
                             <asp:ListBox ID="lstEspecialidades" runat="server" CssClass="form-control" SelectionMode="Multiple" Rows="5">
-                                <asp:ListItem Text="Medicina General" Value="1"></asp:ListItem>
-                                <asp:ListItem Text="Pediatría" Value="2"></asp:ListItem>
-                                <asp:ListItem Text="Ginecología" Value="3"></asp:ListItem>
-                                <asp:ListItem Text="Cardiología" Value="4"></asp:ListItem>
-                                <asp:ListItem Text="Dermatología" Value="5"></asp:ListItem>
-                                
                             </asp:ListBox>
                             <small class="form-text text-muted">Mantenga presionado Ctrl para seleccionar múltiples especialidades</small>
+                        </div>
+                        <div class="form-grupo">
+                            <label for="ddlEstado">Estado</label>
+                            <asp:DropDownList ID="ddlEstado" runat="server" CssClass="form-control">
+                                <asp:ListItem Text="Activo" Value="1"></asp:ListItem>
+                                <asp:ListItem Text="No Activo" Value="0"></asp:ListItem>
+                            </asp:DropDownList>
                         </div>
                     </div>
                 </div>

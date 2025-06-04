@@ -16,13 +16,19 @@ namespace ClinicaWeb.admin
                 CargarEspecialidades();
         }
 
-        private void CargarEspecialidades(string filtro = "")
+        private void CargarEspecialidades(string filtro = "", string estado = "")
         {
             EspecialidadWSClient client = new EspecialidadWSClient();
             var lista = client.listarEspecialidad();
 
             if (!string.IsNullOrWhiteSpace(filtro))
                 lista = lista.Where(e => e.nombre.IndexOf(filtro, StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
+
+            if (!string.IsNullOrWhiteSpace(estado))
+            {
+                bool activo = estado == "activo";
+                lista = lista.Where(e => Convert.ToBoolean(e.activo) == activo).ToArray();
+            }
 
             rptEspecialidades.DataSource = lista;
             rptEspecialidades.DataBind();
@@ -78,7 +84,16 @@ namespace ClinicaWeb.admin
 
         protected void txtBuscar_TextChanged(object sender, EventArgs e)
         {
-            CargarEspecialidades(txtBuscar.Text.Trim());
+            string filtro = txtBuscar.Text.Trim();
+            string estado = ddlEstado.SelectedValue;
+            CargarEspecialidades(filtro, estado);
+        }
+
+        protected void ddlEstado_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string filtro = txtBuscar.Text.Trim();
+            string estado = ddlEstado.SelectedValue;
+            CargarEspecialidades(filtro, estado);
         }
     }
 }

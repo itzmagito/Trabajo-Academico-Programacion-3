@@ -58,7 +58,7 @@ public class DepartamentoMySQL implements DepartamentoDAO{
                 if(departamentos == null) departamentos = new ArrayList<>();
                 Departamento departamento = new Departamento();
                 
-                departamento.setId(rs.getInt("idDepartamento"));
+                departamento.setId(rs.getInt("id"));
                 departamento.setNombre(rs.getString("nombre"));
                 departamento.setActivo(true);
                 departamentos.add(departamento);

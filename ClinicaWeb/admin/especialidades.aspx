@@ -73,9 +73,6 @@
                         <asp:LinkButton runat="server" CssClass="btn btn-principal" OnClick="IrNuevaEspecialidad">
                             <i class="fas fa-plus"></i> Nueva Especialidad
                         </asp:LinkButton>
-                        <button class="btn-filtro">
-                            <i class="fas fa-filter"></i>
-                        </button>
                     </div>
                 </div>
 
@@ -85,19 +82,11 @@
                         <div class="grid-filtros">
                             <div class="form-grupo">
                                 <label>Estado</label>
-                                <select>
-                                    <option value="">Todos los estados</option>
-                                    <option value="activo">Activo</option>
-                                    <option value="inactivo">Inactivo</option>
-                                </select>
-                            </div>
-                            <div class="form-grupo">
-                                <label>Ordenar por</label>
-                                <select>
-                                    <option value="nombre">Nombre</option>
-                                    <option value="medicos">Cantidad de Médicos</option>
-                                    <option value="citas">Citas Programadas</option>
-                                </select>
+                                <asp:DropDownList ID="ddlEstado" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlEstado_SelectedIndexChanged">
+                                    <asp:ListItem Value="">Todos los estados</asp:ListItem>
+                                    <asp:ListItem Value="activo">Activo</asp:ListItem>
+                                    <asp:ListItem Value="inactivo">Inactivo</asp:ListItem>
+                                </asp:DropDownList>
                             </div>
                         </div>
                     </div>
@@ -123,7 +112,6 @@
                                         ToolTip="Editar">
                                         <i class="fas fa-edit"></i>
                                     </asp:LinkButton>
-                                    <button class="btn-accion" title="Más opciones"><i class="fas fa-ellipsis-v"></i></button>
                                 </div>
                             </div>
                             <div class="tarjeta-contenido">
@@ -133,16 +121,6 @@
                                     </div>
                                     <div class="info-basica">
                                         <h3><%# Eval("nombre") %></h3>
-                                    </div>
-                                </div>
-                                <div class="especialidad-detalles">
-                                    <div class="detalle-item">
-                                        <i class="fas fa-user-md"></i>
-                                        <span>- médicos</span>
-                                    </div>
-                                    <div class="detalle-item">
-                                        <i class="fas fa-calendar-check"></i>
-                                        <span>- citas hoy</span>
                                     </div>
                                 </div>
                                 <div class="especialidad-acciones">
