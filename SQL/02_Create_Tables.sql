@@ -84,7 +84,8 @@ CREATE TABLE Especialidad (
 -- | Tabla Usuario |
 -- =================
 CREATE TABLE Usuario (
-    username VARCHAR(50) PRIMARY KEY,
+    idUsuario INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50),
     password VARCHAR(100) NOT NULL,
     rol ENUM('PACIENTE', 'MEDICO', 'ADMINISTRADOR'),
     activo BOOLEAN DEFAULT TRUE
@@ -104,11 +105,11 @@ CREATE TABLE Persona (
     fechaNacimiento DATE,
     genero CHAR(1),
     foto MEDIUMBLOB,
-    username VARCHAR(50) UNIQUE,
+    idUsuario INT UNIQUE,
     ciudad_id INT,
     departamento_id INT,
     activo BOOLEAN DEFAULT TRUE,
-    FOREIGN KEY (username) REFERENCES Usuario(username),
+    FOREIGN KEY (idUSuario) REFERENCES Usuario(idUsuario),
     FOREIGN KEY (ciudad_id) REFERENCES Ciudad(id),
     FOREIGN KEY (departamento_id) REFERENCES Departamento(id)
 ) ENGINE=InnoDB;

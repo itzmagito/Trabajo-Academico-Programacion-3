@@ -1502,4 +1502,52 @@
     .local-acciones {
         grid-template-columns: 1fr;
     }
-} 
+}
+.tabla-usuarios {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    background: #fff;
+}
+
+    .tabla-usuarios th, .tabla-usuarios td {
+        padding: 12px 16px;
+        text-align: left;
+    }
+
+    .tabla-usuarios tr:hover {
+        background: #f5f7fa;
+    }
+
+.usuario-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar-usuario {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e0e0e0;
+}
+
+.btn-accion {
+    border: none;
+    background: none;
+    color: #555;
+    font-size: 18px;
+    margin-right: 8px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+    .btn-accion.editar:hover {
+        color: #007bff;
+    }
+
+    .btn-accion.eliminar:hover {
+        color: #dc3545;
+    }

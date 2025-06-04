@@ -16,7 +16,11 @@ public class UsuarioBO {
         return daoUsuario.modificar(usuario);
     }
 
-    public int eliminar(String username) {
+    public int eliminarPorId(int idUsuario) {
+        return daoUsuario.eliminar(idUsuario);
+    }
+    
+    public int eliminarPorUsername(String username) {
         return daoUsuario.eliminar(username);
     }
 
@@ -24,6 +28,10 @@ public class UsuarioBO {
         return daoUsuario.listarTodos();
     }
 
+    public Usuario obtenerPorId(int idUsuario) {
+        return daoUsuario.obtenerPorId(idUsuario);
+    }
+    
     public Usuario obtenerPorUsername(String username) {
         return daoUsuario.obtenerPorUsername(username);
     }

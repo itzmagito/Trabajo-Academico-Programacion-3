@@ -92,14 +92,16 @@
                 </div>
                 <!-- Tabla de Usuarios -->
                 <div class="container row">
-                    <asp:GridView ID="gvUsuarios" runat="server" CssClass="table table-hover table-responsive table-striped" AutoGenerateColumns="false" PageSize="4" AllowPaging="true" OnPageIndexChanging="gvUsuarios_PageIndexChanging">
+                    <asp:GridView ID="gvUsuarios" runat="server" CssClass="table table-hover table-responsive table-striped" AutoGenerateColumns="false" AllowPaging="true" PageSize="4" OnPageIndexChanging="gvUsuarios_PageIndexChanging">
                         <Columns>
-                            <asp:BoundField HeaderText="Id. del Usuario" DataField="IdUsuario" />
-                            <asp:BoundField HeaderText="Nombre del Usuario" DataField="Nombre Completo" />
+                            <asp:BoundField HeaderText="IdUsuario" DataField="IdUsuario" />
+                            <asp:BoundField HeaderText="Nombre del Usuario" DataField="Username" />
+                            <asp:BoundField HeaderText="Rol" DataField="Rol" />
+                            <asp:BoundField HeaderText="Estado" DataField="Activo" />
                             <asp:TemplateField>
                                 <ItemTemplate>
                                     <asp:LinkButton runat="server" Text="<i class='fa-solid fa-pen pe-4'></i>" OnClick="btnModificar_Click" CommandArgument='<%# Eval("IdUsuario") %>' />
-                                    <asp:LinkButton runat="server" Text="<i class='fa-solid fa-trash'></i>" OnClick="btnEliminar_Click" CommandArgument='<%# Eval("IdUsuario") %>'/>
+                                    <asp:LinkButton runat="server" Text="<i class='fa-solid fa-trash'></i>" OnClick="btnEliminar_Click" CommandArgument='<%# Eval("IdUsuario") %>' />
                                 </ItemTemplate>
                             </asp:TemplateField>
                         </Columns>
@@ -110,11 +112,10 @@
                     <table class="tabla">
                         <thead>
                             <tr>
-                                <th>Usuario</th>
-                                <th>Email</th>
+                                <th>IdUsuario</th>
+                                <th>Nombre del Usuario</th>
                                 <th>Tipo</th>
                                 <th>Estado</th>
-                                <th>Último Acceso</th>
                                 <th>Acciones</th>
                             </tr>
                         </thead>
@@ -122,65 +123,24 @@
                             <tr>
                                 <td>
                                     <div class="usuario-info">
-                                        <img src="https://via.placeholder.com/32" alt="Usuario">
-                                        <span>Juan Pérez</span>
+                                        <span>DataField="IdUsuario"</span>
                                     </div>
                                 </td>
-                                <td>juan.perez@email.com</td>
-                                <td>Paciente</td>
-                                <td><span class="estado activo">Activo</span></td>
-                                <td>Hace 2 horas</td>
+                                <td>DataField="Username"</td>
+                                <td>DataField="Rol"</td>
+                                <td><DataField="Activo">Activo</span></td>
                                 <td>
                                     <div class="acciones-tabla">
-                                        <button class="btn-editar"><i class="fas fa-edit"></i></button>
-                                        <button class="btn-eliminar"><i class="fas fa-trash"></i></button>
-                                        <button class="btn-ver"><i class="fas fa-eye"></i></button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="usuario-info">
-                                        <img src="https://via.placeholder.com/32" alt="Usuario">
-                                        <span>María García</span>
-                                    </div>
-                                </td>
-                                <td>maria.garcia@email.com</td>
-                                <td>Médico</td>
-                                <td><span class="estado activo">Activo</span></td>
-                                <td>Hace 1 día</td>
-                                <td>
-                                    <div class="acciones-tabla">
-                                        <button class="btn-editar"><i class="fas fa-edit"></i></button>
-                                        <button class="btn-eliminar"><i class="fas fa-trash"></i></button>
-                                        <button class="btn-ver"><i class="fas fa-eye"></i></button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="usuario-info">
-                                        <img src="https://via.placeholder.com/32" alt="Usuario">
-                                        <span>Carlos López</span>
-                                    </div>
-                                </td>
-                                <td>carlos.lopez@email.com</td>
-                                <td>Paciente</td>
-                                <td><span class="estado bloqueado">Bloqueado</span></td>
-                                <td>Hace 5 días</td>
-                                <td>
-                                    <div class="acciones-tabla">
-                                        <button class="btn-editar"><i class="fas fa-edit"></i></button>
-                                        <button class="btn-eliminar"><i class="fas fa-trash"></i></button>
-                                        <button class="btn-ver"><i class="fas fa-eye"></i></button>
+                                        <asp:LinkButton runat="server" Text="<i class='fa-solid fa-pen pe-4'></i>" OnClick="btnModificar_Click" CommandArgument='<%# Eval("IdUsuario") %>' />
+                                        <asp:LinkButton runat="server" Text="<i class='fa-solid fa-trash'></i>" OnClick="btnEliminar_Click" CommandArgument='<%# Eval("IdUsuario") %>' />
                                     </div>
                                 </td>
                             </tr>
                         </tbody>
                     </table>
-                </div>-->
+                </div>
 
-                <!-- Paginación -->
+                <!-- Paginación 
                 <div class="paginacion">
                     <button class="btn-secundario"><i class="fas fa-chevron-left"></i></button>
                     <button class="btn-secundario activo">1</button>
@@ -188,6 +148,7 @@
                     <button class="btn-secundario">3</button>
                     <button class="btn-secundario"><i class="fas fa-chevron-right"></i></button>
                 </div>
+                -->
             </div>
         </main>
     </div>

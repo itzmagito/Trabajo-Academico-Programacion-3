@@ -13,6 +13,8 @@ DROP PROCEDURE IF EXISTS insertar_persona;
 DROP PROCEDURE IF EXISTS insertar_usuario;
 DROP PROCEDURE IF EXISTS actualizar_usuario;
 DROP PROCEDURE IF EXISTS eliminar_usuario;
+DROP PROCEDURE IF EXISTS eliminar_usuario_username;
+DROP PROCEDURE IF EXISTS obtener_usuario_por_id;
 DROP PROCEDURE IF EXISTS obtener_usuario_por_username;
 DROP PROCEDURE IF EXISTS listar_usuarios;
 

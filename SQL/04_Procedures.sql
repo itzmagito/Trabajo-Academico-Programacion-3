@@ -19,15 +19,15 @@ CREATE PROCEDURE insertar_persona (
     IN p_fechaNacimiento DATE,
     IN p_genero CHAR(1),
     IN p_foto MEDIUMBLOB,
-    IN p_username VARCHAR(50)
+    IN p_idUsuario INT
 )
 BEGIN
     INSERT INTO Persona (
         docIdentidad, nombres, primerApellido, segundoApellido, telefono,
-        direccion, email, fechaNacimiento, genero, foto, username
+        direccion, email, fechaNacimiento, genero, foto, idUsuario
     ) VALUES (
         p_docIdentidad, p_nombres, p_primerApellido, p_segundoApellido, p_telefono,
-        p_direccion, p_email, p_fechaNacimiento, p_genero, p_foto, p_username
+        p_direccion, p_email, p_fechaNacimiento, p_genero, p_foto, p_idUsuario
     );
 END $$
 
@@ -44,7 +44,7 @@ CREATE PROCEDURE modificar_persona (
     IN p_fechaNacimiento DATE,
     IN p_genero CHAR(1),
     IN p_foto MEDIUMBLOB,
-    IN p_username VARCHAR(50)
+    IN p_idUsuario VARCHAR(50)
 )
 BEGIN
     UPDATE Persona
@@ -58,7 +58,7 @@ BEGIN
         fechaNacimiento = p_fechaNacimiento,
         genero = p_genero,
         foto = p_foto,
-        username = p_username
+        idUsuario = idUsuario
     WHERE docIdentidad = p_docIdentidad;
 END $$
 
@@ -89,7 +89,7 @@ BEGIN
         fechaNacimiento,
         genero,
         foto,
-        username
+        idUsuario
     FROM Persona
     WHERE activo = TRUE;
 END $$
@@ -112,7 +112,7 @@ BEGIN
         fechaNacimiento,
         genero,
         foto,
-        username
+        idUsuario
     FROM Persona
     WHERE docIdentidad = p_docIdentidad;
 END $$
@@ -125,25 +125,37 @@ DELIMITER $$
 -- ===========
 
 CREATE PROCEDURE insertar_usuario (
+	OUT p_id_usuario INT,
     IN p_username VARCHAR(50),
     IN p_password VARCHAR(100)
 )
 BEGIN
-    INSERT INTO Usuario (username, password)
-    VALUES (p_username, p_password);
+    INSERT INTO Usuario (idUsuario, username, password)
+    VALUES (p_id_usuario, p_username, p_password);
 END$$
 
 CREATE PROCEDURE modificar_usuario (
+	IN p_id_usuario INT,
     IN p_username VARCHAR(50),
     IN p_password VARCHAR(100)
 )
 BEGIN
     UPDATE Usuario
-    SET password = p_password
-    WHERE username = p_username;
+    SET username = p_username,
+		password = p_password
+    WHERE idUsuario = p_id_usuario;
 END$$
 
 CREATE PROCEDURE eliminar_usuario (
+    IN p_id_usuario INT
+)
+BEGIN
+    UPDATE Usuario 
+    SET activo = FALSE 
+    WHERE idUsuario = p_id_usuario;
+END$$
+
+CREATE PROCEDURE eliminar_usuario_username (
     IN p_username VARCHAR(50)
 )
 BEGIN
@@ -157,6 +169,13 @@ CREATE PROCEDURE obtener_usuario_por_username (
 )
 BEGIN
     SELECT * FROM Usuario WHERE username = p_username;
+END$$
+
+CREATE PROCEDURE obtener_usuario_por_id (
+    IN p_id_usuario VARCHAR(50)
+)
+BEGIN
+    SELECT * FROM Usuario WHERE idUsuario = p_id_usuario;
 END$$
 
 CREATE PROCEDURE listar_usuarios()

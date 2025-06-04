@@ -15,14 +15,15 @@ namespace ClinicaWeb.admin
         private BindingList<usuario> usuariosList;
         protected void Page_Load(object sender, EventArgs e)
         {
-            boUsuario = new UsuarioWSClient();
-
-            // Convert usuario1[] to IList<usuario> using a mapping function
-            var usuariosArray = boUsuario.listarUsuario();
-            usuariosList = new BindingList<usuario>(boUsuario.listarUsuario());
-            gvUsuarios.DataSource = usuariosList;
-            gvUsuarios.DataBind();
+            if (!IsPostBack)
+            {
+                boUsuario = new UsuarioWSClient();
+                usuariosList = new BindingList<usuario>(boUsuario.listarUsuario());
+                gvUsuarios.DataSource = usuariosList;
+                gvUsuarios.DataBind();
+            }
         }
+
 
         protected void btnDashboard_Click(object sender, EventArgs e)
         {
@@ -80,6 +81,48 @@ namespace ClinicaWeb.admin
         protected void IrNuevoUsuario(object sender, EventArgs e)
         {
             Response.Redirect("agregar-usuario.aspx");
+        }
+
+        protected void gvUsuarios_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            gvUsuarios.PageIndex = e.NewPageIndex;
+            gvUsuarios.DataBind();
+        }
+
+        protected void gvUsuarios_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                e.Row.Cells[0].Text = ((Int32)DataBinder.Eval(e.Row.DataItem, "IdUsuario")).ToString();
+                e.Row.Cells[1].Text = DataBinder.Eval(e.Row.DataItem, "Username").ToString();
+                e.Row.Cells[2].Text = DataBinder.Eval(e.Row.DataItem, "Rol").ToString();
+                e.Row.Cells[3].Text = DataBinder.Eval(e.Row.DataItem, "Activo").ToString();
+            }
+            /*
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                e.Row.Cells[0].Text = ((Int32)DataBinder.Eval(e.Row.DataItem, "IdUsuario")).ToString();
+                e.Row.Cells[1].Text = DataBinder.Eval(e.Row.DataItem, "Nombre") + " " + DataBinder.Eval(e.Row.DataItem, "PrimerApellido")
+                    + " " + DataBinder.Eval(e.Row.DataItem, "SegundoApellido");
+                e.Row.Cells[2].Text = DataBinder.Eval(e.Row.DataItem, "Rol").ToString();
+                e.Row.Cells[3].Text = DataBinder.Eval(e.Row.DataItem, "Estado").ToString();
+            }
+            */
+        }
+
+        protected void btnModificar_Click(object sender, EventArgs e)
+        {
+            int idUsuario = Int32.Parse(((LinkButton)sender).CommandArgument);
+            usuario usuarioSeleccionado = usuariosList.SingleOrDefault(x => x.idUsuario == idUsuario);
+            Session["usuarioSeleccionado"] = usuarioSeleccionado;
+            Response.Redirect("agregar-usuario.aspx?accion=modificar");
+        }
+
+        protected void btnEliminar_Click(object sender, EventArgs e)
+        {
+            int idUsuario = Int32.Parse(((LinkButton)sender).CommandArgument);
+            boUsuario.eliminarUsuarioPorId(idUsuario);
+            Response.Redirect("usuarios.aspx");
         }
     }
 }

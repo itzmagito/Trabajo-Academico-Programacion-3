@@ -52,10 +52,10 @@ public class UsuarioMySQL implements UsuarioDAO{
     }
     
     @Override
-    public int eliminar(String username) {
+    public int eliminar(int idUsuario) {
         try {
             Map<Integer, Object> parametros = new HashMap<>();
-            parametros.put(1, username);
+            parametros.put(1, idUsuario);
 
             int resultado = DBManager.getInstance().ejecutarProcedimiento("eliminar_usuario", parametros, null);
             System.out.println("Usuario eliminado correctamente.");
@@ -90,6 +90,29 @@ public class UsuarioMySQL implements UsuarioDAO{
     }
     
     @Override
+    public Usuario obtenerPorId(int idUsuario) {
+        Usuario usuario = null;
+        Map<Integer, Object> parametrosEntrada = new HashMap<>();
+        parametrosEntrada.put(1, idUsuario);
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("obtener_usuario_por_id", parametrosEntrada);
+        System.out.println("Lectura de usuario...");
+        try{
+            if(rs.next()){
+                usuario = new Usuario();
+                usuario.setUsername(rs.getString("username"));
+                usuario.setPassword(rs.getString("password"));
+                usuario.setRol(Rol.valueOf(rs.getString("rol")));
+                usuario.setActivo(true);
+            }
+        }catch(SQLException ex){
+            System.out.println("ERROR: " + ex.getMessage());
+        }finally{
+            DBManager.getInstance().cerrarConexion();
+        }
+        return usuario;
+    }
+    
+    @Override
     public Usuario obtenerPorUsername(String username) {
         Usuario usuario = null;
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
@@ -111,9 +134,19 @@ public class UsuarioMySQL implements UsuarioDAO{
         }
         return usuario;
     }
-
+    
     @Override
-    public int eliminar(int idModelo) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public int eliminar(String username) {
+        try {
+            Map<Integer, Object> parametros = new HashMap<>();
+            parametros.put(1, username);
+
+            int resultado = DBManager.getInstance().ejecutarProcedimiento("eliminar_usuario_username", parametros, null);
+            System.out.println("Usuario eliminado correctamente.");
+            return resultado;
+        } catch (Exception ex) {
+            System.err.println("Error al eliminar usuario: " + ex.getMessage());
+            return 0;
+        }
     }
 }

@@ -23,14 +23,25 @@ public class UsuarioWS {
         return boUsuario.modificar(usuario);
     }
     
-    @WebMethod(operationName = "eliminarUsuario")
-    public int eliminarUsuario(@WebParam(name = "username") String username) {
-        return boUsuario.eliminar(username);
+    @WebMethod(operationName = "eliminarUsuarioPorId")
+    public int eliminarUsuarioPorId(@WebParam(name = "idUsuario") int idUsuario) {
+        return boUsuario.eliminarPorId(idUsuario);
+    }
+    
+    @WebMethod(operationName = "eliminarUsuarioPorUsername")
+    public int eliminarUsuarioPorUsername(@WebParam(name = "username") String username) {
+        return boUsuario.eliminarPorUsername(username);
     }
     
     @WebMethod(operationName = "listarUsuario")
     public ArrayList<Usuario> listarUsuario(){
         return boUsuario.listarTodos();
+    }
+    
+    @WebMethod(operationName = "obtenerUsuarioPorId")
+    public Usuario obtenerUsuarioPorId(
+            @WebParam(name = "idUsuario") int idUsuario){
+        return boUsuario.obtenerPorId(idUsuario);
     }
     
     @WebMethod(operationName = "obtenerUsuarioPorUsername")

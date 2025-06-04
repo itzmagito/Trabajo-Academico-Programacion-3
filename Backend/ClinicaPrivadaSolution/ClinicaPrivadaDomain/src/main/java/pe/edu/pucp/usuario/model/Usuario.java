@@ -1,6 +1,8 @@
 package pe.edu.pucp.usuario.model;
 
 public class Usuario {
+    private static int i=1;
+    private int idUsuario;
     private String username;
     private String password;
     private Rol rol;
@@ -11,12 +13,23 @@ public class Usuario {
     }
 
     public Usuario(String username, String password,Rol rol) {
-            this.username = username;
-            this.password = password;
-            this.rol=rol;
+        this.idUsuario = i;
+        this.username = username;
+        this.password = password;
+        this.rol=rol;
+        i++;
     }
 
     //Getters y Setters
+
+    public int getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
+    }
+        
     public String getUsername() {
         return this.username;
     }

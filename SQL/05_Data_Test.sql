@@ -34,18 +34,18 @@ INSERT INTO Usuario (username, password, rol) VALUES
 -- Insertar en Persona
 INSERT INTO Persona (
     docIdentidad, nombres, primerApellido, segundoApellido, telefono, direccion, email,
-    fechaNacimiento, genero, username, ciudad_id, departamento_id
+    fechaNacimiento, genero, idUsuario, ciudad_id, departamento_id
 ) VALUES 
 ('12345678', 'Carlos', 'Ramírez', 'Flores', '987654321', 'Av. Salud 123', 'carlos.ramirez@correo.com',
- '1980-05-20', 'M', 'medico001', 1, 1),
+ '1980-05-20', 'M', 2, 1, 1),
 ('87654321', 'Lucía', 'Gómez', 'Torres', '912345678', 'Jr. Médico 456', 'lucia.gomez@correo.com',
- '1975-11-12', 'F', 'medico002', 2, 1),
+ '1975-11-12', 'F', 3, 2, 1),
 ('33334444', 'Luis', 'Torres', 'Campos', '900123456', 'Av. Las Palmas 100', 'luis.torres@correo.com',
- '1982-01-01', 'M', 'medico003', 3, 1),
+ '1982-01-01', 'M', 4, 3, 1),
 ('44445555', 'Ana', 'Valverde', 'Ríos', '900234567', 'Calle Los Cedros 200', 'ana.valverde@correo.com',
- '1987-02-02', 'F', 'medico004', 2, 1),
+ '1987-02-02', 'F', 5, 2, 1),
 ('55556666', 'Elena', 'Muñoz', 'Silva', '900345678', 'Jr. Jardines 300', 'elena.munoz@correo.com',
- '1990-03-03', 'F', 'medico005', 3, 1);
+ '1990-03-03', 'F', 6, 3, 1);
 
 -- Insertar en Medico
 INSERT INTO Medico (codigoMedico, numeroColegiatura, idEspecialidad) VALUES
@@ -62,12 +62,12 @@ INSERT INTO Medico (codigoMedico, numeroColegiatura, idEspecialidad) VALUES
 -- Insertar en Persona
 INSERT INTO Persona (
     docIdentidad, nombres, primerApellido, segundoApellido, telefono, direccion, email,
-    fechaNacimiento, genero, username, ciudad_id, departamento_id
+    fechaNacimiento, genero, idUsuario, ciudad_id, departamento_id
 ) VALUES 
 ('11112222', 'Javier', 'Quispe', 'Mendoza', '955667788', 'Calle Esperanza 101', 'javier.quispe@correo.com',
- '2000-03-10', 'M', 'paciente001', 1, 1),
+ '2000-03-10', 'M', 7, 1, 1),
 ('22221111', 'María', 'Rojas', 'Palacios', '966778899', 'Av. Libertad 202', 'maria.rojas@correo.com',
- '1998-07-25', 'F', 'paciente002', 1, 1);
+ '1998-07-25', 'F', 8, 1, 1);
 
 -- Insertar en Paciente
 INSERT INTO Paciente (codigoPaciente, peso, altura, tipoDeSangreID) VALUES
@@ -81,10 +81,10 @@ INSERT INTO Paciente (codigoPaciente, peso, altura, tipoDeSangreID) VALUES
 -- Insertar en Persona
 INSERT INTO Persona (
     docIdentidad, nombres, primerApellido, segundoApellido, telefono, direccion, email,
-    fechaNacimiento, genero, username, ciudad_id, departamento_id
+    fechaNacimiento, genero, idUsuario, ciudad_id, departamento_id
 ) VALUES 
 ('99998888', 'Andrea', 'Salinas', 'Velarde', '901112233', 'Av. Central 789', 'andrea.salinas@clinica.com',
- '1990-08-15', 'F', 'admin001', 1, 1);
+ '1990-08-15', 'F', 1, 1, 1);
 
 -- Insertar en Administrador
 INSERT INTO Administrador (codigoAdministrador) VALUES
