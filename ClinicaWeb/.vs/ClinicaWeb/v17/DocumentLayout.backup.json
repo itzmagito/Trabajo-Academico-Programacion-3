@@ -3,16 +3,24 @@
   "WorkspaceRootPath": "D:\\GitHub\\AltF4\\ClinicaWeb\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|d:\\github\\altf4\\clinicaweb\\admin\\usuarios.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\usuarios.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|d:\\github\\altf4\\clinicaweb\\admin\\agregar-usuario.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\agregar-usuario.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|D:\\GitHub\\AltF4\\ClinicaWeb\\admin\\usuarios.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
-      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\usuarios.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|d:\\github\\altf4\\clinicaweb\\admin\\agregar-usuario.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\agregar-usuario.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|D:\\GitHub\\AltF4\\ClinicaWeb\\styles\\admin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
       "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:styles\\admin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|D:\\GitHub\\AltF4\\ClinicaWeb\\admin\\usuarios.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\usuarios.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|d:\\github\\altf4\\clinicaweb\\admin\\usuarios.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{85EE63C6-93D8-49AD-B4EF-E732327A673E}|ClinicaWeb.csproj|solutionrelative:admin\\usuarios.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,11 +30,37 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "agregar-usuario.aspx.cs",
+              "DocumentMoniker": "D:\\GitHub\\AltF4\\ClinicaWeb\\admin\\agregar-usuario.aspx.cs",
+              "RelativeDocumentMoniker": "admin\\agregar-usuario.aspx.cs",
+              "ToolTip": "D:\\GitHub\\AltF4\\ClinicaWeb\\admin\\agregar-usuario.aspx.cs",
+              "RelativeToolTip": "admin\\agregar-usuario.aspx.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAAwAYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-04T05:50:45.587Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "agregar-usuario.aspx",
+              "DocumentMoniker": "D:\\GitHub\\AltF4\\ClinicaWeb\\admin\\agregar-usuario.aspx",
+              "RelativeDocumentMoniker": "admin\\agregar-usuario.aspx",
+              "ToolTip": "D:\\GitHub\\AltF4\\ClinicaWeb\\admin\\agregar-usuario.aspx",
+              "RelativeToolTip": "admin\\agregar-usuario.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-06-04T05:42:48.438Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -38,24 +72,25 @@
               "RelativeToolTip": "styles\\admin.css",
               "ViewState": "AgIAAAEGAAAAAAAAAADwvycGAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-06-03T21:14:23.001Z"
+              "WhenOpened": "2025-06-03T21:14:23.001Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
               "Title": "usuarios.aspx.cs",
               "DocumentMoniker": "D:\\GitHub\\AltF4\\ClinicaWeb\\admin\\usuarios.aspx.cs",
               "RelativeDocumentMoniker": "admin\\usuarios.aspx.cs",
               "ToolTip": "D:\\GitHub\\AltF4\\ClinicaWeb\\admin\\usuarios.aspx.cs",
               "RelativeToolTip": "admin\\usuarios.aspx.cs",
-              "ViewState": "AgIAAIkAAAAAAAAAAAAlwKMAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAGoAAAAAAAAAAAAgwHoAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-06-03T13:21:18.121Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "usuarios.aspx",
               "DocumentMoniker": "D:\\GitHub\\AltF4\\ClinicaWeb\\admin\\usuarios.aspx",
               "RelativeDocumentMoniker": "admin\\usuarios.aspx",

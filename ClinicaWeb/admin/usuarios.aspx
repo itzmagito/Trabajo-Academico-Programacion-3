@@ -98,7 +98,7 @@
                 <!-- Tabla de Usuarios -->
                 <div class="container mt-4">
                     <div class="row">
-                        <asp:GridView ID="gvUsuarios" runat="server" PagerStyle-CssClass="pagination-container" PagerSettings-Mode="Numeric" CssClass="table table-hover table-striped" AutoGenerateColumns="false" AllowPaging="true" PageSize="4" OnPageIndexChanging="gvUsuarios_PageIndexChanging" EnableViewState="true">
+                        <asp:GridView ID="gvUsuarios" runat="server" PagerStyle-CssClass="pagination-container" PagerSettings-Mode="Numeric" CssClass="table table-hover table-striped" AutoGenerateColumns="false" AllowPaging="true" PageSize="4" OnPageIndexChanging="gvUsuarios_PageIndexChanging" EnableViewState="true" OnRowDataBound="gvUsuarios_RowDataBound">
                             <Columns>
                                 <asp:BoundField HeaderText="IdUsuario" DataField="IdUsuario" />
                                 <asp:BoundField HeaderText="Nombre del Usuario" DataField="Username" />
@@ -106,7 +106,12 @@
                                 <asp:BoundField HeaderText="Estado" DataField="Activo" />
                                 <asp:TemplateField HeaderText="Acciones">
                                     <ItemTemplate>
-                                        <asp:LinkButton runat="server" Text="<i class='fa-solid fa-pen pe-4'></i>" OnClick="btnModificar_Click" CommandArgument='<%# Eval("IdUsuario") %>' />
+                                        <asp:LinkButton runat="server" 
+                                            OnClick="btnModificar_Click" 
+                                            CommandArgument='<%# Eval("idUsuario") %>'
+                                            CssClass="btn btn-sm btn-warning">
+                                            <i class="fa-solid fa-pen"></i> Modificar
+                                        </asp:LinkButton>
                                         <asp:LinkButton runat="server"
                                             OnClick="btnEliminar_Click"
                                             CommandArgument='<%# Eval("idUsuario") %>'
