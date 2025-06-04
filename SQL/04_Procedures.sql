@@ -124,7 +124,7 @@ DELIMITER $$
 -- | USUARIO | -----------------------------------------------------------------------------------------------------------------
 -- ===========
 
-CREATE PROCEDURE insertar_usuario (
+CREATE PROCEDURE insertar_usuario(
     OUT p_id_usuario INT,
     IN p_username VARCHAR(50),
     IN p_password VARCHAR(100),
@@ -132,9 +132,26 @@ CREATE PROCEDURE insertar_usuario (
 )
 BEGIN
     INSERT INTO Usuario (username, password, rol, activo)
-    VALUES (p_username, p_password, p_rol, TRUE);
+    VALUES (p_username, MD5(p_password), p_rol, TRUE);
     
     SET p_id_usuario = LAST_INSERT_ID();
+END$$
+
+CREATE PROCEDURE verificar_usuario (
+    IN p_username VARCHAR(100),
+    IN p_password VARCHAR(100),
+    OUT p_existe BOOLEAN
+)
+BEGIN
+    DECLARE v_count INT;
+
+    SELECT COUNT(*) INTO v_count
+    FROM usuarios
+    WHERE username = p_username
+      AND password = MD5(p_password)
+      AND activo = TRUE;
+
+    SET p_existe = (v_count > 0);
 END$$
 
 

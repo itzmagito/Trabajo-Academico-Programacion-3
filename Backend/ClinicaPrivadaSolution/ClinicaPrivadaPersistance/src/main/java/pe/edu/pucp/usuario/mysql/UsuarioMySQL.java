@@ -134,13 +134,14 @@ public class UsuarioMySQL implements UsuarioDAO{
                 usuario.setIdUsuario(rs.getInt("idUsuario"));
                 usuario.setUsername(rs.getString("username"));
                 usuario.setPassword(rs.getString("password"));
-                
+                /*
                 String rolStr = rs.getString("rol");
                 if (rolStr == null) {
                     rolStr = "PACIENTE"; // Valor por defecto si no hay rol
                 }
                 usuario.setRol(Rol.valueOf(rolStr));
-                //usuario.setRol(Rol.valueOf(rs.getString("rol")));
+                */
+                usuario.setRol(Rol.valueOf(rs.getString("rol")));
                 usuario.setActivo(true);
             }
         }catch(SQLException ex){

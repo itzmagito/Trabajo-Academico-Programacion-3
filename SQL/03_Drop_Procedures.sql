@@ -21,6 +21,7 @@ DROP PROCEDURE IF EXISTS eliminar_usuario_username;
 DROP PROCEDURE IF EXISTS obtener_usuario_por_id;
 DROP PROCEDURE IF EXISTS obtener_usuario_por_username;
 DROP PROCEDURE IF EXISTS listar_usuarios;
+DROP PROCEDURE IF EXISTS verificar_usuario;
 
 -- ==========
 -- | Medico |
