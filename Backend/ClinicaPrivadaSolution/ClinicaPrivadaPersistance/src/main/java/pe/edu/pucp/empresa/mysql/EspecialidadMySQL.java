@@ -65,7 +65,7 @@ public class EspecialidadMySQL implements EspecialidadDAO {
                 
                 especialidad.setIdEspecialidad(rs.getInt("idEspecialidad"));
                 especialidad.setNombre(rs.getString("nombre"));
-                especialidad.setActivo(true);
+                especialidad.setActivo((rs.getInt("activo")==1));
                 especialidades.add(especialidad);
             }
         }catch(SQLException ex){
