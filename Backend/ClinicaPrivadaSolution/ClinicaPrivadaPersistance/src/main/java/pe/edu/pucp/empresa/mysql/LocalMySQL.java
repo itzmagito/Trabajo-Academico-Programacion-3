@@ -25,12 +25,15 @@ public class LocalMySQL implements LocalDAO {
         parametrosSalida.put(1, Types.INTEGER);
         parametrosEntrada.put(2, local.getDireccion());
         parametrosEntrada.put(3, local.getUbigeo());
-        parametrosEntrada.put(4, local.getCiudad());
-        parametrosEntrada.put(5, local.getDepartamento());
+        parametrosEntrada.put(4, local.getCiudad().getId());
+        parametrosEntrada.put(5, local.getDepartamento().getId());
         parametrosEntrada.put(6, local.getEmpresa().getIdEmpresa());
 
         DBManager.getInstance().ejecutarProcedimiento("insertar_local", parametrosEntrada, parametrosSalida);
         local.setIdLocal((int) parametrosSalida.get(1));
+//        for(int i=0; i<local.getEspecialidades().size(); i++){
+//            
+//        }
 
         System.out.println("Se ha insertado el local correctamente.");
         return local.getIdLocal();
