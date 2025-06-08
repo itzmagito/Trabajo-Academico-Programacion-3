@@ -303,13 +303,13 @@ END $$
 -- ============
 
 CREATE PROCEDURE insertar_paciente (
-    IN p_tipoSangre VARCHAR(20),
+    IN p_tipoSangre INT,
     IN p_peso DOUBLE,
     IN p_altura DOUBLE,
     IN p_codigoPaciente VARCHAR(20)
 )
 BEGIN
-    INSERT INTO Paciente (tipoSangre, peso, altura, codigoPaciente, activo)
+    INSERT INTO Paciente (tipoDeSangreID, peso, altura, codigoPaciente, activo)
     VALUES (p_tipoSangre, p_peso, p_altura, p_codigoPaciente, TRUE);
 END $$
 
@@ -324,7 +324,7 @@ CREATE PROCEDURE modificar_paciente (
     IN p_fechaNacimiento DATE,
     IN p_genero CHAR(1),
     IN p_foto MEDIUMBLOB,
-    IN p_tipoSangre VARCHAR(20),
+    IN p_tipoSangre INT,
     IN p_peso DOUBLE,
     IN p_altura DOUBLE
 )
@@ -344,7 +344,7 @@ BEGIN
 
     UPDATE Paciente
     SET 
-        tipoSangre = p_tipoSangre,
+        tipoDeSangreID = p_tipoSangre,
         peso = p_peso,
         altura = p_altura
     WHERE codigoPaciente = p_docIdentidad;
@@ -377,7 +377,7 @@ BEGIN
     SELECT 
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
         p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
-        pa.codigoPaciente, pa.tipoSangre, pa.peso, pa.altura, pa.activo
+        pa.codigoPaciente, pa.tipoDeSangreID, pa.peso, pa.altura, pa.activo
     FROM Persona p
     INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente
     WHERE pa.codigoPaciente = p_codigoPaciente;
@@ -663,12 +663,12 @@ CREATE PROCEDURE insertar_local (
     OUT _idLocal INT,
     IN _direccion VARCHAR(255),
     IN _ubigeo VARCHAR(10),
-    IN _ciudad VARCHAR(100),
-    IN _departamento VARCHAR(100),
+    IN _ciudad INT,
+    IN _departamento INT,
     IN _idEmpresa INT
 )
 BEGIN
-    INSERT INTO Local (direccion, ubigeo, ciudad, departamento, idEmpresa, activo)
+    INSERT INTO Local (direccion, ubigeo, ciudad_id, departamento_id, idEmpresa, activo)
     VALUES (_direccion, _ubigeo, _ciudad, _departamento, _idEmpresa, 1);
     SET _idLocal = @@last_insert_id;
 END$$
@@ -677,15 +677,15 @@ CREATE PROCEDURE modificar_local (
     IN _idLocal INT,
     IN _direccion VARCHAR(255),
     IN _ubigeo VARCHAR(10),
-    IN _ciudad VARCHAR(100),
-    IN _departamento VARCHAR(100)
+    IN _ciudad INT,
+    IN _departamento INT
 )
 BEGIN
     UPDATE Local
     SET direccion = _direccion,
         ubigeo = _ubigeo,
-        ciudad = _ciudad,
-        departamento = _departamento
+        ciudad_id = _ciudad,
+        departamento_id = _departamento
     WHERE idLocal = _idLocal;
 END$$
 
