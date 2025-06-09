@@ -5,87 +5,51 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/HistorialClinicoWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
-<<<<<<< Updated upstream
-  <message name="eliminarHistorialClinico">
-    <part name="parameters" element="tns:eliminarHistorialClinico" />
+  <message name="obtenerHistorialConCitas">
+    <part name="parameters" element="tns:obtenerHistorialConCitas" />
   </message>
-  <message name="eliminarHistorialClinicoResponse">
-    <part name="parameters" element="tns:eliminarHistorialClinicoResponse" />
+  <message name="obtenerHistorialConCitasResponse">
+    <part name="parameters" element="tns:obtenerHistorialConCitasResponse" />
   </message>
-=======
->>>>>>> Stashed changes
   <message name="modificarHistorialClinico">
     <part name="parameters" element="tns:modificarHistorialClinico" />
   </message>
   <message name="modificarHistorialClinicoResponse">
     <part name="parameters" element="tns:modificarHistorialClinicoResponse" />
   </message>
-<<<<<<< Updated upstream
-=======
-  <message name="obtenerHistorialConCitas">
-    <part name="parameters" element="tns:obtenerHistorialConCitas" />
-  </message>
-  <message name="obtenerHistorialConCitasResponse">
-    <part name="parameters" element="tns:obtenerHistorialConCitasResponse" />
-  </message>
->>>>>>> Stashed changes
-  <message name="insertarHistorialClinico">
-    <part name="parameters" element="tns:insertarHistorialClinico" />
-  </message>
-  <message name="insertarHistorialClinicoResponse">
-    <part name="parameters" element="tns:insertarHistorialClinicoResponse" />
-  </message>
-<<<<<<< Updated upstream
-  <message name="obtenerHistorialConCitas">
-    <part name="parameters" element="tns:obtenerHistorialConCitas" />
-  </message>
-  <message name="obtenerHistorialConCitasResponse">
-    <part name="parameters" element="tns:obtenerHistorialConCitasResponse" />
-  </message>
-  <portType name="HistorialClinicoWS">
-    <operation name="eliminarHistorialClinico">
-      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoRequest" message="tns:eliminarHistorialClinico" />
-      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoResponse" message="tns:eliminarHistorialClinicoResponse" />
-    </operation>
-=======
   <message name="eliminarHistorialClinico">
     <part name="parameters" element="tns:eliminarHistorialClinico" />
   </message>
   <message name="eliminarHistorialClinicoResponse">
     <part name="parameters" element="tns:eliminarHistorialClinicoResponse" />
   </message>
+  <message name="insertarHistorialClinico">
+    <part name="parameters" element="tns:insertarHistorialClinico" />
+  </message>
+  <message name="insertarHistorialClinicoResponse">
+    <part name="parameters" element="tns:insertarHistorialClinicoResponse" />
+  </message>
   <portType name="HistorialClinicoWS">
->>>>>>> Stashed changes
+    <operation name="obtenerHistorialConCitas">
+      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasRequest" message="tns:obtenerHistorialConCitas" />
+      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasResponse" message="tns:obtenerHistorialConCitasResponse" />
+    </operation>
     <operation name="modificarHistorialClinico">
       <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoRequest" message="tns:modificarHistorialClinico" />
       <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoResponse" message="tns:modificarHistorialClinicoResponse" />
     </operation>
-<<<<<<< Updated upstream
-=======
-    <operation name="obtenerHistorialConCitas">
-      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasRequest" message="tns:obtenerHistorialConCitas" />
-      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasResponse" message="tns:obtenerHistorialConCitasResponse" />
+    <operation name="eliminarHistorialClinico">
+      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoRequest" message="tns:eliminarHistorialClinico" />
+      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoResponse" message="tns:eliminarHistorialClinicoResponse" />
     </operation>
->>>>>>> Stashed changes
     <operation name="insertarHistorialClinico">
       <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoRequest" message="tns:insertarHistorialClinico" />
       <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoResponse" message="tns:insertarHistorialClinicoResponse" />
     </operation>
-<<<<<<< Updated upstream
-    <operation name="obtenerHistorialConCitas">
-      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasRequest" message="tns:obtenerHistorialConCitas" />
-      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasResponse" message="tns:obtenerHistorialConCitasResponse" />
-=======
-    <operation name="eliminarHistorialClinico">
-      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoRequest" message="tns:eliminarHistorialClinico" />
-      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoResponse" message="tns:eliminarHistorialClinicoResponse" />
->>>>>>> Stashed changes
-    </operation>
   </portType>
   <binding name="HistorialClinicoWSPortBinding" type="tns:HistorialClinicoWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-<<<<<<< Updated upstream
-    <operation name="eliminarHistorialClinico">
+    <operation name="obtenerHistorialConCitas">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -94,8 +58,6 @@
         <soap:body use="literal" />
       </output>
     </operation>
-=======
->>>>>>> Stashed changes
     <operation name="modificarHistorialClinico">
       <soap:operation soapAction="" />
       <input>
@@ -105,29 +67,16 @@
         <soap:body use="literal" />
       </output>
     </operation>
-<<<<<<< Updated upstream
-    <operation name="insertarHistorialClinico">
-=======
-    <operation name="obtenerHistorialConCitas">
->>>>>>> Stashed changes
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="obtenerHistorialConCitas">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
     <operation name="eliminarHistorialClinico">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="insertarHistorialClinico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

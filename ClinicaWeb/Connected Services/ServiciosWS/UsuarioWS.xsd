@@ -54,6 +54,16 @@
       <xs:element minOccurs="0" name="return" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
+  <xs:complexType name="modificarUsuario">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="usuario" type="tns:usuario" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="modificarUsuarioResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
   <xs:complexType name="obtenerUsuarioPorUsername">
     <xs:sequence>
       <xs:element minOccurs="0" name="username" type="xs:string" />
@@ -64,16 +74,6 @@
       <xs:element minOccurs="0" name="return" type="tns:usuario" />
     </xs:sequence>
   </xs:complexType>
-<<<<<<< Updated upstream
-  <xs:complexType name="modificarUsuario">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="usuario" type="tns:usuario" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="modificarUsuarioResponse">
-    <xs:sequence>
-      <xs:element name="return" type="xs:int" />
-=======
   <xs:complexType name="obtenerUsuarioPorId">
     <xs:sequence>
       <xs:element name="idUsuario" type="xs:int" />
@@ -82,7 +82,6 @@
   <xs:complexType name="obtenerUsuarioPorIdResponse">
     <xs:sequence>
       <xs:element minOccurs="0" name="return" type="tns:usuario" />
->>>>>>> Stashed changes
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="insertarUsuario">

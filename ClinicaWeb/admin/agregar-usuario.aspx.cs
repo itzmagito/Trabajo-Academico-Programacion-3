@@ -1,10 +1,73 @@
-﻿using System;
+﻿using ClinicaWeb.ServiciosWS;
+using System;
 using System.Web.UI;
 
 namespace ClinicaWeb.admin
 {
     public partial class agregar_usuario : Page
     {
+        private UsuarioWSClient boUsuario;
+        private Estado estado;
+        private usuario usuario;
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            string accion = Request.QueryString["accion"];
+            if (accion == null)
+            {
+                estado = Estado.Nuevo;
+                usuario = new usuario();
+                lblTitulo.Text = "Registrar Usuario";
+            }
+            else if (accion == "modificar")
+            {
+                estado = Estado.Modificar;
+                lblTitulo.Text = "Modificar Usuario";
+                usuario = (usuario)Session["usuarioSeleccionado"];
+                if (!IsPostBack)
+                {
+                    txtIDUsuario.Text = usuario.idUsuario.ToString();
+                    txtUsername.Text = usuario.username;
+                    txtPassword.Text = usuario.password;
+                    // Selecciona el rol en el DropDownList
+                    ddlRol.SelectedValue = usuario.rol.ToString();
+                }
+            }
+        }
+
+        protected void btnGuardar_Click(object sender, EventArgs e)
+        {
+            boUsuario = new UsuarioWSClient();
+            usuario.username = txtUsername.Text;
+            usuario.password = txtPassword.Text;
+            // Asigna el rol seleccionado
+            usuario.rol = (rol)Enum.Parse(typeof(rol), ddlRol.SelectedValue);
+
+            try
+            {
+                if (estado == Estado.Nuevo)
+                {
+                    boUsuario.insertarUsuario(usuario);
+                }
+                else if (estado == Estado.Modificar)
+                {
+                    boUsuario.modificarUsuario(usuario);
+                }
+            }
+            catch (Exception ex)
+            {
+                lblMensajeError.Text = ex.Message;
+                string script = "mostrarModalError();";
+                ScriptManager.RegisterStartupScript(this, GetType(), "modalError", script, true);
+                return;
+            }
+            Response.Redirect("usuarios.aspx");
+        }
+
+
+        protected void btnRegresar_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("usuarios.aspx");
+        }
         protected void btnDashboard_Click(object sender, EventArgs e)
         {
             Response.Redirect("dashboard.aspx");
@@ -42,7 +105,7 @@ namespace ClinicaWeb.admin
 
         protected void IrConfiguracionCuenta(object sender, EventArgs e)
         {
-            Response.Redirect("configuracion-cuenta.aspx"); // Cambia el nombre si tu página es diferente
+            Response.Redirect("configuracion-cuenta.aspx");
         }
 
         protected void IrCerrarSesion(object sender, EventArgs e)

@@ -111,7 +111,7 @@ public class UsuarioMySQL implements UsuarioDAO{
                 usuario.setUsername(rs.getString("username"));
                 usuario.setPassword(rs.getString("password"));
                 usuario.setRol(Rol.valueOf(rs.getString("rol")));
-                usuario.setActivo(true);
+                usuario.setActivo(rs.getBoolean("activo"));
                 usuarios.add(usuario);
             }
         }catch(SQLException ex){
@@ -136,7 +136,7 @@ public class UsuarioMySQL implements UsuarioDAO{
                 usuario.setUsername(rs.getString("username"));
                 usuario.setPassword(rs.getString("password"));
                 usuario.setRol(Rol.valueOf(rs.getString("rol")));
-                usuario.setActivo(true);
+                usuario.setActivo(rs.getBoolean("activo"));
             }
         }catch(SQLException ex){
             System.out.println("ERROR: " + ex.getMessage());
@@ -159,15 +159,8 @@ public class UsuarioMySQL implements UsuarioDAO{
                 usuario.setIdUsuario(rs.getInt("idUsuario"));
                 usuario.setUsername(rs.getString("username"));
                 usuario.setPassword(rs.getString("password"));
-                /*
-                String rolStr = rs.getString("rol");
-                if (rolStr == null) {
-                    rolStr = "PACIENTE"; // Valor por defecto si no hay rol
-                }
-                usuario.setRol(Rol.valueOf(rolStr));
-                */
                 usuario.setRol(Rol.valueOf(rs.getString("rol")));
-                usuario.setActivo(true);
+                usuario.setActivo(rs.getBoolean("activo"));
             }
         }catch(SQLException ex){
             System.out.println("ERROR: " + ex.getMessage());

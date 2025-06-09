@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../styles/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
     <form id="form1" runat="server">
@@ -64,22 +66,73 @@
                         </div>
                     </div>
                 </header>
+ <!--  ------------------------------------------------------------------------------------------------------------------- -->
+                <div class="container mt-4">
+                    <div class="card shadow">
+                        <div class="card-header text-white" style="background-color: #2c3e50;">
+                            <h4><asp:Label ID="lblTitulo" runat="server" Text="Label"></asp:Label></h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3 row">
+                                <label for="txtIDUsuario" class="col-sm-2 col-form-label">Id Usuario:</label>
+                                <div class="col-sm-4">
+                                    <asp:TextBox ID="txtIDUsuario" CssClass="form-control" runat="server" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="mb-3 row">
+                                <label for="txtUsername" class="col-sm-2 col-form-label">Username:</label>
+                                <div class="col-sm-6">
+                                    <asp:TextBox ID="txtUsername" CssClass="form-control" runat="server"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="mb-3 row">
+                                <label for="txtPassword" class="col-sm-2 col-form-label">Contraseña:</label>
+                                <div class="col-sm-6">
+                                    <asp:TextBox ID="txtPassword" CssClass="form-control" TextMode="Password" runat="server"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="mb-3 row">
+                                <label for="ddlRol" class="col-sm-2 col-form-label">Rol:</label>
+                                <div class="col-sm-6">
+                                    <asp:DropDownList ID="ddlRol" CssClass="form-select" runat="server">
+                                        <asp:ListItem Text="Seleccione un rol" Value="" />
+                                        <asp:ListItem Text="Medico" Value="MEDICO" />
+                                        <asp:ListItem Text="Administrador" Value="ADMINISTRADOR" />
+                                        <asp:ListItem Text="Paciente" Value="PACIENTE" />
+                                    </asp:DropDownList>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer text-end">
+                            <asp:LinkButton ID="btnGuardar" CssClass="btn btn-success" runat="server" OnClick="btnGuardar_Click">
+                                <i class="fa-solid fa-floppy-disk me-1"></i> Guardar
+                            </asp:LinkButton>
 
-                <div class="encabezado-dashboard">
-                    <h1>Agregar Nuevo Usuario</h1>
-                    <asp:LinkButton runat="server" CssClass="btn btn-secundario" OnClick="btnUsuarios_Click">
-            <i class="fas fa-arrow-left"></i> Volver a Usuarios
-                    </asp:LinkButton>
+                            <asp:LinkButton ID="btnRegresar" CssClass="btn btn-secondary ms-2" runat="server" OnClick="btnRegresar_Click">
+                                <i class="fa-solid fa-arrow-left me-1"></i> Regresar
+                            </asp:LinkButton>
+                        </div>
+                    </div>
                 </div>
-
-                <!-- Formulario de Agregar Usuario -->
-                <div class="tarjeta-gestion" style="max-width: 800px; margin: 0 auto;">
-                    <!-- Aquí puedes mantener tu formulario HTML o migrarlo a controles ASP.NET si lo deseas -->
-                    <form class="formulario-usuario">
-                        <!-- ... (resto del formulario igual que antes) ... -->
-                    </form>
+                <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header bg-danger text-white">
+                                <h5 class="modal-title" id="errorModalLabel">
+                                    <i class="fa-solid fa-triangle-exclamation me-2"></i>Mensaje de Error
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <asp:Label ID="lblMensajeError" runat="server" Text="Label" CssClass="form-text text-danger"></asp:Label>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </main>
+             </main>
         </div>
     </form>
 </body>
