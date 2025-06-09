@@ -63,9 +63,11 @@
     <xs:sequence>
       <xs:element name="activo" type="xs:boolean" />
       <xs:element minOccurs="0" name="ciudad" type="tns:ciudad" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="consultorios" nillable="true" type="tns:consultorio" />
       <xs:element minOccurs="0" name="departamento" type="tns:departamento" />
       <xs:element minOccurs="0" name="direccion" type="xs:string" />
       <xs:element minOccurs="0" name="empresa" type="tns:empresa" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="especialidades" nillable="true" type="tns:especialidad" />
       <xs:element name="idLocal" type="xs:int" />
       <xs:element minOccurs="0" name="ubigeo" type="xs:string" />
     </xs:sequence>
@@ -83,6 +85,16 @@
       <xs:element name="activo" type="xs:boolean" />
       <xs:element name="id" type="xs:int" />
       <xs:element minOccurs="0" name="nombre" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="consultorio">
+    <xs:sequence>
+      <xs:element name="activo" type="xs:boolean" />
+      <xs:element name="idConsultorio" type="xs:int" />
+      <xs:element minOccurs="0" name="local" type="tns:local" />
+      <xs:element minOccurs="0" name="medico" type="tns:medico" />
+      <xs:element name="numConsultorio" type="xs:int" />
+      <xs:element name="piso" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="empresa">
@@ -125,16 +137,6 @@
       <xs:element name="precio" type="xs:double" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="consultorio">
-    <xs:sequence>
-      <xs:element name="activo" type="xs:boolean" />
-      <xs:element name="idConsultorio" type="xs:int" />
-      <xs:element minOccurs="0" name="local" type="tns:local" />
-      <xs:element minOccurs="0" name="medico" type="tns:medico" />
-      <xs:element name="numConsultorio" type="xs:int" />
-      <xs:element name="piso" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
   <xs:complexType name="localTime" final="extension restriction">
     <xs:sequence />
   </xs:complexType>
@@ -160,22 +162,22 @@
       <xs:element minOccurs="0" name="username" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="insertarMedico">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="medico" type="tns:medico" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="insertarMedicoResponse">
-    <xs:sequence>
-      <xs:element name="return" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
   <xs:complexType name="eliminarMedico">
     <xs:sequence>
       <xs:element minOccurs="0" name="idMedico" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="eliminarMedicoResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="insertarMedico">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="medico" type="tns:medico" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="insertarMedicoResponse">
     <xs:sequence>
       <xs:element name="return" type="xs:int" />
     </xs:sequence>

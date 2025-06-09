@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import pe.edu.pucp.usuario.model.Medico;
 
 public class Especialidad {
-    private static int i=1;
     private int idEspecialidad;
     private String nombre;
     private boolean activo;
@@ -18,14 +17,7 @@ public class Especialidad {
         this.medicos = new ArrayList<Medico>();
         this.locales = new ArrayList<Local>();
     }
- 
-    public Especialidad(String nombre){
-        this.idEspecialidad = i;
-        this.nombre = nombre;
-        this.medicos = new ArrayList<Medico>();
-        this.locales = new ArrayList<Local>();
-        i++;
-    }
+
 	
     //Getters y Setters
     public int getIdEspecialidad() {

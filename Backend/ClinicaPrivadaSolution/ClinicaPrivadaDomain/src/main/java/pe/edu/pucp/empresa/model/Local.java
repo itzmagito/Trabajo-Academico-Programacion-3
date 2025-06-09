@@ -12,6 +12,8 @@ public class Local {
     
     //Relaciones
     private Empresa empresa;
+
+
     private ArrayList<Especialidad> especialidades;
     private ArrayList<Consultorio> consultorios;
 
@@ -31,6 +33,23 @@ public class Local {
     }
 
     //Getters y Setters
+    
+    public ArrayList<Especialidad> getEspecialidades() {
+        return especialidades;
+    }
+
+    public ArrayList<Consultorio> getConsultorios() {
+        return consultorios;
+    }
+
+    public void setEspecialidades(ArrayList<Especialidad> especialidades) {
+        this.especialidades = especialidades;
+    }
+
+    public void setConsultorios(ArrayList<Consultorio> consultorios) {
+        this.consultorios = consultorios;
+    }
+    
     public int getIdLocal() {
         return this.idLocal;
     }
@@ -88,18 +107,10 @@ public class Local {
         this.empresa = empresa;
     }
     
-    public ArrayList<Especialidad> getEspecialidades() {
-        return new ArrayList<Especialidad>(especialidades);
-    }
-    
     public void agregarEspecialidad(Especialidad especialidad) {
         this.especialidades.add(especialidad);
     }
-    
-    public ArrayList<Consultorio> getConsultorios() {
-        return new ArrayList<Consultorio>(consultorios);
-    }
-    
+
     public void agregarConsultorio(Consultorio consultorio) {
         this.consultorios.add(consultorio);
     }

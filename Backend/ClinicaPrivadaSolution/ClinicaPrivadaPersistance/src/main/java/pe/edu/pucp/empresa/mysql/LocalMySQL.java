@@ -11,6 +11,7 @@ import pe.edu.pucp.empresa.dao.LocalDAO;
 import pe.edu.pucp.empresa.model.Ciudad;
 import pe.edu.pucp.empresa.model.Departamento;
 import pe.edu.pucp.empresa.model.Empresa;
+import pe.edu.pucp.empresa.model.Especialidad;
 import pe.edu.pucp.empresa.model.Local;
 
 public class LocalMySQL implements LocalDAO {
@@ -31,9 +32,14 @@ public class LocalMySQL implements LocalDAO {
 
         DBManager.getInstance().ejecutarProcedimiento("insertar_local", parametrosEntrada, parametrosSalida);
         local.setIdLocal((int) parametrosSalida.get(1));
-//        for(int i=0; i<local.getEspecialidades().size(); i++){
-//            
-//        }
+        Map<Integer, Object> parametrosEntrada2 = new HashMap<>();
+        parametrosEntrada2.put(1, local.getIdLocal());
+        System.out.println(local.getEspecialidades().size());
+        for (Especialidad especialidad : local.getEspecialidades()) {
+            parametrosEntrada2.put(2, especialidad.getIdEspecialidad());
+            DBManager.getInstance().ejecutarProcedimiento("insertar_local_especialidad", parametrosEntrada2, null);
+            System.out.println("Se ha insertado una especialidad para el local correctamente.");
+        }
 
         System.out.println("Se ha insertado el local correctamente.");
         return local.getIdLocal();

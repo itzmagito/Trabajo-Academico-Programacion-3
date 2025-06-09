@@ -47,7 +47,8 @@ namespace ClinicaWeb.admin
             lstEspecialidades.Items.Clear();
             foreach (var esp in especialidades)
             {
-                lstEspecialidades.Items.Add(new ListItem(esp.nombre, esp.idEspecialidad.ToString()));
+                if (esp.activo) // Solo especialidades activas
+                    lstEspecialidades.Items.Add(new ListItem(esp.nombre, esp.idEspecialidad.ToString()));
             }
         }
 
@@ -117,7 +118,6 @@ namespace ClinicaWeb.admin
 
         protected void btnGuardar_Click(object sender, EventArgs e)
         {
-
             // Crear instancia del servicio
             LocalWSClient boLocal = new LocalWSClient();
 
@@ -130,12 +130,42 @@ namespace ClinicaWeb.admin
             nuevoLocal.ciudad = new ciudad();
             nuevoLocal.ciudad.id = int.Parse(ddlCiudad.SelectedValue);
             nuevoLocal.activo = ddlEstado.SelectedValue == "1" ? true : false;
-            empresa empresadefault = new empresa();
-            empresadefault.idEmpresa = 1;
-            nuevoLocal.empresa = empresadefault;
+            nuevoLocal.empresa = new empresa();
+            nuevoLocal.empresa.idEmpresa = 1; // Asignar ID de empresa por defecto
+
+            // Obtener especialidades seleccionadas
+            var especialidadesSeleccionadas = new List<especialidad>();
+            boEspecialidad = new EspecialidadWSClient();
+            var todasEspecialidades = boEspecialidad.listarEspecialidad();
+
+            foreach (ListItem item in lstEspecialidades.Items)
+            {
+                if (item.Selected)
+                {
+                    int idEsp = int.Parse(item.Value);
+                    especialidad esp = todasEspecialidades.FirstOrDefault(a => a.idEspecialidad == idEsp);
+                    esp.activo = true;
+                    esp.medicos = null;
+                    esp.locales = null;
+                    esp.nombre = "fabcd";
+                    if (esp != null)
+                        especialidadesSeleccionadas.Add(esp);
+                }
+            }
+            nuevoLocal.especialidades = especialidadesSeleccionadas.ToArray();
+
+            foreach (var esp in nuevoLocal.especialidades)
+            {
+                System.Diagnostics.Debug.WriteLine($"ID: {esp.idEspecialidad} - Nombre: {esp.nombre}");
+            }
+            // System.Diagnostics.Debug.WriteLine(message: $"Total especialidades enviadas: {nuevoLocal.especialidades.LongCount}");
 
             // Insertar en la base de datos
-            try {int resultado = boLocal.insertarLocal(nuevoLocal); }catch (Exception ex)
+            try
+            {
+                int resultado = boLocal.insertarLocal(nuevoLocal);
+            }
+            catch (Exception ex)
             {
                 // Manejo de errores
                 System.Diagnostics.Debug.WriteLine("Error al insertar local: " + ex.Message);
