@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import pe.edu.pucp.usuario.model.Medico;
 
 public class Especialidad {
+
     private int idEspecialidad;
     private String nombre;
     private boolean activo;

@@ -37,7 +37,7 @@ public class Local {
     public ArrayList<Especialidad> getEspecialidades() {
         return especialidades;
     }
-
+  
     public ArrayList<Consultorio> getConsultorios() {
         return consultorios;
     }

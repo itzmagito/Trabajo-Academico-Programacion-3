@@ -108,7 +108,7 @@
                             </div>
                             <div class="form-grupo">
                                 <label for="lstEspecialidades">Especialidades</label>
-                                <asp:ListBox ID="lstEspecialidades" runat="server" CssClass="form-control" SelectionMode="Multiple" Rows="5"></asp:ListBox>
+                                <asp:ListBox ID="lstEspecialidades" runat="server" CssClass="form-control listbox-especialidades" SelectionMode="Multiple" Rows="5"></asp:ListBox>
                                 <small class="form-text text-muted">Mantenga presionado Ctrl para seleccionar múltiples especialidades</small>
                             </div>
                             <div class="form-grupo">
