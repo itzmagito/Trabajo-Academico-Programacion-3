@@ -11,6 +11,7 @@
   <message name="listarDiagnosticosResponse">
     <part name="parameters" element="tns:listarDiagnosticosResponse" />
   </message>
+<<<<<<< Updated upstream
   <message name="insertarDiagnostico">
     <part name="parameters" element="tns:insertarDiagnostico" />
   </message>
@@ -23,6 +24,8 @@
   <message name="eliminarDiagnosticoResponse">
     <part name="parameters" element="tns:eliminarDiagnosticoResponse" />
   </message>
+=======
+>>>>>>> Stashed changes
   <message name="obtenerDiagnosticoPorId">
     <part name="parameters" element="tns:obtenerDiagnosticoPorId" />
   </message>
@@ -35,17 +38,32 @@
   <message name="modificarDiagnosticoResponse">
     <part name="parameters" element="tns:modificarDiagnosticoResponse" />
   </message>
+<<<<<<< Updated upstream
   <message name="obtenerDiagnosticosPorFecha">
     <part name="parameters" element="tns:obtenerDiagnosticosPorFecha" />
   </message>
   <message name="obtenerDiagnosticosPorFechaResponse">
     <part name="parameters" element="tns:obtenerDiagnosticosPorFechaResponse" />
+=======
+  <message name="insertarDiagnostico">
+    <part name="parameters" element="tns:insertarDiagnostico" />
+  </message>
+  <message name="insertarDiagnosticoResponse">
+    <part name="parameters" element="tns:insertarDiagnosticoResponse" />
+  </message>
+  <message name="eliminarDiagnostico">
+    <part name="parameters" element="tns:eliminarDiagnostico" />
+  </message>
+  <message name="eliminarDiagnosticoResponse">
+    <part name="parameters" element="tns:eliminarDiagnosticoResponse" />
+>>>>>>> Stashed changes
   </message>
   <portType name="DiagnosticoWS">
     <operation name="listarDiagnosticos">
       <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/listarDiagnosticosRequest" message="tns:listarDiagnosticos" />
       <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/listarDiagnosticosResponse" message="tns:listarDiagnosticosResponse" />
     </operation>
+<<<<<<< Updated upstream
     <operation name="insertarDiagnostico">
       <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/insertarDiagnosticoRequest" message="tns:insertarDiagnostico" />
       <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/insertarDiagnosticoResponse" message="tns:insertarDiagnosticoResponse" />
@@ -54,6 +72,8 @@
       <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/eliminarDiagnosticoRequest" message="tns:eliminarDiagnostico" />
       <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/eliminarDiagnosticoResponse" message="tns:eliminarDiagnosticoResponse" />
     </operation>
+=======
+>>>>>>> Stashed changes
     <operation name="obtenerDiagnosticoPorId">
       <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdRequest" message="tns:obtenerDiagnosticoPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdResponse" message="tns:obtenerDiagnosticoPorIdResponse" />
@@ -62,9 +82,19 @@
       <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/modificarDiagnosticoRequest" message="tns:modificarDiagnostico" />
       <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/modificarDiagnosticoResponse" message="tns:modificarDiagnosticoResponse" />
     </operation>
+<<<<<<< Updated upstream
     <operation name="obtenerDiagnosticosPorFecha">
       <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaRequest" message="tns:obtenerDiagnosticosPorFecha" />
       <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaResponse" message="tns:obtenerDiagnosticosPorFechaResponse" />
+=======
+    <operation name="insertarDiagnostico">
+      <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/insertarDiagnosticoRequest" message="tns:insertarDiagnostico" />
+      <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/insertarDiagnosticoResponse" message="tns:insertarDiagnosticoResponse" />
+    </operation>
+    <operation name="eliminarDiagnostico">
+      <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/eliminarDiagnosticoRequest" message="tns:eliminarDiagnostico" />
+      <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/eliminarDiagnosticoResponse" message="tns:eliminarDiagnosticoResponse" />
+>>>>>>> Stashed changes
     </operation>
   </portType>
   <binding name="DiagnosticoWSPortBinding" type="tns:DiagnosticoWS">
@@ -78,6 +108,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
+<<<<<<< Updated upstream
     <operation name="insertarDiagnostico">
       <soap:operation soapAction="" />
       <input>
@@ -96,6 +127,8 @@
         <soap:body use="literal" />
       </output>
     </operation>
+=======
+>>>>>>> Stashed changes
     <operation name="obtenerDiagnosticoPorId">
       <soap:operation soapAction="" />
       <input>
@@ -114,7 +147,20 @@
         <soap:body use="literal" />
       </output>
     </operation>
+<<<<<<< Updated upstream
     <operation name="obtenerDiagnosticosPorFecha">
+=======
+    <operation name="insertarDiagnostico">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="eliminarDiagnostico">
+>>>>>>> Stashed changes
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

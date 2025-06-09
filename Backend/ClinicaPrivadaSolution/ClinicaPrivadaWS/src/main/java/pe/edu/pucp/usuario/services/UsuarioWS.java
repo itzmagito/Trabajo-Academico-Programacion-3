@@ -11,11 +11,15 @@ import pe.edu.pucp.usuario.model.Usuario;
         targetNamespace = "http://services.pucp.edu.pe")
 public class UsuarioWS {
 
-    private UsuarioBO boUsuario = new UsuarioBO();;
+    private UsuarioBO boUsuario = new UsuarioBO();
     
     @WebMethod(operationName = "insertarUsuario")
     public int insertarUsuario(@WebParam(name = "usuario") Usuario usuario) {
         return boUsuario.insertar(usuario);
+    }
+    @WebMethod(operationName="verificarUsuario")
+    public String verificarUsuario(@WebParam(name="usuario")String user, String pass){
+        return boUsuario.verificar(user, pass);
     }
     
     @WebMethod(operationName = "modificarUsuario")

@@ -31,32 +31,29 @@
                     <i class="fas fa-user-circle"></i>
                     <h1>Iniciar Sesión</h1>
                 </div>
-                <form class="formulario-login">
+                <form class="formulario-login" runat="server">
                     <div class="grupo-formulario">
                         <label for="usuario">
                             <i class="fas fa-user"></i>
                             Usuario
                         </label>
-                        <input type="text" id="usuario" name="usuario" required placeholder="Ingresa tu usuario">
+                        <input type="text" id="usuario" name="usuario" runat="server" required placeholder="Ingresa tu usuario">
                     </div>
                     <div class="grupo-formulario">
                         <label for="contraseña">
                             <i class="fas fa-lock"></i>
                             Contraseña
                         </label>
-                        <input type="password" id="contraseña" name="contraseña" required placeholder="Ingresa tu contraseña">
+                        <input type="password" id="contraseña" name="contraseña" runat="server" required placeholder="Ingresa tu contraseña">
                     </div>
                     <div class="opciones-formulario">
                         <label class="recordarme">
-                            <input type="checkbox" name="recordarme">
+                            <input type="checkbox" name="recordarme" runat="server">
                             Recordarme
                         </label>
                         <a href="#" class="olvidaste-contraseña">¿Olvidaste tu contraseña?</a>
                     </div>
-                    <button type="submit" class="boton-login">
-                        <i class="fas fa-sign-in-alt"></i>
-                        <a href="pages/admin/dashboard.html">Ingresar</a>
-                    </button>
+                    <asp:Button ID="btnLogin" runat="server" Text="Ingresar" CssClass="boton-login" OnClick="btnLogin_Click" />
                 </form>
             </div>
         </div>

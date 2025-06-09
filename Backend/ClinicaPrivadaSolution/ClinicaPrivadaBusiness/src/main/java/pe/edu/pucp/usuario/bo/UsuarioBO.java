@@ -11,7 +11,10 @@ public class UsuarioBO {
     public int insertar(Usuario usuario) {
         return daoUsuario.insertar(usuario);
     }
-
+    
+    public String verificar(String user,String pass){
+        return daoUsuario.verificar(user,pass);
+    }
     public int modificar(Usuario usuario) {
         return daoUsuario.modificar(usuario);
     }

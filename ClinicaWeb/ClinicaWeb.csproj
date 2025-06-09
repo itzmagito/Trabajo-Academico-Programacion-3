@@ -389,6 +389,9 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerUsuarioPorIdResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.verificarUsuarioResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\ServiciosWS\ConsultorioWS.xsd">
       <SubType>Designer</SubType>
     </None>

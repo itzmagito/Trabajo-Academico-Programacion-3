@@ -159,6 +159,8 @@ input[type="password"] {
 }
 
 .boton-login {
+    position: relative;
+    padding-left: 40px;
     background: var(--color-principal);
     color: var(--color-blanco);
     padding: 0.75rem;
@@ -171,6 +173,16 @@ input[type="password"] {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+}
+
+.boton-login::before {
+    content: "\f2f6";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 .boton-login a {

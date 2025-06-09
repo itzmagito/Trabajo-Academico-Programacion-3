@@ -16,22 +16,22 @@ public class ConsultorioMySQL implements ConsultorioDAO {
     private ResultSet rs;
 
     @Override
-    public int insertar(Consultorio consultorio) {
-        Map<Integer, Object> parametrosSalida = new HashMap<>();
-        Map<Integer, Object> parametrosEntrada = new HashMap<>();
+        public int insertar(Consultorio consultorio) {
+            Map<Integer, Object> parametrosSalida = new HashMap<>();
+            Map<Integer, Object> parametrosEntrada = new HashMap<>();
 
-        parametrosSalida.put(1, Types.INTEGER); // _idConsultorio
-        parametrosEntrada.put(2, consultorio.getNumConsultorio());
-        parametrosEntrada.put(3, consultorio.getPiso());
-        parametrosEntrada.put(4, consultorio.getLocal().getIdLocal()); // suponiendo que está relacionado con Local
-        parametrosEntrada.put(5, consultorio.isActivo());
+            parametrosSalida.put(1, Types.INTEGER); // _idConsultorio
+            parametrosEntrada.put(2, consultorio.getNumConsultorio());
+            parametrosEntrada.put(3, consultorio.getPiso());
+            parametrosEntrada.put(4, consultorio.getLocal().getIdLocal()); // suponiendo que está relacionado con Local
+            parametrosEntrada.put(5, consultorio.isActivo());
 
-        DBManager.getInstance().ejecutarProcedimiento("insertar_consultorio", parametrosEntrada, parametrosSalida);
-        consultorio.setIdConsultorio((int) parametrosSalida.get(1));
+            DBManager.getInstance().ejecutarProcedimiento("insertar_consultorio", parametrosEntrada, parametrosSalida);
+            consultorio.setIdConsultorio((int) parametrosSalida.get(1));
 
-        System.out.println("Se ha insertado el consultorio correctamente.");
-        return consultorio.getIdConsultorio();
-    }
+            System.out.println("Se ha insertado el consultorio correctamente.");
+            return consultorio.getIdConsultorio();
+        }
 
     @Override
     public int modificar(Consultorio consultorio) {

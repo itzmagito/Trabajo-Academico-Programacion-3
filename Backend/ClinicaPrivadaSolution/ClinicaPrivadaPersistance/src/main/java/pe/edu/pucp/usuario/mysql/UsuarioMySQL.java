@@ -20,11 +20,10 @@ public class UsuarioMySQL implements UsuarioDAO{
             Map<Integer, Object> parametrosEntrada = new HashMap<>();
             Map<Integer,Object> parametrosSalida = new HashMap<>();
             parametrosSalida.put(1, Types.INTEGER);
-            parametrosEntrada.put(2, usuario.getIdUsuario());
-            parametrosEntrada.put(3, usuario.getUsername());
-            parametrosEntrada.put(4, usuario.getPassword());
-            parametrosEntrada.put(5, usuario.getRol().toString());
-            parametrosEntrada.put(6, usuario.isActivo());
+            parametrosEntrada.put(2, usuario.getUsername());
+            parametrosEntrada.put(3, usuario.getPassword());
+            parametrosEntrada.put(4, usuario.getRol().toString());
+          
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_usuario", parametrosEntrada,parametrosSalida);
             usuario.setIdUsuario((int) parametrosSalida.get(1));
@@ -37,7 +36,33 @@ public class UsuarioMySQL implements UsuarioDAO{
             return 0;
         }
     }
-    
+    @Override
+    public String verificar(String user,String password) {
+    try {
+        // Parámetros de entrada (posición, valor)
+        Map<Integer, Object> parametrosEntrada = new HashMap<>();
+        parametrosEntrada.put(1,user);
+        parametrosEntrada.put(2, password);
+        // Parámetros de salida (posición, tipo SQL)
+        Map<Integer, Object> parametrosSalida = new HashMap<>();
+        parametrosSalida.put(3, Types.BOOLEAN); // p_existe
+        parametrosSalida.put(4, Types.VARCHAR); // p_rol
+        // Ejecutar procedimiento almacenado
+        DBManager.getInstance().ejecutarProcedimiento("verificar_usuario", parametrosEntrada, parametrosSalida);
+        // Obtener resultados de salida
+        Boolean existe = (Boolean) parametrosSalida.get(3);
+        String rol = (String) parametrosSalida.get(4);
+        if (Boolean.TRUE.equals(existe)) {
+            return rol;
+        } else {
+            return null;
+        }
+    } catch (Exception ex) {
+        System.err.println("Error al verificar usuario: " + ex.getMessage());
+        return null;
+    }
+}
+
     @Override
     public int modificar(Usuario usuario) {
         try {
@@ -76,7 +101,7 @@ public class UsuarioMySQL implements UsuarioDAO{
     @Override
     public ArrayList<Usuario> listarTodos() {
         ArrayList<Usuario> usuarios = null;
-        rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_usuarios", null);;
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_usuarios", null);
         System.out.println("Lectura de usuarios...");
         try {
             while (rs.next()) {

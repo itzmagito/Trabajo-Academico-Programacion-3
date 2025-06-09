@@ -11,8 +11,19 @@
   <message name="obtenerMedicoPorIdResponse">
     <part name="parameters" element="tns:obtenerMedicoPorIdResponse" />
   </message>
+<<<<<<< Updated upstream
   <message name="modificarMedico">
     <part name="parameters" element="tns:modificarMedico" />
+=======
+  <message name="listarMedico">
+    <part name="parameters" element="tns:listarMedico" />
+  </message>
+  <message name="listarMedicoResponse">
+    <part name="parameters" element="tns:listarMedicoResponse" />
+  </message>
+  <message name="insertarMedico">
+    <part name="parameters" element="tns:insertarMedico" />
+>>>>>>> Stashed changes
   </message>
   <message name="modificarMedicoResponse">
     <part name="parameters" element="tns:modificarMedicoResponse" />
@@ -23,6 +34,7 @@
   <message name="eliminarMedicoResponse">
     <part name="parameters" element="tns:eliminarMedicoResponse" />
   </message>
+<<<<<<< Updated upstream
   <message name="listarMedico">
     <part name="parameters" element="tns:listarMedico" />
   </message>
@@ -34,20 +46,24 @@
   </message>
   <message name="insertarMedicoResponse">
     <part name="parameters" element="tns:insertarMedicoResponse" />
+=======
+  <message name="modificarMedico">
+    <part name="parameters" element="tns:modificarMedico" />
+  </message>
+  <message name="modificarMedicoResponse">
+    <part name="parameters" element="tns:modificarMedicoResponse" />
+>>>>>>> Stashed changes
   </message>
   <portType name="MedicoWS">
     <operation name="obtenerMedicoPorId">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdRequest" message="tns:obtenerMedicoPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdResponse" message="tns:obtenerMedicoPorIdResponse" />
     </operation>
+<<<<<<< Updated upstream
     <operation name="modificarMedico">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoRequest" message="tns:modificarMedico" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoResponse" message="tns:modificarMedicoResponse" />
-    </operation>
-    <operation name="eliminarMedico">
-      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoRequest" message="tns:eliminarMedico" />
-      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoResponse" message="tns:eliminarMedicoResponse" />
-    </operation>
+=======
     <operation name="listarMedico">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/listarMedicoRequest" message="tns:listarMedico" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/listarMedicoResponse" message="tns:listarMedicoResponse" />
@@ -55,11 +71,31 @@
     <operation name="insertarMedico">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/insertarMedicoRequest" message="tns:insertarMedico" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/insertarMedicoResponse" message="tns:insertarMedicoResponse" />
+>>>>>>> Stashed changes
+    </operation>
+    <operation name="eliminarMedico">
+      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoRequest" message="tns:eliminarMedico" />
+      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoResponse" message="tns:eliminarMedicoResponse" />
+    </operation>
+<<<<<<< Updated upstream
+    <operation name="listarMedico">
+      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/listarMedicoRequest" message="tns:listarMedico" />
+      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/listarMedicoResponse" message="tns:listarMedicoResponse" />
+    </operation>
+    <operation name="insertarMedico">
+      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/insertarMedicoRequest" message="tns:insertarMedico" />
+      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/insertarMedicoResponse" message="tns:insertarMedicoResponse" />
+=======
+    <operation name="modificarMedico">
+      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoRequest" message="tns:modificarMedico" />
+      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoResponse" message="tns:modificarMedicoResponse" />
+>>>>>>> Stashed changes
     </operation>
   </portType>
   <binding name="MedicoWSPortBinding" type="tns:MedicoWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
     <operation name="obtenerMedicoPorId">
+<<<<<<< Updated upstream
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -69,6 +105,8 @@
       </output>
     </operation>
     <operation name="modificarMedico">
+=======
+>>>>>>> Stashed changes
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -104,6 +142,27 @@
         <soap:body use="literal" />
       </output>
     </operation>
+<<<<<<< Updated upstream
+=======
+    <operation name="eliminarMedico">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="modificarMedico">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+>>>>>>> Stashed changes
   </binding>
   <service name="MedicoWS">
     <port name="MedicoWSPort" binding="tns:MedicoWSPortBinding">

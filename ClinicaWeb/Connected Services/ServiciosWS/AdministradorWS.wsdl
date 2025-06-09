@@ -14,6 +14,15 @@
   <message name="modificarAdministrador">
     <part name="parameters" element="tns:modificarAdministrador" />
   </message>
+<<<<<<< Updated upstream
+=======
+  <message name="insertarAdministradorResponse">
+    <part name="parameters" element="tns:insertarAdministradorResponse" />
+  </message>
+  <message name="modificarAdministrador">
+    <part name="parameters" element="tns:modificarAdministrador" />
+  </message>
+>>>>>>> Stashed changes
   <message name="modificarAdministradorResponse">
     <part name="parameters" element="tns:modificarAdministradorResponse" />
   </message>
@@ -29,17 +38,27 @@
   <message name="listarAdministradorResponse">
     <part name="parameters" element="tns:listarAdministradorResponse" />
   </message>
+<<<<<<< Updated upstream
   <message name="insertarAdministrador">
     <part name="parameters" element="tns:insertarAdministrador" />
   </message>
   <message name="insertarAdministradorResponse">
     <part name="parameters" element="tns:insertarAdministradorResponse" />
   </message>
+=======
+>>>>>>> Stashed changes
   <portType name="AdministradorWS">
     <operation name="eliminarAdministrador">
       <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/eliminarAdministradorRequest" message="tns:eliminarAdministrador" />
       <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/eliminarAdministradorResponse" message="tns:eliminarAdministradorResponse" />
     </operation>
+<<<<<<< Updated upstream
+=======
+    <operation name="insertarAdministrador">
+      <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/insertarAdministradorRequest" message="tns:insertarAdministrador" />
+      <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/insertarAdministradorResponse" message="tns:insertarAdministradorResponse" />
+    </operation>
+>>>>>>> Stashed changes
     <operation name="modificarAdministrador">
       <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/modificarAdministradorRequest" message="tns:modificarAdministrador" />
       <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/modificarAdministradorResponse" message="tns:modificarAdministradorResponse" />
@@ -52,10 +71,13 @@
       <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorRequest" message="tns:listarAdministrador" />
       <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorResponse" message="tns:listarAdministradorResponse" />
     </operation>
+<<<<<<< Updated upstream
     <operation name="insertarAdministrador">
       <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/insertarAdministradorRequest" message="tns:insertarAdministrador" />
       <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/insertarAdministradorResponse" message="tns:insertarAdministradorResponse" />
     </operation>
+=======
+>>>>>>> Stashed changes
   </portType>
   <binding name="AdministradorWSPortBinding" type="tns:AdministradorWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
@@ -86,7 +108,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="listarAdministrador">
+    <operation name="modificarAdministrador">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -96,6 +118,15 @@
       </output>
     </operation>
     <operation name="insertarAdministrador">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="listarAdministrador">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
