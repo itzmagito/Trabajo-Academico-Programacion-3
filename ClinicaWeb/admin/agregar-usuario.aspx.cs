@@ -40,17 +40,17 @@ namespace ClinicaWeb.admin
             usuario.username = txtUsername.Text;
             usuario.password = txtPassword.Text;
             // Asigna el rol seleccionado
-            usuario.rol = (rol)Enum.Parse(typeof(rol), ddlRol.SelectedValue);
+            //usuario.rol = (rol)Enum.Parse(typeof(rol), ddlRol.SelectedValue);
 
             try
             {
                 if (estado == Estado.Nuevo)
                 {
-                    boUsuario.insertarUsuario(usuario);
+                    boUsuario.insertarUsuario(usuario, ddlRol.SelectedValue);
                 }
                 else if (estado == Estado.Modificar)
                 {
-                    boUsuario.modificarUsuario(usuario);
+                    boUsuario.modificarUsuario(usuario, ddlRol.SelectedValue);
                 }
             }
             catch (Exception ex)

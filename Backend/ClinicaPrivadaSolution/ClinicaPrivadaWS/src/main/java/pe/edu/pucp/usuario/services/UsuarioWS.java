@@ -5,6 +5,7 @@ import jakarta.jws.WebMethod;
 import jakarta.jws.WebParam;
 import java.util.ArrayList;
 import pe.edu.pucp.usuario.bo.UsuarioBO;
+import pe.edu.pucp.usuario.model.Rol;
 import pe.edu.pucp.usuario.model.Usuario;
 
 @WebService(serviceName = "UsuarioWS", 
@@ -14,16 +15,21 @@ public class UsuarioWS {
     private UsuarioBO boUsuario = new UsuarioBO();
     
     @WebMethod(operationName = "insertarUsuario")
-    public int insertarUsuario(@WebParam(name = "usuario") Usuario usuario) {
+    public int insertarUsuario(@WebParam(name = "usuario") Usuario usuario, String rol) {
+        Rol rolnew = Rol.valueOf(rol);
+        usuario.setRol(rolnew);
         return boUsuario.insertar(usuario);
     }
+    
     @WebMethod(operationName="verificarUsuario")
     public String verificarUsuario(@WebParam(name="usuario")String user, String pass){
         return boUsuario.verificar(user, pass);
     }
     
     @WebMethod(operationName = "modificarUsuario")
-    public int modificarUsuario(@WebParam(name = "usuario") Usuario usuario) {
+    public int modificarUsuario(@WebParam(name = "usuario") Usuario usuario, String rol) {
+        Rol rolnew = Rol.valueOf(rol);
+        usuario.setRol(rolnew);
         return boUsuario.modificar(usuario);
     }
     
