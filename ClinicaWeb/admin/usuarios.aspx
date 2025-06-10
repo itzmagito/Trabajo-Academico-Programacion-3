@@ -55,7 +55,8 @@
             <header class="header-admin">
                 <div class="buscador">
                     <i class="fas fa-search"></i>
-                    <input type="text" placeholder="Buscar usuario...">
+                    <asp:TextBox ID="txtBuscar" runat="server" placeholder="Buscar usuario..." CssClass="input-buscar" AutoPostBack="true" OnTextChanged="txtBuscar_TextChanged" />
+                    <!--<input type="text" placeholder="Buscar usuario...">-->
                 </div>
                 <div class="perfil-admin">
                     <span class="notificaciones">
@@ -72,58 +73,64 @@
             <div class="dashboard-contenido">
                <div class="encabezado-dashboard">
                     <h1>Gestión de Usuarios</h1>
-                    <asp:LinkButton runat="server" CssClass="btn btn-principal" OnClick="IrNuevoUsuario">
+                    <asp:LinkButton runat="server" CssClass="btn btn-nuevo-usuario" OnClick="IrNuevoUsuario">
                         <i class="fas fa-plus"></i> Nuevo Usuario
                     </asp:LinkButton>
                 </div>
 
-                <!-- Filtros 
-                <div class="filtros-contenedor">
-                    <div class="filtros-grupo">
-                        <select class="filtro-select">
-                            <option value="">Tipo de Usuario</option>
-                            <option value="paciente">Paciente</option>
-                            <option value="medico">Médico</option>
-                            <option value="admin">Administrador</option>
-                        </select>
-                        <select class="filtro-select">
-                            <option value="">Estado</option>
-                            <option value="activo">Activo</option>
-                            <option value="inactivo">Inactivo</option>
-                            <option value="bloqueado">Bloqueado</option>
-                        </select>
+                <!-- Filtros -->
+                <div class="filtros-gestion">
+                    <div class="busqueda-avanzada">
+                        <div class="grid-filtros">
+                            <div class="form-grupo">
+                                <label>Estado</label>
+                                <asp:DropDownList ID="ddlEstado" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlEstado_SelectedIndexChanged">
+                                    <asp:ListItem Value="">Selecciona un Estado</asp:ListItem>
+                                    <asp:ListItem Value="activo">Activo</asp:ListItem>
+                                    <asp:ListItem Value="inactivo">Inactivo</asp:ListItem>
+                                </asp:DropDownList>
+                                <label>Rol</label>
+                                <asp:DropDownList ID="ddlRol" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlRol_SelectedIndexChanged">
+                                    <asp:ListItem Value="">Selecciona un Rol</asp:ListItem>
+                                    <asp:ListItem Value="ADMINISTRADOR">Administrador</asp:ListItem>
+                                    <asp:ListItem Value="MEDICO">Médico</asp:ListItem>
+                                    <asp:ListItem Value="PACIENTE">Paciente</asp:ListItem>
+                                </asp:DropDownList>
+                            </div>
+                        </div>
                     </div>
-                </div
-                    -->
+                </div>
                 <!-- Tabla de Usuarios -->
                 <div class="container mt-4">
-                    <div class="row">
-                        <asp:GridView ID="gvUsuarios" runat="server" PagerStyle-CssClass="pagination-container" PagerSettings-Mode="Numeric" CssClass="table table-hover table-striped" AutoGenerateColumns="false" AllowPaging="true" PageSize="4" OnPageIndexChanging="gvUsuarios_PageIndexChanging" EnableViewState="true" OnRowDataBound="gvUsuarios_RowDataBound">
-                            <Columns>
-                                <asp:BoundField HeaderText="IdUsuario" DataField="IdUsuario" />
-                                <asp:BoundField HeaderText="Nombre del Usuario" DataField="Username" />
-                                <asp:BoundField HeaderText="Rol" DataField="Rol" />
-                                <asp:BoundField HeaderText="Estado" DataField="Activo" />
-                                <asp:TemplateField HeaderText="Acciones">
-                                    <ItemTemplate>
-                                        <asp:LinkButton runat="server" 
-                                            OnClick="btnModificar_Click" 
-                                            CommandArgument='<%# Eval("idUsuario") %>'
-                                            CssClass="btn btn-sm btn-warning">
-                                            <i class="fa-solid fa-pen"></i> Modificar
-                                        </asp:LinkButton>
-                                        <asp:LinkButton runat="server"
-                                            OnClick="btnEliminar_Click"
-                                            CommandArgument='<%# Eval("idUsuario") %>'
-                                            CausesValidation="false"
-                                            UseSubmitBehavior="false"
-                                            CssClass="btn btn-sm btn-danger">
-                                            <i class="fa-solid fa-trash"></i>
-                                        </asp:LinkButton>
-                                    </ItemTemplate>
-                                </asp:TemplateField>
-                            </Columns>
-                        </asp:GridView>
+                    <div class="row justify-content-center">
+                        <div class="col-12">
+                            <asp:GridView ID="gvUsuarios" runat="server" PagerStyle-CssClass="pagination-container" PagerSettings-Mode="Numeric" CssClass="table table-hover table-striped" AutoGenerateColumns="false" AllowPaging="true" PageSize="4" OnPageIndexChanging="gvUsuarios_PageIndexChanging" EnableViewState="true" OnRowDataBound="gvUsuarios_RowDataBound">
+                                <Columns>
+                                    <asp:BoundField HeaderText="IdUsuario" DataField="IdUsuario" />
+                                    <asp:BoundField HeaderText="Nombre del Usuario" DataField="Username" />
+                                    <asp:BoundField HeaderText="Rol" DataField="Rol" />
+                                    <asp:BoundField HeaderText="Estado" DataField="Activo" />
+                                    <asp:TemplateField HeaderText="Acciones">
+                                        <ItemTemplate>
+                                            <asp:LinkButton runat="server" 
+                                                OnClick="btnModificar_Click" 
+                                                CommandArgument='<%# Eval("idUsuario") %>'
+                                                CssClass="btn btn-sm btn-warning">
+                                                <i class="fa-solid fa-pen"></i> Modificar
+                                            </asp:LinkButton>
+                                            <asp:LinkButton runat="server"
+                                                OnClick="btnEliminar_Click"
+                                                CommandArgument='<%# Eval("idUsuario") %>'
+                                                CausesValidation="false"
+                                                UseSubmitBehavior="false"
+                                                CssClass="btn btn-sm btn-danger">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </asp:LinkButton>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                </Columns>
+                            </asp:GridView>
+                         </div>
                     </div>
                 </div>
             </div>

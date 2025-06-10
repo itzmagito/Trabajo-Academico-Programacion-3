@@ -1,5 +1,6 @@
 ﻿using ClinicaWeb.ServiciosWS;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -11,19 +12,33 @@ namespace ClinicaWeb.admin
 {
     public partial class usuarios : System.Web.UI.Page
     {
-        private UsuarioWSClient boUsuario;
+        private UsuarioWSClient boUsuario = new UsuarioWSClient();
         private BindingList<usuario> usuariosList;
         protected void Page_Load(object sender, EventArgs e)
         {
-            boUsuario = new UsuarioWSClient();
-
             if (!IsPostBack)
+                CargarUsuarios();
+        }
+
+        private void CargarUsuarios(string filtro = "", string estado = "", string rol = "")
+        {
+            boUsuario = new UsuarioWSClient();
+            var lista = boUsuario.listarUsuario();
+
+            if (!string.IsNullOrWhiteSpace(filtro))
+                lista = lista.Where(e => e.username.IndexOf(filtro, StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
+
+            if (!string.IsNullOrWhiteSpace(estado))
             {
-                usuariosList = new BindingList<usuario>(boUsuario.listarUsuario());
-                Session["usuarios"] = usuariosList;
-                gvUsuarios.DataSource = usuariosList;
-                gvUsuarios.DataBind();
+                bool activo = estado == "activo";
+                lista = lista.Where(e => Convert.ToBoolean(e.activo) == activo).ToArray();
             }
+            if (!string.IsNullOrWhiteSpace(rol))
+                lista = lista.Where(e => e.rol.ToString().Equals(rol, StringComparison.OrdinalIgnoreCase)).ToArray();
+
+            Session["usuarios"] = lista;
+            gvUsuarios.DataSource = lista;
+            gvUsuarios.DataBind();
         }
 
         protected void btnDashboard_Click(object sender, EventArgs e)
@@ -89,9 +104,9 @@ namespace ClinicaWeb.admin
             gvUsuarios.PageIndex = e.NewPageIndex;
 
             // Recuperar la lista de usuarios desde la sesión
-            usuariosList = Session["usuarios"] as BindingList<usuario>;  // O tipo adecuado según tu lista
+            var lista = Session["usuarios"];  // O tipo adecuado según tu lista
 
-            gvUsuarios.DataSource = usuariosList;  // Actualizar el GridView
+            gvUsuarios.DataSource = lista;  // Actualizar el GridView
             gvUsuarios.DataBind();  // Renderizar la tabla
         }
 
@@ -119,8 +134,10 @@ namespace ClinicaWeb.admin
 
         protected void btnModificar_Click(object sender, EventArgs e)
         {
+            boUsuario = new UsuarioWSClient();
+            var lista = boUsuario.listarUsuario();
             int idUsuario = Int32.Parse(((LinkButton)sender).CommandArgument);
-            usuario usuarioSeleccionado = usuariosList.SingleOrDefault(x => x.idUsuario == idUsuario);
+            usuario usuarioSeleccionado = lista.SingleOrDefault(x => x.idUsuario == idUsuario);
             Session["usuarioSeleccionado"] = usuarioSeleccionado;
             Response.Redirect("agregar-usuario.aspx?accion=modificar");
         }
@@ -134,18 +151,39 @@ namespace ClinicaWeb.admin
             boUsuario.eliminarUsuarioPorId(idUsuario);
 
             // Recargar la lista de usuarios actualizada
-            usuariosList = new BindingList<usuario>(boUsuario.listarUsuario()); // Obtener todos los usuarios nuevamente (incluyendo cambios)
+            var lista = boUsuario.listarUsuario(); // Obtener todos los usuarios nuevamente (incluyendo cambios)
 
             // Actualizar la sesión con la lista más reciente
-            Session["usuarios"] = usuariosList;
+            Session["usuarios"] = lista;
 
             // Actualizar el GridView con la lista actualizada
-            gvUsuarios.DataSource = usuariosList;
+            gvUsuarios.DataSource = lista;
             gvUsuarios.DataBind();
 
             // Redirigir para evitar problemas de doble eliminación
             Response.Redirect("usuarios.aspx");
         }
+        protected void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            string filtro = txtBuscar.Text.Trim();
+            string estado = ddlEstado.SelectedValue; 
+            string rol = ddlRol.SelectedValue;
+            CargarUsuarios(filtro, estado, rol);
+        }
 
+        protected void ddlEstado_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string filtro = txtBuscar.Text.Trim();
+            string estado = ddlEstado.SelectedValue;
+            string rol = ddlRol.SelectedValue;
+            CargarUsuarios(filtro, estado, rol);
+        }
+        protected void ddlRol_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string filtro = txtBuscar.Text.Trim();
+            string estado = ddlEstado.SelectedValue;
+            string rol = ddlRol.SelectedValue;
+            CargarUsuarios(filtro, estado, rol);
+        }
     }
 }
