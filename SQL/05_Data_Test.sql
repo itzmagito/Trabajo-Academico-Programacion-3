@@ -18,14 +18,14 @@ INSERT INTO Especialidad (nombre) VALUES
 -- =================
 
 INSERT INTO Usuario (username, password, rol) VALUES 
-('admin001', 'adminpass123', 'ADMINISTRADOR'),
-('medico001', 'medicopass123', 'MEDICO'),
-('medico002', 'medicopass456', 'MEDICO'),
-('medico003', 'medicopass789', 'MEDICO'),
-('medico004', 'medicopass101', 'MEDICO'),
-('medico005', 'medicopass202', 'MEDICO'),
-('paciente001', 'pacientepass123', 'PACIENTE'),
-('paciente002', 'pacientepass456', 'PACIENTE');
+('admin001', MD5('adminpass123'), 'ADMINISTRADOR'),
+('medico001', MD5('medicopass123'), 'MEDICO'),
+('medico002', MD5('medicopass456'), 'MEDICO'),
+('medico003', MD5('medicopass789'), 'MEDICO'),
+('medico004', MD5('medicopass101'), 'MEDICO'),
+('medico005', MD5('medicopass202'), 'MEDICO'),
+('paciente001', MD5('pacientepass123'), 'PACIENTE'),
+('paciente002', MD5('pacientepass456'), 'PACIENTE');
 
 -- ================
 -- | Tabla Medico |
