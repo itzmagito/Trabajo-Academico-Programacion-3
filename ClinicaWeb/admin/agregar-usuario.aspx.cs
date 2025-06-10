@@ -36,6 +36,16 @@ namespace ClinicaWeb.admin
 
         protected void btnGuardar_Click(object sender, EventArgs e)
         {
+            // Validación de campos vacíos
+            if (string.IsNullOrWhiteSpace(txtUsername.Text) ||
+                string.IsNullOrWhiteSpace(txtPassword.Text) ||
+                string.IsNullOrWhiteSpace(ddlRol.SelectedValue))
+            {
+                string script = "alert('Por favor complete todos los campos antes de guardar.');";
+                ScriptManager.RegisterStartupScript(this, GetType(), "alertCamposIncompletos", script, true);
+                return;
+            }
+
             boUsuario = new UsuarioWSClient();
             usuario.username = txtUsername.Text;
             usuario.password = txtPassword.Text;
@@ -58,8 +68,10 @@ namespace ClinicaWeb.admin
                 ScriptManager.RegisterStartupScript(this, GetType(), "modalError", script, true);
                 return;
             }
+
             Response.Redirect("usuarios.aspx");
         }
+
 
 
         protected void btnRegresar_Click(object sender, EventArgs e)

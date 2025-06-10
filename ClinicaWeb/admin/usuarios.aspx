@@ -121,6 +121,7 @@
                                             <asp:LinkButton runat="server"
                                                 OnClick="btnEliminar_Click"
                                                 CommandArgument='<%# Eval("idUsuario") %>'
+                                                OnClientClick='<%# "return confirm(\"¿Estás seguro que deseas eliminar al usuario " + Eval("username") + "?\");" %>'
                                                 CausesValidation="false"
                                                 UseSubmitBehavior="false"
                                                 CssClass="btn btn-sm btn-danger">
