@@ -140,18 +140,31 @@ END$$
 CREATE PROCEDURE verificar_usuario (
     IN p_username VARCHAR(100),
     IN p_password VARCHAR(100),
-    OUT p_existe BOOLEAN
+    OUT p_existe BOOLEAN,
+    OUT p_rol VARCHAR(50)
 )
 BEGIN
-    DECLARE v_count INT;
+DECLARE v_count INT;
 
-    SELECT COUNT(*) INTO v_count
-    FROM usuarios
+    SELECT COUNT(*)
+    INTO v_count
+    FROM Usuario
     WHERE username = p_username
       AND password = MD5(p_password)
       AND activo = TRUE;
 
-    SET p_existe = (v_count > 0);
+    IF v_count > 0 THEN
+        SET p_existe = TRUE;
+        SELECT rol INTO p_rol
+        FROM Usuario
+        WHERE username = p_username
+          AND password = MD5(p_password)
+          AND activo = TRUE
+        LIMIT 1;
+    ELSE
+        SET p_existe = FALSE;
+        SET p_rol = NULL;
+    END IF;
 END$$
 
 
