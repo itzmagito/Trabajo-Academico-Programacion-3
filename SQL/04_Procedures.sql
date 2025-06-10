@@ -164,7 +164,7 @@ CREATE PROCEDURE modificar_usuario (
 BEGIN
     UPDATE Usuario
     SET username = p_username,
-        password = p_password,
+        password = MD5( p_password),
         rol = p_rol
     WHERE idUsuario = p_id_usuario;
 END$$
