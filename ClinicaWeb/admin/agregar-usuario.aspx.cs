@@ -39,8 +39,6 @@ namespace ClinicaWeb.admin
             boUsuario = new UsuarioWSClient();
             usuario.username = txtUsername.Text;
             usuario.password = txtPassword.Text;
-            // Asigna el rol seleccionado
-            //usuario.rol = (rol)Enum.Parse(typeof(rol), ddlRol.SelectedValue);
 
             try
             {
