@@ -12,6 +12,21 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </head>
+<script>
+function togglePassword() {
+    var passwordInput = document.getElementById('<%= txtPassword.ClientID %>');
+    var icon = document.getElementById('toggleIcon');
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        passwordInput.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+</script>
 <body>
     <form id="form1" runat="server">
         <div class="contenedor-admin">
@@ -88,7 +103,12 @@
                             <div class="mb-3 row">
                                 <label for="txtPassword" class="col-sm-2 col-form-label">Contraseña:</label>
                                 <div class="col-sm-6">
-                                    <asp:TextBox ID="txtPassword" CssClass="form-control" TextMode="Password" runat="server"></asp:TextBox>
+                                    <div class="input-group">
+                                        <asp:TextBox ID="txtPassword" CssClass="form-control" TextMode="Password" runat="server"></asp:TextBox>
+                                        <button class="btn btn-outline-secondary" type="button" onclick="togglePassword()" tabindex="-1">
+                                            <i class="fa fa-eye" id="toggleIcon"></i>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                             <div class="mb-3 row">
@@ -102,6 +122,17 @@
                                     </asp:DropDownList>
                                 </div>
                             </div>
+                            <asp:Panel ID="panelEstado" runat="server" Visible="false">
+                                <div class="mb-3 row">
+                                    <label for="ddlEstado" class="col-sm-2 col-form-label">Estado:</label>
+                                    <div class="col-sm-6">
+                                        <asp:DropDownList ID="ddlEstado" CssClass="form-select" runat="server">
+                                            <asp:ListItem Text="Activo" Value="Activo" />
+                                            <asp:ListItem Text="Inactivo" Value="Inactivo" />
+                                        </asp:DropDownList>
+                                    </div>
+                                </div>
+                            </asp:Panel>
                         </div>
                         <div class="card-footer text-end">
                             <asp:LinkButton ID="btnGuardar" CssClass="btn btn-success" runat="server" OnClick="btnGuardar_Click">

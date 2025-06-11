@@ -71,7 +71,7 @@ public class UsuarioMySQL implements UsuarioDAO{
             parametrosEntrada.put(2, usuario.getUsername());
             parametrosEntrada.put(3, usuario.getPassword());
             parametrosEntrada.put(4, usuario.getRol().toString());
-            //parametrosEntrada.put(5, usuario.isActivo());   
+            parametrosEntrada.put(5, usuario.isActivo());   
 
             int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_usuario", parametrosEntrada, null);
             System.out.println("Usuario modificado correctamente.");

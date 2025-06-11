@@ -12,34 +12,51 @@ namespace ClinicaWeb.admin
         protected void Page_Load(object sender, EventArgs e)
         {
             string accion = Request.QueryString["accion"];
-            if (accion == null)
+
+            if (!IsPostBack)
             {
-                estado = Estado.Nuevo;
-                usuario = new usuario();
-                lblTitulo.Text = "Registrar Usuario";
-            }
-            else if (accion == "modificar")
-            {
-                estado = Estado.Modificar;
-                lblTitulo.Text = "Modificar Usuario";
-                usuario = (usuario)Session["usuarioSeleccionado"];
-                if (!IsPostBack)
+                if (accion == null)
                 {
+                    estado = Estado.Nuevo;
+                    usuario = new usuario();
+                    lblTitulo.Text = "Registrar Usuario";
+                    panelEstado.Visible = false; // Ocultar dropdown de estado al registrar
+                    Session["estadoActual"] = estado;
+                }
+                else if (accion == "modificar")
+                {
+                    estado = Estado.Modificar;
+                    lblTitulo.Text = "Modificar Usuario";
+                    usuario = (usuario)Session["usuarioSeleccionado"];
+
+                    // Mostrar valores en los campos
                     txtIDUsuario.Text = usuario.idUsuario.ToString();
                     txtUsername.Text = usuario.username;
-                    txtPassword.Text = usuario.password;
-                    // Selecciona el rol en el DropDownList
                     ddlRol.SelectedValue = usuario.rol.ToString();
+                    ddlEstado.SelectedValue = usuario.activo ? "Activo" : "Inactivo";
+
+                    panelEstado.Visible = true; // Mostrar solo en modificación
+
+                    // Guardar en sesión el estado actual
+                    Session["estadoActual"] = estado;
                 }
             }
+            else
+            {
+                // Recuperar el estado para postback
+                estado = (Estado)Session["estadoActual"];
+            }
         }
+
 
         protected void btnGuardar_Click(object sender, EventArgs e)
         {
             // Validación de campos vacíos
-            if (string.IsNullOrWhiteSpace(txtUsername.Text) ||
-                string.IsNullOrWhiteSpace(txtPassword.Text) ||
-                string.IsNullOrWhiteSpace(ddlRol.SelectedValue))
+            bool camposVacios = string.IsNullOrWhiteSpace(txtUsername.Text) || string.IsNullOrWhiteSpace(ddlRol.SelectedValue);
+            if (estado == Estado.Nuevo)
+                camposVacios = camposVacios || string.IsNullOrWhiteSpace(txtPassword.Text);
+
+            if (camposVacios)
             {
                 string script = "alert('Por favor complete todos los campos antes de guardar.');";
                 ScriptManager.RegisterStartupScript(this, GetType(), "alertCamposIncompletos", script, true);
@@ -47,19 +64,33 @@ namespace ClinicaWeb.admin
             }
 
             boUsuario = new UsuarioWSClient();
+
+            // ✅ Recuperar el usuario desde sesión si es modificación
+            if (estado == Estado.Modificar)
+            {
+                usuario = (usuario)Session["usuarioSeleccionado"];
+            }
+            else
+            {
+                usuario = new usuario();
+                usuario.activo = true; // por defecto activo al registrar
+            }
+
             usuario.username = txtUsername.Text;
-            usuario.password = txtPassword.Text;
+
+            if (!string.IsNullOrWhiteSpace(txtPassword.Text))
+            {
+                usuario.password = txtPassword.Text; // solo actualiza si se ingresa una nueva
+            }
+
+            usuario.activo = (ddlEstado.SelectedValue == "Activo");
 
             try
             {
                 if (estado == Estado.Nuevo)
-                {
                     boUsuario.insertarUsuario(usuario, ddlRol.SelectedValue);
-                }
-                else if (estado == Estado.Modificar)
-                {
+                else
                     boUsuario.modificarUsuario(usuario, ddlRol.SelectedValue);
-                }
             }
             catch (Exception ex)
             {

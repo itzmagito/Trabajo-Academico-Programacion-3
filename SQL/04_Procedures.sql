@@ -172,13 +172,15 @@ CREATE PROCEDURE modificar_usuario (
     IN p_id_usuario INT,
     IN p_username VARCHAR(50),
     IN p_password VARCHAR(100),
-    IN p_rol ENUM('ADMINISTRADOR', 'MEDICO', 'PACIENTE')
+    IN p_rol ENUM('ADMINISTRADOR', 'MEDICO', 'PACIENTE'),
+    IN p_activo BOOLEAN
 )
 BEGIN
     UPDATE Usuario
     SET username = p_username,
-        password = MD5( p_password),
-        rol = p_rol
+        password = IF(p_password IS NOT NULL AND p_password <> '', MD5(p_password), password),
+        rol = p_rol,
+        activo = p_activo
     WHERE idUsuario = p_id_usuario;
 END$$
 
