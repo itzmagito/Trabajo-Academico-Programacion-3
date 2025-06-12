@@ -19,7 +19,7 @@ namespace ClinicaWeb.patient
             if (Session["Usuario"] == null)
             {
                 // No ha iniciado sesión
-                Response.Redirect("~/InicioSesion.aspx");
+                Response.Redirect("../InicioSesion.aspx");
                 return;
             }
 

@@ -11,7 +11,46 @@ namespace ClinicaWeb.patient
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                if (Session["Usuario"] == null || Session["rol"]?.ToString() != "PACIENTE")
+                {
+                    string rol = Session["rol"]?.ToString();
+                    switch (rol)
+                    {
+                        case "MEDICO":
+                            Response.Redirect("~/doctor/dashboard.aspx");
+                            break;
+                        case "ADMINISTRADOR":
+                            Response.Redirect("~/admin/dashboard.aspx");
+                            break;
+                        default:
+                            Response.Redirect("~/InicioSesion.aspx");
+                            break;
+                    }
+                }
+            }
+        }
 
+        protected void IrInicio(object sender, EventArgs e) => Response.Redirect("dashboard.aspx");
+        protected void IrCitas(object sender, EventArgs e) => Response.Redirect("citas.aspx");
+        protected void IrHistorial(object sender, EventArgs e) => Response.Redirect("historial.aspx");
+        protected void IrMedicos(object sender, EventArgs e) => Response.Redirect("medicos.aspx");
+        protected void IrNotificaciones(object sender, EventArgs e)
+        {
+            Response.Redirect("notificaciones.aspx");
+        }
+
+        protected void IrPerfilPaciente(object sender, EventArgs e)
+        {
+            Response.Redirect("perfilPaciente.aspx");
+        }
+
+        protected void CerrarSesion(object sender, EventArgs e)
+        {
+            Session.Clear();
+            Session.Abandon();
+            Response.Redirect("../InicioSesion.aspx");
         }
     }
 }

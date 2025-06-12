@@ -1,63 +1,5 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="medicos.aspx.cs" Inherits="ClinicaWeb.patient.medicos" %>
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mis Médicos - NeoSalud</title>
-    <link rel="stylesheet" href="../../styles.css">
-    <link rel="stylesheet" href="../../styles/patient.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
-<body>
-    <form id="form1" runat="server">
-    <div class="contenedor-paciente">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="logo-sidebar">
-                <i class="fas fa-heartbeat"></i>
-                <h2>NeoSalud</h2>
-            </div>
-            <nav class="menu-paciente">
-                <ul>
-                    <li>
-                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrInicio"><i class="fas fa-home"></i> Inicio</asp:LinkButton>
-                    </li>
-                    <li>
-                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrCitas"><i class="fas fa-calendar-check"></i> Mis Citas</asp:LinkButton>
-                    </li>
-                    <li>
-                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrHistorial"><i class="fas fa-file-medical"></i> Historial Médico</asp:LinkButton>
-                    </li>
-                    <li class="activo">
-                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrMedicos"><i class="fas fa-user-md"></i> Mis Médicos</asp:LinkButton>
-                    </li>
-                    <li>
-                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrNotificaciones"><i class="fas fa-bell"></i> Notificaciones</asp:LinkButton>
-                    </li>
-                </ul>
-            </nav>
-        </aside>
-
-        <!-- Contenido Principal -->
-        <main class="contenido-principal">
-            <header class="header-paciente">
-                <div class="perfil-paciente dropdown-perfil">
-                    <span class="notificaciones">
-                        <i class="fas fa-bell"></i>
-                        <span class="badge">2</span>
-                    </span>
-                    <div class="paciente-info">
-                        <img src="https://via.placeholder.com/40" alt="Paciente">
-                        <button type="button" class="btn-nombre-paciente" onclick="toggleDropdownPerfil()"><%: Session["NombrePaciente"] %> <i class="fas fa-caret-down"></i></button>
-                        <div id="dropdownPerfil" class="dropdown-content-perfil">
-                            <a href="perfilPaciente.aspx">Perfil del Paciente</a>
-                            <a href="logout.aspx">Cerrar Sesión</a>
-                        </div>
-                    </div>
-                </div>
-            </header>
+﻿<%@ Page Language="C#" MasterPageFile="~/patient/PacienteMaster.master" AutoEventWireup="true" CodeBehind="medicos.aspx.cs" Inherits="ClinicaWeb.patient.medicos" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
             <div class="dashboard-contenido">
                 <div class="encabezado-dashboard">
@@ -168,11 +110,7 @@
                     </div>
                 </div>
             </div>
-        </main>
-    </div>
-    </form>
-</body>
-</html>
+  
 
 <style>
 .dropdown-perfil {
@@ -231,3 +169,4 @@ document.addEventListener('click', function(event) {
     }
 });
 </script> 
+    </asp:Content>     
