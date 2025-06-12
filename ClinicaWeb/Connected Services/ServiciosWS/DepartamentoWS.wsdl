@@ -11,11 +11,11 @@
   <message name="insertarDepartamentoResponse">
     <part name="parameters" element="tns:insertarDepartamentoResponse" />
   </message>
-  <message name="eliminarDepartamento">
-    <part name="parameters" element="tns:eliminarDepartamento" />
+  <message name="modificarDepartamento">
+    <part name="parameters" element="tns:modificarDepartamento" />
   </message>
-  <message name="eliminarDepartamentoResponse">
-    <part name="parameters" element="tns:eliminarDepartamentoResponse" />
+  <message name="modificarDepartamentoResponse">
+    <part name="parameters" element="tns:modificarDepartamentoResponse" />
   </message>
   <message name="listarDepartamentos">
     <part name="parameters" element="tns:listarDepartamentos" />
@@ -23,28 +23,28 @@
   <message name="listarDepartamentosResponse">
     <part name="parameters" element="tns:listarDepartamentosResponse" />
   </message>
-  <message name="modificarDepartamento">
-    <part name="parameters" element="tns:modificarDepartamento" />
+  <message name="eliminarDepartamento">
+    <part name="parameters" element="tns:eliminarDepartamento" />
   </message>
-  <message name="modificarDepartamentoResponse">
-    <part name="parameters" element="tns:modificarDepartamentoResponse" />
+  <message name="eliminarDepartamentoResponse">
+    <part name="parameters" element="tns:eliminarDepartamentoResponse" />
   </message>
   <portType name="DepartamentoWS">
     <operation name="insertarDepartamento">
       <input wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoRequest" message="tns:insertarDepartamento" />
       <output wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoResponse" message="tns:insertarDepartamentoResponse" />
     </operation>
-    <operation name="eliminarDepartamento">
-      <input wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoRequest" message="tns:eliminarDepartamento" />
-      <output wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoResponse" message="tns:eliminarDepartamentoResponse" />
+    <operation name="modificarDepartamento">
+      <input wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/modificarDepartamentoRequest" message="tns:modificarDepartamento" />
+      <output wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/modificarDepartamentoResponse" message="tns:modificarDepartamentoResponse" />
     </operation>
     <operation name="listarDepartamentos">
       <input wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/listarDepartamentosRequest" message="tns:listarDepartamentos" />
       <output wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/listarDepartamentosResponse" message="tns:listarDepartamentosResponse" />
     </operation>
-    <operation name="modificarDepartamento">
-      <input wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/modificarDepartamentoRequest" message="tns:modificarDepartamento" />
-      <output wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/modificarDepartamentoResponse" message="tns:modificarDepartamentoResponse" />
+    <operation name="eliminarDepartamento">
+      <input wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoRequest" message="tns:eliminarDepartamento" />
+      <output wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoResponse" message="tns:eliminarDepartamentoResponse" />
     </operation>
   </portType>
   <binding name="DepartamentoWSPortBinding" type="tns:DepartamentoWS">
@@ -58,7 +58,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="eliminarDepartamento">
+    <operation name="modificarDepartamento">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -76,7 +76,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="modificarDepartamento">
+    <operation name="eliminarDepartamento">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

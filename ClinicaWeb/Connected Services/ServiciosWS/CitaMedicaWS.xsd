@@ -188,22 +188,22 @@
       <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="modificarCitaMedico">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="citaMedica" type="tns:citaMedica" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="modificarCitaMedicoResponse">
-    <xs:sequence>
-      <xs:element name="return" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
   <xs:complexType name="modificarCitaMedicaPaciente">
     <xs:sequence>
       <xs:element minOccurs="0" name="citaMedica" type="tns:citaMedica" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="modificarCitaMedicaPacienteResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="modificarCitaMedico">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="citaMedica" type="tns:citaMedica" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="modificarCitaMedicoResponse">
     <xs:sequence>
       <xs:element name="return" type="xs:int" />
     </xs:sequence>
