@@ -18,7 +18,10 @@ namespace ClinicaWeb.admin
         protected void Page_Load(object sender, EventArgs e)
         {
 
-
+            if (!IsPostBack)
+            {
+                CargarUsuarios();
+            }
         }
 
         private void CargarUsuarios(string filtro = "", string estado = "", string rol = "")
