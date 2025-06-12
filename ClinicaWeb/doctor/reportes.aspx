@@ -1,71 +1,6 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="reportes.aspx.cs" Inherits="ClinicaWeb.doctor.reportes" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/doctor/DoctorMaster.master" AutoEventWireup="true" CodeBehind="reportes.aspx.cs" Inherits="ClinicaWeb.doctor.reportes" %>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reportes - NeoSalud</title>
-    <link rel="stylesheet" href="../../styles.css">
-    <link rel="stylesheet" href="../../styles/doctor.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
-<body>
-    <form id="form1" runat="server">
-    <div class="contenedor-medico">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="logo-sidebar">
-                <i class="fas fa-heartbeat"></i>
-                <h2>NeoSalud</h2>
-            </div>
-            <nav class="menu-medico">
-                <ul>
-                    <li>
-                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrDashboard"><i class="fas fa-home"></i> Dashboard</asp:LinkButton>
-                    </li>
-                    <li>
-                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrAgenda"><i class="fas fa-calendar-alt"></i> Agenda</asp:LinkButton>
-                    </li>
-                    <li>
-                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrPacientes"><i class="fas fa-users"></i> Pacientes</asp:LinkButton>
-                    </li>
-                    <li>
-                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrHorarios"><i class="fas fa-clock"></i> Horarios</asp:LinkButton>
-                    </li>
-                    <li class="activo">
-                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrReportes"><i class="fas fa-chart-line"></i> Reportes</asp:LinkButton>
-                    </li>
-                    <li>
-                        <asp:LinkButton runat="server" CssClass="link-menu" OnClick="IrNotificaciones"><i class="fas fa-bell"></i> Notificaciones</asp:LinkButton>
-                    </li>
-                </ul>
-            </nav>
-        </aside>
-
-        <!-- Contenido Principal -->
-        <main class="contenido-principal">
-            <header class="header-medico">
-                <div class="buscador">
-                    <i class="fas fa-search"></i>
-                    <input type="text" placeholder="Buscar paciente...">
-                </div>
-                <div class="perfil-medico dropdown-perfil-doctor">
-                    <span class="notificaciones">
-                        <i class="fas fa-bell"></i>
-                        <span class="badge">2</span>
-                    </span>
-                    <div class="medico-info">
-                        <img src="https://via.placeholder.com/40" alt="Médico">
-                        <button type="button" class="btn-nombre-doctor" onclick="toggleDropdownPerfilDoctor(this)"><%: Session["NombreDoctor"] ?? "Dr. García" %> <i class="fas fa-caret-down"></i></button>
-                        <div class="dropdown-content-perfil-doctor">
-                            <asp:LinkButton runat="server" CssClass="dropdown-link" OnClick="IrConfiguracionCuenta">Configuración de cuenta</asp:LinkButton>
-                            <asp:LinkButton runat="server" CssClass="dropdown-link" OnClick="IrCerrarSesion">Cerrar sesión</asp:LinkButton>
-                        </div>
-                    </div>
-                </div>
-            </header>
-
+<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
             <div class="dashboard-contenido">
                 <div class="encabezado-dashboard">
                     <h1>Reportes y Estadísticas</h1>
@@ -204,8 +139,7 @@
                     </div>
                 </div>
             </div>
-        </main>
-    </div>
+
     <script>
     function toggleDropdownPerfilDoctor(btn) {
         const container = btn.parentElement;
@@ -219,6 +153,4 @@
         });
     });
     </script>
-    </form>
-</body>
-</html> 
+</asp:Content>

@@ -21,7 +21,9 @@ namespace ClinicaWeb.doctor
 
         protected void IrCerrarSesion(object sender, EventArgs e)
         {
-            Response.Redirect("../../logout.aspx");
+            Session.Clear();
+            Session.Abandon();
+            Response.Redirect("InicioSesion.aspx");
         }
 
         protected void IrDashboard(object sender, EventArgs e)

@@ -1,0 +1,167 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="DoctorMaster.master.cs" Inherits="ClinicaWeb.doctor.DoctorMaster" %>
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Médico - NeoSalud</title>
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../styles/doctor.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+    <script>
+    function toggleDropdownPerfil() {
+        const dropdown = document.getElementById('dropdownPerfil');
+        const container = dropdown.parentElement;
+        container.classList.toggle('active');
+    }
+    document.addEventListener('click', function(event) {
+        const dropdown = document.getElementById('dropdownPerfil');
+        if (!dropdown) return;
+        const container = dropdown.parentElement;
+        if (!container.contains(event.target)) {
+            container.classList.remove('active');
+        }
+    });
+     </script>
+     <style>
+    .header-medico {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+        background: #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .vacio {
+        width: 200px;
+    }
+    .perfil-medico {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    .notificaciones {
+        position: relative;
+        cursor: pointer;
+    }
+    .badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #ff4444;
+        color: white;
+        border-radius: 50%;
+        padding: 2px 6px;
+        font-size: 0.75rem;
+    }
+    .dropdown-perfil {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    .btn-nombre-admin {
+        background: none;
+        border: none;
+        color: #333;
+        font-size: 1rem;
+        cursor: pointer;
+        margin-left: 8px;
+        display: flex;
+        align-items: center;
+    }
+    .dropdown-content-perfil {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: #fff;
+        min-width: 160px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        z-index: 1000;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+    .dropdown-link {
+        color: #333;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        transition: background 0.2s;
+        cursor: pointer;
+    }
+    .dropdown-link:hover {
+        background: #f1f1f1;
+    }
+    .dropdown-perfil.active .dropdown-content-perfil {
+        display: block;
+    }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="contenedor-medico">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="logo-sidebar">
+                    <i class="fas fa-heartbeat"></i>
+                    <h2>NeoSalud</h2>
+                </div>
+                <nav class="menu-medico">
+                    <ul>
+                        <li>
+                            <asp:LinkButton runat="server" CssClass="link-menu" ID="btnDashboard" OnClick="IrDashboard"><i class="fas fa-home"></i> Dashboard</asp:LinkButton>
+                        </li>
+                        <li>
+                            <asp:LinkButton runat="server" CssClass="link-menu" ID="btnAgenda" OnClick="IrAgenda"><i class="fas fa-calendar-alt"></i> Agenda</asp:LinkButton>
+                        </li>
+                        <li>
+                            <asp:LinkButton runat="server" CssClass="link-menu" ID="btnPacientes" OnClick="IrPacientes"><i class="fas fa-users"></i> Pacientes</asp:LinkButton>
+                        </li>
+                        <li>
+                            <asp:LinkButton runat="server" CssClass="link-menu" ID="btnHorarios" OnClick="IrHorarios"><i class="fas fa-clock"></i> Horarios</asp:LinkButton>
+                        </li>
+                        <li>
+                            <asp:LinkButton runat="server" CssClass="link-menu" ID="btnReportes" OnClick="IrReportes"><i class="fas fa-chart-line"></i> Reportes</asp:LinkButton>
+                        </li>
+                        <li>
+                            <asp:LinkButton runat="server" CssClass="link-menu" ID="btnNotificaciones" OnClick="IrNotificaciones"><i class="fas fa-bell"></i> Notificaciones</asp:LinkButton>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Contenido Principal -->
+            <main class="contenido-principal">
+                <header class="header-medico">
+                    <div class="vacio"></div>
+                    <div class="perfil-medico">
+                        <span class="notificaciones">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge">2</span>
+                        </span>
+                        <div class="medico-info dropdown-perfil">
+                            <img src="https://via.placeholder.com/40" alt="Médico" />
+                            <button type="button" class="btn-nombre-admin" onclick="toggleDropdownPerfil()">
+                                <%: Session["NombreDoctor"] ?? "Doctor" %> <i class="fas fa-caret-down"></i>
+                            </button>
+                            <div id="dropdownPerfil" class="dropdown-content-perfil">
+                                <asp:LinkButton ID="btnPerfilDoctor" runat="server" CssClass="dropdown-link" OnClick="IrConfigCuenta">
+                                    <i class="fas fa-user"></i> Configuración de Cuenta
+                                </asp:LinkButton>
+                                <asp:LinkButton ID="btnCerrarSesion" runat="server" CssClass="dropdown-link" OnClick="CerrarSesion">
+                                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                                </asp:LinkButton>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </main>
+        </div>
+    </form>
+</body>
+</html>

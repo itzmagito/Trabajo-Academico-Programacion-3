@@ -49,6 +49,12 @@ namespace ClinicaWeb.doctor
         {
             Response.Redirect("notificaciones.aspx");
         }
-
+        protected void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            // Aquí puedes implementar la lógica de búsqueda
+            //string terminoBusqueda = txtBuscar.Text.Trim();
+            // Por ahora solo redirigimos a la misma página
+            Response.Redirect(Request.RawUrl);
+        }
     }
 }

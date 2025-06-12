@@ -38,12 +38,12 @@ import pe.edu.pucp.usuario.bo.UsuarioBO;
 
 public class Principal {
     public static void main(String[] args) throws IOException, Exception{
-        //Rol rol1 = Rol.MEDICO;
-        //Usuario user=new Usuario("probando3","contraseña3",rol1);
+        Rol rol1 = Rol.PACIENTE;
+        Usuario user=new Usuario("adminpaciente1","pacienteprueba1",rol1);
         UsuarioBO userBO= new UsuarioBO();
-        //userBO.insertar(user);
-        String rolVeri=userBO.verificar("probando3", "contraseña3");
-        System.out.println("el rol es: "+rolVeri);
+        userBO.insertar(user);
+        //String rolVeri=userBO.verificar("probando3", "contraseña3");
+        //System.out.println("el rol es: "+rolVeri);
         
     }
 }

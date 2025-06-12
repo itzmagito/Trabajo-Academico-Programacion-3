@@ -19,7 +19,21 @@ namespace ClinicaWeb
                 // Verificar si hay una sesión activa
                 if (Session["Usuario"] != null)
                 {
-                    //RedirigirSegunRol();
+                    // Si ya hay un usuario en sesión, redirigir al dashboard correspondiente
+                    string rol = Session["rol"] as string;
+                    if (rol != null)
+                    {
+                        RedirigirSegunRol(rol);
+                    }
+                }
+                else
+                {
+                    // Si no hay sesión, asegurarse de que el formulario de inicio de sesión esté visible
+                    HtmlGenericControl loginForm = (HtmlGenericControl)FindControl("loginForm");
+                    if (loginForm != null)
+                    {
+                        loginForm.Visible = true;
+                    }
                 }
             }
         }
@@ -52,12 +66,15 @@ namespace ClinicaWeb
             switch (rol)
             {
                 case "ADMINISTRADOR":
+                    Session["rol"] = "ADMINISTRADOR"; // Guardar el rol en la sesión
                     Response.Redirect("admin/dashboard.aspx");
                     break;
                 case "MEDICO":
+                    Session["rol"] = "MEDICO"; // Guardar el rol en la sesión
                     Response.Redirect("doctor/dashboard.aspx");
                     break;
                 case "PACIENTE":
+                    Session["rol"] = "PACIENTE"; // Guardar el rol en la sesión
                     Response.Redirect("patient/dashboard.aspx");
                     break;
                 default:
