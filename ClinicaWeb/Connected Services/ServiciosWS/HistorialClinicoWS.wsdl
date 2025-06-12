@@ -17,17 +17,17 @@
   <message name="eliminarHistorialClinicoResponse">
     <part name="parameters" element="tns:eliminarHistorialClinicoResponse" />
   </message>
-  <message name="obtenerHistorialConCitas">
-    <part name="parameters" element="tns:obtenerHistorialConCitas" />
-  </message>
-  <message name="obtenerHistorialConCitasResponse">
-    <part name="parameters" element="tns:obtenerHistorialConCitasResponse" />
-  </message>
   <message name="modificarHistorialClinico">
     <part name="parameters" element="tns:modificarHistorialClinico" />
   </message>
   <message name="modificarHistorialClinicoResponse">
     <part name="parameters" element="tns:modificarHistorialClinicoResponse" />
+  </message>
+  <message name="obtenerHistorialConCitas">
+    <part name="parameters" element="tns:obtenerHistorialConCitas" />
+  </message>
+  <message name="obtenerHistorialConCitasResponse">
+    <part name="parameters" element="tns:obtenerHistorialConCitasResponse" />
   </message>
   <portType name="HistorialClinicoWS">
     <operation name="insertarHistorialClinico">
@@ -38,13 +38,13 @@
       <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoRequest" message="tns:eliminarHistorialClinico" />
       <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoResponse" message="tns:eliminarHistorialClinicoResponse" />
     </operation>
-    <operation name="obtenerHistorialConCitas">
-      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasRequest" message="tns:obtenerHistorialConCitas" />
-      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasResponse" message="tns:obtenerHistorialConCitasResponse" />
-    </operation>
     <operation name="modificarHistorialClinico">
       <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoRequest" message="tns:modificarHistorialClinico" />
       <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoResponse" message="tns:modificarHistorialClinicoResponse" />
+    </operation>
+    <operation name="obtenerHistorialConCitas">
+      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasRequest" message="tns:obtenerHistorialConCitas" />
+      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasResponse" message="tns:obtenerHistorialConCitasResponse" />
     </operation>
   </portType>
   <binding name="HistorialClinicoWSPortBinding" type="tns:HistorialClinicoWS">
@@ -67,7 +67,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="obtenerHistorialConCitas">
+    <operation name="modificarHistorialClinico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -76,7 +76,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="modificarHistorialClinico">
+    <operation name="obtenerHistorialConCitas">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
