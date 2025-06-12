@@ -1623,7 +1623,19 @@
     text-decoration: none;
 }
 
-    .btn-nuevo-usuario:hover {
-        background-color: #218838 !important;
-    }
+.btn-nuevo-usuario:hover {
+    background-color: #218838 !important;
+}
+.header-admin {
+    padding-top: 0.25rem !important; /* Antes seguramente tenía 1rem o más */
+    padding-bottom: 0.25rem !important;
+    min-height: auto !important;
+}
+.buscador {
+    margin-bottom: 0 !important;
+}
+body {
+    overflow-y: auto;
+    max-height: 100vh;
+}
 

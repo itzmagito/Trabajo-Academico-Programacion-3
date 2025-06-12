@@ -71,37 +71,45 @@
             </header>
 
             <div class="dashboard-contenido">
-               <div class="encabezado-dashboard">
-                    <h1>Gestión de Usuarios</h1>
-                    <asp:LinkButton runat="server" CssClass="btn btn-nuevo-usuario" OnClick="IrNuevoUsuario">
-                        <i class="fas fa-plus"></i> Nuevo Usuario
-                    </asp:LinkButton>
-                </div>
-
-                <!-- Filtros -->
-                <div class="filtros-gestion">
-                    <div class="busqueda-avanzada">
-                        <div class="grid-filtros">
-                            <div class="form-grupo">
-                                <label>Estado</label>
-                                <asp:DropDownList ID="ddlEstado" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlEstado_SelectedIndexChanged">
+               <div class="encabezado-dashboard" style="margin-top: 0.5rem;">
+                    <h1 style="margin: 0;">Gestión de Usuarios</h1>
+                    <div class="container-fluid px-4 mt-3 mb-2">
+                        <div class="row align-items-end">
+                            <!-- Filtro Estado -->
+                            <div class="col-md-3">
+                                <label class="form-label">Estado</label>
+                                <asp:DropDownList ID="ddlEstado" runat="server" CssClass="form-select form-select-sm"
+                                    AutoPostBack="true" OnSelectedIndexChanged="ddlEstado_SelectedIndexChanged">
                                     <asp:ListItem Value="">Selecciona un Estado</asp:ListItem>
                                     <asp:ListItem Value="activo">Activo</asp:ListItem>
                                     <asp:ListItem Value="inactivo">Inactivo</asp:ListItem>
                                 </asp:DropDownList>
-                                <label>Rol</label>
-                                <asp:DropDownList ID="ddlRol" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlRol_SelectedIndexChanged">
+                            </div>
+
+                            <!-- Filtro Rol -->
+                            <div class="col-md-3">
+                                <label class="form-label">Rol</label>
+                                <asp:DropDownList ID="ddlRol" runat="server" CssClass="form-select form-select-sm"
+                                    AutoPostBack="true" OnSelectedIndexChanged="ddlRol_SelectedIndexChanged">
                                     <asp:ListItem Value="">Selecciona un Rol</asp:ListItem>
                                     <asp:ListItem Value="ADMINISTRADOR">Administrador</asp:ListItem>
                                     <asp:ListItem Value="MEDICO">Médico</asp:ListItem>
                                     <asp:ListItem Value="PACIENTE">Paciente</asp:ListItem>
                                 </asp:DropDownList>
                             </div>
+
+                            <!-- Botón Nuevo Usuario alineado derecha -->
+                            <div class="col-md-6 text-end">
+                                <asp:LinkButton runat="server" CssClass="btn btn-success btn-sm mt-4" OnClick="IrNuevoUsuario">
+                                    <i class="fas fa-plus"></i> Nuevo Usuario
+                                </asp:LinkButton>
+                            </div>
                         </div>
                     </div>
                 </div>
+            </div>
                 <!-- Tabla de Usuarios -->
-                <div class="container mt-4">
+                <div class="container mt-2">
                     <div class="row justify-content-center">
                         <div class="col-12">
                             <asp:GridView ID="gvUsuarios" runat="server" PagerStyle-CssClass="pagination-container" PagerSettings-Mode="Numeric" CssClass="table table-hover table-striped" AutoGenerateColumns="false" AllowPaging="true" PageSize="4" OnPageIndexChanging="gvUsuarios_PageIndexChanging" EnableViewState="true" OnRowDataBound="gvUsuarios_RowDataBound">
