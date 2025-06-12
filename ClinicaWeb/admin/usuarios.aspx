@@ -116,9 +116,10 @@
                                                 OnClick="btnModificar_Click" 
                                                 CommandArgument='<%# Eval("idUsuario") %>'
                                                 CssClass="btn btn-sm btn-warning">
-                                                <i class="fa-solid fa-pen"></i> Modificar
+                                                <i class="fa-solid fa-pen"></i>
                                             </asp:LinkButton>
                                             <asp:LinkButton runat="server"
+                                                ID="btnEliminar"
                                                 OnClick="btnEliminar_Click"
                                                 CommandArgument='<%# Eval("idUsuario") %>'
                                                 OnClientClick='<%# "return confirm(\"¿Estás seguro que deseas eliminar al usuario " + Eval("username") + "?\");" %>'
