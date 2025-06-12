@@ -6,8 +6,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Paciente - NeoSalud</title>
+    
+    <!-- Estilos principales -->
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../styles/patient.css">
+    
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -52,8 +56,12 @@
                         <img src="https://via.placeholder.com/40" alt="Paciente">
                         <button type="button" class="btn-nombre-paciente" onclick="toggleDropdownPerfil()"><%: Session["NombrePaciente"] %> <i class="fas fa-caret-down"></i></button>
                         <div id="dropdownPerfil" class="dropdown-content-perfil">
-                            <a href="perfilPaciente.aspx">Perfil del Paciente</a>
-                            <a href="logout.aspx">Cerrar Sesión</a>
+                            <asp:LinkButton ID="btnPerfilPaciente" runat="server" CssClass="dropdown-link" OnClick="IrPerfilPaciente">
+                                <i class="fas fa-user"></i> Perfil del Paciente
+                            </asp:LinkButton>
+                            <asp:LinkButton ID="btnCerrarSesion" runat="server" CssClass="dropdown-link" OnClick="CerrarSesion">
+                                <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                            </asp:LinkButton>
                         </div>
                     </div>
                 </div>
@@ -179,14 +187,18 @@
     border-radius: 6px;
     overflow: hidden;
 }
-.dropdown-content-perfil a {
+.dropdown-content-perfil a:hover {
+    background: #f1f1f1;
+}
+.dropdown-link {
     color: #333;
     padding: 12px 16px;
     text-decoration: none;
     display: block;
     transition: background 0.2s;
+    cursor: pointer;
 }
-.dropdown-content-perfil a:hover {
+.dropdown-link:hover {
     background: #f1f1f1;
 }
 .dropdown-perfil.active .dropdown-content-perfil {

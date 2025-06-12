@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="configuracionCuenta.aspx.cs" Inherits="ClinicaWeb.doctor.configuracionCuenta" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/doctor/DoctorMaster.master" AutoEventWireup="true" CodeBehind="configuracionCuenta.aspx.cs" Inherits="ClinicaWeb.doctor.configuracionCuenta" %>
 <!DOCTYPE html>
 <html lang="es">
 <head>

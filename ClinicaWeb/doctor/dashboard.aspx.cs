@@ -10,7 +10,34 @@ namespace ClinicaWeb.doctor
     public partial class dashboard : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
-        {
+        {/*
+            if (Session["Usuario"] == null || Session["rol"] == null || Session["rol"].ToString() != "MEDICO")
+            {
+                Response.Redirect("InicioSesion.aspx");
+            }*/
+            if (Session["Usuario"] == null)
+            {
+                Response.Redirect("~/InicioSesion.aspx");
+                return;
+            }
+
+            string rol = Session["rol"]?.ToString();
+
+            if (rol != "MEDICO")
+            {
+                switch (rol)
+                {
+                    case "PACIENTE":
+                        Response.Redirect("~/patient/dashboard.aspx");
+                        break;
+                    case "ADMINISTRADOR":
+                        Response.Redirect("~/admin/dashboard.aspx");
+                        break;
+                    default:
+                        Response.Redirect("~/dashboard.aspx");
+                        break;
+                }
+            }
 
         }
 
@@ -21,7 +48,9 @@ namespace ClinicaWeb.doctor
 
         protected void IrCerrarSesion(object sender, EventArgs e)
         {
-            //Response.Redirect("../../logout.aspx");
+            Session.Clear();
+            Session.Abandon();
+            Response.Redirect("InicioSesion.aspx");
         }
 
         protected void IrDashboard(object sender, EventArgs e)
@@ -47,6 +76,13 @@ namespace ClinicaWeb.doctor
         protected void IrNotificaciones(object sender, EventArgs e)
         {
             Response.Redirect("notificaciones.aspx");
+        }
+        protected void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            // Aquí puedes implementar la lógica de búsqueda
+            //string terminoBusqueda = txtBuscar.Text.Trim();
+            // Por ahora solo redirigimos a la misma página
+            Response.Redirect(Request.RawUrl);
         }
     }
 }

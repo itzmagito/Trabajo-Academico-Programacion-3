@@ -113,6 +113,7 @@
     <Content Include="admin\PerfilMedico.aspx" />
     <Content Include="admin\reportes.aspx" />
     <Content Include="admin\usuarios.aspx" />
+    <Content Include="admin\AdminMaster.Master" />
     <None Include="Connected Services\ServiciosWS\AdministradorWS.wsdl" />
     <None Include="Connected Services\ServiciosWS\AdministradorWS.xsd">
       <SubType>Designer</SubType>
@@ -514,6 +515,8 @@
     <None Include="Connected Services\ServiciosWS\UsuarioWS.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="patient\PacienteMaster.Master" />
+    <Content Include="doctor\DoctorMaster.Master" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -552,6 +555,13 @@
     <Content Include="Site.Mobile.Master" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="admin\AdminMaster.Master.cs">
+      <DependentUpon>AdminMaster.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\AdminMaster.Master.designer.cs">
+      <DependentUpon>AdminMaster.Master</DependentUpon>
+    </Compile>
     <Compile Include="admin\agregar-usuario.aspx.cs">
       <DependentUpon>agregar-usuario.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -679,6 +689,13 @@
     <Compile Include="doctor\dashboard.aspx.designer.cs">
       <DependentUpon>dashboard.aspx</DependentUpon>
     </Compile>
+    <Compile Include="doctor\DoctorMaster.Master.cs">
+      <DependentUpon>DoctorMaster.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="doctor\DoctorMaster.Master.designer.cs">
+      <DependentUpon>DoctorMaster.Master</DependentUpon>
+    </Compile>
     <Compile Include="doctor\horarios.aspx.cs">
       <DependentUpon>horarios.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -759,6 +776,13 @@
     </Compile>
     <Compile Include="patient\notificaciones.aspx.designer.cs">
       <DependentUpon>notificaciones.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="patient\PacienteMaster.Master.cs">
+      <DependentUpon>PacienteMaster.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="patient\PacienteMaster.Master.designer.cs">
+      <DependentUpon>PacienteMaster.Master</DependentUpon>
     </Compile>
     <Compile Include="patient\perfilPaciente.aspx.cs">
       <DependentUpon>perfilPaciente.aspx</DependentUpon>

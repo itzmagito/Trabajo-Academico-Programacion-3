@@ -10,17 +10,18 @@ namespace ClinicaWeb.doctor
 {
     public partial class configuracionCuenta : System.Web.UI.Page
     {
-        protected void Page_Load(object sender, EventArgs e)
+     /*   protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
                 // Simular carga de correo actual
-                txtCorreo.Text = Session["CorreoDoctor"] != null ? Session["CorreoDoctor"].ToString() : "doctor@email.com";
+               // txtCorreo.Text = Session["CorreoDoctor"] != null ? Session["CorreoDoctor"].ToString() : "doctor@email.com";
             }
         }
 
         protected void btnGuardar_Click(object sender, EventArgs e)
         {
+            /*
             string correo = txtCorreo.Text.Trim();
             string passActual = txtPasswordActual.Text;
             string passNueva = txtPasswordNueva.Text;
@@ -45,6 +46,6 @@ namespace ClinicaWeb.doctor
             Session["CorreoDoctor"] = correo;
             lblMensaje.Text = "¡Datos actualizados correctamente!";
             lblMensaje.ForeColor = System.Drawing.Color.Green;
-        }
+        }*/
     }
 }
