@@ -14,7 +14,10 @@
     
             <div class="dashboard-contenido">
                <div class="encabezado-dashboard" style="margin-top: 0.5rem;">
-                    <h1 style="margin: 0;">Gestión de Usuarios</h1>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h1 style="margin: 0;">Gestión de Usuarios</h1>
+                        <asp:Button ID="btnNuevoUsuario" runat="server" Text="Nuevo Usuario" CssClass="btn btn-primary" OnClick="IrNuevoUsuario" />
+                    </div>
                     <div class="container-fluid px-4 mt-3 mb-2">
                         <div class="row align-items-end">
                             <!-- Filtro Estado -->
