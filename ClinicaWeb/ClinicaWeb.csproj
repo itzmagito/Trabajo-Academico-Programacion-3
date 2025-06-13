@@ -112,6 +112,7 @@
     <Content Include="admin\nuevo-local.aspx" />
     <Content Include="admin\PerfilMedico.aspx" />
     <Content Include="admin\reportes.aspx" />
+    <Content Include="admin\personas.aspx" />
     <Content Include="admin\usuarios.aspx" />
     <Content Include="admin\AdminMaster.Master" />
     <None Include="Connected Services\ServiciosWS\AdministradorWS.wsdl" />
@@ -631,6 +632,13 @@
     </Compile>
     <Compile Include="admin\reportes.aspx.designer.cs">
       <DependentUpon>reportes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\personas.aspx.cs">
+      <DependentUpon>personas.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\personas.aspx.designer.cs">
+      <DependentUpon>personas.aspx</DependentUpon>
     </Compile>
     <Compile Include="admin\usuarios.aspx.cs">
       <DependentUpon>usuarios.aspx</DependentUpon>

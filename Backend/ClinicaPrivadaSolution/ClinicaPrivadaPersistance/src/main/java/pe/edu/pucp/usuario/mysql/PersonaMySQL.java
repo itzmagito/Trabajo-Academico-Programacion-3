@@ -103,6 +103,7 @@ public class PersonaMySQL implements PersonaDAO{
         }
     }
     
+    /*
     @Override
     public ArrayList<Persona> listarTodos() {
         ArrayList<Persona> personas = new ArrayList<>();
@@ -145,7 +146,29 @@ public class PersonaMySQL implements PersonaDAO{
 
         return personas;
     }
-    
+    */
+    @Override
+    public ArrayList<Persona> listarTodos() {
+        ArrayList<Persona> personas = null;
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_personas", null);
+        System.out.println("Lectura de personas...");
+        try {
+            while (rs.next()) {
+                if(personas == null) personas = new ArrayList<>();
+                //Persona persona = new Persona();
+                Persona persona;
+                persona.setDocIdentidad(rs.getString("docIdentidad"));
+                persona.setNombre(rs.getString("nombres"));
+                persona.setPrimerApellido(rs.getString("primerApellido"));
+                persona.setSegundoApellido(rs.getString("segundoApellido"));
+            }
+        }catch(SQLException ex){
+            System.out.println("ERROR: " + ex.getMessage());
+        }finally{
+            DBManager.getInstance().cerrarConexion();
+        }
+        return personas;
+    }
     /*
     @Override
     public int obtenerPorIdPadre(String docIdentidad) {

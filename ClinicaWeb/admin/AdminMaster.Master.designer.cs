@@ -60,6 +60,15 @@ namespace ClinicaWeb.admin
         protected global::System.Web.UI.WebControls.LinkButton btnUsuarios;
 
         /// <summary>
+        /// Control btnPersonas.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnPersonas;
+
+        /// <summary>
         /// Control btnMedicos.
         /// </summary>
         /// <remarks>
