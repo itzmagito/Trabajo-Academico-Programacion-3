@@ -67,7 +67,7 @@ public class PacienteMySQL implements PacienteDAO{
             parametros.put(5, paciente.getTelefono());
             parametros.put(6, paciente.getDireccion());
             parametros.put(7, paciente.getEmail());
-            parametros.put(8, Date.valueOf(paciente.getFechaNacimiento()));
+            parametros.put(8, paciente.getFechaNacimiento());
             parametros.put(9, String.valueOf(paciente.getSexo()));
             parametros.put(10, paciente.getFoto());
             parametros.put(11, paciente.getUsuario().getUsername());
@@ -124,13 +124,10 @@ public class PacienteMySQL implements PacienteDAO{
 
     @Override
     public ArrayList<Paciente> listarTodos() {
-        ArrayList<Paciente> pacientes = new ArrayList<>();
-        rs = null;
-
+        ArrayList<Paciente> pacientes = null;
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_pacientes", null);
+        System.out.println("Lectura de pacientes...");
         try {
-            rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_pacientes", null);
-            System.out.println("Lectura de pacientes...");
-
             while (rs.next()) {
                 Paciente paciente = new Paciente();
                 paciente.setCodigoPaciente(rs.getString("codigoPaciente"));
@@ -141,7 +138,7 @@ public class PacienteMySQL implements PacienteDAO{
                 paciente.setTelefono(rs.getString("telefono"));
                 paciente.setDireccion(rs.getString("direccion"));
                 paciente.setEmail(rs.getString("email"));
-                paciente.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
+                paciente.setFechaNacimiento(rs.getDate("fechaNacimiento"));
                 paciente.setSexo(rs.getString("genero").charAt(0));
                 paciente.setFoto(rs.getBytes("foto"));
                 
@@ -156,14 +153,11 @@ public class PacienteMySQL implements PacienteDAO{
 
                 pacientes.add(paciente);
             }
-
-            rs.close();
         } catch (Exception ex) {
-            System.err.println("Error al listar pacientes: " + ex.getMessage());
+            System.out.println("ERROR: " + ex.getMessage());
         } finally {
             DBManager.getInstance().cerrarConexion();
         }
-
         return pacientes;
     }
 
@@ -190,7 +184,7 @@ public class PacienteMySQL implements PacienteDAO{
                 paciente.setTelefono(rs.getString("telefono"));
                 paciente.setDireccion(rs.getString("direccion"));
                 paciente.setEmail(rs.getString("email"));
-                paciente.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
+                paciente.setFechaNacimiento(rs.getDate("fechaNacimiento"));
                 paciente.setSexo(rs.getString("genero").charAt(0));
                 paciente.setFoto(rs.getBytes("foto"));
                 

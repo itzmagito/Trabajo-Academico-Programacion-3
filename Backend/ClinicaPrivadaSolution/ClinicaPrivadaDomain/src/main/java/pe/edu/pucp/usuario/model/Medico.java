@@ -1,9 +1,7 @@
 package pe.edu.pucp.usuario.model;
 
-
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import pe.edu.pucp.cita.model.CitaMedica;
 import pe.edu.pucp.empresa.model.Consultorio;
 import pe.edu.pucp.empresa.model.Especialidad;
@@ -28,7 +26,7 @@ public class Medico extends Persona {
     }
 
     public Medico(String docIdentidad, String nombres, String primerApellido, String segundoApellido,
-                    String telefono, String direccion, String email, LocalDate fechaNacimiento, char genero,byte[] foto,
+                    String telefono, String direccion, String email, Date fechaNacimiento, char genero,byte[] foto,
                     Usuario usuario, Especialidad especialidad,String numeroColegiatura){
         super(docIdentidad, nombres, primerApellido, segundoApellido, telefono, direccion, 
                 email, fechaNacimiento, genero,foto, usuario);
@@ -97,17 +95,6 @@ public class Medico extends Persona {
     
     public void agregartConsultorios(Consultorio consultorio) {
         this.consultorios.add(consultorio);
-    }
-    public String toString() {
-        DateTimeFormatter sdf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        return "Medico: "+getNombre()+" "+getPrimerApellido()+" "+getSegundoApellido()
-                +" "+sdf.format(getFechaNacimiento())+" "+getSexo()+
-                " "+getNumeroColegiatura();
-    }
-    @Override
-    public  String consultarDatos(){
-        String cad = "";
-        return cad;
     }
 }
 

@@ -1,7 +1,6 @@
 package pe.edu.pucp.usuario.model;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
+import java.util.Date;
 
 public class Administrador extends Persona {
     
@@ -11,7 +10,7 @@ public class Administrador extends Persona {
     public Administrador(){}
     
     public Administrador(String docIdentidad, String nombres, String primerApellido, String segundoApellido,
-                        String telefono, String direccion, String email, LocalDate fechaNacimiento, char genero,byte[] foto,
+                        String telefono, String direccion, String email, Date fechaNacimiento, char genero,byte[] foto,
                         Usuario usuario){
         super(docIdentidad, nombres, primerApellido, segundoApellido, telefono, direccion, email, fechaNacimiento, genero,foto, usuario);
         this.codigoAdministrador = getDocIdentidad();
@@ -31,25 +30,8 @@ public class Administrador extends Persona {
     public  boolean isActivo(){
         return activo;
     }
-
-    /*
-    public void setCodigoAdministrador(int codigoAdministrador){
-    this.codigoAdministrador = codigoAdministrador;
-    }
-     */
+    
     public void setActivo(boolean activo) {
         this.activo = activo;
-    }
-
-    public String toString() {
-        DateTimeFormatter sdf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        return "Administrador: "+getNombre()+" "+getPrimerApellido()+" "+getSegundoApellido()
-                +" "+sdf.format(getFechaNacimiento())+" "+getSexo()+
-                " "+getCodigoAdministrador();
-    }
-    @Override
-    public String consultarDatos() {
-        String cad = "";
-        return cad;
     }
 }

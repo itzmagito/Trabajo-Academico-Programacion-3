@@ -4,6 +4,9 @@ import jakarta.jws.WebMethod;
 import jakarta.jws.WebParam;
 import jakarta.jws.WebService;
 import java.util.ArrayList;
+import pe.edu.pucp.usuario.bo.AdministradorBO;
+import pe.edu.pucp.usuario.bo.MedicoBO;
+import pe.edu.pucp.usuario.bo.PacienteBO;
 import pe.edu.pucp.usuario.bo.PersonaBO;
 import pe.edu.pucp.usuario.model.Persona;
 
@@ -12,6 +15,9 @@ import pe.edu.pucp.usuario.model.Persona;
 public class PersonaWS {
 
     private PersonaBO boPersona;
+    private AdministradorBO boAdmin;
+    private MedicoBO boMedico;
+    private PacienteBO boPaciente;
     
     @WebMethod(operationName = "insertarPersona")
     public int insertarPersona(@WebParam(name = "persona") Persona persona) {
@@ -33,8 +39,7 @@ public class PersonaWS {
     
     @WebMethod(operationName = "listarPersona")
     public ArrayList<Persona> listarPersona(){
-        boPersona = new PersonaBO();
-        return boPersona.listarTodos();
+        return null;
     }
     
     @WebMethod(operationName = "obtenerPersonaPorDocIndentidad")

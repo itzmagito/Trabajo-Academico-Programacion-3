@@ -13,8 +13,9 @@ namespace ClinicaWeb.admin
 
     public partial class personas : System.Web.UI.Page
     {
-        private PersonaWSClient boPersona = new PersonaWSClient();
-        private BindingList<persona> personasList;
+        private AdministradorWSClient boAdmin = new AdministradorWSClient();
+        private MedicoWSClient boMedico = new MedicoWSClient();
+        private PacienteWSClient boPaciente = new PacienteWSClient();
         protected void Page_Load(object sender, EventArgs e)
         {
 
@@ -24,24 +25,57 @@ namespace ClinicaWeb.admin
             }
         }
 
-        private void CargarPersonas(string filtro = "", string estado = "")
+        private void CargarPersonas(string filtro = "", string estado = "", string rol = "")
         {
-            boPersona = new PersonaWSClient();
-            var lista = boPersona.listarPersona();
+            boAdmin = new AdministradorWSClient();
+            boMedico = new MedicoWSClient();
+            boPaciente = new PacienteWSClient();
+            var listaFinal = new List<PersonaResumen>();
 
-            if (!string.IsNullOrWhiteSpace(filtro))
-                lista = lista.Where(e => e.nombre.IndexOf(filtro, StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
-
-            if (!string.IsNullOrWhiteSpace(estado))
+            // Administradores
+            var admins = boAdmin.listarAdministrador();
+            foreach (var a in admins)
             {
-                bool activo = estado == "activo";
-                lista = lista.Where(e => Convert.ToBoolean(e.activo) == activo).ToArray();
+                listaFinal.Add(new PersonaResumen
+                {
+                    DocIdentidad = a.docIdentidad,
+                    NombreCompleto = $"{a.nombre} {a.primerApellido} {a.segundoApellido}",
+                    Activo = a.activo,
+                    Rol = "ADMINISTRADOR"
+                });
             }
-            
-            Session["personas"] = lista;
-            gvPersonas.DataSource = lista;
+
+            // Médicos
+            var medicos = boMedico.listarMedico();
+            foreach (var m in medicos)
+            {
+                listaFinal.Add(new PersonaResumen
+                {
+                    DocIdentidad = m.docIdentidad,
+                    NombreCompleto = $"{m.nombre} {m.primerApellido} {m.segundoApellido}",
+                    Activo = m.activo,
+                    Rol = "MEDICO"
+                });
+            }
+
+            // Pacientes
+            var pacientes = boPaciente.listarPaciente();
+            foreach (var p in pacientes)
+            {
+                listaFinal.Add(new PersonaResumen
+                {
+                    DocIdentidad = p.docIdentidad,
+                    NombreCompleto = $"{p.nombre} {p.primerApellido} {p.segundoApellido}",
+                    Activo = p.activo,
+                    Rol = "PACIENTE"
+                });
+            }
+
+            gvPersonas.DataSource = listaFinal;
             gvPersonas.DataBind();
+            Session["personas"] = listaFinal;
         }
+
 
         protected void IrNuevaPersona(object sender, EventArgs e)
         {
@@ -83,16 +117,19 @@ namespace ClinicaWeb.admin
 
         protected void btnModificar_Click(object sender, EventArgs e)
         {
+            /*
             boPersona = new PersonaWSClient();
             var lista = boPersona.listarPersona();
             string docIdentidad = (((LinkButton)sender).CommandArgument);
             persona personaSeleccionada = lista.SingleOrDefault(x => x.docIdentidad == docIdentidad);
             Session["personaSeleccionada"] = personaSeleccionada;
             Response.Redirect("agregar-persona.aspx?accion=modificar");
+            */
         }
 
         protected void btnEliminar_Click(object sender, EventArgs e)
         {
+            /*
             var boton = (LinkButton)sender;
             string docIdentidad = (((LinkButton)sender).CommandArgument);
 
@@ -118,20 +155,54 @@ namespace ClinicaWeb.admin
 
             // Evitar reenvío accidental
             Response.Redirect("personas.aspx");
+            */
+        }
+        protected void btnVisualizar_Click(object sender, EventArgs e)
+        {
+            var argumentos = ((LinkButton)sender).CommandArgument.Split('|');
+            string doc = argumentos[0];
+            string rol = argumentos[1];
+
+            switch (rol)
+            {
+                case "ADMINISTRADOR":
+                    var admin = boAdmin.listarAdministrador().FirstOrDefault(x => x.docIdentidad == doc);
+                    Session["personaDetalle"] = admin;
+                    break;
+                case "MEDICO":
+                    var medico = boMedico.listarMedico().FirstOrDefault(x => x.docIdentidad == doc);
+                    Session["personaDetalle"] = medico;
+                    break;
+                case "PACIENTE":
+                    var paciente = boPaciente.listarPaciente().FirstOrDefault(x => x.docIdentidad == doc);
+                    Session["personaDetalle"] = paciente;
+                    break;
+            }
+
+            Response.Redirect("detalle-persona.aspx");
         }
 
         protected void txtBuscar_TextChanged(object sender, EventArgs e)
         {
             string filtro = txtBuscar.Text.Trim();
             string estado = ddlEstado.SelectedValue;
-            CargarPersonas(filtro, estado);
+            string rol = ddlRol.SelectedValue;
+            CargarPersonas(filtro, estado, rol);
         }
 
         protected void ddlEstado_SelectedIndexChanged(object sender, EventArgs e)
         {
             string filtro = txtBuscar.Text.Trim();
             string estado = ddlEstado.SelectedValue;
-            CargarPersonas(filtro, estado);
+            string rol = ddlRol.SelectedValue;
+            CargarPersonas(filtro, estado, rol);
+        }
+        protected void ddlRol_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string filtro = txtBuscar.Text.Trim();
+            string estado = ddlEstado.SelectedValue;
+            string rol = ddlRol.SelectedValue;
+            CargarPersonas(filtro, estado, rol);
         }
     }
 }

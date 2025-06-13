@@ -4,7 +4,6 @@ pe\edu\pucp\usuario\model\Medico.class
 pe\edu\pucp\usuario\model\Paciente.class
 pe\edu\pucp\usuario\model\Persona.class
 pe\edu\pucp\cita\model\Tratamiento.class
-pe\edu\pucp\usuario\model\PConsultable.class
 pe\edu\pucp\cita\model\Diagnostico.class
 pe\edu\pucp\empresa\model\Consultorio.class
 pe\edu\pucp\cita\model\CitaMedica.class

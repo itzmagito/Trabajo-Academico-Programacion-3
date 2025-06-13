@@ -1,15 +1,11 @@
-
 package pe.edu.pucp.usuario.mysql;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import pe.edu.pucp.config.DBManager;
 import pe.edu.pucp.usuario.dao.MedicoDAO;
 import pe.edu.pucp.usuario.model.Medico;
 import java.sql.Date;
-import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 import pe.edu.pucp.empresa.model.Especialidad;
@@ -69,7 +65,7 @@ public class MedicoMySQL implements MedicoDAO{
         parametrosEntrada.put(5, medico.getTelefono());
         parametrosEntrada.put(6, medico.getDireccion());
         parametrosEntrada.put(7, medico.getEmail());
-        parametrosEntrada.put(8, Date.valueOf(medico.getFechaNacimiento()));
+        parametrosEntrada.put(8, medico.getFechaNacimiento());
         parametrosEntrada.put(9, String.valueOf(medico.getSexo()));
         parametrosEntrada.put(10, medico.getFoto());
         parametrosEntrada.put(11, medico.getUsuario().getUsername());
@@ -129,7 +125,7 @@ public class MedicoMySQL implements MedicoDAO{
                 medico.setTelefono(rs.getString("telefono"));
                 medico.setDireccion(rs.getString("direccion"));
                 medico.setEmail(rs.getString("email"));
-                medico.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
+                medico.setFechaNacimiento(rs.getDate("fechaNacimiento"));
                 medico.setSexo(rs.getString("genero").charAt(0));
                 medico.setFoto(rs.getBytes("foto"));
                 
@@ -159,11 +155,10 @@ public class MedicoMySQL implements MedicoDAO{
 
     @Override
     public ArrayList<Medico> listarTodos() {
-        ArrayList<Medico> medicos = new ArrayList<>();
-        rs = null;
-
+        ArrayList<Medico> medicos = null;
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_medicos", null);
+        System.out.println("Lectura de medicos...");
         try {
-            rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_medicos", null);
             while (rs.next()) {
                 Medico medico = new Medico();
                 medico.setCodigoMedico(rs.getString("codigoMedico"));
@@ -174,7 +169,7 @@ public class MedicoMySQL implements MedicoDAO{
                 medico.setTelefono(rs.getString("telefono"));
                 medico.setDireccion(rs.getString("direccion"));
                 medico.setEmail(rs.getString("email"));
-                medico.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
+                medico.setFechaNacimiento(rs.getDate("fechaNacimiento"));
                 medico.setSexo(rs.getString("genero").charAt(0));
                 medico.setFoto(rs.getBytes("foto"));
                 medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
@@ -186,14 +181,11 @@ public class MedicoMySQL implements MedicoDAO{
 
                 medicos.add(medico);
             }
-
-            rs.close();
         } catch (Exception ex) {
-            System.err.println("Error al listar medicos: " + ex.getMessage());
+            System.out.println("ERROR: " + ex.getMessage());
         } finally {
             DBManager.getInstance().cerrarConexion();
         }
-
         return medicos;
     }
 }
