@@ -31,17 +31,17 @@ public class PacienteMySQL implements PacienteDAO{
             parametrosPersona.put(8, paciente.getFechaNacimiento());
             parametrosPersona.put(9, String.valueOf(paciente.getSexo()));
             parametrosPersona.put(10, paciente.getFoto());
-            parametrosPersona.put(11, paciente.getUsuario().getUsername());
-            parametrosPersona.put(12, paciente.isActivo());
+            parametrosPersona.put(11, paciente.getUsuario().getIdUsuario());
+            
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosPersona, null);
 
             Map<Integer, Object> parametrosPaciente = new HashMap<>();
-            parametrosPaciente.put(1, paciente.getTipoSangre());
+            parametrosPaciente.put(1, paciente.getTipoSangreID());
             parametrosPaciente.put(2, paciente.getPeso());
             parametrosPaciente.put(3, paciente.getAltura());
             parametrosPaciente.put(4, paciente.getDocIdentidad());
-            parametrosPaciente.put(5, paciente.isActivo());
+            
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_paciente", parametrosPaciente, null);
 

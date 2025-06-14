@@ -31,14 +31,14 @@ public class MedicoMySQL implements MedicoDAO{
             parametrosPersona.put(8, medico.getFechaNacimiento());
             parametrosPersona.put(9, String.valueOf(medico.getSexo()));
             parametrosPersona.put(10, medico.getFoto());
-            parametrosPersona.put(11, medico.getUsuario().getUsername());
+            parametrosPersona.put(11, medico.getUsuario().getIdUsuario());
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosPersona, null);
         }
 
         try {
             Map<Integer, Object> parametrosMedico = new HashMap<>();
-            parametrosMedico.put(1, medico.getCodigoMedico());
+            parametrosMedico.put(1, medico.getDocIdentidad());
             parametrosMedico.put(2, medico.getEspecialidad().getIdEspecialidad());
             parametrosMedico.put(3, medico.getNumeroColegiatura());
 

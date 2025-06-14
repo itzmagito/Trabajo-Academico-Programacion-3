@@ -105,6 +105,12 @@
                         <label for="txtNumeroColegiatura">Número de Colegiatura</label>
                         <asp:TextBox ID="txtNumeroColegiatura" runat="server" CssClass="input-form" required="required" placeholder="Ingrese número de colegiatura" />
                     </div>
+                    <div class="form-grupo">
+                        <label for="ddlEspecialidad">Especialidad</label>
+                        <asp:DropDownList ID="ddlEspecialidad" runat="server" CssClass="input-form" required="required">
+                            <asp:ListItem Value="">Seleccione especialidad</asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
                 </asp:Panel>
 
                 <asp:Panel ID="pnlAdministrador" runat="server" CssClass="seccion-formulario" Visible="false">

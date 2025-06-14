@@ -1,15 +1,16 @@
-﻿using System;
+﻿using ClinicaWeb.ServiciosWS;
+using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.IO;
-using System.Drawing;
-using System.Data;
-using System.Configuration;
-using System.Data.SqlClient;
-using ClinicaWeb.ServiciosWS;
+using WebGrease.Activities;
 
 namespace ClinicaWeb.admin
 {
@@ -19,39 +20,27 @@ namespace ClinicaWeb.admin
         private PacienteWSClient boPaciente;
         private MedicoWSClient boMedico;
         private AdministradorWSClient boAdministrador;
+        private EspecialidadWSClient boEspecialidad;
         private medico medico;
         private administrador admin;
         private paciente paciente;
         private CiudadWSClient boCiudad;
         private DepartamentoWSClient boDepartamento;
+        private object lblError;
+
         //private TipoDeSangre
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
                 CargarDepartamentos();
-                //CargarTiposSangre();
+                CargarEspecialidades();
                 MostrarPanelSegunRol();
             }
         }
 
+        
 
-
- /*
-        private void CargarTiposSangre()
-        {
-            
-            var departamentos = boDepartamento.listarDepartamentos();
-
-            ddlDepartamento.Items.Clear();
-            ddlDepartamento.Items.Add(new ListItem("Seleccione un departamento", ""));
-
-            foreach (var dep in departamentos)
-            {
-                ddlDepartamento.Items.Add(new ListItem(dep.nombre, dep.id.ToString()));
-            }
-        }
- */
         protected void ddlDepartamento_SelectedIndexChanged(object sender, EventArgs e)
         {
             
@@ -111,6 +100,19 @@ namespace ClinicaWeb.admin
             return null;
             
         }
+        private void CargarEspecialidades()
+        {
+            boEspecialidad = new EspecialidadWSClient();
+            var especialidades = boEspecialidad.listarEspecialidad();
+
+            ddlEspecialidad.Items.Clear();
+            ddlEspecialidad.Items.Add(new ListItem("Seleccione especialidad", ""));
+
+            foreach (var esp in especialidades)
+            {
+                ddlEspecialidad.Items.Add(new ListItem(esp.nombre, esp.idEspecialidad.ToString()));
+            }
+        }
         private void CargarDepartamentos()
         {
             boDepartamento = new DepartamentoWSClient();
@@ -167,8 +169,8 @@ namespace ClinicaWeb.admin
                                     break;
                                 case "MEDICO":
                                     boMedico=new MedicoWSClient();
-                                    //InsertarMedico();
-                                    //boMedico.insertarMedico();
+                                    InsertarMedico();
+                                    
                                     break;
                                 case "ADMINISTRADOR":
                                     boAdministrador=new AdministradorWSClient();
@@ -267,6 +269,11 @@ namespace ClinicaWeb.admin
                         MostrarMensaje("El número de colegiatura es requerido", false);
                         return false;
                     }
+                    if (ddlEspecialidad.SelectedValue == "")
+                    {
+                        MostrarMensaje("La especialidad es requerida", false);
+                        return false;
+                    }
                     break;
             }
 
@@ -313,7 +320,17 @@ namespace ClinicaWeb.admin
             paciente.telefono= txtTelefono.Text;
             paciente.direccion= txtDireccion.Text;
             paciente.email= txtEmail.Text;
-            paciente.fechaNacimiento = new DateTime(1990, 5, 20);
+            string fechaTexto = txtFechaNacimiento.Text;
+
+            DateTime fechaNacimiento;
+            if (DateTime.TryParse(fechaTexto, out fechaNacimiento))
+            {
+                paciente.fechaNacimiento = fechaNacimiento;
+            }
+            else
+            {
+                Response.Write("La fecha ingresada no es válida.");
+            }
             paciente.sexo= ddlSexo.SelectedValue[0];
             paciente.activo = true;
             byte[] fotoBytes = new byte[0];
@@ -340,7 +357,7 @@ namespace ClinicaWeb.admin
             paciente.usuario.idUsuario = Convert.ToInt32(Session["idUsario"]);
             paciente.peso =Convert.ToDouble( txtPeso.Text);
             paciente.altura = Convert.ToDouble(txtAltura.Text);
-            paciente.tipoSangre = 1;
+            paciente.tipoSangreID = 1;
 
             boPaciente = new PacienteWSClient();
             boPaciente.insertarPaciente(paciente);
@@ -349,7 +366,42 @@ namespace ClinicaWeb.admin
 
         private void InsertarMedico()
         {
-           
+            medico = new medico();
+            medico.docIdentidad = txtDocIdentidad.Text;
+            medico.nombre = txtNombre.Text;
+            medico.primerApellido = txtPrimerApellido.Text;
+            medico.segundoApellido = txtSegundoApellido.Text;
+            medico.telefono = txtTelefono.Text;
+            medico.direccion = txtDireccion.Text;
+            medico.email = txtEmail.Text;
+            medico.fechaNacimiento = new DateTime(1990, 5, 20);
+            medico.fechaNacimientoSpecified = true;
+            medico.sexo = ddlSexo.SelectedValue[0];
+            medico.activo = true;
+            byte[] fotoBytes = new byte[0];
+            medico.foto = fotoBytes;
+
+            if (fileFoto.HasFile)
+            {
+                using (var binaryReader = new BinaryReader(fileFoto.PostedFile.InputStream))
+                {
+                    fotoBytes = binaryReader.ReadBytes(fileFoto.PostedFile.ContentLength);
+                }
+            }
+
+            medico.departamento = new departamento();
+            medico.departamento.id = int.Parse(ddlDepartamento.Text);
+            medico.ciudad = new ciudad();
+            medico.ciudad.id = int.Parse(ddlCiudad.Text);
+
+            medico.usuario = new usuario();
+            medico.usuario.idUsuario = Convert.ToInt32(Session["idUsario"]);
+            medico.numeroColegiatura = txtNumeroColegiatura.Text;
+            medico.especialidad = new especialidad();
+            medico.especialidad.idEspecialidad = int.Parse(ddlEspecialidad.SelectedValue);
+
+            boMedico = new MedicoWSClient();
+            boMedico.insertarMedico(medico);
         }
 
         private void InsertarAdministrador()
