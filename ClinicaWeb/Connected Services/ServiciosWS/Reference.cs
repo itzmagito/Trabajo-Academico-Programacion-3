@@ -1174,6 +1174,8 @@ namespace ClinicaWeb.ServiciosWS {
         
         private bool fechaNacimientoFieldSpecified;
         
+        private bool fechaNacimientoFieldSpecified;
+        
         private byte[] fotoField;
         
         private historialClinico historialClinicoField;

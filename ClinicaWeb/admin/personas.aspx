@@ -62,23 +62,24 @@
                         OnPageIndexChanging="gvPersonas_PageIndexChanging" EnableViewState="true"
                         OnRowDataBound="gvPersonas_RowDataBound">
                         <Columns>
-                            <asp:BoundField HeaderText="Doc. Identidad" DataField="docIdentidad" />
-                            <asp:BoundField HeaderText="Nombre Completo" DataField="Name"/>
-                            <asp:BoundField HeaderText="Estado" DataField="Activo" />
+                            <asp:BoundField HeaderText="Doc. Identidad" DataField="DocIdentidad" />
+                            <asp:BoundField HeaderText="Nombre Completo" DataField="NombreCompleto" />
                             <asp:BoundField HeaderText="Rol" DataField="Rol" />
+                            <asp:BoundField HeaderText="Estado" DataField="Activo" />
                             <asp:TemplateField HeaderText="Acciones">
                                 <ItemTemplate>
-                                    <asp:LinkButton runat="server" OnClick="btnModificar_Click" CommandArgument='<%# Eval("DocIdentidad") + "|" + Eval("Rol") %>' CssClass="btn btn-warning btn-sm">
+                                    <asp:LinkButton runat="server" OnClick="btnModificar_Click" CommandArgument='<%# Eval("DocIdentidad") %>' CssClass="btn btn-sm btn-warning">
                                         <i class="fa-solid fa-pen"></i>
                                     </asp:LinkButton>
                                     <asp:LinkButton runat="server" ID="btnEliminar" OnClick="btnEliminar_Click"
                                         CommandArgument='<%# Eval("DocIdentidad") + "|" + Eval("Rol") %>'
-                                        CssClass="btn btn-danger btn-sm">
+                                        OnClientClick='<%# "return confirm(\"¿Estás seguro que deseas eliminar a esta persona?\");" %>'
+                                        CssClass="btn btn-sm btn-danger">
                                         <i class="fa-solid fa-trash"></i>
                                     </asp:LinkButton>
-                                    <asp:LinkButton runat="server" OnClick="btnVisualizar_Click"
+                                    <asp:LinkButton runat="server" ID="btnVisualizar" OnClick="btnVisualizar_Click"
                                         CommandArgument='<%# Eval("DocIdentidad") + "|" + Eval("Rol") %>'
-                                        CssClass="btn btn-info btn-sm">
+                                        CssClass="btn btn-sm btn-info">
                                         <i class="fa-solid fa-eye"></i>
                                     </asp:LinkButton>
                                 </ItemTemplate>

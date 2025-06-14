@@ -129,27 +129,29 @@ public class PacienteMySQL implements PacienteDAO{
         System.out.println("Lectura de pacientes...");
         try {
             while (rs.next()) {
+                if(pacientes == null) pacientes = new ArrayList<>();
                 Paciente paciente = new Paciente();
-                paciente.setCodigoPaciente(rs.getString("codigoPaciente"));
                 paciente.setDocIdentidad(rs.getString("docIdentidad"));
                 paciente.setNombre(rs.getString("nombres"));
                 paciente.setPrimerApellido(rs.getString("primerApellido"));
                 paciente.setSegundoApellido(rs.getString("segundoApellido"));
-                paciente.setTelefono(rs.getString("telefono"));
-                paciente.setDireccion(rs.getString("direccion"));
-                paciente.setEmail(rs.getString("email"));
-                paciente.setFechaNacimiento(rs.getDate("fechaNacimiento"));
-                paciente.setSexo(rs.getString("genero").charAt(0));
-                paciente.setFoto(rs.getBytes("foto"));
+                /*
+                admin.setTelefono(rs.getString("telefono"));
+                admin.setDireccion(rs.getString("direccion"));
+                admin.setEmail(rs.getString("email"));
+                admin.setFechaNacimiento(rs.getDate("fechaNacimiento"));
+                admin.setSexo(rs.getString("genero").charAt(0));
+                admin.setFoto(rs.getBytes("foto"));
+                */
+                paciente.setActivo(rs.getBoolean("activo"));
                 
+                /*
                 Usuario usuario = new Usuario();
                 usuario.setUsername(rs.getString("username"));
-                paciente.setUsuario(usuario);
-                
-                paciente.setTipoSangre(rs.getInt("tipoDeSangreID"));
-                paciente.setPeso(rs.getDouble("peso"));
-                paciente.setAltura(rs.getDouble("altura"));
-                paciente.setActivo(rs.getBoolean("activo"));
+                admin.setUsuario(usuario);
+                */
+
+                //admin.setCodigoAdministrador(rs.getString("docIdentidad")); 
 
                 pacientes.add(paciente);
             }

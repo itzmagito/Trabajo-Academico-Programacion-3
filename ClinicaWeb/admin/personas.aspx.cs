@@ -44,7 +44,7 @@ namespace ClinicaWeb.admin
                     Rol = "ADMINISTRADOR"
                 });
             }
-
+            
             // Médicos
             var medicos = boMedico.listarMedico();
             foreach (var m in medicos)
@@ -57,7 +57,8 @@ namespace ClinicaWeb.admin
                     Rol = "MEDICO"
                 });
             }
-
+            
+            
             // Pacientes
             var pacientes = boPaciente.listarPaciente();
             foreach (var p in pacientes)
@@ -70,6 +71,31 @@ namespace ClinicaWeb.admin
                     Rol = "PACIENTE"
                 });
             }
+
+            // Filtrar por estado si se especifica
+            if (!string.IsNullOrWhiteSpace(estado))
+            {
+                bool estadoBool = estado == "activo";
+                listaFinal = listaFinal.Where(p => p.Activo == estadoBool).ToList();
+            }
+
+            // Filtrar por rol si se especifica
+            if (!string.IsNullOrWhiteSpace(rol))
+            {
+                listaFinal = listaFinal.Where(p => p.Rol.Equals(rol, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
+            //Buscador
+            if (!string.IsNullOrWhiteSpace(filtro))
+            {
+                listaFinal = listaFinal
+                    .Where(e =>
+                        e.DocIdentidad.IndexOf(filtro, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        e.NombreCompleto.IndexOf(filtro, StringComparison.OrdinalIgnoreCase) >= 0
+                    )
+                    .ToList();
+            }
+
+
 
             gvPersonas.DataSource = listaFinal;
             gvPersonas.DataBind();
@@ -97,9 +123,10 @@ namespace ClinicaWeb.admin
         {
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                e.Row.Cells[1].Text = DataBinder.Eval(e.Row.DataItem, "Nombre") + " " + DataBinder.Eval(e.Row.DataItem, "PrimerApellido") + " " + DataBinder.Eval(e.Row.DataItem, "SegundoApellido");
+
+                e.Row.Cells[1].Text = DataBinder.Eval(e.Row.DataItem, "NombreCompleto").ToString();
                 bool estado = Convert.ToBoolean(DataBinder.Eval(e.Row.DataItem, "Activo"));
-                e.Row.Cells[2].Text = estado ? "Activo" : "Inactivo";
+                e.Row.Cells[3].Text = estado ? "Activo" : "Inactivo";
 
                 // Si está inactivo, desactiva el botón eliminar
                 if (!estado)
@@ -129,34 +156,38 @@ namespace ClinicaWeb.admin
 
         protected void btnEliminar_Click(object sender, EventArgs e)
         {
-            /*
-            var boton = (LinkButton)sender;
-            string docIdentidad = (((LinkButton)sender).CommandArgument);
+            var argumentos = ((LinkButton)sender).CommandArgument.Split('|');
+            string doc = argumentos[0];
+            string rol = argumentos[1];
 
-            boPersona = new PersonaWSClient();
-            var lista = boPersona.listarPersona();
-            var persona = lista.FirstOrDefault(u => u.docIdentidad == docIdentidad);
+            // Verificar si ya está inactivo
+            var lista = Session["personas"] as List<PersonaResumen>;
+            var persona = lista?.FirstOrDefault(p => p.DocIdentidad == doc && p.Rol == rol);
 
-            if (persona != null && !persona.activo)
+            if (persona != null && !persona.Activo)
             {
                 string script = "alert('Esta persona ya se encuentra inactiva.');";
                 ScriptManager.RegisterStartupScript(this, GetType(), "PersonaInactiva", script, true);
                 return;
             }
 
-            // Eliminar (inactivar) usuario
-            boPersona.eliminarPersona(docIdentidad);
+            // Lógica de inactivación
+            switch (rol)
+            {
+                case "ADMINISTRADOR":
+                    boAdmin.eliminarAdministrador(doc); // asegúrate de que esta función inactiva, no borra
+                    break;
+                case "MEDICO":
+                    boMedico.eliminarMedico(doc);
+                    break;
+                case "PACIENTE":
+                    boPaciente.eliminarPaciente(doc);
+                    break;
+            }
 
-            // Refrescar lista
-            var listaActualizada = boPersona.listarPersona();
-            Session["personas"] = listaActualizada;
-            gvPersonas.DataSource = listaActualizada;
-            gvPersonas.DataBind();
-
-            // Evitar reenvío accidental
-            Response.Redirect("personas.aspx");
-            */
+            CargarPersonas(); // Refrescar lista
         }
+
         protected void btnVisualizar_Click(object sender, EventArgs e)
         {
             var argumentos = ((LinkButton)sender).CommandArgument.Split('|');
