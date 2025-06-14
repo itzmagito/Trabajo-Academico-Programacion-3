@@ -320,7 +320,9 @@ namespace ClinicaWeb.admin
             paciente.telefono= txtTelefono.Text;
             paciente.direccion= txtDireccion.Text;
             paciente.email= txtEmail.Text;
-            string fechaTexto = txtFechaNacimiento.Text;
+            paciente.fechaNacimiento = new DateTime(1990, 5, 20);
+            paciente.fechaNacimientoSpecified = true;
+            /*string fechaTexto = txtFechaNacimiento.Text;
 
             DateTime fechaNacimiento;
             if (DateTime.TryParse(fechaTexto, out fechaNacimiento))
@@ -330,7 +332,7 @@ namespace ClinicaWeb.admin
             else
             {
                 Response.Write("La fecha ingresada no es válida.");
-            }
+            }*/
             paciente.sexo= ddlSexo.SelectedValue[0];
             paciente.activo = true;
             byte[] fotoBytes = new byte[0];
