@@ -285,8 +285,7 @@ BEGIN
         e.nombre AS nombreEspecialidad
     FROM Persona p
     INNER JOIN Medico m ON p.docIdentidad = m.codigoMedico
-    INNER JOIN Especialidad e ON m.idEspecialidad = e.idEspecialidad
-    WHERE m.activo = TRUE;
+    INNER JOIN Especialidad e ON m.idEspecialidad = e.idEspecialidad;
 END $$
 
 CREATE PROCEDURE obtener_medico_por_id (
@@ -304,14 +303,23 @@ BEGIN
     WHERE m.codigoMedico = p_codigoMedico;
 END $$
 
+DELIMITER $$
+
 CREATE PROCEDURE eliminar_medico (
     IN p_codigoMedico VARCHAR(20)
 )
 BEGIN
+    -- Desactivar en la tabla Medico
     UPDATE Medico
     SET activo = FALSE
     WHERE codigoMedico = p_codigoMedico;
+
+    -- Desactivar en la tabla Persona
+    UPDATE Persona
+    SET activo = FALSE
+    WHERE docIdentidad = p_codigoMedico;
 END $$
+
 
 -- ============
 -- | PACIENTE | -----------------------------------------------------------------------------------------------------------------
@@ -372,6 +380,11 @@ BEGIN
     UPDATE Paciente
     SET activo = FALSE
     WHERE codigoPaciente = p_codigoPaciente;
+    
+    -- Desactivar en la tabla Persona
+    UPDATE Persona
+    SET activo = FALSE
+    WHERE docIdentidad = p_codigoPaciente;
 END $$
 
 CREATE PROCEDURE listar_pacientes()
@@ -381,8 +394,7 @@ BEGIN
         p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
         pa.codigoPaciente, pa.tipoDeSangreID, pa.peso, pa.altura, pa.activo
     FROM Persona p
-    INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente
-    WHERE pa.activo = TRUE;
+    INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente;
 END $$
 
 CREATE PROCEDURE obtener_paciente_por_id (
@@ -444,8 +456,7 @@ BEGIN
         p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
         a.activo
     FROM Persona p
-    INNER JOIN Administrador a ON p.docIdentidad = a.codigoAdministrador
-    WHERE a.activo = 1;
+    INNER JOIN Administrador a ON p.docIdentidad = a.codigoAdministrador;
 END $$
 
 CREATE PROCEDURE obtener_administrador_por_id (
@@ -468,6 +479,11 @@ BEGIN
     UPDATE Administrador 
     SET activo = FALSE 
     WHERE codigoAdministrador = p_codigoAdministrador;
+    
+    -- Desactivar en la tabla Persona
+    UPDATE Persona
+    SET activo = FALSE
+    WHERE docIdentidad = p_codigoAdministrador;
 END $$
 
 -- ===============

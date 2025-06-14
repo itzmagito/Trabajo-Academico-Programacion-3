@@ -1,6 +1,5 @@
 package pe.edu.pucp.usuario.mysql;
 
-import java.sql.Date;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -106,19 +105,23 @@ public class AdministradorMySQL implements AdministradorDAO{
                 admin.setNombre(rs.getString("nombres"));
                 admin.setPrimerApellido(rs.getString("primerApellido"));
                 admin.setSegundoApellido(rs.getString("segundoApellido"));
+                /*
                 admin.setTelefono(rs.getString("telefono"));
                 admin.setDireccion(rs.getString("direccion"));
                 admin.setEmail(rs.getString("email"));
                 admin.setFechaNacimiento(rs.getDate("fechaNacimiento"));
                 admin.setSexo(rs.getString("genero").charAt(0));
                 admin.setFoto(rs.getBytes("foto"));
+                */
                 admin.setActivo(rs.getBoolean("activo"));
                 
+                /*
                 Usuario usuario = new Usuario();
                 usuario.setUsername(rs.getString("username"));
                 admin.setUsuario(usuario);
+                */
 
-                admin.setCodigoAdministrador(rs.getString("docIdentidad")); 
+                //admin.setCodigoAdministrador(rs.getString("docIdentidad")); 
 
                 administradores.add(admin);
             }

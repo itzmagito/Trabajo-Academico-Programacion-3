@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import pe.edu.pucp.config.DBManager;
 import pe.edu.pucp.usuario.dao.MedicoDAO;
 import pe.edu.pucp.usuario.model.Medico;
-import java.sql.Date;
 import java.util.HashMap;
 import java.util.Map;
 import pe.edu.pucp.empresa.model.Especialidad;
@@ -160,24 +159,29 @@ public class MedicoMySQL implements MedicoDAO{
         System.out.println("Lectura de medicos...");
         try {
             while (rs.next()) {
+                if(medicos == null) medicos = new ArrayList<>();
                 Medico medico = new Medico();
-                medico.setCodigoMedico(rs.getString("codigoMedico"));
                 medico.setDocIdentidad(rs.getString("docIdentidad"));
                 medico.setNombre(rs.getString("nombres"));
                 medico.setPrimerApellido(rs.getString("primerApellido"));
                 medico.setSegundoApellido(rs.getString("segundoApellido"));
-                medico.setTelefono(rs.getString("telefono"));
-                medico.setDireccion(rs.getString("direccion"));
-                medico.setEmail(rs.getString("email"));
-                medico.setFechaNacimiento(rs.getDate("fechaNacimiento"));
-                medico.setSexo(rs.getString("genero").charAt(0));
-                medico.setFoto(rs.getBytes("foto"));
-                medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
+                /*
+                admin.setTelefono(rs.getString("telefono"));
+                admin.setDireccion(rs.getString("direccion"));
+                admin.setEmail(rs.getString("email"));
+                admin.setFechaNacimiento(rs.getDate("fechaNacimiento"));
+                admin.setSexo(rs.getString("genero").charAt(0));
+                admin.setFoto(rs.getBytes("foto"));
+                */
                 medico.setActivo(rs.getBoolean("activo"));
+                
+                /*
+                Usuario usuario = new Usuario();
+                usuario.setUsername(rs.getString("username"));
+                admin.setUsuario(usuario);
+                */
 
-                Especialidad especialidad = new Especialidad();
-                especialidad.setNombre(rs.getString("nombreEspecialidad"));
-                medico.setEspecialidad(especialidad);
+                //admin.setCodigoAdministrador(rs.getString("docIdentidad")); 
 
                 medicos.add(medico);
             }

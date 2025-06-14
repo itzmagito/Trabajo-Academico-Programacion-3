@@ -93,7 +93,7 @@
       <xs:element minOccurs="0" name="direccion" type="xs:string" />
       <xs:element minOccurs="0" name="docIdentidad" type="xs:string" />
       <xs:element minOccurs="0" name="email" type="xs:string" />
-      <xs:element minOccurs="0" name="fechaNacimiento" type="tns:localDate" />
+      <xs:element minOccurs="0" name="fechaNacimiento" type="xs:dateTime" />
       <xs:element minOccurs="0" name="foto" type="xs:base64Binary" />
       <xs:element minOccurs="0" name="historialClinico" type="tns:historialClinico" />
       <xs:element minOccurs="0" name="nombre" type="xs:string" />
@@ -103,9 +103,6 @@
       <xs:element minOccurs="0" name="telefono" type="xs:string" />
       <xs:element minOccurs="0" name="usuario" type="tns:usuario" />
     </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="localDate" final="extension restriction">
-    <xs:sequence />
   </xs:complexType>
   <xs:complexType name="historialClinico">
     <xs:sequence>
@@ -131,6 +128,9 @@
       <xs:element minOccurs="0" name="paciente" type="tns:paciente" />
       <xs:element name="precio" type="xs:double" />
     </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="localDate" final="extension restriction">
+    <xs:sequence />
   </xs:complexType>
   <xs:complexType name="localTime" final="extension restriction">
     <xs:sequence />

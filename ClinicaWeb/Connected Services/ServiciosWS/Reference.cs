@@ -1034,7 +1034,9 @@ namespace ClinicaWeb.ServiciosWS {
         
         private string emailField;
         
-        private localDate fechaNacimientoField;
+        private System.DateTime fechaNacimientoField;
+        
+        private bool fechaNacimientoFieldSpecified;
         
         private byte[] fotoField;
         
@@ -1126,13 +1128,25 @@ namespace ClinicaWeb.ServiciosWS {
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified, Order=6)]
-        public localDate fechaNacimiento {
+        public System.DateTime fechaNacimiento {
             get {
                 return this.fechaNacimientoField;
             }
             set {
                 this.fechaNacimientoField = value;
                 this.RaisePropertyChanged("fechaNacimiento");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool fechaNacimientoSpecified {
+            get {
+                return this.fechaNacimientoFieldSpecified;
+            }
+            set {
+                this.fechaNacimientoFieldSpecified = value;
+                this.RaisePropertyChanged("fechaNacimientoSpecified");
             }
         }
         
