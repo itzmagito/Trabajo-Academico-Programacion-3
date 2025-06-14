@@ -29,7 +29,7 @@ public class UsuarioMySQL implements UsuarioDAO{
             usuario.setIdUsuario((int) parametrosSalida.get(1));
 
             System.out.println("Se ha realizado el registro del usuario.");
-            return 1;
+            return usuario.getIdUsuario();
 
         } catch (Exception e) {
             System.err.println("Error al insertar usuario: " + e.getMessage());
