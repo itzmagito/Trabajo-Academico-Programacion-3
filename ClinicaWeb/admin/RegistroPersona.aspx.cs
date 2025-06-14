@@ -153,9 +153,6 @@ namespace ClinicaWeb.admin
 
                 string rol = Session["rolSeleccionado"].ToString();
                 byte[] foto = ConvertirImagenABytes();
-
-          
-                   
                     
                             // Insertar Persona
                            // int idPersona = InsertarPersona(conn, transaction, foto);
@@ -170,11 +167,13 @@ namespace ClinicaWeb.admin
                                     break;
                                 case "MEDICO":
                                     boMedico=new MedicoWSClient();
+                                    //InsertarMedico();
                                     //boMedico.insertarMedico();
                                     break;
                                 case "ADMINISTRADOR":
                                     boAdministrador=new AdministradorWSClient();
                                     //boAdministrador.insertarAdministrador();
+                                    InsertarAdministrador();
                                     break;
                             }
                 Response.Redirect("~/admin/usuarios.aspx");
@@ -314,10 +313,11 @@ namespace ClinicaWeb.admin
             paciente.telefono= txtTelefono.Text;
             paciente.direccion= txtDireccion.Text;
             paciente.email= txtEmail.Text;
-            //paciente.fechaNacimiento = new DateTime(1990, 5, 20);
+            paciente.fechaNacimiento = new DateTime(1990, 5, 20);
             paciente.sexo= ddlSexo.SelectedValue[0];
             paciente.activo = true;
-            byte[] fotoBytes = null;
+            byte[] fotoBytes = new byte[0];
+            paciente.foto = fotoBytes;
 
             if (fileFoto.HasFile)
             {
@@ -347,31 +347,47 @@ namespace ClinicaWeb.admin
 
         }
 
-        private void InsertarMedico(SqlConnection conn, SqlTransaction transaction, int idPersona)
+        private void InsertarMedico()
         {
-            /*
-            using (SqlCommand cmd = new SqlCommand(@"
-                INSERT INTO Medico (IdPersona, CodigoMedico, NumeroColegiatura, Activo)
-                VALUES (@IdPersona, @CodigoMedico, @NumeroColegiatura, 1)", conn, transaction))
-            {
-                cmd.Parameters.AddWithValue("@IdPersona", idPersona);
-                cmd.Parameters.AddWithValue("@CodigoMedico", txtDocIdentidad.Text);
-                cmd.Parameters.AddWithValue("@NumeroColegiatura", txtNumeroColegiatura.Text);
-                cmd.ExecuteNonQuery();
-            }*/
+           
         }
 
-        private void InsertarAdministrador(SqlConnection conn, SqlTransaction transaction, int idPersona)
+        private void InsertarAdministrador()
         {
-            /*
-            using (SqlCommand cmd = new SqlCommand(@"
-                INSERT INTO Administrador (IdPersona, CodigoAdministrador, Activo)
-                VALUES (@IdPersona, @CodigoAdministrador, 1)", conn, transaction))
+            admin = new administrador();
+            admin.docIdentidad = txtDocIdentidad.Text;
+            admin.nombre = txtNombre.Text;
+            admin.primerApellido = txtPrimerApellido.Text;
+            admin.segundoApellido = txtSegundoApellido.Text;
+            admin.telefono = txtTelefono.Text;
+            admin.direccion = txtDireccion.Text;
+            admin.email = txtEmail.Text;
+            admin.fechaNacimiento = new DateTime(1990, 5, 20);
+            admin.fechaNacimientoSpecified = true;
+            admin.sexo = ddlSexo.SelectedValue[0];
+            admin.activo = true;
+            byte[] fotoBytes = new byte[0]; 
+            admin.foto= fotoBytes;
+            if (fileFoto.HasFile)
             {
-                cmd.Parameters.AddWithValue("@IdPersona", idPersona);
-                cmd.Parameters.AddWithValue("@CodigoAdministrador", txtDocIdentidad.Text);
-                cmd.ExecuteNonQuery();
-            }*/
+                using (var binaryReader = new BinaryReader(fileFoto.PostedFile.InputStream))
+                {
+                    fotoBytes = binaryReader.ReadBytes(fileFoto.PostedFile.ContentLength);
+                }
+            }
+            else
+            {
+                // No se subió archivo
+            }
+
+            admin.departamento = new departamento();
+            admin.departamento.id = int.Parse(ddlDepartamento.Text);
+            admin.ciudad = new ciudad();
+            admin.ciudad.id = int.Parse(ddlCiudad.Text);
+
+            admin.usuario = new usuario();
+            admin.usuario.idUsuario = Convert.ToInt32(Session["idUsario"]);
+            boAdministrador.insertarAdministrador(admin);
         }
 
         private void LimpiarFormulario()

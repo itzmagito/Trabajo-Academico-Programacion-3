@@ -31,14 +31,14 @@ public class AdministradorMySQL implements AdministradorDAO{
             parametrosPersona.put(8, administrador.getFechaNacimiento());
             parametrosPersona.put(9, String.valueOf(administrador.getSexo()));
             parametrosPersona.put(10, administrador.getFoto());
-            parametrosPersona.put(11, administrador.getUsuario().getUsername());
+            parametrosPersona.put(11, administrador.getUsuario().getIdUsuario());
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosPersona, null);
         }
 
         try {
             Map<Integer, Object> parametrosAdmin= new HashMap<>();
-            parametrosAdmin.put(1, administrador.getCodigoAdministrador());
+            parametrosAdmin.put(1, administrador.getDocIdentidad());
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_administrador", parametrosAdmin, null);
 
