@@ -4,28 +4,105 @@
         <div class="perfil-doctor">
             <div class="perfil-header">
                 <div class="info-perfil">
-                    <h2>Configuración de Cuenta</h2>
-                    <p>Actualiza tu usuername y contraseña de acceso.</p>
+                    <h2>Registro de Persona</h2>
+                    <p>Complete los datos de la persona según su rol</p>
                 </div>
             </div>
             <div class="formulario-configuracion">
-                <div class="form-grupo">
-                    <label for="txtCorreo">Username</label>
-                    <asp:TextBox ID="txtCorreo" runat="server" CssClass="input-form" type="email" required="required" placeholder="Username" />
+                <!-- Campos comunes de Persona -->
+                <div class="seccion-formulario">
+                    <h3>Datos Personales</h3>
+                    <div class="form-grupo">
+                        <label for="txtDocIdentidad">Documento de Identidad</label>
+                        <asp:TextBox ID="txtDocIdentidad" runat="server" CssClass="input-form" required="required" placeholder="Ingrese documento de identidad" />
+                    </div>
+                    <div class="form-grupo">
+                        <label for="txtNombre">Nombre</label>
+                        <asp:TextBox ID="txtNombre" runat="server" CssClass="input-form" required="required" placeholder="Ingrese nombre" />
+                    </div>
+                    <div class="form-grupo">
+                        <label for="txtPrimerApellido">Primer Apellido</label>
+                        <asp:TextBox ID="txtPrimerApellido" runat="server" CssClass="input-form" required="required" placeholder="Ingrese primer apellido" />
+                    </div>
+                    <div class="form-grupo">
+                        <label for="txtSegundoApellido">Segundo Apellido</label>
+                        <asp:TextBox ID="txtSegundoApellido" runat="server" CssClass="input-form" placeholder="Ingrese segundo apellido" />
+                    </div>
+                    <div class="form-grupo">
+                        <label for="txtTelefono">Teléfono</label>
+                        <asp:TextBox ID="txtTelefono" runat="server" CssClass="input-form" required="required" placeholder="Ingrese teléfono" />
+                    </div>
+                    <div class="form-grupo">
+                        <label for="txtDireccion">Dirección</label>
+                        <asp:TextBox ID="txtDireccion" runat="server" CssClass="input-form" required="required" placeholder="Ingrese dirección" />
+                    </div>
+                    <div class="form-grupo">
+                        <label for="txtEmail">Email</label>
+                        <asp:TextBox ID="txtEmail" runat="server" CssClass="input-form" type="email" required="required" placeholder="Ingrese email" />
+                    </div>
+                    <div class="form-grupo">
+                        <label for="txtFechaNacimiento">Fecha de Nacimiento</label>
+                        <asp:TextBox ID="txtFechaNacimiento" runat="server" CssClass="input-form" type="date" required="required" />
+                    </div>
+                    <div class="form-grupo">
+                        <label for="ddlSexo">Sexo</label>
+                        <asp:DropDownList ID="ddlSexo" runat="server" CssClass="input-form" required="required">
+                            <asp:ListItem Value="">Seleccione sexo</asp:ListItem>
+                            <asp:ListItem Value="M">Masculino</asp:ListItem>
+                            <asp:ListItem Value="F">Femenino</asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="ddlDepartamento">Departamento</label>
+                        <asp:DropDownList ID="ddlDepartamento" runat="server" CssClass="input-form" AutoPostBack="true" OnSelectedIndexChanged="ddlDepartamento_SelectedIndexChanged" required="required">
+                            <asp:ListItem Value="">Seleccione departamento</asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="ddlCiudad">Ciudad</label>
+                        <asp:DropDownList ID="ddlCiudad" runat="server" CssClass="input-form" required="required">
+                            <asp:ListItem Value="">Seleccione ciudad</asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="fileFoto">Foto</label>
+                        <asp:FileUpload ID="fileFoto" runat="server" CssClass="input-form" accept="image/*" />
+                    </div>
                 </div>
-                <div class="form-grupo">
-                    <label for="txtPasswordActual">Contraseña actual</label>
-                    <asp:TextBox ID="txtPasswordActual" runat="server" CssClass="input-form" TextMode="Password" required="required" placeholder="Contraseña actual" />
-                </div>
-                <div class="form-grupo">
-                    <label for="txtPasswordNueva">Nueva contraseña</label>
-                    <asp:TextBox ID="txtPasswordNueva" runat="server" CssClass="input-form" TextMode="Password" required="required" placeholder="Nueva contraseña" />
-                </div>
-                <div class="form-grupo">
-                    <label for="txtPasswordConfirmar">Confirmar nueva contraseña</label>
-                    <asp:TextBox ID="txtPasswordConfirmar" runat="server" CssClass="input-form" TextMode="Password" required="required" placeholder="Confirmar nueva contraseña" />
-                </div>
-                <asp:Button ID="btnGuardar" runat="server" CssClass="btn-guardar" Text="Guardar Cambios" OnClick="btnGuardar_Click" />
+
+                <!-- Campos específicos según rol -->
+                <asp:Panel ID="pnlPaciente" runat="server" CssClass="seccion-formulario" Visible="false">
+                    <h3>Datos de Paciente</h3>
+                    <div class="form-grupo">
+                        <label for="ddlTipoSangre">Tipo de Sangre</label>
+                        <asp:DropDownList ID="ddlTipoSangre" runat="server" CssClass="input-form" required="required">
+                            <asp:ListItem Value="">Seleccione tipo de sangre</asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="txtPeso">Peso (kg)</label>
+                        <asp:TextBox ID="txtPeso" runat="server" CssClass="input-form" type="number" step="0.01" required="required" placeholder="Ingrese peso" />
+                    </div>
+                    <div class="form-grupo">
+                        <label for="txtAltura">Altura (m)</label>
+                        <asp:TextBox ID="txtAltura" runat="server" CssClass="input-form" type="number" step="0.01" required="required" placeholder="Ingrese altura" />
+                    </div>
+                </asp:Panel>
+
+                <asp:Panel ID="pnlMedico" runat="server" CssClass="seccion-formulario" Visible="false">
+                    <h3>Datos de Médico</h3>
+                    <div class="form-grupo">
+                        <label for="txtNumeroColegiatura">Número de Colegiatura</label>
+                        <asp:TextBox ID="txtNumeroColegiatura" runat="server" CssClass="input-form" required="required" placeholder="Ingrese número de colegiatura" />
+                    </div>
+                </asp:Panel>
+
+                <asp:Panel ID="pnlAdministrador" runat="server" CssClass="seccion-formulario" Visible="false">
+                    <h3>Datos de Administrador</h3>
+                    <!-- No hay campos adicionales para administrador -->
+                </asp:Panel>
+
+                <asp:Button ID="btnGuardar" runat="server" CssClass="btn-guardar" Text="Registrar Persona" OnClick="btnGuardar_Click" />
                 <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje-resultado" />
             </div>
         </div>
@@ -43,7 +120,7 @@
 
     .perfil-doctor {
         width: 100%;
-        max-width: 600px;
+        max-width: 800px;
         background: #fff;
         border-radius: 15px;
         box-shadow: 0 4px 20px rgba(0,0,0,0.1);
@@ -70,6 +147,22 @@
 
     .formulario-configuracion {
         padding: 2rem;
+    }
+
+    .seccion-formulario {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    .seccion-formulario:last-child {
+        border-bottom: none;
+    }
+
+    .seccion-formulario h3 {
+        color: var(--color-principal);
+        margin-bottom: 1.5rem;
+        font-size: 1.4rem;
     }
 
     .form-grupo {

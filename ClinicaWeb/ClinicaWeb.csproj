@@ -111,6 +111,7 @@
     <Content Include="admin\nueva-especialidad.aspx" />
     <Content Include="admin\nuevo-local.aspx" />
     <Content Include="admin\PerfilMedico.aspx" />
+    <Content Include="admin\RegistroPersona.aspx" />
     <Content Include="admin\reportes.aspx" />
     <Content Include="admin\personas.aspx" />
     <Content Include="admin\usuarios.aspx" />
@@ -625,6 +626,13 @@
     </Compile>
     <Compile Include="admin\PerfilMedico.aspx.designer.cs">
       <DependentUpon>PerfilMedico.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\RegistroPersona.aspx.cs">
+      <DependentUpon>RegistroPersona.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\RegistroPersona.aspx.designer.cs">
+      <DependentUpon>RegistroPersona.aspx</DependentUpon>
     </Compile>
     <Compile Include="admin\reportes.aspx.cs">
       <DependentUpon>reportes.aspx</DependentUpon>

@@ -11,17 +11,17 @@
   <message name="modificarPersonaResponse">
     <part name="parameters" element="tns:modificarPersonaResponse" />
   </message>
-  <message name="eliminarPersona">
-    <part name="parameters" element="tns:eliminarPersona" />
-  </message>
-  <message name="eliminarPersonaResponse">
-    <part name="parameters" element="tns:eliminarPersonaResponse" />
-  </message>
   <message name="insertarPersona">
     <part name="parameters" element="tns:insertarPersona" />
   </message>
   <message name="insertarPersonaResponse">
     <part name="parameters" element="tns:insertarPersonaResponse" />
+  </message>
+  <message name="eliminarPersona">
+    <part name="parameters" element="tns:eliminarPersona" />
+  </message>
+  <message name="eliminarPersonaResponse">
+    <part name="parameters" element="tns:eliminarPersonaResponse" />
   </message>
   <message name="listarPersona">
     <part name="parameters" element="tns:listarPersona" />
@@ -40,13 +40,13 @@
       <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/modificarPersonaRequest" message="tns:modificarPersona" />
       <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/modificarPersonaResponse" message="tns:modificarPersonaResponse" />
     </operation>
-    <operation name="eliminarPersona">
-      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaRequest" message="tns:eliminarPersona" />
-      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaResponse" message="tns:eliminarPersonaResponse" />
-    </operation>
     <operation name="insertarPersona">
       <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/insertarPersonaRequest" message="tns:insertarPersona" />
       <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/insertarPersonaResponse" message="tns:insertarPersonaResponse" />
+    </operation>
+    <operation name="eliminarPersona">
+      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaRequest" message="tns:eliminarPersona" />
+      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaResponse" message="tns:eliminarPersonaResponse" />
     </operation>
     <operation name="listarPersona">
       <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/listarPersonaRequest" message="tns:listarPersona" />
@@ -68,7 +68,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="eliminarPersona">
+    <operation name="insertarPersona">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -77,7 +77,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="insertarPersona">
+    <operation name="eliminarPersona">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

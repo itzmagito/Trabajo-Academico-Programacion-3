@@ -1,0 +1,418 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.IO;
+using System.Drawing;
+using System.Data;
+using System.Configuration;
+using System.Data.SqlClient;
+using ClinicaWeb.ServiciosWS;
+
+namespace ClinicaWeb.admin
+{
+    public partial class RegistroPersona : System.Web.UI.Page
+    {
+        private PersonaWSClient boPersona;
+        private PacienteWSClient boPaciente;
+        private MedicoWSClient boMedico;
+        private AdministradorWSClient boAdministrador;
+        private medico medico;
+        private administrador admin;
+        private paciente paciente;
+        private CiudadWSClient boCiudad;
+        private DepartamentoWSClient boDepartamento;
+        //private TipoDeSangre
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                CargarDepartamentos();
+                //CargarTiposSangre();
+                MostrarPanelSegunRol();
+            }
+        }
+
+
+
+ /*
+        private void CargarTiposSangre()
+        {
+            
+            var departamentos = boDepartamento.listarDepartamentos();
+
+            ddlDepartamento.Items.Clear();
+            ddlDepartamento.Items.Add(new ListItem("Seleccione un departamento", ""));
+
+            foreach (var dep in departamentos)
+            {
+                ddlDepartamento.Items.Add(new ListItem(dep.nombre, dep.id.ToString()));
+            }
+        }
+ */
+        protected void ddlDepartamento_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            
+            if (ddlDepartamento.SelectedValue != "")
+            {
+                CargarCiudades(Convert.ToInt32(ddlDepartamento.SelectedValue));
+            }
+            else
+            {
+                ddlCiudad.Items.Clear();
+                ddlCiudad.Items.Insert(0, new ListItem("Seleccione ciudad", ""));
+            }
+            
+        }
+
+        private void MostrarPanelSegunRol()
+        {
+
+            string rol = Session["rolSeleccionado"].ToString();
+            
+
+            switch (rol)
+            {
+                case "PACIENTE":
+                    pnlPaciente.Visible = true;
+                    break;
+                case "MEDICO":
+                    pnlMedico.Visible = true;
+                    break;
+                case "ADMINISTRADOR":
+                    pnlAdministrador.Visible = true;
+                    break;
+            }
+        }
+
+        private byte[] ConvertirImagenABytes()
+        {
+            /*
+            if (fileFoto.HasFile)
+            {
+                try
+                {
+                    using (Stream fs = fileFoto.PostedFile.InputStream)
+                    {
+                        using (BinaryReader br = new BinaryReader(fs))
+                        {
+                            return br.ReadBytes((Int32)fs.Length);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MostrarMensaje("Error al procesar la imagen: " + ex.Message, false);
+                }
+            }
+            */
+            return null;
+            
+        }
+        private void CargarDepartamentos()
+        {
+            boDepartamento = new DepartamentoWSClient();
+            var departamentos = boDepartamento.listarDepartamentos();
+
+            ddlDepartamento.Items.Clear();
+            ddlDepartamento.Items.Add(new ListItem("Seleccione un departamento", ""));
+
+            foreach (var dep in departamentos)
+            {
+                ddlDepartamento.Items.Add(new ListItem(dep.nombre, dep.id.ToString()));
+            }
+        }
+        private void CargarCiudades(int departamentoId)
+        {
+            boCiudad = new CiudadWSClient();
+            var lista = boCiudad.listarCiudades();
+            var ciudades = lista.Where(e => e.departamento.id == departamentoId).ToArray();
+
+            ddlCiudad.Items.Clear();
+            ddlCiudad.Items.Add(new ListItem("Seleccione una ciudad", ""));
+
+            foreach (var ciudad in ciudades)
+            {
+                ddlCiudad.Items.Add(new ListItem(ciudad.nombre, ciudad.id.ToString()));
+            }
+        }
+
+        protected void btnGuardar_Click(object sender, EventArgs e)
+        {
+            boPersona= new PersonaWSClient();
+            
+            
+            try
+            {
+                if (!ValidarFormulario())
+                {
+                    return;
+                }
+
+                string rol = Session["rolSeleccionado"].ToString();
+                byte[] foto = ConvertirImagenABytes();
+
+          
+                   
+                    
+                            // Insertar Persona
+                           // int idPersona = InsertarPersona(conn, transaction, foto);
+
+                            // Insertar según el rol
+                            switch (rol)
+                            {
+                                case "PACIENTE":
+                                    boPaciente =new PacienteWSClient();
+                                    InsertarPaciente();
+                                    //boPaciente.insertarPaciente();
+                                    break;
+                                case "MEDICO":
+                                    boMedico=new MedicoWSClient();
+                                    //boMedico.insertarMedico();
+                                    break;
+                                case "ADMINISTRADOR":
+                                    boAdministrador=new AdministradorWSClient();
+                                    //boAdministrador.insertarAdministrador();
+                                    break;
+                            }
+                Response.Redirect("~/admin/usuarios.aspx");
+
+
+
+
+
+            }
+            catch (Exception ex)
+            {
+                MostrarMensaje("Error al guardar: " + ex.Message, false);
+            }
+            
+        }
+
+        private bool ValidarFormulario()
+        {
+            
+            if (string.IsNullOrEmpty(txtDocIdentidad.Text))
+            {
+                MostrarMensaje("El documento de identidad es requerido", false);
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(txtNombre.Text))
+            {
+                MostrarMensaje("El nombre es requerido", false);
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(txtPrimerApellido.Text))
+            {
+                MostrarMensaje("El primer apellido es requerido", false);
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(txtEmail.Text))
+            {
+                MostrarMensaje("El email es requerido", false);
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(txtFechaNacimiento.Text))
+            {
+                MostrarMensaje("La fecha de nacimiento es requerida", false);
+                return false;
+            }
+
+            if (ddlSexo.SelectedValue == "")
+            {
+                MostrarMensaje("El sexo es requerido", false);
+                return false;
+            }
+
+            if (ddlDepartamento.SelectedValue == "")
+            {
+                MostrarMensaje("El departamento es requerido", false);
+                return false;
+            }
+
+            if (ddlCiudad.SelectedValue == "")
+            {
+                MostrarMensaje("La ciudad es requerida", false);
+                return false;
+            }
+
+            string rol = Session["rolSeleccionado"].ToString();
+            switch (rol)
+            {
+                case "PACIENTE":
+                    /*if (ddlTipoSangre.SelectedValue == "")
+                    {
+                        MostrarMensaje("El tipo de sangre es requerido", false);
+                        return false;
+                    }*/
+                    if (string.IsNullOrEmpty(txtPeso.Text))
+                    {
+                        MostrarMensaje("El peso es requerido", false);
+                        return false;
+                    }
+                    if (string.IsNullOrEmpty(txtAltura.Text))
+                    {
+                        MostrarMensaje("La altura es requerida", false);
+                        return false;
+                    }
+                    break;
+                case "MEDICO":
+                    if (string.IsNullOrEmpty(txtNumeroColegiatura.Text))
+                    {
+                        MostrarMensaje("El número de colegiatura es requerido", false);
+                        return false;
+                    }
+                    break;
+            }
+
+            return true;
+            
+        }
+
+        private int InsertarPersona(SqlConnection conn, SqlTransaction transaction, byte[] foto)
+        {
+            /*
+            using (SqlCommand cmd = new SqlCommand(@"
+                INSERT INTO Persona (DocIdentidad, Nombre, PrimerApellido, SegundoApellido, 
+                                   Telefono, Direccion, Email, FechaNacimiento, Sexo, 
+                                   Foto, IdCiudad, Activo)
+                VALUES (@DocIdentidad, @Nombre, @PrimerApellido, @SegundoApellido,
+                        @Telefono, @Direccion, @Email, @FechaNacimiento, @Sexo,
+                        @Foto, @IdCiudad, 1);
+                SELECT SCOPE_IDENTITY();", conn, transaction))
+            {
+                cmd.Parameters.AddWithValue("@DocIdentidad", txtDocIdentidad.Text);
+                cmd.Parameters.AddWithValue("@Nombre", txtNombre.Text);
+                cmd.Parameters.AddWithValue("@PrimerApellido", txtPrimerApellido.Text);
+                cmd.Parameters.AddWithValue("@SegundoApellido", txtSegundoApellido.Text ?? (object)DBNull.Value);
+                cmd.Parameters.AddWithValue("@Telefono", txtTelefono.Text);
+                cmd.Parameters.AddWithValue("@Direccion", txtDireccion.Text);
+                cmd.Parameters.AddWithValue("@Email", txtEmail.Text);
+                cmd.Parameters.AddWithValue("@FechaNacimiento", Convert.ToDateTime(txtFechaNacimiento.Text));
+                cmd.Parameters.AddWithValue("@Sexo", ddlSexo.SelectedValue);
+                cmd.Parameters.AddWithValue("@Foto", foto ?? (object)DBNull.Value);
+                cmd.Parameters.AddWithValue("@IdCiudad", Convert.ToInt32(ddlCiudad.SelectedValue));
+
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }*/
+            return 0;
+        }
+
+        private void InsertarPaciente()
+        {
+            paciente = new paciente();
+            paciente.docIdentidad = txtDocIdentidad.Text;
+            paciente.nombre= txtNombre.Text;
+            paciente.primerApellido=txtPrimerApellido.Text;
+            paciente.segundoApellido= txtSegundoApellido.Text;
+            paciente.telefono= txtTelefono.Text;
+            paciente.direccion= txtDireccion.Text;
+            paciente.email= txtEmail.Text;
+            //paciente.fechaNacimiento = new DateTime(1990, 5, 20);
+            paciente.sexo= ddlSexo.SelectedValue[0];
+            paciente.activo = true;
+            byte[] fotoBytes = null;
+
+            if (fileFoto.HasFile)
+            {
+                using (var binaryReader = new BinaryReader(fileFoto.PostedFile.InputStream))
+                {
+                    fotoBytes = binaryReader.ReadBytes(fileFoto.PostedFile.ContentLength);
+                }
+            }
+            else
+            {
+                // No se subió archivo
+            }
+            
+            paciente.departamento = new departamento();
+            paciente.departamento.id = int.Parse(ddlDepartamento.Text);
+            paciente.ciudad = new ciudad();
+            paciente.ciudad.id = int.Parse(ddlCiudad.Text);
+
+            paciente.usuario = new usuario();
+            paciente.usuario.idUsuario = Convert.ToInt32(Session["idUsario"]);
+            paciente.peso =Convert.ToDouble( txtPeso.Text);
+            paciente.altura = Convert.ToDouble(txtAltura.Text);
+            paciente.tipoSangre = 1;
+
+            boPaciente = new PacienteWSClient();
+            boPaciente.insertarPaciente(paciente);
+
+        }
+
+        private void InsertarMedico(SqlConnection conn, SqlTransaction transaction, int idPersona)
+        {
+            /*
+            using (SqlCommand cmd = new SqlCommand(@"
+                INSERT INTO Medico (IdPersona, CodigoMedico, NumeroColegiatura, Activo)
+                VALUES (@IdPersona, @CodigoMedico, @NumeroColegiatura, 1)", conn, transaction))
+            {
+                cmd.Parameters.AddWithValue("@IdPersona", idPersona);
+                cmd.Parameters.AddWithValue("@CodigoMedico", txtDocIdentidad.Text);
+                cmd.Parameters.AddWithValue("@NumeroColegiatura", txtNumeroColegiatura.Text);
+                cmd.ExecuteNonQuery();
+            }*/
+        }
+
+        private void InsertarAdministrador(SqlConnection conn, SqlTransaction transaction, int idPersona)
+        {
+            /*
+            using (SqlCommand cmd = new SqlCommand(@"
+                INSERT INTO Administrador (IdPersona, CodigoAdministrador, Activo)
+                VALUES (@IdPersona, @CodigoAdministrador, 1)", conn, transaction))
+            {
+                cmd.Parameters.AddWithValue("@IdPersona", idPersona);
+                cmd.Parameters.AddWithValue("@CodigoAdministrador", txtDocIdentidad.Text);
+                cmd.ExecuteNonQuery();
+            }*/
+        }
+
+        private void LimpiarFormulario()
+        { 
+            /*
+            txtDocIdentidad.Text = "";
+            txtNombre.Text = "";
+            txtPrimerApellido.Text = "";
+            txtSegundoApellido.Text = "";
+            txtTelefono.Text = "";
+            txtDireccion.Text = "";
+            txtEmail.Text = "";
+            txtFechaNacimiento.Text = "";
+            ddlSexo.SelectedIndex = 0;
+            ddlDepartamento.SelectedIndex = 0;
+            ddlCiudad.Items.Clear();
+            ddlCiudad.Items.Insert(0, new ListItem("Seleccione ciudad", ""));
+            fileFoto.Dispose();
+
+            if (pnlPaciente.Visible)
+            {
+                ddlTipoSangre.SelectedIndex = 0;
+                txtPeso.Text = "";
+                txtAltura.Text = "";
+            }
+            else if (pnlMedico.Visible)
+            {
+                txtNumeroColegiatura.Text = "";
+            }*/
+        }
+
+        protected void btnCancelar_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("~/admin/usuarios.aspx");
+        }
+
+        private void MostrarMensaje(string mensaje, bool esExito)
+        {
+            /*
+            lblMensaje.Text = mensaje;
+            lblMensaje.CssClass = "mensaje-resultado " + (esExito ? "success" : "error");*/
+        }
+    }
+}
