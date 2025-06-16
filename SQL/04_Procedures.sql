@@ -74,9 +74,8 @@ BEGIN
     SET activo = FALSE
     WHERE docIdentidad = p_docIdentidad;
 END $$
-
-DELIMITER $$
-
+	
+DELIMITER $$	
 CREATE PROCEDURE listar_personas()
 BEGIN
     SELECT 
@@ -1283,4 +1282,16 @@ BEGIN
       AND fecha >= CURDATE()
       AND estado = 'PROGRAMADA'
     ORDER BY fecha ASC, hora ASC;
+END$$
+	
+-- ===============================================
+-- | LISTAR TIPO DE SANGRE | -----------------------------------------------------------------------------------------------------------------
+-- ===============================================
+DELIMITER $$
+	
+CREATE PROCEDURE listar_tipos_sangre()
+BEGIN
+    SELECT id, tipo, activo
+    FROM tipo_de_sangre
+    WHERE activo = TRUE;
 END$$
