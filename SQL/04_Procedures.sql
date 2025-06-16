@@ -1292,6 +1292,6 @@ DELIMITER $$
 CREATE PROCEDURE listar_tipos_sangre()
 BEGIN
     SELECT id, tipo, activo
-    FROM tipo_de_sangre
+    FROM TipoDeSangre
     WHERE activo = TRUE;
 END$$
