@@ -83,12 +83,12 @@
                 <!-- Campos específicos según rol -->
                 <asp:Panel ID="pnlPaciente" runat="server" CssClass="seccion-formulario" Visible="false">
                     <h3>Datos de Paciente</h3>
-                   <!--   <div class="form-grupo">
+                      <div class="form-grupo">
                         <label for="ddlTipoSangre">Tipo de Sangre</label>
                       <asp:DropDownList ID="ddlTipoSangre" runat="server" CssClass="input-form" required="required">
                             <asp:ListItem Value="">Seleccione tipo de sangre</asp:ListItem>
                         </asp:DropDownList> 
-                    </div> -->
+                    </div> 
                     <div class="form-grupo">
                         <label for="txtPeso">Peso (kg)</label>
                         <asp:TextBox ID="txtPeso" runat="server" CssClass="input-form" type="number" step="0.01" required="required" placeholder="Ingrese peso" />

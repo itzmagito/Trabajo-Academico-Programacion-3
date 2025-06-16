@@ -26,15 +26,15 @@ namespace ClinicaWeb.admin
         private paciente paciente;
         private CiudadWSClient boCiudad;
         private DepartamentoWSClient boDepartamento;
-        private object lblError;
-
-        //private TipoDeSangre
+        
+        private TipoDeSangreWSClient boTipoSangre;
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
                 CargarDepartamentos();
                 CargarEspecialidades();
+                CargarTipoDeSangre();
                 MostrarPanelSegunRol();
             }
         }
@@ -78,7 +78,7 @@ namespace ClinicaWeb.admin
 
         private byte[] ConvertirImagenABytes()
         {
-            /*
+            
             if (fileFoto.HasFile)
             {
                 try
@@ -96,10 +96,19 @@ namespace ClinicaWeb.admin
                     MostrarMensaje("Error al procesar la imagen: " + ex.Message, false);
                 }
             }
-            */
             return null;
-            
         }
+            private void CargarTipoDeSangre()
+            {
+                boTipoSangre = new TipoDeSangreWSClient();
+                var tiposSangre = boTipoSangre.listarTipoSangre();
+                ddlTipoSangre.Items.Clear();
+                ddlTipoSangre.Items.Add(new ListItem("Seleccion tipo de sangre", ""));
+                foreach (var tipo in tiposSangre)
+                {
+                    ddlTipoSangre.Items.Add(new ListItem(tipo.tipo, tipo.id.ToString()));
+                }
+            }
         private void CargarEspecialidades()
         {
             boEspecialidad = new EspecialidadWSClient();
@@ -155,17 +164,12 @@ namespace ClinicaWeb.admin
 
                 string rol = Session["rolSeleccionado"].ToString();
                 byte[] foto = ConvertirImagenABytes();
-                    
-                            // Insertar Persona
-                           // int idPersona = InsertarPersona(conn, transaction, foto);
-
                             // Insertar según el rol
                             switch (rol)
                             {
                                 case "PACIENTE":
                                     boPaciente =new PacienteWSClient();
                                     InsertarPaciente();
-                                    //boPaciente.insertarPaciente();
                                     break;
                                 case "MEDICO":
                                     boMedico=new MedicoWSClient();
@@ -174,7 +178,6 @@ namespace ClinicaWeb.admin
                                     break;
                                 case "ADMINISTRADOR":
                                     boAdministrador=new AdministradorWSClient();
-                                    //boAdministrador.insertarAdministrador();
                                     InsertarAdministrador();
                                     break;
                             }
@@ -247,11 +250,11 @@ namespace ClinicaWeb.admin
             switch (rol)
             {
                 case "PACIENTE":
-                    /*if (ddlTipoSangre.SelectedValue == "")
+                    if (ddlTipoSangre.SelectedValue == "")
                     {
                         MostrarMensaje("El tipo de sangre es requerido", false);
                         return false;
-                    }*/
+                    }
                     if (string.IsNullOrEmpty(txtPeso.Text))
                     {
                         MostrarMensaje("El peso es requerido", false);
@@ -280,36 +283,6 @@ namespace ClinicaWeb.admin
             return true;
             
         }
-
-        private int InsertarPersona(SqlConnection conn, SqlTransaction transaction, byte[] foto)
-        {
-            /*
-            using (SqlCommand cmd = new SqlCommand(@"
-                INSERT INTO Persona (DocIdentidad, Nombre, PrimerApellido, SegundoApellido, 
-                                   Telefono, Direccion, Email, FechaNacimiento, Sexo, 
-                                   Foto, IdCiudad, Activo)
-                VALUES (@DocIdentidad, @Nombre, @PrimerApellido, @SegundoApellido,
-                        @Telefono, @Direccion, @Email, @FechaNacimiento, @Sexo,
-                        @Foto, @IdCiudad, 1);
-                SELECT SCOPE_IDENTITY();", conn, transaction))
-            {
-                cmd.Parameters.AddWithValue("@DocIdentidad", txtDocIdentidad.Text);
-                cmd.Parameters.AddWithValue("@Nombre", txtNombre.Text);
-                cmd.Parameters.AddWithValue("@PrimerApellido", txtPrimerApellido.Text);
-                cmd.Parameters.AddWithValue("@SegundoApellido", txtSegundoApellido.Text ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@Telefono", txtTelefono.Text);
-                cmd.Parameters.AddWithValue("@Direccion", txtDireccion.Text);
-                cmd.Parameters.AddWithValue("@Email", txtEmail.Text);
-                cmd.Parameters.AddWithValue("@FechaNacimiento", Convert.ToDateTime(txtFechaNacimiento.Text));
-                cmd.Parameters.AddWithValue("@Sexo", ddlSexo.SelectedValue);
-                cmd.Parameters.AddWithValue("@Foto", foto ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@IdCiudad", Convert.ToInt32(ddlCiudad.SelectedValue));
-
-                return Convert.ToInt32(cmd.ExecuteScalar());
-            }*/
-            return 0;
-        }
-
         private void InsertarPaciente()
         {
             paciente = new paciente();
@@ -320,19 +293,17 @@ namespace ClinicaWeb.admin
             paciente.telefono= txtTelefono.Text;
             paciente.direccion= txtDireccion.Text;
             paciente.email= txtEmail.Text;
-            paciente.fechaNacimiento = new DateTime(1990, 5, 20);
-            paciente.fechaNacimientoSpecified = true;
-            /*string fechaTexto = txtFechaNacimiento.Text;
-
+            string fechaTexto = txtFechaNacimiento.Text;
             DateTime fechaNacimiento;
             if (DateTime.TryParse(fechaTexto, out fechaNacimiento))
             {
                 paciente.fechaNacimiento = fechaNacimiento;
+                paciente.fechaNacimientoSpecified = true;
             }
             else
             {
                 Response.Write("La fecha ingresada no es válida.");
-            }*/
+            }
             paciente.sexo= ddlSexo.SelectedValue[0];
             paciente.activo = true;
             byte[] fotoBytes = new byte[0];
@@ -359,7 +330,7 @@ namespace ClinicaWeb.admin
             paciente.usuario.idUsuario = Convert.ToInt32(Session["idUsario"]);
             paciente.peso =Convert.ToDouble( txtPeso.Text);
             paciente.altura = Convert.ToDouble(txtAltura.Text);
-            paciente.tipoSangreID = 1;
+            paciente.tipoSangreID = int.Parse(ddlTipoSangre.Text);
 
             boPaciente = new PacienteWSClient();
             boPaciente.insertarPaciente(paciente);
@@ -376,8 +347,17 @@ namespace ClinicaWeb.admin
             medico.telefono = txtTelefono.Text;
             medico.direccion = txtDireccion.Text;
             medico.email = txtEmail.Text;
-            medico.fechaNacimiento = new DateTime(1990, 5, 20);
-            medico.fechaNacimientoSpecified = true;
+            string fechaTexto = txtFechaNacimiento.Text;
+            DateTime fechaNacimiento;
+            if (DateTime.TryParse(fechaTexto, out fechaNacimiento))
+            {
+                medico.fechaNacimiento = fechaNacimiento;
+                medico.fechaNacimientoSpecified = true;
+            }
+            else
+            {
+                Response.Write("La fecha ingresada no es válida.");
+            }
             medico.sexo = ddlSexo.SelectedValue[0];
             medico.activo = true;
             byte[] fotoBytes = new byte[0];
@@ -416,8 +396,17 @@ namespace ClinicaWeb.admin
             admin.telefono = txtTelefono.Text;
             admin.direccion = txtDireccion.Text;
             admin.email = txtEmail.Text;
-            admin.fechaNacimiento = new DateTime(1990, 5, 20);
-            admin.fechaNacimientoSpecified = true;
+            string fechaTexto = txtFechaNacimiento.Text;
+            DateTime fechaNacimiento;
+            if (DateTime.TryParse(fechaTexto, out fechaNacimiento))
+            {
+                admin.fechaNacimiento = fechaNacimiento;
+                admin.fechaNacimientoSpecified = true;
+            }
+            else
+            {
+                Response.Write("La fecha ingresada no es válida.");
+            }
             admin.sexo = ddlSexo.SelectedValue[0];
             admin.activo = true;
             byte[] fotoBytes = new byte[0]; 

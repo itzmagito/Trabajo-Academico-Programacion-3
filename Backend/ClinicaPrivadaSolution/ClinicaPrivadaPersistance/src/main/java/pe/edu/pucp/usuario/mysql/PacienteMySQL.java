@@ -32,6 +32,8 @@ public class PacienteMySQL implements PacienteDAO{
             parametrosPersona.put(9, String.valueOf(paciente.getSexo()));
             parametrosPersona.put(10, paciente.getFoto());
             parametrosPersona.put(11, paciente.getUsuario().getIdUsuario());
+            parametrosPersona.put(12, paciente.getCiudad().getId());
+            parametrosPersona.put(13, paciente.getDepartamento().getId());
             
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosPersona, null);

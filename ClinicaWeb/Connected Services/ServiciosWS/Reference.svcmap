@@ -24,6 +24,7 @@
   <Metadata>
     <MetadataFile FileName="EmpresaWS.xsd" MetadataType="Schema" ID="995172b8-903d-4d35-85e2-3b337930db3e" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/EmpresaWS?xsd=1" />
     <MetadataFile FileName="DiagnosticoWS.wsdl" MetadataType="Wsdl" ID="8076b1e3-9af8-4ec3-a6f3-1e7c7213838c" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/DiagnosticoWS?WSDL" />
+    <MetadataFile FileName="TipoDeSangreWS.xsd" MetadataType="Schema" ID="c1472205-7b29-465e-b65e-904dc5745c33" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/TipoDeSangreWS?xsd=1" />
     <MetadataFile FileName="DepartamentoWS.xsd" MetadataType="Schema" ID="c21467bf-5f3e-4c55-abef-8b70de4e9536" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/DepartamentoWS?xsd=1" />
     <MetadataFile FileName="LocalWS.wsdl" MetadataType="Wsdl" ID="a89abdd3-ba6a-489e-bf8b-452cb4f15f5e" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/LocalWS?WSDL" />
     <MetadataFile FileName="CiudadWS.xsd" MetadataType="Schema" ID="f0fe9904-5483-4bde-bfa8-7c0121cebe08" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/CiudadWS?xsd=1" />
@@ -53,6 +54,7 @@
     <MetadataFile FileName="LocalWS.xsd" MetadataType="Schema" ID="a2198c35-b823-45d3-a602-4fef1e159388" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/LocalWS?xsd=1" />
     <MetadataFile FileName="TratamientoWS.xsd" MetadataType="Schema" ID="b5a547ea-bd8b-40d8-9764-1b541cb028c4" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/TratamientoWS?xsd=1" />
     <MetadataFile FileName="UsuarioWS.wsdl" MetadataType="Wsdl" ID="c0523093-3079-4eb6-8557-f4d481a84797" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/UsuarioWS?WSDL" />
+    <MetadataFile FileName="TipoDeSangreWS.wsdl" MetadataType="Wsdl" ID="f5c016c0-1094-4795-b33f-254be1f4e798" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/TipoDeSangreWS?WSDL" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

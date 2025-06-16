@@ -32,6 +32,8 @@ public class MedicoMySQL implements MedicoDAO{
             parametrosPersona.put(9, String.valueOf(medico.getSexo()));
             parametrosPersona.put(10, medico.getFoto());
             parametrosPersona.put(11, medico.getUsuario().getIdUsuario());
+            parametrosPersona.put(12, medico.getCiudad().getId());
+            parametrosPersona.put(13, medico.getDepartamento().getId());
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosPersona, null);
         }

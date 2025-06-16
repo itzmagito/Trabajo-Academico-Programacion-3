@@ -28,6 +28,8 @@ pe\edu\pucp\dao\ICrud.class
 pe\edu\pucp\empresa\mysql\DepartamentoMySQL.class
 pe\edu\pucp\usuario\mysql\AdministradorMySQL.class
 pe\edu\pucp\usuario\dao\UsuarioDAO.class
+pe\edu\pucp\usuario\mysql\TipoDeSangreMySQL.class
 pe\edu\pucp\usuario\mysql\PacienteMySQL.class
 pe\edu\pucp\empresa\mysql\EspecialidadMySQL.class
 pe\edu\pucp\cita\dao\HistorialClinicoDAO.class
+pe\edu\pucp\usuario\dao\TipoSangreDAO.class
