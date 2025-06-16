@@ -5,12 +5,6 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/ConsultorioWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
-  <message name="listarConsultorios">
-    <part name="parameters" element="tns:listarConsultorios" />
-  </message>
-  <message name="listarConsultoriosResponse">
-    <part name="parameters" element="tns:listarConsultoriosResponse" />
-  </message>
   <message name="obtenerConsultorioPorId">
     <part name="parameters" element="tns:obtenerConsultorioPorId" />
   </message>
@@ -35,11 +29,13 @@
   <message name="insertarConsultorioResponse">
     <part name="parameters" element="tns:insertarConsultorioResponse" />
   </message>
+  <message name="listarConsultorios">
+    <part name="parameters" element="tns:listarConsultorios" />
+  </message>
+  <message name="listarConsultoriosResponse">
+    <part name="parameters" element="tns:listarConsultoriosResponse" />
+  </message>
   <portType name="ConsultorioWS">
-    <operation name="listarConsultorios">
-      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosRequest" message="tns:listarConsultorios" />
-      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosResponse" message="tns:listarConsultoriosResponse" />
-    </operation>
     <operation name="obtenerConsultorioPorId">
       <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdRequest" message="tns:obtenerConsultorioPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdResponse" message="tns:obtenerConsultorioPorIdResponse" />
@@ -56,18 +52,13 @@
       <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioRequest" message="tns:insertarConsultorio" />
       <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioResponse" message="tns:insertarConsultorioResponse" />
     </operation>
+    <operation name="listarConsultorios">
+      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosRequest" message="tns:listarConsultorios" />
+      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosResponse" message="tns:listarConsultoriosResponse" />
+    </operation>
   </portType>
   <binding name="ConsultorioWSPortBinding" type="tns:ConsultorioWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-    <operation name="listarConsultorios">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
     <operation name="obtenerConsultorioPorId">
       <soap:operation soapAction="" />
       <input>
@@ -96,6 +87,15 @@
       </output>
     </operation>
     <operation name="insertarConsultorio">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="listarConsultorios">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

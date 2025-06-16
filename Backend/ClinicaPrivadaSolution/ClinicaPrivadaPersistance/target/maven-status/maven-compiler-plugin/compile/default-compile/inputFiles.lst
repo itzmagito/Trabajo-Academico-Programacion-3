@@ -1,33 +1,33 @@
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\dao\CitaMedicaDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\dao\DiagnosticoDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\dao\HistorialClinicoDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\dao\TratamientoDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\mysql\CitaMedicaMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\mysql\DiagnosticoMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\mysql\HistorialClinicoMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\mysql\TratamientoMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\dao\ICrud.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\dao\CiudadDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\dao\ConsultorioDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\dao\DepartamentoDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\dao\EmpresaDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\dao\EspecialidadDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\dao\LocalDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\mysql\CiudadMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\mysql\ConsultorioMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\mysql\DepartamentoMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\mysql\EmpresaMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\mysql\EspecialidadMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\mysql\LocalMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\AdministradorDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\DisponibilidadDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\MedicoDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\PacienteDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\PersonaDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\TipoDeSangreDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\UsuarioDAO.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\mysql\AdministradorMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\mysql\MedicoMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\mysql\PacienteMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\mysql\PersonaMySQL.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\mysql\UsuarioMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\dao\CitaMedicaDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\dao\DiagnosticoDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\dao\HistorialClinicoDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\dao\TratamientoDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\mysql\CitaMedicaMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\mysql\DiagnosticoMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\mysql\HistorialClinicoMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\cita\mysql\TratamientoMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\dao\ICrud.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\dao\CiudadDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\dao\ConsultorioDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\dao\DepartamentoDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\dao\EmpresaDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\dao\EspecialidadDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\dao\LocalDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\mysql\CiudadMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\mysql\ConsultorioMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\mysql\DepartamentoMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\mysql\EmpresaMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\mysql\EspecialidadMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\empresa\mysql\LocalMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\AdministradorDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\DisponibilidadDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\MedicoDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\PacienteDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\PersonaDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\TipoDeSangreDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\dao\UsuarioDAO.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\mysql\AdministradorMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\mysql\MedicoMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\mysql\PacienteMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\mysql\PersonaMySQL.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaPersistance\src\main\java\pe\edu\pucp\usuario\mysql\UsuarioMySQL.java

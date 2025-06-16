@@ -5,23 +5,11 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/PersonaWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
-  <message name="eliminarPersona">
-    <part name="parameters" element="tns:eliminarPersona" />
+  <message name="obtenerPersonaPorDocIndentidad">
+    <part name="parameters" element="tns:obtenerPersonaPorDocIndentidad" />
   </message>
-  <message name="eliminarPersonaResponse">
-    <part name="parameters" element="tns:eliminarPersonaResponse" />
-  </message>
-  <message name="modificarPersona">
-    <part name="parameters" element="tns:modificarPersona" />
-  </message>
-  <message name="modificarPersonaResponse">
-    <part name="parameters" element="tns:modificarPersonaResponse" />
-  </message>
-  <message name="listarPersona">
-    <part name="parameters" element="tns:listarPersona" />
-  </message>
-  <message name="listarPersonaResponse">
-    <part name="parameters" element="tns:listarPersonaResponse" />
+  <message name="obtenerPersonaPorDocIndentidadResponse">
+    <part name="parameters" element="tns:obtenerPersonaPorDocIndentidadResponse" />
   </message>
   <message name="insertarPersona">
     <part name="parameters" element="tns:insertarPersona" />
@@ -29,55 +17,49 @@
   <message name="insertarPersonaResponse">
     <part name="parameters" element="tns:insertarPersonaResponse" />
   </message>
-  <message name="obtenerPersonaPorDocIndentidad">
-    <part name="parameters" element="tns:obtenerPersonaPorDocIndentidad" />
+  <message name="modificarPersona">
+    <part name="parameters" element="tns:modificarPersona" />
   </message>
-  <message name="obtenerPersonaPorDocIndentidadResponse">
-    <part name="parameters" element="tns:obtenerPersonaPorDocIndentidadResponse" />
+  <message name="modificarPersonaResponse">
+    <part name="parameters" element="tns:modificarPersonaResponse" />
+  </message>
+  <message name="eliminarPersona">
+    <part name="parameters" element="tns:eliminarPersona" />
+  </message>
+  <message name="eliminarPersonaResponse">
+    <part name="parameters" element="tns:eliminarPersonaResponse" />
+  </message>
+  <message name="listarPersona">
+    <part name="parameters" element="tns:listarPersona" />
+  </message>
+  <message name="listarPersonaResponse">
+    <part name="parameters" element="tns:listarPersonaResponse" />
   </message>
   <portType name="PersonaWS">
-    <operation name="eliminarPersona">
-      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaRequest" message="tns:eliminarPersona" />
-      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaResponse" message="tns:eliminarPersonaResponse" />
-    </operation>
-    <operation name="modificarPersona">
-      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/modificarPersonaRequest" message="tns:modificarPersona" />
-      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/modificarPersonaResponse" message="tns:modificarPersonaResponse" />
-    </operation>
-    <operation name="listarPersona">
-      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/listarPersonaRequest" message="tns:listarPersona" />
-      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/listarPersonaResponse" message="tns:listarPersonaResponse" />
+    <operation name="obtenerPersonaPorDocIndentidad">
+      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadRequest" message="tns:obtenerPersonaPorDocIndentidad" />
+      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadResponse" message="tns:obtenerPersonaPorDocIndentidadResponse" />
     </operation>
     <operation name="insertarPersona">
       <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/insertarPersonaRequest" message="tns:insertarPersona" />
       <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/insertarPersonaResponse" message="tns:insertarPersonaResponse" />
     </operation>
-    <operation name="obtenerPersonaPorDocIndentidad">
-      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadRequest" message="tns:obtenerPersonaPorDocIndentidad" />
-      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadResponse" message="tns:obtenerPersonaPorDocIndentidadResponse" />
+    <operation name="modificarPersona">
+      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/modificarPersonaRequest" message="tns:modificarPersona" />
+      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/modificarPersonaResponse" message="tns:modificarPersonaResponse" />
+    </operation>
+    <operation name="eliminarPersona">
+      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaRequest" message="tns:eliminarPersona" />
+      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaResponse" message="tns:eliminarPersonaResponse" />
+    </operation>
+    <operation name="listarPersona">
+      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/listarPersonaRequest" message="tns:listarPersona" />
+      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/listarPersonaResponse" message="tns:listarPersonaResponse" />
     </operation>
   </portType>
   <binding name="PersonaWSPortBinding" type="tns:PersonaWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-    <operation name="eliminarPersona">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="modificarPersona">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="listarPersona">
+    <operation name="obtenerPersonaPorDocIndentidad">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -95,7 +77,25 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="obtenerPersonaPorDocIndentidad">
+    <operation name="modificarPersona">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="eliminarPersona">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="listarPersona">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
