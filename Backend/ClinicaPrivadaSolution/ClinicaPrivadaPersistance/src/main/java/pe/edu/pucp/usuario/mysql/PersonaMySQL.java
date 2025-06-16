@@ -1,9 +1,7 @@
 
 package pe.edu.pucp.usuario.mysql;
 
-import java.sql.Connection;
 import java.sql.Date;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -50,7 +48,8 @@ public class PersonaMySQL implements PersonaDAO{
             parametrosEntrada.put(9, String.valueOf(persona.getSexo()));
             parametrosEntrada.put(10, persona.getFoto());
             parametrosEntrada.put(11, persona.getUsuario().getUsername());
-
+            parametrosEntrada.put(12, persona.getCiudad().getId());
+            parametrosEntrada.put(13, persona.getDepartamento().getId());
             DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosEntrada,null);
 
             System.out.println("Se ha realizado el registro del usuario.");
@@ -73,7 +72,7 @@ public class PersonaMySQL implements PersonaDAO{
         parametrosEntrada.put(5, persona.getTelefono());
         parametrosEntrada.put(6, persona.getDireccion());
         parametrosEntrada.put(7, persona.getEmail());
-        parametrosEntrada.put(8, Date.valueOf(persona.getFechaNacimiento()));
+        parametrosEntrada.put(8, persona.getFechaNacimiento());
         parametrosEntrada.put(9, String.valueOf(persona.getSexo()));
         parametrosEntrada.put(10, persona.getFoto());
         parametrosEntrada.put(11, persona.getUsuario().getUsername());
@@ -103,50 +102,12 @@ public class PersonaMySQL implements PersonaDAO{
         }
     }
     
-    /*
+    
     @Override
     public ArrayList<Persona> listarTodos() {
-        ArrayList<Persona> personas = new ArrayList<>();
-        rs = null;
-
-        try {
-            rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_personas", null);
-            while (rs.next()) {
-                Persona persona = new Persona() {
-                    @Override
-                    public String consultarDatos() {
-                        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-                    }
-                };
-                persona.setDocIdentidad(rs.getString("docIdentidad"));
-                persona.setNombre(rs.getString("nombres"));
-                persona.setPrimerApellido(rs.getString("primerApellido"));
-                persona.setSegundoApellido(rs.getString("segundoApellido"));
-                persona.setTelefono(rs.getString("telefono"));
-                persona.setDireccion(rs.getString("direccion"));
-                persona.setEmail(rs.getString("email"));
-                persona.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
-                persona.setSexo(rs.getString("genero").charAt(0));
-                persona.setFoto(rs.getBytes("foto"));
-                
-                Usuario usuario = new Usuario();
-                usuario.setUsername(rs.getString("username"));
-                persona.setUsuario(usuario);
-                persona.setActivo(rs.getBoolean("activo"));
-
-                personas.add(persona);
-            }
-
-            rs.close();
-        } catch (Exception ex) {
-            System.err.println("Error al listar personas: " + ex.getMessage());
-        } finally {
-            DBManager.getInstance().cerrarConexion();
-        }
-
-        return personas;
+        return null;
     }
-    */
+    /*
     @Override
     public ArrayList<Persona> listarTodos() {
         ArrayList<Persona> personas = null;
@@ -156,11 +117,13 @@ public class PersonaMySQL implements PersonaDAO{
             while (rs.next()) {
                 if(personas == null) personas = new ArrayList<>();
                 //Persona persona = new Persona();
-                Persona persona = null;
+                Persona persona =  new Persona();
                 persona.setDocIdentidad(rs.getString("docIdentidad"));
                 persona.setNombre(rs.getString("nombres"));
                 persona.setPrimerApellido(rs.getString("primerApellido"));
                 persona.setSegundoApellido(rs.getString("segundoApellido"));
+                persona.setActivo(rs.getBoolean("activo"));
+                personas.add(persona);
             }
         }catch(SQLException ex){
             System.out.println("ERROR: " + ex.getMessage());
@@ -168,7 +131,8 @@ public class PersonaMySQL implements PersonaDAO{
             DBManager.getInstance().cerrarConexion();
         }
         return personas;
-    }
+    }*/
+    
     /*
     @Override
     public int obtenerPorIdPadre(String docIdentidad) {

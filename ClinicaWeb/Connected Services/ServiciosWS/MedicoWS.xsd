@@ -10,16 +10,6 @@
   <xs:element name="modificarMedicoResponse" type="tns:modificarMedicoResponse" />
   <xs:element name="obtenerMedicoPorId" type="tns:obtenerMedicoPorId" />
   <xs:element name="obtenerMedicoPorIdResponse" type="tns:obtenerMedicoPorIdResponse" />
-  <xs:complexType name="eliminarMedico">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="idMedico" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="eliminarMedicoResponse">
-    <xs:sequence>
-      <xs:element name="return" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
   <xs:complexType name="obtenerMedicoPorId">
     <xs:sequence>
       <xs:element minOccurs="0" name="idMedico" type="xs:string" />
@@ -49,7 +39,7 @@
       <xs:element minOccurs="0" name="direccion" type="xs:string" />
       <xs:element minOccurs="0" name="docIdentidad" type="xs:string" />
       <xs:element minOccurs="0" name="email" type="xs:string" />
-      <xs:element minOccurs="0" name="fechaNacimiento" type="tns:localDate" />
+      <xs:element minOccurs="0" name="fechaNacimiento" type="xs:dateTime" />
       <xs:element minOccurs="0" name="foto" type="xs:base64Binary" />
       <xs:element minOccurs="0" name="historialClinico" type="tns:historialClinico" />
       <xs:element minOccurs="0" name="nombre" type="xs:string" />
@@ -119,9 +109,6 @@
       <xs:element minOccurs="0" name="telefonoDeContacto" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="localDate" final="extension restriction">
-    <xs:sequence />
-  </xs:complexType>
   <xs:complexType name="historialClinico">
     <xs:sequence>
       <xs:element name="activo" type="xs:boolean" />
@@ -146,6 +133,9 @@
       <xs:element minOccurs="0" name="paciente" type="tns:paciente" />
       <xs:element name="precio" type="xs:double" />
     </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="localDate" final="extension restriction">
+    <xs:sequence />
   </xs:complexType>
   <xs:complexType name="localTime" final="extension restriction">
     <xs:sequence />
@@ -178,6 +168,16 @@
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="insertarMedicoResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="eliminarMedico">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="idMedico" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="eliminarMedicoResponse">
     <xs:sequence>
       <xs:element name="return" type="xs:int" />
     </xs:sequence>

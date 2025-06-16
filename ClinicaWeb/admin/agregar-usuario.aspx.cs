@@ -87,10 +87,19 @@ namespace ClinicaWeb.admin
 
             try
             {
+                Session["rolSeleccionado"] = ddlRol.SelectedValue; // Guardar el rol seleccionado en sesión
                 if (estado == Estado.Nuevo)
-                    boUsuario.insertarUsuario(usuario, ddlRol.SelectedValue);
+                {
+                    Session["usuarioGuardar"] = usuario;
+                    int idUsuario = boUsuario.insertarUsuario(usuario, ddlRol.SelectedValue);
+                    Session["idUsario"] = idUsuario;
+                    Response.Redirect("RegistroPersona.aspx");
+                }
                 else
+                {
                     boUsuario.modificarUsuario(usuario, ddlRol.SelectedValue);
+                    Response.Redirect("usuarios.aspx");
+                }
             }
             catch (Exception ex)
             {
@@ -99,8 +108,6 @@ namespace ClinicaWeb.admin
                 ScriptManager.RegisterStartupScript(this, GetType(), "modalError", script, true);
                 return;
             }
-
-            Response.Redirect("usuarios.aspx");
         }
 
 

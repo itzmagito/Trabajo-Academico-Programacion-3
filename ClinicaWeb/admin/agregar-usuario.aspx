@@ -66,7 +66,7 @@
                         </div>
                         <div class="card-footer text-end">
                             <asp:LinkButton ID="btnGuardar" CssClass="btn btn-success" runat="server" OnClick="btnGuardar_Click">
-                                <i class="fa-solid fa-floppy-disk me-1"></i> Guardar
+                                <i class="fa-solid fa-floppy-disk me-1"></i> Siguiente
                             </asp:LinkButton>
 
                             <asp:LinkButton ID="btnRegresar" CssClass="btn btn-secondary ms-2" runat="server" OnClick="btnRegresar_Click">

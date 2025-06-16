@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsp="http://www.w3.org/ns/ws-policy" xmlns:wsp1_2="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://services.pucp.edu.pe" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" name="TipoDeSangreWS" targetNamespace="http://services.pucp.edu.pe" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <xsd:schema>
+      <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/TipoDeSangreWS?xsd=1" namespace="http://services.pucp.edu.pe" />
+    </xsd:schema>
+  </types>
+  <message name="listarTipoSangre">
+    <part name="parameters" element="tns:listarTipoSangre" />
+  </message>
+  <message name="listarTipoSangreResponse">
+    <part name="parameters" element="tns:listarTipoSangreResponse" />
+  </message>
+  <portType name="TipoDeSangreWS">
+    <operation name="listarTipoSangre">
+      <input wsam:Action="http://services.pucp.edu.pe/TipoDeSangreWS/listarTipoSangreRequest" message="tns:listarTipoSangre" />
+      <output wsam:Action="http://services.pucp.edu.pe/TipoDeSangreWS/listarTipoSangreResponse" message="tns:listarTipoSangreResponse" />
+    </operation>
+  </portType>
+  <binding name="TipoDeSangreWSPortBinding" type="tns:TipoDeSangreWS">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="listarTipoSangre">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+  </binding>
+  <service name="TipoDeSangreWS">
+    <port name="TipoDeSangreWSPort" binding="tns:TipoDeSangreWSPortBinding">
+      <soap:address location="http://localhost:8080/ClinicaPrivadaWS/TipoDeSangreWS" />
+    </port>
+  </service>
+</definitions>

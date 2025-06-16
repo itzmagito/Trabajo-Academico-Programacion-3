@@ -3,12 +3,12 @@ package pe.edu.pucp.usuario.model;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.LocalDate;
+import java.util.Date;
 import pe.edu.pucp.cita.model.HistorialClinico;
 import pe.edu.pucp.empresa.model.Ciudad;
 import pe.edu.pucp.empresa.model.Departamento;
 
-public abstract class Persona implements PConsultable{
+public abstract class Persona{
     private String docIdentidad;
     private String nombre;
     private String primerApellido;
@@ -16,7 +16,7 @@ public abstract class Persona implements PConsultable{
     private String telefono;
     private String direccion;
     private String email;
-    private LocalDate fechaNacimiento;
+    private Date fechaNacimiento;
     private char sexo;
     private byte[] foto;
     private Ciudad ciudad;
@@ -31,7 +31,7 @@ public abstract class Persona implements PConsultable{
     public Persona(){}
 
     public Persona(String docIdentidad, String nombre, String primerApellido, String segundoApellido, String telefono, 
-        String direccion, String email, LocalDate fechaNacimiento, char sexo,byte[] foto, Usuario usuario){
+        String direccion, String email, Date fechaNacimiento, char sexo,byte[] foto, Usuario usuario){
         this.docIdentidad = docIdentidad;
         this.nombre = nombre;
         this.primerApellido = primerApellido;
@@ -102,11 +102,11 @@ public abstract class Persona implements PConsultable{
         this.email = email;
     }
 
-    public LocalDate getFechaNacimiento() {
+    public Date getFechaNacimiento() {
         return this.fechaNacimiento;
     }
 
-    public void setFechaNacimiento(LocalDate fechaNacimiento) {
+    public void setFechaNacimiento(Date fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
 
@@ -174,6 +174,4 @@ public abstract class Persona implements PConsultable{
     public void setActivo(boolean activo) {
         this.activo = activo;
     }
-    
-    public abstract String consultarDatos();
 }

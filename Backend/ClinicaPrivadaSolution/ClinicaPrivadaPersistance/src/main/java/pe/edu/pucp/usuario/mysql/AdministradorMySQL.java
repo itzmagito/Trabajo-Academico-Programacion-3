@@ -1,11 +1,6 @@
-
 package pe.edu.pucp.usuario.mysql;
 
-import java.sql.Connection;
-import java.sql.Date;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -36,14 +31,16 @@ public class AdministradorMySQL implements AdministradorDAO{
             parametrosPersona.put(8, administrador.getFechaNacimiento());
             parametrosPersona.put(9, String.valueOf(administrador.getSexo()));
             parametrosPersona.put(10, administrador.getFoto());
-            parametrosPersona.put(11, administrador.getUsuario().getUsername());
+            parametrosPersona.put(11, administrador.getUsuario().getIdUsuario());
+            parametrosPersona.put(12, administrador.getCiudad().getId());
+            parametrosPersona.put(13, administrador.getDepartamento().getId());
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosPersona, null);
         }
 
         try {
             Map<Integer, Object> parametrosAdmin= new HashMap<>();
-            parametrosAdmin.put(1, administrador.getCodigoAdministrador());
+            parametrosAdmin.put(1, administrador.getDocIdentidad());
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_administrador", parametrosAdmin, null);
 
@@ -67,7 +64,7 @@ public class AdministradorMySQL implements AdministradorDAO{
         parametrosEntrada.put(5, admin.getTelefono());
         parametrosEntrada.put(6, admin.getDireccion());
         parametrosEntrada.put(7, admin.getEmail());
-        parametrosEntrada.put(8, Date.valueOf(admin.getFechaNacimiento()));
+        parametrosEntrada.put(8, admin.getFechaNacimiento());
         parametrosEntrada.put(9, String.valueOf(admin.getSexo()));
         parametrosEntrada.put(10, admin.getFoto());
         parametrosEntrada.put(11, admin.getUsuario().getUsername());
@@ -99,42 +96,42 @@ public class AdministradorMySQL implements AdministradorDAO{
 
     @Override
     public ArrayList<Administrador> listarTodos() {
-        ArrayList<Administrador> administradores = new ArrayList<>();
-        rs = null;
-
+        ArrayList<Administrador> administradores = null;
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_administradores", null);
+        System.out.println("Lectura de administradores...");
         try {
-            rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_administradores", null);
-            System.out.println("Lectura de administradores...");
-
             while (rs.next()) {
+                if(administradores == null) administradores = new ArrayList<>();
                 Administrador admin = new Administrador();
                 admin.setDocIdentidad(rs.getString("docIdentidad"));
                 admin.setNombre(rs.getString("nombres"));
                 admin.setPrimerApellido(rs.getString("primerApellido"));
                 admin.setSegundoApellido(rs.getString("segundoApellido"));
+                /*
                 admin.setTelefono(rs.getString("telefono"));
                 admin.setDireccion(rs.getString("direccion"));
                 admin.setEmail(rs.getString("email"));
-                admin.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
+                admin.setFechaNacimiento(rs.getDate("fechaNacimiento"));
                 admin.setSexo(rs.getString("genero").charAt(0));
                 admin.setFoto(rs.getBytes("foto"));
+                */
                 admin.setActivo(rs.getBoolean("activo"));
+                
+                /*
                 Usuario usuario = new Usuario();
                 usuario.setUsername(rs.getString("username"));
                 admin.setUsuario(usuario);
+                */
 
-                admin.setCodigoAdministrador(rs.getString("docIdentidad")); 
+                //admin.setCodigoAdministrador(rs.getString("docIdentidad")); 
 
                 administradores.add(admin);
             }
-
-            rs.close();
         } catch (Exception ex) {
-            System.err.println(ex.getMessage());
+            System.out.println("ERROR: " + ex.getMessage());
         } finally {
             DBManager.getInstance().cerrarConexion();
         }
-
         return administradores;
     }
 
@@ -160,7 +157,7 @@ public class AdministradorMySQL implements AdministradorDAO{
                 admin.setTelefono(rs.getString("telefono"));
                 admin.setDireccion(rs.getString("direccion"));
                 admin.setEmail(rs.getString("email"));
-                admin.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
+                admin.setFechaNacimiento(rs.getDate("fechaNacimiento"));
                 admin.setSexo(rs.getString("genero").charAt(0));
                 admin.setFoto(rs.getBytes("foto"));
                 admin.setActivo(rs.getBoolean("activo"));

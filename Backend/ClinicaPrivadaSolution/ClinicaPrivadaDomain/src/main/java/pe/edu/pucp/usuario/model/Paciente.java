@@ -1,8 +1,7 @@
 package pe.edu.pucp.usuario.model;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import pe.edu.pucp.cita.model.CitaMedica;
 
 public class Paciente extends Persona {
@@ -21,7 +20,7 @@ public class Paciente extends Persona {
     }
 	
     public Paciente(String docIdentidad, String nombres, String primerApellido, String segundoApellido,
-                    String telefono, String direccion, String email, LocalDate fechaNacimiento, char genero,byte[] foto,
+                    String telefono, String direccion, String email, Date fechaNacimiento, char genero,byte[] foto,
                     Usuario usuario, int tipoSangreID, double peso, double altura) {
         super(docIdentidad, nombres, primerApellido, segundoApellido, telefono, direccion, email, fechaNacimiento, genero,foto, usuario);
         this.codigoPaciente = getDocIdentidad();
@@ -81,19 +80,7 @@ public class Paciente extends Persona {
     public void agregartCitasMedicas(CitaMedica citasMedica) {
         this.citasMedicas.add(citasMedica);
     }
-    @Override
-    public String toString() {
-        DateTimeFormatter sdf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        return "Paciente: "+getNombre()+" "+getPrimerApellido()+" "+getSegundoApellido()
-                +" "+sdf.format(getFechaNacimiento())+" "+getSexo()+
-                " "+getTipoSangre()+" "+getPeso()+" "+getAltura();
-    }
-    @Override
-    public  String consultarDatos(){
-        String cad = "";
-        return cad;
-    }
-
+    
     public int getTipoSangreID() {
         return tipoSangreID;
     }

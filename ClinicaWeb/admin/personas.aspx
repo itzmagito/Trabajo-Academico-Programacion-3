@@ -38,6 +38,16 @@
                                 <asp:ListItem Value="inactivo">Inactivo</asp:ListItem>
                             </asp:DropDownList>
                         </div>
+                        <div>
+                            <label class="form-label">Rol</label>
+                            <asp:DropDownList ID="ddlRol" runat="server" CssClass="form-select form-select-sm"
+                                AutoPostBack="true" OnSelectedIndexChanged="ddlRol_SelectedIndexChanged">
+                                <asp:ListItem Value="">Selecciona un Rol</asp:ListItem>
+                                <asp:ListItem Value="ADMINISTRADOR">Administrador</asp:ListItem>
+                                <asp:ListItem Value="MEDICO">Médico</asp:ListItem>
+                                <asp:ListItem Value="PACIENTE">Paciente</asp:ListItem>
+                            </asp:DropDownList>
+                        </div>
                     </div>
                     <!-- Botón a la derecha -->
                     <div>
@@ -52,19 +62,25 @@
                         OnPageIndexChanging="gvPersonas_PageIndexChanging" EnableViewState="true"
                         OnRowDataBound="gvPersonas_RowDataBound">
                         <Columns>
-                            <asp:BoundField HeaderText="Doc. Identidad" DataField="docIdentidad" />
-                            <asp:BoundField HeaderText="Nombre Completo" DataField="Name"/>
+                            <asp:BoundField HeaderText="Doc. Identidad" DataField="DocIdentidad" />
+                            <asp:BoundField HeaderText="Nombre Completo" DataField="NombreCompleto" />
+                            <asp:BoundField HeaderText="Rol" DataField="Rol" />
                             <asp:BoundField HeaderText="Estado" DataField="Activo" />
                             <asp:TemplateField HeaderText="Acciones">
                                 <ItemTemplate>
-                                    <asp:LinkButton runat="server" OnClick="btnModificar_Click" CommandArgument='<%# Eval("docIdentidad") %>' CssClass="btn btn-sm btn-warning">
+                                    <asp:LinkButton runat="server" OnClick="btnModificar_Click" CommandArgument='<%# Eval("DocIdentidad") %>' CssClass="btn btn-sm btn-warning">
                                         <i class="fa-solid fa-pen"></i>
                                     </asp:LinkButton>
                                     <asp:LinkButton runat="server" ID="btnEliminar" OnClick="btnEliminar_Click"
-                                        CommandArgument='<%# Eval("docIdentidad") %>'
+                                        CommandArgument='<%# Eval("DocIdentidad") + "|" + Eval("Rol") %>'
                                         OnClientClick='<%# "return confirm(\"¿Estás seguro que deseas eliminar a esta persona?\");" %>'
-                                        CausesValidation="false" UseSubmitBehavior="false" CssClass="btn btn-sm btn-danger">
+                                        CssClass="btn btn-sm btn-danger">
                                         <i class="fa-solid fa-trash"></i>
+                                    </asp:LinkButton>
+                                    <asp:LinkButton runat="server" ID="btnVisualizar" OnClick="btnVisualizar_Click"
+                                        CommandArgument='<%# Eval("DocIdentidad") + "|" + Eval("Rol") %>'
+                                        CssClass="btn btn-sm btn-info">
+                                        <i class="fa-solid fa-eye"></i>
                                     </asp:LinkButton>
                                 </ItemTemplate>
                             </asp:TemplateField>

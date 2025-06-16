@@ -25,7 +25,10 @@ INSERT INTO Usuario (username, password, rol) VALUES
 ('medico004', MD5('medicopass101'), 'MEDICO'),
 ('medico005', MD5('medicopass202'), 'MEDICO'),
 ('paciente001', MD5('pacientepass123'), 'PACIENTE'),
-('paciente002', MD5('pacientepass456'), 'PACIENTE');
+('paciente002', MD5('pacientepass456'), 'PACIENTE'),
+('adminprueba1', MD5('pruebaadmin1'), 'ADMINISTRADOR'),
+('admindoctor1', MD5('pruebadoctor1'), 'MEDICO'),
+('adminpaciente1', MD5('pacienteprueba1'), 'PACIENTE');
 
 -- ================
 -- | Tabla Medico |

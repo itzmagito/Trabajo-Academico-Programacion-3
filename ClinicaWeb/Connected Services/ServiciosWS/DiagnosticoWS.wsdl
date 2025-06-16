@@ -17,29 +17,38 @@
   <message name="listarDiagnosticosResponse">
     <part name="parameters" element="tns:listarDiagnosticosResponse" />
   </message>
-  <message name="insertarDiagnostico">
-    <part name="parameters" element="tns:insertarDiagnostico" />
+  <message name="obtenerDiagnosticoPorId">
+    <part name="parameters" element="tns:obtenerDiagnosticoPorId" />
   </message>
-  <message name="insertarDiagnosticoResponse">
-    <part name="parameters" element="tns:insertarDiagnosticoResponse" />
+  <message name="obtenerDiagnosticoPorIdResponse">
+    <part name="parameters" element="tns:obtenerDiagnosticoPorIdResponse" />
   </message>
-  <message name="modificarDiagnostico">
-    <part name="parameters" element="tns:modificarDiagnostico" />
-  </message>
-  <message name="modificarDiagnosticoResponse">
-    <part name="parameters" element="tns:modificarDiagnosticoResponse" />
-  </message>
+<<<<<<< HEAD
+=======
   <message name="eliminarDiagnostico">
     <part name="parameters" element="tns:eliminarDiagnostico" />
   </message>
   <message name="eliminarDiagnosticoResponse">
     <part name="parameters" element="tns:eliminarDiagnosticoResponse" />
   </message>
-  <message name="obtenerDiagnosticoPorId">
-    <part name="parameters" element="tns:obtenerDiagnosticoPorId" />
+>>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
+  <message name="modificarDiagnostico">
+    <part name="parameters" element="tns:modificarDiagnostico" />
   </message>
-  <message name="obtenerDiagnosticoPorIdResponse">
-    <part name="parameters" element="tns:obtenerDiagnosticoPorIdResponse" />
+  <message name="modificarDiagnosticoResponse">
+    <part name="parameters" element="tns:modificarDiagnosticoResponse" />
+  </message>
+  <message name="insertarDiagnostico">
+    <part name="parameters" element="tns:insertarDiagnostico" />
+  </message>
+  <message name="insertarDiagnosticoResponse">
+    <part name="parameters" element="tns:insertarDiagnosticoResponse" />
+  </message>
+  <message name="insertarDiagnostico">
+    <part name="parameters" element="tns:insertarDiagnostico" />
+  </message>
+  <message name="insertarDiagnosticoResponse">
+    <part name="parameters" element="tns:insertarDiagnosticoResponse" />
   </message>
   <portType name="DiagnosticoWS">
     <operation name="obtenerDiagnosticosPorFecha">
@@ -50,21 +59,28 @@
       <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/listarDiagnosticosRequest" message="tns:listarDiagnosticos" />
       <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/listarDiagnosticosResponse" message="tns:listarDiagnosticosResponse" />
     </operation>
-    <operation name="insertarDiagnostico">
-      <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/insertarDiagnosticoRequest" message="tns:insertarDiagnostico" />
-      <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/insertarDiagnosticoResponse" message="tns:insertarDiagnosticoResponse" />
+    <operation name="obtenerDiagnosticoPorId">
+      <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdRequest" message="tns:obtenerDiagnosticoPorId" />
+      <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdResponse" message="tns:obtenerDiagnosticoPorIdResponse" />
     </operation>
-    <operation name="modificarDiagnostico">
-      <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/modificarDiagnosticoRequest" message="tns:modificarDiagnostico" />
-      <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/modificarDiagnosticoResponse" message="tns:modificarDiagnosticoResponse" />
-    </operation>
+<<<<<<< HEAD
+=======
     <operation name="eliminarDiagnostico">
       <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/eliminarDiagnosticoRequest" message="tns:eliminarDiagnostico" />
       <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/eliminarDiagnosticoResponse" message="tns:eliminarDiagnosticoResponse" />
     </operation>
-    <operation name="obtenerDiagnosticoPorId">
-      <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdRequest" message="tns:obtenerDiagnosticoPorId" />
-      <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdResponse" message="tns:obtenerDiagnosticoPorIdResponse" />
+>>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
+    <operation name="modificarDiagnostico">
+      <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/modificarDiagnosticoRequest" message="tns:modificarDiagnostico" />
+      <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/modificarDiagnosticoResponse" message="tns:modificarDiagnosticoResponse" />
+    </operation>
+    <operation name="insertarDiagnostico">
+      <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/insertarDiagnosticoRequest" message="tns:insertarDiagnostico" />
+      <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/insertarDiagnosticoResponse" message="tns:insertarDiagnosticoResponse" />
+    </operation>
+    <operation name="insertarDiagnostico">
+      <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/insertarDiagnosticoRequest" message="tns:insertarDiagnostico" />
+      <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/insertarDiagnosticoResponse" message="tns:insertarDiagnosticoResponse" />
     </operation>
   </portType>
   <binding name="DiagnosticoWSPortBinding" type="tns:DiagnosticoWS">
@@ -87,7 +103,11 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="insertarDiagnostico">
+<<<<<<< HEAD
+    <operation name="obtenerDiagnosticoPorId">
+=======
+    <operation name="eliminarDiagnostico">
+>>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -105,7 +125,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="eliminarDiagnostico">
+    <operation name="insertarDiagnostico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -114,7 +134,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="obtenerDiagnosticoPorId">
+    <operation name="insertarDiagnostico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

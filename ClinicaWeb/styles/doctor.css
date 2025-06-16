@@ -1175,8 +1175,8 @@
     }
 
     .estado-turno.inactivo {
-        background-color: #f5f5f5;
-        color: var(--color-texto-claro);
+        background-color: #fff1f0;
+        color: #64748b;
     }
 
 .btn-toggle {
@@ -1883,4 +1883,9 @@
         font-size: 0.95rem;
         padding: 12px 14px;
     }
+}
+
+.dia-horario.bloqueado {
+    opacity: 0.6;
+    pointer-events: none;
 }

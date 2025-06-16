@@ -31,17 +31,19 @@ public class PacienteMySQL implements PacienteDAO{
             parametrosPersona.put(8, paciente.getFechaNacimiento());
             parametrosPersona.put(9, String.valueOf(paciente.getSexo()));
             parametrosPersona.put(10, paciente.getFoto());
-            parametrosPersona.put(11, paciente.getUsuario().getUsername());
-            parametrosPersona.put(12, paciente.isActivo());
+            parametrosPersona.put(11, paciente.getUsuario().getIdUsuario());
+            parametrosPersona.put(12, paciente.getCiudad().getId());
+            parametrosPersona.put(13, paciente.getDepartamento().getId());
+            
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosPersona, null);
 
             Map<Integer, Object> parametrosPaciente = new HashMap<>();
-            parametrosPaciente.put(1, paciente.getTipoSangre());
+            parametrosPaciente.put(1, paciente.getTipoSangreID());
             parametrosPaciente.put(2, paciente.getPeso());
             parametrosPaciente.put(3, paciente.getAltura());
             parametrosPaciente.put(4, paciente.getDocIdentidad());
-            parametrosPaciente.put(5, paciente.isActivo());
+            
 
             DBManager.getInstance().ejecutarProcedimiento("insertar_paciente", parametrosPaciente, null);
 
@@ -67,7 +69,7 @@ public class PacienteMySQL implements PacienteDAO{
             parametros.put(5, paciente.getTelefono());
             parametros.put(6, paciente.getDireccion());
             parametros.put(7, paciente.getEmail());
-            parametros.put(8, Date.valueOf(paciente.getFechaNacimiento()));
+            parametros.put(8, paciente.getFechaNacimiento());
             parametros.put(9, String.valueOf(paciente.getSexo()));
             parametros.put(10, paciente.getFoto());
             parametros.put(11, paciente.getUsuario().getUsername());
@@ -124,46 +126,42 @@ public class PacienteMySQL implements PacienteDAO{
 
     @Override
     public ArrayList<Paciente> listarTodos() {
-        ArrayList<Paciente> pacientes = new ArrayList<>();
-        rs = null;
-
+        ArrayList<Paciente> pacientes = null;
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_pacientes", null);
+        System.out.println("Lectura de pacientes...");
         try {
-            rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_pacientes", null);
-            System.out.println("Lectura de pacientes...");
-
             while (rs.next()) {
+                if(pacientes == null) pacientes = new ArrayList<>();
                 Paciente paciente = new Paciente();
-                paciente.setCodigoPaciente(rs.getString("codigoPaciente"));
                 paciente.setDocIdentidad(rs.getString("docIdentidad"));
                 paciente.setNombre(rs.getString("nombres"));
                 paciente.setPrimerApellido(rs.getString("primerApellido"));
                 paciente.setSegundoApellido(rs.getString("segundoApellido"));
-                paciente.setTelefono(rs.getString("telefono"));
-                paciente.setDireccion(rs.getString("direccion"));
-                paciente.setEmail(rs.getString("email"));
-                paciente.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
-                paciente.setSexo(rs.getString("genero").charAt(0));
-                paciente.setFoto(rs.getBytes("foto"));
+                /*
+                admin.setTelefono(rs.getString("telefono"));
+                admin.setDireccion(rs.getString("direccion"));
+                admin.setEmail(rs.getString("email"));
+                admin.setFechaNacimiento(rs.getDate("fechaNacimiento"));
+                admin.setSexo(rs.getString("genero").charAt(0));
+                admin.setFoto(rs.getBytes("foto"));
+                */
+                paciente.setActivo(rs.getBoolean("activo"));
                 
+                /*
                 Usuario usuario = new Usuario();
                 usuario.setUsername(rs.getString("username"));
-                paciente.setUsuario(usuario);
-                
-                paciente.setTipoSangre(rs.getInt("tipoDeSangreID"));
-                paciente.setPeso(rs.getDouble("peso"));
-                paciente.setAltura(rs.getDouble("altura"));
-                paciente.setActivo(rs.getBoolean("activo"));
+                admin.setUsuario(usuario);
+                */
+
+                //admin.setCodigoAdministrador(rs.getString("docIdentidad")); 
 
                 pacientes.add(paciente);
             }
-
-            rs.close();
         } catch (Exception ex) {
-            System.err.println("Error al listar pacientes: " + ex.getMessage());
+            System.out.println("ERROR: " + ex.getMessage());
         } finally {
             DBManager.getInstance().cerrarConexion();
         }
-
         return pacientes;
     }
 
@@ -190,7 +188,7 @@ public class PacienteMySQL implements PacienteDAO{
                 paciente.setTelefono(rs.getString("telefono"));
                 paciente.setDireccion(rs.getString("direccion"));
                 paciente.setEmail(rs.getString("email"));
-                paciente.setFechaNacimiento(rs.getDate("fechaNacimiento").toLocalDate());
+                paciente.setFechaNacimiento(rs.getDate("fechaNacimiento"));
                 paciente.setSexo(rs.getString("genero").charAt(0));
                 paciente.setFoto(rs.getBytes("foto"));
                 
