@@ -44,12 +44,13 @@ namespace ClinicaWeb.admin
             boEspecialidad = new EspecialidadWSClient();
             var especialidades = boEspecialidad.listarEspecialidad();
 
-            lstEspecialidades.Items.Clear();
+            chkEspecialidades.Items.Clear();
             foreach (var esp in especialidades)
             {
-                if (esp.activo) // Solo especialidades activas
-                    lstEspecialidades.Items.Add(new ListItem(esp.nombre, esp.idEspecialidad.ToString()));
+                if (esp.activo)
+                    chkEspecialidades.Items.Add(new ListItem(esp.nombre, esp.idEspecialidad.ToString()));
             }
+
         }
 
         protected void ddlDepartamento_SelectedIndexChanged(object sender, EventArgs e)
@@ -97,7 +98,7 @@ namespace ClinicaWeb.admin
             nuevoLocal.departamento.id = int.Parse(ddlDepartamento.SelectedValue);
             nuevoLocal.ciudad = new ciudad();
             nuevoLocal.ciudad.id = int.Parse(ddlCiudad.SelectedValue);
-            nuevoLocal.activo = ddlEstado.SelectedValue == "1" ? true : false;
+            nuevoLocal.activo = true;
             nuevoLocal.empresa = new empresa();
             nuevoLocal.empresa.idEmpresa = 1; // Asignar ID de empresa por defecto
 
@@ -106,20 +107,22 @@ namespace ClinicaWeb.admin
             boEspecialidad = new EspecialidadWSClient();
             var todasEspecialidades = boEspecialidad.listarEspecialidad();
 
-            foreach (ListItem item in lstEspecialidades.Items)
+            foreach (ListItem item in chkEspecialidades.Items)
             {
                 if (item.Selected)
                 {
                     int idEsp = int.Parse(item.Value);
                     especialidad esp = todasEspecialidades.FirstOrDefault(a => a.idEspecialidad == idEsp);
-                    esp.activo = true;
-                    esp.medicos = null;
-                    esp.locales = null;
-                    esp.nombre = "fabcd";
                     if (esp != null)
+                    {
+                        esp.activo = true;
+                        esp.medicos = null;
+                        esp.locales = null;
                         especialidadesSeleccionadas.Add(esp);
+                    }
                 }
             }
+
             nuevoLocal.especialidades = especialidadesSeleccionadas.ToArray();
 
             foreach (var esp in nuevoLocal.especialidades)

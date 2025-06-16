@@ -38,8 +38,8 @@
                             <label>Estado</label>
                             <asp:DropDownList ID="ddlEstado" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlEstado_SelectedIndexChanged">
                                 <asp:ListItem Value="">Todos los estados</asp:ListItem>
-                                <asp:ListItem Value="activo">Activo</asp:ListItem>
-                                <asp:ListItem Value="inactivo">Inactivo</asp:ListItem>
+                                    <asp:ListItem Value="activo">Activo</asp:ListItem>
+                                    <asp:ListItem Value="inactivo">Inactivo</asp:ListItem>
                             </asp:DropDownList>
                         </div>
                     </div>
@@ -52,13 +52,13 @@
                     <ItemTemplate>
                         <div class="tarjeta-gestion">
                             <div class="tarjeta-header">
-                                <div class='estado <%# ((bool)Eval("activo")) ? "activo" : "inactivo" %>'>
-                                    <%# ((bool)Eval("activo")) ? "Activo" : "Inactivo" %>
+                                <div class='<%# (Convert.ToBoolean(Eval("activo")) ? "estado activo" : "estado inactivo") %>'>
+                                    <%# (Convert.ToBoolean(Eval("activo")) ? "Activo" : "Inactivo") %>
                                 </div>
                                 <div class="acciones-rapidas">
-                                    <button class="btn-accion" title="Editar">
+                                    <a class="btn-accion" title="Editar" href='<%# "modificar-local.aspx?id=" + Eval("idLocal") %>'>
                                         <i class="fas fa-edit"></i>
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                             <div class="tarjeta-contenido">

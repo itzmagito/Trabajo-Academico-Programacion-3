@@ -55,16 +55,15 @@
                                 </asp:UpdatePanel>
                             </div>
                             <div class="form-grupo">
-                                <label for="lstEspecialidades">Especialidades</label>
-                                <asp:ListBox ID="lstEspecialidades" runat="server" CssClass="form-control listbox-especialidades" SelectionMode="Multiple" Rows="5"></asp:ListBox>
-                                <small class="form-text text-muted">Mantenga presionado Ctrl para seleccionar múltiples especialidades</small>
+                                <label for="chkEspecialidades">Especialidades</label>
+                                <asp:CheckBoxList ID="chkEspecialidades" runat="server" CssClass="form-check" RepeatLayout="Table" RepeatDirection="Vertical" />
+
+
                             </div>
+
                             <div class="form-grupo">
-                                <label for="ddlEstado">Estado</label>
-                                <asp:DropDownList ID="ddlEstado" runat="server" CssClass="form-control">
-                                    <asp:ListItem Text="Activo" Value="1"></asp:ListItem>
-                                    <asp:ListItem Text="No Activo" Value="0"></asp:ListItem>
-                                </asp:DropDownList>
+                                <label for="txtEstado">Estado</label>
+                                <asp:TextBox ID="txtEstado" runat="server" CssClass="form-control bg-light text-muted" ReadOnly="true" Enabled="false" Text="Activo" />
                             </div>
                         </div>
                     </div>

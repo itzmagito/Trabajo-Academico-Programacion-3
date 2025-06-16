@@ -79,4 +79,30 @@ public class EspecialidadMySQL implements EspecialidadDAO {
     public int eliminar(String idModelo) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
+    
+    @Override
+    public ArrayList<Especialidad> listarPorIdLocal(int idLocal) {
+        ArrayList<Especialidad> especialidades = new ArrayList<>();
+        Map<Integer, Object> parametrosEntrada = new HashMap<>();
+        parametrosEntrada.put(1, idLocal);
+
+        ResultSet rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_especialidades_por_local", parametrosEntrada);
+
+        try {
+            while (rs.next()) {
+                Especialidad especialidad = new Especialidad();
+                especialidad.setIdEspecialidad(rs.getInt("idEspecialidad"));
+                especialidad.setNombre(rs.getString("nombre"));
+                especialidades.add(especialidad);
+            }
+        } catch (SQLException ex) {
+            System.out.println("Error al listar especialidades por local: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+
+        return especialidades;
+}
+
+    
 }

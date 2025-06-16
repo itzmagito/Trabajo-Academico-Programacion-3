@@ -108,6 +108,7 @@
     <Content Include="admin\especialidades.aspx" />
     <Content Include="admin\locales.aspx" />
     <Content Include="admin\medicos.aspx" />
+    <Content Include="admin\modificar-local.aspx" />
     <Content Include="admin\nueva-especialidad.aspx" />
     <Content Include="admin\nuevo-local.aspx" />
     <Content Include="admin\PerfilMedico.aspx" />
@@ -604,6 +605,13 @@
     </Compile>
     <Compile Include="admin\medicos.aspx.designer.cs">
       <DependentUpon>medicos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\modificar-local.aspx.cs">
+      <DependentUpon>modificar-local.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\modificar-local.aspx.designer.cs">
+      <DependentUpon>modificar-local.aspx</DependentUpon>
     </Compile>
     <Compile Include="admin\nueva-especialidad.aspx.cs">
       <DependentUpon>nueva-especialidad.aspx</DependentUpon>

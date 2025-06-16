@@ -51,13 +51,65 @@ public class LocalMySQL implements LocalDAO {
         parametrosEntrada.put(1, local.getIdLocal());
         parametrosEntrada.put(2, local.getDireccion());
         parametrosEntrada.put(3, local.getUbigeo());
-        parametrosEntrada.put(4, local.getCiudad());
-        parametrosEntrada.put(5, local.getDepartamento());
+        parametrosEntrada.put(4, local.getCiudad().getId());
+        parametrosEntrada.put(5, local.getDepartamento().getId());
+        parametrosEntrada.put(6, local.isActivo()); 
 
-        int resultado = DBManager.getInstance().ejecutarProcedimiento("actualizar_local", parametrosEntrada, null);
+        int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_local", parametrosEntrada, null);
         System.out.println("Se ha modificado el local correctamente.");
+
+        // Obtener especialidades anteriores desde la BD
+        ArrayList<Especialidad> especialidadesAnteriores = new ArrayList<>();
+        Map<Integer, Object> parametrosLectura = new HashMap<>();
+        parametrosLectura.put(1, local.getIdLocal());
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_especialidades_por_local", parametrosLectura);
+        try {
+            while (rs.next()) {
+                Especialidad esp = new Especialidad();
+                esp.setIdEspecialidad(rs.getInt("idEspecialidad"));
+                especialidadesAnteriores.add(esp);
+            }
+        } catch (SQLException ex) {
+            System.out.println("ERROR al leer especialidades anteriores: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+
+        // Comparar listas y aplicar lógica de inserción/eliminación
+        ArrayList<Integer> anteriores = new ArrayList<>();
+        for (Especialidad esp : especialidadesAnteriores) {
+            anteriores.add(esp.getIdEspecialidad());
+        }
+
+        ArrayList<Integer> actuales = new ArrayList<>();
+        for (Especialidad esp : local.getEspecialidades()) {
+            actuales.add(esp.getIdEspecialidad());
+        }
+
+        // Insertar las que están en actuales pero no en anteriores
+        for (int idActual : actuales) {
+            if (!anteriores.contains(idActual)) {
+                Map<Integer, Object> parametrosInsert = new HashMap<>();
+                parametrosInsert.put(1, local.getIdLocal());
+                parametrosInsert.put(2, idActual);
+                DBManager.getInstance().ejecutarProcedimiento("insertar_local_especialidad", parametrosInsert, null);
+                System.out.println("Especialidad insertada: " + idActual);
+            }
+        }
+
+        // Eliminar las que están en anteriores pero no en actuales
+        for (int idAnterior : anteriores) {
+            if (!actuales.contains(idAnterior)) {
+                Map<Integer, Object> parametrosEliminar = new HashMap<>();
+                parametrosEliminar.put(1, local.getIdLocal());
+                parametrosEliminar.put(2, idAnterior);
+                DBManager.getInstance().ejecutarProcedimiento("eliminar_local_especialidad", parametrosEliminar, null);
+                System.out.println("Especialidad eliminada: " + idAnterior);
+            }
+        }
         return resultado;
     }
+
 
     @Override
     public int eliminar(int idLocal) {
@@ -107,43 +159,69 @@ public class LocalMySQL implements LocalDAO {
     }
 
     @Override
-    public Local obtenerLocalPorId(int idLocal) {
-        Map<Integer, Object> parametrosEntrada = new HashMap<>();
-        parametrosEntrada.put(1, idLocal);
+public Local obtenerLocalPorId(int idLocal) {
+    Map<Integer, Object> parametrosEntrada = new HashMap<>();
+    parametrosEntrada.put(1, idLocal);
 
-        rs = DBManager.getInstance().ejecutarProcedimientoLectura("obtener_local_por_id", parametrosEntrada);
-        System.out.println("Lectura de local por ID...");
+    rs = DBManager.getInstance().ejecutarProcedimientoLectura("obtener_local_por_id", parametrosEntrada);
+    System.out.println("Lectura de local por ID...");
 
-        Local local = null;
+    Local local = null;
+
+    try {
+        if (rs.next()) {
+            local = new Local();
+            local.setIdLocal(rs.getInt("idLocal"));
+            local.setDireccion(rs.getString("direccion"));
+            local.setUbigeo(rs.getString("ubigeo"));
+
+            Ciudad ciudad = new Ciudad();
+            ciudad.setId(rs.getInt("ciudad_id"));
+            local.setCiudad(ciudad);
+
+            Departamento departamento = new Departamento();
+            departamento.setId(rs.getInt("departamento_id"));
+            local.setDepartamento(departamento);
+
+            local.setActivo(rs.getBoolean("activo"));
+
+            Empresa empresa = new Empresa();
+            empresa.setIdEmpresa(rs.getInt("idEmpresa"));
+            local.setEmpresa(empresa);
+        }
+    } catch (SQLException ex) {
+        System.out.println("ERROR: " + ex.getMessage());
+    } finally {
+        DBManager.getInstance().cerrarConexion();
+    }
+
+    //Cargar especialidades activas
+    if (local != null) {
+        ArrayList<Especialidad> especialidades = new ArrayList<>();
+        Map<Integer, Object> parametrosEsp = new HashMap<>();
+        parametrosEsp.put(1, idLocal);
+
+        ResultSet rsEsp = DBManager.getInstance()
+                                   .ejecutarProcedimientoLectura("listar_especialidades_por_local", parametrosEsp);
 
         try {
-            if (rs.next()) {
-                local = new Local();
-                local.setIdLocal(rs.getInt("idLocal"));
-                local.setDireccion(rs.getString("direccion"));
-                local.setUbigeo(rs.getString("ubigeo"));
-                
-                Ciudad ciudad = new Ciudad();
-                ciudad.setId(rs.getInt("ciudad_id"));
-                local.setCiudad(ciudad);
-                
-                Departamento departamento = new Departamento();
-                departamento.setId(rs.getInt("departamento_id"));
-                local.setDepartamento(departamento);
-                local.setActivo(rs.getBoolean("activo"));
-
-                Empresa empresa = new Empresa();
-                empresa.setIdEmpresa(rs.getInt("idEmpresa"));
-                local.setEmpresa(empresa);
+            while (rsEsp.next()) {
+                Especialidad esp = new Especialidad();
+                esp.setIdEspecialidad(rsEsp.getInt("idEspecialidad"));
+                especialidades.add(esp);
             }
         } catch (SQLException ex) {
-            System.out.println("ERROR: " + ex.getMessage());
+            System.out.println("ERROR al leer especialidades del local: " + ex.getMessage());
         } finally {
             DBManager.getInstance().cerrarConexion();
         }
 
-        return local;
+        local.setEspecialidades(especialidades);
     }
+
+    return local;
+}
+
 
     @Override
     public int eliminar(String idModelo) {

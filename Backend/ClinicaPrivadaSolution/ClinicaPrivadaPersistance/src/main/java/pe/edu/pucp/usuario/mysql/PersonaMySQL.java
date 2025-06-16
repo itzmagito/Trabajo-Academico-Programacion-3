@@ -156,7 +156,7 @@ public class PersonaMySQL implements PersonaDAO{
             while (rs.next()) {
                 if(personas == null) personas = new ArrayList<>();
                 //Persona persona = new Persona();
-                Persona persona;
+                Persona persona = null;
                 persona.setDocIdentidad(rs.getString("docIdentidad"));
                 persona.setNombre(rs.getString("nombres"));
                 persona.setPrimerApellido(rs.getString("primerApellido"));

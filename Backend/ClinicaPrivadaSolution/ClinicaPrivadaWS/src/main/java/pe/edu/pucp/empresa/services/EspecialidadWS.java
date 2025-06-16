@@ -35,4 +35,11 @@ public class EspecialidadWS {
         boEspecialidad = new EspecialidadBO();
         return boEspecialidad.listarTodos();
     }
+    
+    @WebMethod
+    public ArrayList<Especialidad> listarPorIdLocal(int idLocal) {
+        boEspecialidad = new EspecialidadBO();
+        return boEspecialidad.listarPorIdLocal(idLocal);
+    }
+
 }

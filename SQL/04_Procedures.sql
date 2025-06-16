@@ -692,15 +692,17 @@ CREATE PROCEDURE modificar_local (
     IN _idLocal INT,
     IN _direccion VARCHAR(255),
     IN _ubigeo VARCHAR(10),
-    IN _ciudad INT,
-    IN _departamento INT
+    IN _ciudad_id INT,
+    IN _departamento_id INT,
+    IN _activo BOOLEAN
 )
 BEGIN
     UPDATE Local
     SET direccion = _direccion,
         ubigeo = _ubigeo,
-        ciudad_id = _ciudad,
-        departamento_id = _departamento
+        ciudad_id = _ciudad_id,
+        departamento_id = _departamento_id,
+        activo = _activo
     WHERE idLocal = _idLocal;
 END$$
 
@@ -722,7 +724,7 @@ END$$
 
 CREATE PROCEDURE listar_locales()
 BEGIN
-    SELECT * FROM Local WHERE activo = 1;
+    SELECT * FROM Local;
 END$$
 
 -- ==========
@@ -1064,8 +1066,18 @@ CREATE PROCEDURE insertar_local_especialidad (
     IN _idEspecialidad INT
 )
 BEGIN
-    INSERT INTO LocalEspecialidad (idLocal, idEspecialidad)
-    VALUES (_idLocal, _idEspecialidad);
+    -- Si ya existe la relación inactiva, reactivarla
+    IF EXISTS (
+        SELECT 1 FROM LocalEspecialidad 
+        WHERE idLocal = _idLocal AND idEspecialidad = _idEspecialidad
+    ) THEN
+        UPDATE LocalEspecialidad 
+        SET activo = TRUE 
+        WHERE idLocal = _idLocal AND idEspecialidad = _idEspecialidad;
+    ELSE
+        INSERT INTO LocalEspecialidad (idLocal, idEspecialidad, activo)
+        VALUES (_idLocal, _idEspecialidad, TRUE);
+    END IF;
 END$$
 
 CREATE PROCEDURE eliminar_local_especialidad (
@@ -1082,9 +1094,11 @@ CREATE PROCEDURE listar_especialidades_por_local (
     IN _idLocal INT
 )
 BEGIN
-    SELECT E.* FROM LocalEspecialidad LE
-    JOIN Especialidad E ON LE.idEspecialidad = E.idEspecialidad
-    WHERE LE.idLocal = _idLocal;
+    SELECT e.idEspecialidad
+    FROM LocalEspecialidad le
+    INNER JOIN Especialidad e ON le.idEspecialidad = e.idEspecialidad
+    WHERE le.idLocal = _idLocal
+      AND le.activo = TRUE;
 END$$
 
 
