@@ -5,21 +5,12 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/MedicoWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
-<<<<<<< HEAD
-=======
   <message name="listarMedico">
     <part name="parameters" element="tns:listarMedico" />
   </message>
   <message name="listarMedicoResponse">
     <part name="parameters" element="tns:listarMedicoResponse" />
   </message>
-  <message name="modificarMedico">
-    <part name="parameters" element="tns:modificarMedico" />
-  </message>
-  <message name="modificarMedicoResponse">
-    <part name="parameters" element="tns:modificarMedicoResponse" />
-  </message>
->>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
   <message name="obtenerMedicoPorId">
     <part name="parameters" element="tns:obtenerMedicoPorId" />
   </message>
@@ -38,13 +29,6 @@
   <message name="eliminarMedicoResponse">
     <part name="parameters" element="tns:eliminarMedicoResponse" />
   </message>
-<<<<<<< HEAD
-  <message name="listarMedico">
-    <part name="parameters" element="tns:listarMedico" />
-  </message>
-  <message name="listarMedicoResponse">
-    <part name="parameters" element="tns:listarMedicoResponse" />
-  </message>
   <message name="modificarMedico">
     <part name="parameters" element="tns:modificarMedico" />
   </message>
@@ -52,17 +36,10 @@
     <part name="parameters" element="tns:modificarMedicoResponse" />
   </message>
   <portType name="MedicoWS">
-=======
-  <portType name="MedicoWS">
     <operation name="listarMedico">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/listarMedicoRequest" message="tns:listarMedico" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/listarMedicoResponse" message="tns:listarMedicoResponse" />
     </operation>
-    <operation name="modificarMedico">
-      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoRequest" message="tns:modificarMedico" />
-      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoResponse" message="tns:modificarMedicoResponse" />
-    </operation>
->>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
     <operation name="obtenerMedicoPorId">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdRequest" message="tns:obtenerMedicoPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdResponse" message="tns:obtenerMedicoPorIdResponse" />
@@ -75,11 +52,6 @@
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoRequest" message="tns:eliminarMedico" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoResponse" message="tns:eliminarMedicoResponse" />
     </operation>
-<<<<<<< HEAD
-    <operation name="listarMedico">
-      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/listarMedicoRequest" message="tns:listarMedico" />
-      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/listarMedicoResponse" message="tns:listarMedicoResponse" />
-    </operation>
     <operation name="modificarMedico">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoRequest" message="tns:modificarMedico" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoResponse" message="tns:modificarMedicoResponse" />
@@ -87,13 +59,7 @@
   </portType>
   <binding name="MedicoWSPortBinding" type="tns:MedicoWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-    <operation name="obtenerMedicoPorId">
-=======
-  </portType>
-  <binding name="MedicoWSPortBinding" type="tns:MedicoWS">
-    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
     <operation name="listarMedico">
->>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -102,38 +68,16 @@
         <soap:body use="literal" />
       </output>
     </operation>
-<<<<<<< HEAD
+    <operation name="obtenerMedicoPorId">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
     <operation name="insertarMedico">
-=======
-    <operation name="modificarMedico">
->>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="obtenerMedicoPorId">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="listarMedico">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="modificarMedico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -143,6 +87,15 @@
       </output>
     </operation>
     <operation name="eliminarMedico">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="modificarMedico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

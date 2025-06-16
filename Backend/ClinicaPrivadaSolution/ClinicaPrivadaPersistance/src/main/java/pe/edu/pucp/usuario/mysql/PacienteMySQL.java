@@ -137,20 +137,20 @@ public class PacienteMySQL implements PacienteDAO{
                 paciente.setNombre(rs.getString("nombres"));
                 paciente.setPrimerApellido(rs.getString("primerApellido"));
                 paciente.setSegundoApellido(rs.getString("segundoApellido"));
-                /*
-                admin.setTelefono(rs.getString("telefono"));
-                admin.setDireccion(rs.getString("direccion"));
-                admin.setEmail(rs.getString("email"));
-                admin.setFechaNacimiento(rs.getDate("fechaNacimiento"));
-                admin.setSexo(rs.getString("genero").charAt(0));
-                admin.setFoto(rs.getBytes("foto"));
-                */
+                
+                paciente.setTelefono(rs.getString("telefono"));
+                paciente.setDireccion(rs.getString("direccion"));
+                paciente.setEmail(rs.getString("email"));
+                paciente.setFechaNacimiento(rs.getDate("fechaNacimiento"));
+                paciente.setSexo(rs.getString("genero").charAt(0));
+                paciente.setFoto(rs.getBytes("foto"));
+                
                 paciente.setActivo(rs.getBoolean("activo"));
                 
                 /*
                 Usuario usuario = new Usuario();
                 usuario.setUsername(rs.getString("username"));
-                admin.setUsuario(usuario);
+                paciente.setUsuario(usuario);
                 */
 
                 //admin.setCodigoAdministrador(rs.getString("docIdentidad")); 

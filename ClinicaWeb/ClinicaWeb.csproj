@@ -107,6 +107,7 @@
     <Content Include="admin\dashboard.aspx" />
     <Content Include="admin\especialidades.aspx" />
     <Content Include="admin\locales.aspx" />
+    <Content Include="admin\administradores.aspx" />
     <Content Include="admin\medicos.aspx" />
     <Content Include="admin\modificar-local.aspx" />
     <Content Include="admin\nueva-especialidad.aspx" />
@@ -402,6 +403,9 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.tipoDeSangre.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarPorIdLocalResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\ServiciosWS\ConsultorioWS.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -609,6 +613,13 @@
     </Compile>
     <Compile Include="admin\locales.aspx.designer.cs">
       <DependentUpon>locales.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\administradores.aspx.cs">
+      <DependentUpon>administradores.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\administradores.aspx.designer.cs">
+      <DependentUpon>administradores.aspx</DependentUpon>
     </Compile>
     <Compile Include="admin\medicos.aspx.cs">
       <DependentUpon>medicos.aspx</DependentUpon>

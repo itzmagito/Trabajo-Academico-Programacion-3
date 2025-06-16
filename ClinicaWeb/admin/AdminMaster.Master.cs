@@ -51,6 +51,10 @@ namespace ClinicaWeb.admin
         {
             Response.Redirect("personas.aspx");
         }
+        protected void btnAdministradores_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("administradores.aspx");
+        }
         protected void btnMedicos_Click(object sender, EventArgs e)
         {
             Response.Redirect("medicos.aspx");

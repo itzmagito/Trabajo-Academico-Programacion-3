@@ -6,11 +6,18 @@
   <xs:element name="insertarEspecialidadResponse" type="tns:insertarEspecialidadResponse" />
   <xs:element name="listarEspecialidad" type="tns:listarEspecialidad" />
   <xs:element name="listarEspecialidadResponse" type="tns:listarEspecialidadResponse" />
+  <xs:element name="listarPorIdLocal" type="tns:listarPorIdLocal" />
+  <xs:element name="listarPorIdLocalResponse" type="tns:listarPorIdLocalResponse" />
   <xs:element name="modificarEspecialidad" type="tns:modificarEspecialidad" />
   <xs:element name="modificarEspecialidadResponse" type="tns:modificarEspecialidadResponse" />
-  <xs:complexType name="insertarEspecialidad">
+  <xs:complexType name="listarPorIdLocal">
     <xs:sequence>
-      <xs:element minOccurs="0" name="especialidad" type="tns:especialidad" />
+      <xs:element name="arg0" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="listarPorIdLocalResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="return" type="tns:especialidad" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="especialidad">
@@ -153,6 +160,11 @@
       <xs:element minOccurs="0" name="razonSocial" type="xs:string" />
       <xs:element minOccurs="0" name="ruc" type="xs:string" />
       <xs:element minOccurs="0" name="telefonoDeContacto" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="insertarEspecialidad">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="especialidad" type="tns:especialidad" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="insertarEspecialidadResponse">
