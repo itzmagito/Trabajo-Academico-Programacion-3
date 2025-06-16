@@ -48,7 +48,8 @@ public class PersonaMySQL implements PersonaDAO{
             parametrosEntrada.put(9, String.valueOf(persona.getSexo()));
             parametrosEntrada.put(10, persona.getFoto());
             parametrosEntrada.put(11, persona.getUsuario().getUsername());
-
+            parametrosEntrada.put(12, persona.getCiudad().getId());
+            parametrosEntrada.put(13, persona.getDepartamento().getId());
             DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosEntrada,null);
 
             System.out.println("Se ha realizado el registro del usuario.");

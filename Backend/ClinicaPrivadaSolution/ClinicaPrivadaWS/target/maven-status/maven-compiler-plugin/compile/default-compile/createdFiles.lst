@@ -4,6 +4,7 @@ pe\edu\pucp\empresa\services\LocalWS.class
 pe\edu\pucp\cita\services\TratamientoWS.class
 pe\edu\pucp\usuario\services\PersonaWS.class
 pe\edu\pucp\empresa\services\EmpresaWS.class
+pe\edu\pucp\usuario\services\TipoDeSangreWS.class
 pe\edu\pucp\cita\services\HistorialClinicoWS.class
 pe\edu\pucp\usuario\services\UsuarioWS.class
 pe\edu\pucp\usuario\services\MedicoWS.class

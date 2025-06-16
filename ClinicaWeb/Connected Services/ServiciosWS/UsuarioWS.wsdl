@@ -5,11 +5,19 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/UsuarioWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
+<<<<<<< HEAD
   <message name="modificarUsuario">
     <part name="parameters" element="tns:modificarUsuario" />
   </message>
   <message name="modificarUsuarioResponse">
     <part name="parameters" element="tns:modificarUsuarioResponse" />
+=======
+  <message name="listarUsuario">
+    <part name="parameters" element="tns:listarUsuario" />
+  </message>
+  <message name="listarUsuarioResponse">
+    <part name="parameters" element="tns:listarUsuarioResponse" />
+>>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
   </message>
   <message name="insertarUsuario">
     <part name="parameters" element="tns:insertarUsuario" />
@@ -23,6 +31,7 @@
   <message name="verificarUsuarioResponse">
     <part name="parameters" element="tns:verificarUsuarioResponse" />
   </message>
+<<<<<<< HEAD
   <message name="listarUsuario">
     <part name="parameters" element="tns:listarUsuario" />
   </message>
@@ -31,6 +40,10 @@
   </message>
   <message name="eliminarUsuarioPorId">
     <part name="parameters" element="tns:eliminarUsuarioPorId" />
+=======
+  <message name="verificarUsuario">
+    <part name="parameters" element="tns:verificarUsuario" />
+>>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
   </message>
   <message name="eliminarUsuarioPorIdResponse">
     <part name="parameters" element="tns:eliminarUsuarioPorIdResponse" />
@@ -41,11 +54,19 @@
   <message name="eliminarUsuarioPorUsernameResponse">
     <part name="parameters" element="tns:eliminarUsuarioPorUsernameResponse" />
   </message>
+<<<<<<< HEAD
   <message name="obtenerUsuarioPorId">
     <part name="parameters" element="tns:obtenerUsuarioPorId" />
   </message>
   <message name="obtenerUsuarioPorIdResponse">
     <part name="parameters" element="tns:obtenerUsuarioPorIdResponse" />
+=======
+  <message name="eliminarUsuarioPorUsername">
+    <part name="parameters" element="tns:eliminarUsuarioPorUsername" />
+  </message>
+  <message name="eliminarUsuarioPorUsernameResponse">
+    <part name="parameters" element="tns:eliminarUsuarioPorUsernameResponse" />
+>>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
   </message>
   <message name="obtenerUsuarioPorUsername">
     <part name="parameters" element="tns:obtenerUsuarioPorUsername" />
@@ -53,10 +74,29 @@
   <message name="obtenerUsuarioPorUsernameResponse">
     <part name="parameters" element="tns:obtenerUsuarioPorUsernameResponse" />
   </message>
+<<<<<<< HEAD
   <portType name="UsuarioWS">
     <operation name="modificarUsuario">
       <input wsam:Action="http://services.pucp.edu.pe/UsuarioWS/modificarUsuarioRequest" message="tns:modificarUsuario" />
       <output wsam:Action="http://services.pucp.edu.pe/UsuarioWS/modificarUsuarioResponse" message="tns:modificarUsuarioResponse" />
+=======
+  <message name="eliminarUsuarioPorId">
+    <part name="parameters" element="tns:eliminarUsuarioPorId" />
+  </message>
+  <message name="eliminarUsuarioPorIdResponse">
+    <part name="parameters" element="tns:eliminarUsuarioPorIdResponse" />
+  </message>
+  <message name="obtenerUsuarioPorId">
+    <part name="parameters" element="tns:obtenerUsuarioPorId" />
+  </message>
+  <message name="obtenerUsuarioPorIdResponse">
+    <part name="parameters" element="tns:obtenerUsuarioPorIdResponse" />
+  </message>
+  <portType name="UsuarioWS">
+    <operation name="listarUsuario">
+      <input wsam:Action="http://services.pucp.edu.pe/UsuarioWS/listarUsuarioRequest" message="tns:listarUsuario" />
+      <output wsam:Action="http://services.pucp.edu.pe/UsuarioWS/listarUsuarioResponse" message="tns:listarUsuarioResponse" />
+>>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
     </operation>
     <operation name="insertarUsuario">
       <input wsam:Action="http://services.pucp.edu.pe/UsuarioWS/insertarUsuarioRequest" message="tns:insertarUsuario" />
@@ -66,6 +106,7 @@
       <input wsam:Action="http://services.pucp.edu.pe/UsuarioWS/verificarUsuarioRequest" message="tns:verificarUsuario" />
       <output wsam:Action="http://services.pucp.edu.pe/UsuarioWS/verificarUsuarioResponse" message="tns:verificarUsuarioResponse" />
     </operation>
+<<<<<<< HEAD
     <operation name="listarUsuario">
       <input wsam:Action="http://services.pucp.edu.pe/UsuarioWS/listarUsuarioRequest" message="tns:listarUsuario" />
       <output wsam:Action="http://services.pucp.edu.pe/UsuarioWS/listarUsuarioResponse" message="tns:listarUsuarioResponse" />
@@ -81,15 +122,39 @@
     <operation name="obtenerUsuarioPorId">
       <input wsam:Action="http://services.pucp.edu.pe/UsuarioWS/obtenerUsuarioPorIdRequest" message="tns:obtenerUsuarioPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/UsuarioWS/obtenerUsuarioPorIdResponse" message="tns:obtenerUsuarioPorIdResponse" />
+=======
+    <operation name="verificarUsuario">
+      <input wsam:Action="http://services.pucp.edu.pe/UsuarioWS/verificarUsuarioRequest" message="tns:verificarUsuario" />
+      <output wsam:Action="http://services.pucp.edu.pe/UsuarioWS/verificarUsuarioResponse" message="tns:verificarUsuarioResponse" />
+    </operation>
+    <operation name="eliminarUsuarioPorUsername">
+      <input wsam:Action="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorUsernameRequest" message="tns:eliminarUsuarioPorUsername" />
+      <output wsam:Action="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorUsernameResponse" message="tns:eliminarUsuarioPorUsernameResponse" />
+>>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
     </operation>
     <operation name="obtenerUsuarioPorUsername">
       <input wsam:Action="http://services.pucp.edu.pe/UsuarioWS/obtenerUsuarioPorUsernameRequest" message="tns:obtenerUsuarioPorUsername" />
       <output wsam:Action="http://services.pucp.edu.pe/UsuarioWS/obtenerUsuarioPorUsernameResponse" message="tns:obtenerUsuarioPorUsernameResponse" />
     </operation>
+<<<<<<< HEAD
   </portType>
   <binding name="UsuarioWSPortBinding" type="tns:UsuarioWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
     <operation name="modificarUsuario">
+=======
+    <operation name="eliminarUsuarioPorId">
+      <input wsam:Action="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorIdRequest" message="tns:eliminarUsuarioPorId" />
+      <output wsam:Action="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorIdResponse" message="tns:eliminarUsuarioPorIdResponse" />
+    </operation>
+    <operation name="obtenerUsuarioPorId">
+      <input wsam:Action="http://services.pucp.edu.pe/UsuarioWS/obtenerUsuarioPorIdRequest" message="tns:obtenerUsuarioPorId" />
+      <output wsam:Action="http://services.pucp.edu.pe/UsuarioWS/obtenerUsuarioPorIdResponse" message="tns:obtenerUsuarioPorIdResponse" />
+    </operation>
+  </portType>
+  <binding name="UsuarioWSPortBinding" type="tns:UsuarioWS">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="listarUsuario">
+>>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -116,6 +181,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
+<<<<<<< HEAD
     <operation name="listarUsuario">
       <soap:operation soapAction="" />
       <input>
@@ -135,6 +201,9 @@
       </output>
     </operation>
     <operation name="eliminarUsuarioPorUsername">
+=======
+    <operation name="verificarUsuario">
+>>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -143,7 +212,11 @@
         <soap:body use="literal" />
       </output>
     </operation>
+<<<<<<< HEAD
     <operation name="obtenerUsuarioPorId">
+=======
+    <operation name="eliminarUsuarioPorUsername">
+>>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -161,6 +234,27 @@
         <soap:body use="literal" />
       </output>
     </operation>
+<<<<<<< HEAD
+=======
+    <operation name="eliminarUsuarioPorId">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="obtenerUsuarioPorId">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+>>>>>>> 0242c650d188f7c269ab6f979e390054a003a720
   </binding>
   <service name="UsuarioWS">
     <port name="UsuarioWSPort" binding="tns:UsuarioWSPortBinding">

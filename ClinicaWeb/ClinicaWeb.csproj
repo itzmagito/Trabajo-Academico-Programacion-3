@@ -395,6 +395,12 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.verificarUsuarioResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarTipoSangreResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.tipoDeSangre.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\ServiciosWS\ConsultorioWS.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -509,6 +515,10 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ServiciosWS\LocalWS.wsdl" />
+    <None Include="Connected Services\ServiciosWS\TipoDeSangreWS.wsdl" />
+    <None Include="Connected Services\ServiciosWS\TipoDeSangreWS.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\ServiciosWS\TratamientoWS.wsdl" />
     <None Include="Connected Services\ServiciosWS\TratamientoWS.xsd">
       <SubType>Designer</SubType>
