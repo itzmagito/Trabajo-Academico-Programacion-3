@@ -19,12 +19,14 @@ CREATE PROCEDURE insertar_persona (
     IN p_fechaNacimiento DATE,
     IN p_genero CHAR(1),
     IN p_foto MEDIUMBLOB,
-    IN p_idUsuario INT
+    IN p_idUsuario INT,
+    IN p_idDepartamento INT,
+    IN p_idCiudad INT
 )
 BEGIN
     INSERT INTO Persona (
         docIdentidad, nombres, primerApellido, segundoApellido, telefono,
-        direccion, email, fechaNacimiento, genero, foto, idUsuario
+        direccion, email, fechaNacimiento, genero, foto, idUsuario, ciudad_id, departamento_id
     ) VALUES (
         p_docIdentidad, p_nombres, p_primerApellido, p_segundoApellido, p_telefono,
         p_direccion, p_email, p_fechaNacimiento, p_genero, p_foto, p_idUsuario
@@ -72,13 +74,11 @@ BEGIN
     SET activo = FALSE
     WHERE docIdentidad = p_docIdentidad;
 END $$
-
-DELIMITER $$
-
+	
+DELIMITER $$	
 CREATE PROCEDURE listar_personas()
 BEGIN
     SELECT 
-        idPersona,
         docIdentidad,
         nombres,
         primerApellido,
@@ -101,7 +101,6 @@ CREATE PROCEDURE obtener_persona_por_docIdentidad (
 )
 BEGIN
     SELECT 
-        idPersona,
         docIdentidad,
         nombres,
         primerApellido,
@@ -1283,4 +1282,16 @@ BEGIN
       AND fecha >= CURDATE()
       AND estado = 'PROGRAMADA'
     ORDER BY fecha ASC, hora ASC;
+END$$
+	
+-- ===============================================
+-- | LISTAR TIPO DE SANGRE | -----------------------------------------------------------------------------------------------------------------
+-- ===============================================
+DELIMITER $$
+	
+CREATE PROCEDURE listar_tipos_sangre()
+BEGIN
+    SELECT id, tipo, activo
+    FROM TipoDeSangre
+    WHERE activo = TRUE;
 END$$
