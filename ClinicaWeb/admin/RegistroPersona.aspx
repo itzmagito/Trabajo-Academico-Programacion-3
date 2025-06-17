@@ -10,125 +10,225 @@
 </asp:Content>
 
 <asp:Content ID="MainContent" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="contenedor-configuracion">
-        <div class="perfil-doctor">
-            <div class="perfil-header">
-                <div class="info-perfil">
+    <div class="registro-persona-container">
+        <div class="registro-persona-card">
+            <div class="registro-persona-header">
+                <div class="registro-persona-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="registro-persona-title">
                     <h2>Registro de Persona</h2>
                     <p>Complete los datos de la persona según su rol</p>
                 </div>
             </div>
-            <div class="formulario-configuracion">
+            
+            <div class="registro-persona-content">
                 <!-- Campos comunes de Persona -->
-                <div class="seccion-formulario">
-                    <h3>Datos Personales</h3>
-                    <div class="form-grupo">
-                        <label for="txtDocIdentidad">Documento de Identidad</label>
-                        <asp:TextBox ID="txtDocIdentidad" runat="server" CssClass="input-form" required="required" placeholder="Ingrese documento de identidad" />
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-user"></i>
+                        <h3>Datos Personales</h3>
                     </div>
-                    <div class="form-grupo">
-                        <label for="txtNombre">Nombre</label>
-                        <asp:TextBox ID="txtNombre" runat="server" CssClass="input-form" required="required" placeholder="Ingrese nombre" />
-                    </div>
-                    <div class="form-grupo">
-                        <label for="txtPrimerApellido">Primer Apellido</label>
-                        <asp:TextBox ID="txtPrimerApellido" runat="server" CssClass="input-form" required="required" placeholder="Ingrese primer apellido" />
-                    </div>
-                    <div class="form-grupo">
-                        <label for="txtSegundoApellido">Segundo Apellido</label>
-                        <asp:TextBox ID="txtSegundoApellido" runat="server" CssClass="input-form" placeholder="Ingrese segundo apellido" />
-                    </div>
-                    <div class="form-grupo">
-                        <label for="txtTelefono">Teléfono</label>
-                        <asp:TextBox ID="txtTelefono" runat="server" CssClass="input-form" required="required" placeholder="Ingrese teléfono" />
-                    </div>
-                    <div class="form-grupo">
-                        <label for="txtDireccion">Dirección</label>
-                        <asp:TextBox ID="txtDireccion" runat="server" CssClass="input-form" required="required" placeholder="Ingrese dirección" />
-                    </div>
-                    <div class="form-grupo">
-                        <label for="txtEmail">Email</label>
-                        <asp:TextBox ID="txtEmail" runat="server" CssClass="input-form" type="email" required="required" placeholder="Ingrese email" />
-                    </div>
-                    <div class="form-grupo">
-                        <label for="txtFechaNacimiento">Fecha de Nacimiento</label>
-                        <asp:TextBox ID="txtFechaNacimiento" runat="server" CssClass="input-form" type="date" required="required" />
-                    </div>
-                    <div class="form-grupo">
-                        <label for="ddlSexo">Sexo</label>
-                        <asp:DropDownList ID="ddlSexo" runat="server" CssClass="input-form" required="required">
-                            <asp:ListItem Value="">Seleccione sexo</asp:ListItem>
-                            <asp:ListItem Value="M">Masculino</asp:ListItem>
-                            <asp:ListItem Value="F">Femenino</asp:ListItem>
-                        </asp:DropDownList>
-                    </div>
-                    <div class="form-grupo">
-                        <label for="ddlDepartamento">Departamento</label>
-                        <asp:DropDownList ID="ddlDepartamento" runat="server" CssClass="input-form" AutoPostBack="true" OnSelectedIndexChanged="ddlDepartamento_SelectedIndexChanged" required="required">
-                            <asp:ListItem Value="">Seleccione departamento</asp:ListItem>
-                        </asp:DropDownList>
-                    </div>
-                    <div class="form-grupo">
-                        <label for="ddlCiudad">Ciudad</label>
-                        <asp:DropDownList ID="ddlCiudad" runat="server" CssClass="input-form" required="required">
-                            <asp:ListItem Value="">Seleccione ciudad</asp:ListItem>
-                        </asp:DropDownList>
-                    </div>
-                    <div class="form-grupo">
-                        <label for="fileFoto">Foto</label>
-                        <asp:FileUpload ID="fileFoto" runat="server" CssClass="input-form" accept="image/*" />
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="txtDocIdentidad">
+                                <i class="fas fa-id-card"></i>
+                                Documento de Identidad
+                            </label>
+                            <asp:TextBox ID="txtDocIdentidad" runat="server" CssClass="form-input" required="required" placeholder="Ingrese documento de identidad" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="txtNombre">
+                                <i class="fas fa-user"></i>
+                                Nombre
+                            </label>
+                            <asp:TextBox ID="txtNombre" runat="server" CssClass="form-input" required="required" placeholder="Ingrese nombre" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="txtPrimerApellido">
+                                <i class="fas fa-user"></i>
+                                Primer Apellido
+                            </label>
+                            <asp:TextBox ID="txtPrimerApellido" runat="server" CssClass="form-input" required="required" placeholder="Ingrese primer apellido" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="txtSegundoApellido">
+                                <i class="fas fa-user"></i>
+                                Segundo Apellido
+                            </label>
+                            <asp:TextBox ID="txtSegundoApellido" runat="server" CssClass="form-input" placeholder="Ingrese segundo apellido" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="txtTelefono">
+                                <i class="fas fa-phone"></i>
+                                Teléfono
+                            </label>
+                            <asp:TextBox ID="txtTelefono" runat="server" CssClass="form-input" required="required" placeholder="Ingrese teléfono" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="txtDireccion">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Dirección
+                            </label>
+                            <asp:TextBox ID="txtDireccion" runat="server" CssClass="form-input" required="required" placeholder="Ingrese dirección" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="txtEmail">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </label>
+                            <asp:TextBox ID="txtEmail" runat="server" CssClass="form-input" type="email" required="required" placeholder="Ingrese email" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="txtFechaNacimiento">
+                                <i class="fas fa-calendar"></i>
+                                Fecha de Nacimiento
+                            </label>
+                            <asp:TextBox ID="txtFechaNacimiento" runat="server" CssClass="form-input" type="date" required="required" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ddlSexo">
+                                <i class="fas fa-venus-mars"></i>
+                                Sexo
+                            </label>
+                            <asp:DropDownList ID="ddlSexo" runat="server" CssClass="form-select" required="required">
+                                <asp:ListItem Value="">Seleccione sexo</asp:ListItem>
+                                <asp:ListItem Value="M">Masculino</asp:ListItem>
+                                <asp:ListItem Value="F">Femenino</asp:ListItem>
+                            </asp:DropDownList>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ddlDepartamento">
+                                <i class="fas fa-map"></i>
+                                Departamento
+                            </label>
+                            <asp:DropDownList ID="ddlDepartamento" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="ddlDepartamento_SelectedIndexChanged" required="required">
+                                <asp:ListItem Value="">Seleccione departamento</asp:ListItem>
+                            </asp:DropDownList>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ddlCiudad">
+                                <i class="fas fa-city"></i>
+                                Ciudad
+                            </label>
+                            <asp:DropDownList ID="ddlCiudad" runat="server" CssClass="form-select" required="required">
+                                <asp:ListItem Value="">Seleccione ciudad</asp:ListItem>
+                            </asp:DropDownList>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="fileFoto">
+                                <i class="fas fa-camera"></i>
+                                Foto
+                            </label>
+                            <div class="file-upload-container">
+                                <asp:FileUpload ID="fileFoto" runat="server" CssClass="file-upload" accept="image/*" />
+                                <div class="file-upload-info">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Haga clic para seleccionar una imagen</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Campos específicos según rol -->
-                <asp:Panel ID="pnlPaciente" runat="server" CssClass="seccion-formulario" Visible="false">
-                    <h3>Datos de Paciente</h3>
-                      <div class="form-grupo">
-                        <label for="ddlTipoSangre">Tipo de Sangre</label>
-                      <asp:DropDownList ID="ddlTipoSangre" runat="server" CssClass="input-form" required="required">
-                            <asp:ListItem Value="">Seleccione tipo de sangre</asp:ListItem>
-                        </asp:DropDownList> 
-                    </div> 
-                    <div class="form-grupo">
-                        <label for="txtPeso">Peso (kg)</label>
-                        <asp:TextBox ID="txtPeso" runat="server" CssClass="input-form" type="number" step="0.01" required="required" placeholder="Ingrese peso" />
+                <asp:Panel ID="pnlPaciente" runat="server" CssClass="form-section" Visible="false">
+                    <div class="section-header">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>Datos de Paciente</h3>
                     </div>
-                    <div class="form-grupo">
-                        <label for="txtAltura">Altura (m)</label>
-                        <asp:TextBox ID="txtAltura" runat="server" CssClass="input-form" type="number" step="0.01" required="required" placeholder="Ingrese altura" />
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="ddlTipoSangre">
+                                <i class="fas fa-tint"></i>
+                                Tipo de Sangre
+                            </label>
+                            <asp:DropDownList ID="ddlTipoSangre" runat="server" CssClass="form-select" required="required">
+                                <asp:ListItem Value="">Seleccione tipo de sangre</asp:ListItem>
+                            </asp:DropDownList>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="txtPeso">
+                                <i class="fas fa-weight"></i>
+                                Peso (kg)
+                            </label>
+                            <asp:TextBox ID="txtPeso" runat="server" CssClass="form-input" type="number" step="0.01" required="required" placeholder="Ingrese peso" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="txtAltura">
+                                <i class="fas fa-ruler-vertical"></i>
+                                Altura (m)
+                            </label>
+                            <asp:TextBox ID="txtAltura" runat="server" CssClass="form-input" type="number" step="0.01" required="required" placeholder="Ingrese altura" />
+                        </div>
                     </div>
                 </asp:Panel>
 
-                <asp:Panel ID="pnlMedico" runat="server" CssClass="seccion-formulario" Visible="false">
-                    <h3>Datos de Médico</h3>
-                    <div class="form-grupo">
-                        <label for="txtNumeroColegiatura">Número de Colegiatura</label>
-                        <asp:TextBox ID="txtNumeroColegiatura" runat="server" CssClass="input-form" required="required" placeholder="Ingrese número de colegiatura" />
+                <asp:Panel ID="pnlMedico" runat="server" CssClass="form-section" Visible="false">
+                    <div class="section-header">
+                        <i class="fas fa-user-md"></i>
+                        <h3>Datos de Médico</h3>
                     </div>
-                    <div class="form-grupo">
-                        <label for="ddlEspecialidad">Especialidad</label>
-                        <asp:DropDownList ID="ddlEspecialidad" runat="server" CssClass="input-form" required="required">
-                            <asp:ListItem Value="">Seleccione especialidad</asp:ListItem>
-                        </asp:DropDownList>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="txtNumeroColegiatura">
+                                <i class="fas fa-certificate"></i>
+                                Número de Colegiatura
+                            </label>
+                            <asp:TextBox ID="txtNumeroColegiatura" runat="server" CssClass="form-input" required="required" placeholder="Ingrese número de colegiatura" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ddlEspecialidad">
+                                <i class="fas fa-stethoscope"></i>
+                                Especialidad
+                            </label>
+                            <asp:DropDownList ID="ddlEspecialidad" runat="server" CssClass="form-select" required="required">
+                                <asp:ListItem Value="">Seleccione especialidad</asp:ListItem>
+                            </asp:DropDownList>
+                        </div>
                     </div>
                 </asp:Panel>
 
-                <asp:Panel ID="pnlAdministrador" runat="server" CssClass="seccion-formulario" Visible="false">
-                    <h3>Datos de Administrador</h3>
-                    <!-- No hay campos adicionales para administrador -->
+                <asp:Panel ID="pnlAdministrador" runat="server" CssClass="form-section" Visible="false">
+                    <div class="section-header">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>Datos de Administrador</h3>
+                    </div>
+                    <div class="admin-info">
+                        <i class="fas fa-info-circle"></i>
+                        <p>No se requieren campos adicionales para el administrador</p>
+                    </div>
                 </asp:Panel>
 
-                <div class="botones-accion">
-                    <asp:Button ID="btnCancelar" runat="server" CssClass="btn-cancelar" Text="Cancelar" OnClick="btnCancelar_Click" />
-                    <asp:Button ID="btnGuardar" runat="server" CssClass="btn-guardar" Text="Registrar Persona" OnClick="btnGuardar_Click" />
+                <div class="form-actions">
+                    <asp:Button ID="btnCancelar" runat="server" CssClass="btn-cancel" Text="Cancelar" OnClick="btnCancelar_Click" />
+                    <asp:Button ID="btnGuardar" runat="server" CssClass="btn-save" Text="Registrar Persona" OnClick="btnGuardar_Click" />
                 </div>
-                <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje-resultado" />
+                
+                <asp:Label ID="lblMensaje" runat="server" CssClass="message-result" />
             </div>
         </div>
     </div>
 
     <style>
-    .contenedor-configuracion {
+    .registro-persona-container {
         display: flex;
         justify-content: center;
         align-items: center;
@@ -137,7 +237,7 @@
         background-color: #f8f9fa;
     }
 
-    .perfil-doctor {
+    .registro-persona-card {
         width: 100%;
         max-width: 800px;
         background: #fff;
@@ -146,56 +246,65 @@
         overflow: hidden;
     }
 
-    .perfil-header {
+    .registro-persona-header {
         background: var(--color-principal);
         padding: 2rem;
         color: white;
         text-align: center;
     }
 
-    .perfil-header h2 {
+    .registro-persona-header h2 {
         margin: 0;
         font-size: 1.8rem;
         font-weight: 600;
     }
 
-    .perfil-header p {
+    .registro-persona-header p {
         margin: 0.5rem 0 0;
         opacity: 0.9;
     }
 
-    .formulario-configuracion {
+    .registro-persona-content {
         padding: 2rem;
     }
 
-    .seccion-formulario {
+    .form-section {
         margin-bottom: 2rem;
         padding-bottom: 2rem;
         border-bottom: 1px solid #eee;
     }
 
-    .seccion-formulario:last-child {
+    .form-section:last-child {
         border-bottom: none;
     }
 
-    .seccion-formulario h3 {
+    .section-header {
         color: var(--color-principal);
         margin-bottom: 1.5rem;
         font-size: 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
     }
 
-    .form-grupo {
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .form-group {
         margin-bottom: 1.5rem;
     }
 
-    .form-grupo label {
+    .form-group label {
         display: block;
         margin-bottom: 0.5rem;
         font-weight: 500;
         color: #333;
     }
 
-    .input-form {
+    .form-input {
         width: 100%;
         padding: 0.75rem 1rem;
         border: 1px solid #ddd;
@@ -204,19 +313,34 @@
         transition: border-color 0.3s, box-shadow 0.3s;
     }
 
-    .input-form:focus {
+    .form-input:focus {
         border-color: var(--color-principal);
         box-shadow: 0 0 0 3px rgba(var(--color-principal-rgb), 0.1);
         outline: none;
     }
 
-    .botones-accion {
+    .form-select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .form-select:focus {
+        border-color: var(--color-principal);
+        box-shadow: 0 0 0 3px rgba(var(--color-principal-rgb), 0.1);
+        outline: none;
+    }
+
+    .form-actions {
         display: flex;
         gap: 1rem;
         margin-top: 2rem;
     }
 
-    .btn-guardar, .btn-cancelar {
+    .btn-cancel, .btn-save {
         flex: 1;
         padding: 0.75rem;
         border: none;
@@ -227,25 +351,25 @@
         transition: background-color 0.3s;
     }
 
-    .btn-guardar {
+    .btn-save {
         background: var(--color-principal);
         color: white;
     }
 
-    .btn-guardar:hover {
+    .btn-save:hover {
         background: var(--color-principal-hover);
     }
 
-    .btn-cancelar {
+    .btn-cancel {
         background: #dc3545;
         color: white;
     }
 
-    .btn-cancelar:hover {
+    .btn-cancel:hover {
         background: #c82333;
     }
 
-    .mensaje-resultado {
+    .message-result {
         display: block;
         margin-top: 1rem;
         padding: 0.75rem;
@@ -254,13 +378,13 @@
         font-weight: 500;
     }
 
-    .mensaje-resultado.success {
+    .message-result.success {
         background-color: #d4edda;
         color: #155724;
         border: 1px solid #c3e6cb;
     }
 
-    .mensaje-resultado.error {
+    .message-result.error {
         background-color: #f8d7da;
         color: #721c24;
         border: 1px solid #f5c6cb;

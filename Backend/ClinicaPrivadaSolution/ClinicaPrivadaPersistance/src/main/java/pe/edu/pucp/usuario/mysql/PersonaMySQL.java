@@ -4,6 +4,7 @@ package pe.edu.pucp.usuario.mysql;
 import java.sql.Date;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -167,5 +168,32 @@ public class PersonaMySQL implements PersonaDAO{
     @Override
     public int eliminar(int idModelo) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public String obtenerNombreXIdUser(int idUsuario) {
+        try {
+            Map<Integer, Object> parametrosEntrada = new HashMap<>();
+            Map<Integer, Object> parametrosSalida = new HashMap<>();
+
+            
+            parametrosEntrada.put(1, idUsuario);
+            
+            parametrosSalida.put(2, Types.VARCHAR);
+
+            
+
+            // Ejecutar el procedimiento
+            DBManager.getInstance().ejecutarProcedimiento("ObtenerNombrePersona", parametrosEntrada, parametrosSalida);
+
+            // Obtener el resultado desde el parámetro de salida
+            String nombre = (String) parametrosSalida.get(2);
+
+            return nombre;
+
+        } catch (Exception e) {
+            System.err.println("Error al obtener nombre: " + e.getMessage());
+            return null;
+        }
     }
 }

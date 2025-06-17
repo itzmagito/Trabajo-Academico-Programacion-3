@@ -5,11 +5,23 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/TratamientoWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
+  <message name="listarTratamientos">
+    <part name="parameters" element="tns:listarTratamientos" />
+  </message>
+  <message name="listarTratamientosResponse">
+    <part name="parameters" element="tns:listarTratamientosResponse" />
+  </message>
   <message name="insertarTratamiento">
     <part name="parameters" element="tns:insertarTratamiento" />
   </message>
   <message name="insertarTratamientoResponse">
     <part name="parameters" element="tns:insertarTratamientoResponse" />
+  </message>
+  <message name="eliminarTratamiento">
+    <part name="parameters" element="tns:eliminarTratamiento" />
+  </message>
+  <message name="eliminarTratamientoResponse">
+    <part name="parameters" element="tns:eliminarTratamientoResponse" />
   </message>
   <message name="modificarTratamiento">
     <part name="parameters" element="tns:modificarTratamiento" />
@@ -23,22 +35,18 @@
   <message name="obtenerTratamientoPorIdResponse">
     <part name="parameters" element="tns:obtenerTratamientoPorIdResponse" />
   </message>
-  <message name="eliminarTratamiento">
-    <part name="parameters" element="tns:eliminarTratamiento" />
-  </message>
-  <message name="eliminarTratamientoResponse">
-    <part name="parameters" element="tns:eliminarTratamientoResponse" />
-  </message>
-  <message name="listarTratamientos">
-    <part name="parameters" element="tns:listarTratamientos" />
-  </message>
-  <message name="listarTratamientosResponse">
-    <part name="parameters" element="tns:listarTratamientosResponse" />
-  </message>
   <portType name="TratamientoWS">
+    <operation name="listarTratamientos">
+      <input wsam:Action="http://services.pucp.edu.pe/TratamientoWS/listarTratamientosRequest" message="tns:listarTratamientos" />
+      <output wsam:Action="http://services.pucp.edu.pe/TratamientoWS/listarTratamientosResponse" message="tns:listarTratamientosResponse" />
+    </operation>
     <operation name="insertarTratamiento">
       <input wsam:Action="http://services.pucp.edu.pe/TratamientoWS/insertarTratamientoRequest" message="tns:insertarTratamiento" />
       <output wsam:Action="http://services.pucp.edu.pe/TratamientoWS/insertarTratamientoResponse" message="tns:insertarTratamientoResponse" />
+    </operation>
+    <operation name="eliminarTratamiento">
+      <input wsam:Action="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoRequest" message="tns:eliminarTratamiento" />
+      <output wsam:Action="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoResponse" message="tns:eliminarTratamientoResponse" />
     </operation>
     <operation name="modificarTratamiento">
       <input wsam:Action="http://services.pucp.edu.pe/TratamientoWS/modificarTratamientoRequest" message="tns:modificarTratamiento" />
@@ -48,18 +56,28 @@
       <input wsam:Action="http://services.pucp.edu.pe/TratamientoWS/obtenerTratamientoPorIdRequest" message="tns:obtenerTratamientoPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/TratamientoWS/obtenerTratamientoPorIdResponse" message="tns:obtenerTratamientoPorIdResponse" />
     </operation>
-    <operation name="eliminarTratamiento">
-      <input wsam:Action="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoRequest" message="tns:eliminarTratamiento" />
-      <output wsam:Action="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoResponse" message="tns:eliminarTratamientoResponse" />
-    </operation>
-    <operation name="listarTratamientos">
-      <input wsam:Action="http://services.pucp.edu.pe/TratamientoWS/listarTratamientosRequest" message="tns:listarTratamientos" />
-      <output wsam:Action="http://services.pucp.edu.pe/TratamientoWS/listarTratamientosResponse" message="tns:listarTratamientosResponse" />
-    </operation>
   </portType>
   <binding name="TratamientoWSPortBinding" type="tns:TratamientoWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="listarTratamientos">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
     <operation name="insertarTratamiento">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="eliminarTratamiento">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -78,24 +96,6 @@
       </output>
     </operation>
     <operation name="obtenerTratamientoPorId">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="eliminarTratamiento">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="listarTratamientos">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

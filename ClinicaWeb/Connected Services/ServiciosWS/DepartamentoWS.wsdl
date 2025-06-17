@@ -5,11 +5,11 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/DepartamentoWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
-  <message name="insertarDepartamento">
-    <part name="parameters" element="tns:insertarDepartamento" />
+  <message name="listarDepartamentos">
+    <part name="parameters" element="tns:listarDepartamentos" />
   </message>
-  <message name="insertarDepartamentoResponse">
-    <part name="parameters" element="tns:insertarDepartamentoResponse" />
+  <message name="listarDepartamentosResponse">
+    <part name="parameters" element="tns:listarDepartamentosResponse" />
   </message>
   <message name="modificarDepartamento">
     <part name="parameters" element="tns:modificarDepartamento" />
@@ -23,16 +23,16 @@
   <message name="eliminarDepartamentoResponse">
     <part name="parameters" element="tns:eliminarDepartamentoResponse" />
   </message>
-  <message name="listarDepartamentos">
-    <part name="parameters" element="tns:listarDepartamentos" />
+  <message name="insertarDepartamento">
+    <part name="parameters" element="tns:insertarDepartamento" />
   </message>
-  <message name="listarDepartamentosResponse">
-    <part name="parameters" element="tns:listarDepartamentosResponse" />
+  <message name="insertarDepartamentoResponse">
+    <part name="parameters" element="tns:insertarDepartamentoResponse" />
   </message>
   <portType name="DepartamentoWS">
-    <operation name="insertarDepartamento">
-      <input wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoRequest" message="tns:insertarDepartamento" />
-      <output wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoResponse" message="tns:insertarDepartamentoResponse" />
+    <operation name="listarDepartamentos">
+      <input wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/listarDepartamentosRequest" message="tns:listarDepartamentos" />
+      <output wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/listarDepartamentosResponse" message="tns:listarDepartamentosResponse" />
     </operation>
     <operation name="modificarDepartamento">
       <input wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/modificarDepartamentoRequest" message="tns:modificarDepartamento" />
@@ -42,14 +42,14 @@
       <input wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoRequest" message="tns:eliminarDepartamento" />
       <output wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoResponse" message="tns:eliminarDepartamentoResponse" />
     </operation>
-    <operation name="listarDepartamentos">
-      <input wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/listarDepartamentosRequest" message="tns:listarDepartamentos" />
-      <output wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/listarDepartamentosResponse" message="tns:listarDepartamentosResponse" />
+    <operation name="insertarDepartamento">
+      <input wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoRequest" message="tns:insertarDepartamento" />
+      <output wsam:Action="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoResponse" message="tns:insertarDepartamentoResponse" />
     </operation>
   </portType>
   <binding name="DepartamentoWSPortBinding" type="tns:DepartamentoWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-    <operation name="insertarDepartamento">
+    <operation name="listarDepartamentos">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -76,7 +76,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="listarDepartamentos">
+    <operation name="insertarDepartamento">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

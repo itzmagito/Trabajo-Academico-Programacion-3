@@ -19,6 +19,10 @@
     --color-exito: #2ecc71;
     --color-advertencia: #f1c40f;
     --color-info: #3498db;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
     --espaciado-md: 1.5rem;
     --espaciado-lg: 2rem;
     --espaciado-sm: 0.75rem;
@@ -82,6 +86,7 @@
     color: var(--color-texto-sidebar);
     text-decoration: none;
     border-radius: var(--border-radius);
+    transition: var(--transition);
 }
 
 .menu-paciente li.activo a {
@@ -107,24 +112,43 @@
     padding: 0 2rem;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
     border-bottom: 1px solid var(--color-borde);
     position: sticky;
     top: 0;
     z-index: 100;
+    box-shadow: var(--shadow-sm);
 }
 
-.perfil-paciente {
+.header-left {
+    flex: 1;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.paciente-profile {
     display: flex;
     align-items: center;
     gap: 1.5rem;
 }
 
-.notificaciones {
+.notifications {
     position: relative;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: var(--transition);
 }
 
-.badge {
+.notifications:hover {
+    background-color: var(--color-fondo-claro);
+}
+
+.notification-badge {
     position: absolute;
     top: -5px;
     right: -5px;
@@ -137,19 +161,146 @@
     text-align: center;
 }
 
-.paciente-info {
+.profile-dropdown {
+    position: relative;
+}
+
+.profile-button {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--color-texto);
 }
 
-    .paciente-info img {
-        width: 2.5rem;
-        height: 2.5rem;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 1px solid var(--color-borde);
-    }
+.profile-button:hover {
+    background-color: var(--color-fondo-claro);
+}
+
+.profile-button.active {
+    background-color: var(--color-fondo-claro);
+}
+
+.profile-avatar {
+    position: relative;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-borde);
+}
+
+.online-indicator {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: var(--color-exito);
+    border: 2px solid var(--color-blanco);
+    border-radius: 50%;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.profile-name {
+    font-weight: 600;
+    color: var(--color-texto);
+    font-size: 0.875rem;
+}
+
+.profile-role {
+    font-size: 0.75rem;
+    color: var(--color-texto-claro);
+}
+
+.profile-arrow {
+    transition: var(--transition);
+    color: var(--color-texto-claro);
+}
+
+.profile-arrow.rotate {
+    transform: rotate(180deg);
+}
+
+.profile-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--color-blanco);
+    min-width: 200px;
+    box-shadow: var(--shadow-lg);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: var(--transition);
+    border: 1px solid var(--color-borde);
+}
+
+.profile-dropdown-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: var(--color-texto);
+    text-decoration: none;
+    transition: var(--transition);
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dropdown-item:hover {
+    background-color: var(--color-fondo-claro);
+    color: var(--color-principal);
+}
+
+.dropdown-item i {
+    width: 1rem;
+    text-align: center;
+    color: var(--color-texto-claro);
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--color-borde);
+    margin: 0.5rem 0;
+}
+
+/* Estilos para el menú activo */
+.menu-item.active .menu-link {
+    background-color: var(--color-sidebar-hover);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.menu-item.active .menu-link i {
+    color: var(--color-principal);
+}
 
 /* Dashboard */
 .dashboard-contenido {
@@ -180,6 +331,11 @@
     gap: 0.5rem;
     font-size: 0.875rem;
     cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-nueva-cita:hover {
+    background-color: var(--color-acento);
 }
 
 /* Secciones */
@@ -251,6 +407,7 @@
     border-radius: var(--border-radius);
     font-size: 0.875rem;
     cursor: pointer;
+    transition: var(--transition);
 }
 
 .btn-cancelar {
@@ -259,10 +416,19 @@
     border: 1px solid var(--color-cancelada);
 }
 
+.btn-cancelar:hover {
+    background-color: var(--color-cancelada);
+    color: var(--color-blanco);
+}
+
 .btn-reprogramar {
     background-color: var(--color-principal);
     color: var(--color-blanco);
     border: none;
+}
+
+.btn-reprogramar:hover {
+    background-color: var(--color-acento);
 }
 
 /* Secciones de Gestión */
@@ -347,6 +513,11 @@
         color: var(--color-blanco);
     }
 
+    .estado.confirmada {
+        background-color: var(--color-principal);
+        color: var(--color-blanco);
+    }
+
 /* Lista de Médicos */
 .lista-medicos {
     padding: 1.5rem;
@@ -393,6 +564,11 @@
     border-radius: var(--border-radius);
     font-size: 0.875rem;
     cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-agendar:hover {
+    background-color: var(--color-acento);
 }
 
 /* Estilos Comunes para Filtros */
@@ -431,6 +607,14 @@
         font-size: 0.875rem;
     }
 
+.filtros-estado,
+.filtros-fecha,
+.filtros-especialidad {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
 .btn-filtro {
     padding: 0.5rem 1rem;
     background-color: var(--color-fondo-claro);
@@ -439,9 +623,17 @@
     color: var(--color-texto);
     font-size: 0.875rem;
     margin-right: 0.5rem;
+    cursor: pointer;
+    transition: var(--transition);
 }
 
     .btn-filtro.activo {
+        background-color: var(--color-principal);
+        color: var(--color-blanco);
+        border-color: var(--color-principal);
+    }
+
+    .btn-filtro:hover {
         background-color: var(--color-principal);
         color: var(--color-blanco);
         border-color: var(--color-principal);
@@ -462,12 +654,29 @@
     margin-bottom: 1.5rem;
 }
 
+    .mes-selector h2 {
+        font-size: 1.25rem;
+        color: var(--color-texto);
+        margin: 0;
+    }
+
 .btn-mes {
     background: none;
     border: none;
     color: var(--color-texto);
     font-size: 1rem;
     cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-mes:hover {
+    color: var(--color-principal);
+}
+
+.lista-citas-detallada {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
 .cita-detallada {
@@ -476,7 +685,23 @@
     padding: 1.5rem;
     border: 1px solid var(--color-borde);
     border-radius: var(--border-radius);
-    margin-bottom: 1rem;
+    transition: var(--transition);
+}
+
+.cita-detallada:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+.cita-detallada.proxima {
+    border-left: 4px solid var(--color-principal);
+}
+
+.cita-detallada.completada {
+    border-left: 4px solid var(--color-exito);
+}
+
+.cita-detallada.cancelada {
+    border-left: 4px solid var(--color-cancelada);
 }
 
 .fecha-cita-grande {
@@ -515,6 +740,11 @@
         font-size: 1.125rem;
         color: var(--color-texto);
         margin: 0 0 0.5rem 0;
+    }
+
+    .info-cita-detallada p {
+        margin: 0 0 0.5rem 0;
+        color: var(--color-texto-claro);
     }
 
 .estado-cita {
@@ -561,6 +791,7 @@
     border: 1px solid var(--color-borde);
     border-radius: var(--border-radius);
     margin-bottom: 1rem;
+    overflow: hidden;
 }
 
 .fecha-consulta {
@@ -597,6 +828,17 @@
         object-fit: cover;
     }
 
+    .medico-consulta h4 {
+        margin: 0 0 0.25rem 0;
+        color: var(--color-texto);
+    }
+
+    .medico-consulta p {
+        margin: 0;
+        color: var(--color-texto-claro);
+        font-size: 0.875rem;
+    }
+
 .detalles-consulta h5 {
     font-size: 0.875rem;
     color: var(--color-texto);
@@ -608,6 +850,11 @@
     font-size: 0.875rem;
     color: var(--color-texto-claro);
     margin: 0 0 1rem 0;
+}
+
+.detalles-consulta ul {
+    list-style: disc;
+    padding-left: 1.5rem;
 }
 
 .acciones-consulta {
@@ -628,6 +875,11 @@
     border: 1px solid var(--color-borde);
     border-radius: var(--border-radius);
     overflow: hidden;
+    transition: var(--transition);
+}
+
+.tarjeta-medico:hover {
+    box-shadow: var(--shadow-sm);
 }
 
 .medico-header {
@@ -650,17 +902,6 @@
     margin: 0 0 0.5rem 0;
 }
 
-.calificacion {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-}
-
-    .calificacion i {
-        color: var(--color-advertencia);
-    }
-
 .medico-info-detallada {
     padding: 1.5rem;
     border-bottom: 1px solid var(--color-borde);
@@ -678,6 +919,11 @@
 
         .medico-info-detallada .info-item:last-child {
             margin-bottom: 0;
+        }
+
+        .medico-info-detallada .info-item i {
+            color: var(--color-texto-claro);
+            width: 1.25rem;
         }
 
 .medico-acciones {
@@ -700,10 +946,16 @@
     background-color: var(--color-blanco);
     border: 1px solid var(--color-borde);
     border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.notificacion-item:hover {
+    box-shadow: var(--shadow-sm);
 }
 
     .notificacion-item.no-leida {
         background-color: var(--color-fondo-claro);
+        border-left: 4px solid var(--color-principal);
     }
 
 .icono-notificacion {
@@ -756,20 +1008,39 @@
 .btn-ver-receta,
 .btn-ver-examenes,
 .btn-ver-perfil,
-.btn-reagendar {
+.btn-reagendar,
+.btn-descargar,
+.btn-buscar-medico,
+.btn-marcar-todas,
+.btn-limpiar {
     padding: 0.5rem 1rem;
     border-radius: var(--border-radius);
     font-size: 0.875rem;
     cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .btn-ver-detalle,
 .btn-ver-receta,
 .btn-ver-examenes,
-.btn-ver-perfil {
+.btn-ver-perfil,
+.btn-descargar,
+.btn-buscar-medico {
     background-color: var(--color-principal);
     color: var(--color-blanco);
-    border: none;
+}
+
+.btn-ver-detalle:hover,
+.btn-ver-receta:hover,
+.btn-ver-examenes:hover,
+.btn-ver-perfil:hover,
+.btn-descargar:hover,
+.btn-buscar-medico:hover {
+    background-color: var(--color-acento);
 }
 
 .btn-marcar-leida,
@@ -777,6 +1048,189 @@
     background-color: var(--color-blanco);
     color: var(--color-texto);
     border: 1px solid var(--color-borde);
+}
+
+.btn-marcar-leida:hover,
+.btn-reagendar:hover {
+    background-color: var(--color-fondo-claro);
+}
+
+.btn-marcar-todas {
+    background-color: var(--color-exito);
+    color: var(--color-blanco);
+}
+
+.btn-marcar-todas:hover {
+    background-color: #27ae60;
+}
+
+.btn-limpiar {
+    background-color: var(--color-cancelada);
+    color: var(--color-blanco);
+}
+
+.btn-limpiar:hover {
+    background-color: #c0392b;
+}
+
+.acciones-medicos,
+.acciones-notificaciones {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Estilos para el Perfil del Paciente */
+.contenido-perfil {
+    padding: 20px;
+    background-color: var(--color-blanco);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+}
+
+.perfil-grid {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+/* Estilos para la Foto de Perfil */
+.foto-perfil-container {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 0;
+    position: sticky;
+    top: 20px;
+}
+
+.foto-perfil {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid var(--color-principal);
+    box-shadow: var(--shadow-sm);
+}
+
+    .foto-perfil img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.overlay-foto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.foto-perfil:hover .overlay-foto {
+    opacity: 1;
+}
+
+.btn-cambiar-foto {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    transition: var(--transition);
+}
+
+.btn-cambiar-foto:hover {
+    background-color: var(--color-acento);
+}
+
+.form-perfil {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 100%;
+}
+
+.campo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .campo-form label {
+        font-weight: 600;
+        color: var(--color-texto);
+    }
+
+    .campo-form input,
+    .campo-form select,
+    .campo-form textarea {
+        padding: 12px;
+        border: 1px solid var(--color-borde);
+        border-radius: 6px;
+        font-size: 15px;
+        width: 100%;
+        transition: border-color 0.3s ease;
+    }
+
+        .campo-form input:focus,
+        .campo-form select:focus,
+        .campo-form textarea:focus {
+            border-color: var(--color-principal);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+
+    .campo-form textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+.btn-guardar {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    width: 100%;
+    max-width: 200px;
+    margin-top: 10px;
+}
+
+    .btn-guardar:hover {
+        background-color: var(--color-acento);
+    }
+
+/* Estilos para Agendar Cita */
+.form-agendar-cita {
+    padding: 20px;
+    background-color: var(--color-blanco);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.form-cita {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
 }
 
 /* Responsive */
@@ -789,6 +1243,7 @@
 @media (max-width: 768px) {
     .sidebar {
         width: 60px;
+        padding: 1rem 0.5rem;
     }
 
     .logo-sidebar h2,
@@ -802,6 +1257,15 @@
 
     .header-paciente {
         padding: 0 1rem;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .profile-dropdown-menu {
+        right: -1rem;
+        min-width: 180px;
     }
 
     .dashboard-contenido {
@@ -853,14 +1317,25 @@
         padding: 0;
     }
 
-    .dropdown-content-perfil {
-        right: auto;
-        left: 0;
-        min-width: 150px;
+    .encabezado-dashboard {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
     }
 
-    .btn-nombre-paciente {
-        font-size: 0.95rem;
+    .acciones-medicos,
+    .acciones-notificaciones {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-nueva-cita,
+    .btn-descargar,
+    .btn-buscar-medico,
+    .btn-marcar-todas,
+    .btn-limpiar {
+        width: 100%;
+        justify-content: center;
     }
 }
 
@@ -870,6 +1345,11 @@
         height: auto;
         padding: 1rem;
         gap: 1rem;
+    }
+
+    .paciente-profile {
+        width: 100%;
+        justify-content: center;
     }
 
     .cita-item {
@@ -886,234 +1366,9 @@
         text-align: center;
         justify-content: center;
     }
-}
 
-/* Estilos para el Perfil del Paciente */
-.contenido-perfil {
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.perfil-grid {
-    display: grid;
-    grid-template-columns: 250px 1fr;
-    gap: 40px;
-    max-width: 1000px;
-    margin: 0 auto;
-    align-items: start;
-}
-
-/* Estilos para la Foto de Perfil */
-.foto-perfil-container {
-    display: flex;
-    justify-content: flex-start;
-    margin-bottom: 0;
-    position: sticky;
-    top: 20px;
-}
-
-.foto-perfil {
-    position: relative;
-    width: 250px;
-    height: 250px;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 2px solid var(--color-principal);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-    .foto-perfil img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+    .foto-perfil {
+        width: 150px;
+        height: 150px;
     }
-
-.form-perfil {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-    width: 100%;
-}
-
-.campo-form {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-    .campo-form label {
-        font-weight: 600;
-        color: var(--color-texto);
-    }
-
-    .campo-form input {
-        padding: 12px;
-        border: 1px solid var(--color-borde);
-        border-radius: 6px;
-        font-size: 15px;
-        width: 100%;
-        transition: border-color 0.3s ease;
-    }
-
-        .campo-form input:focus {
-            border-color: var(--color-principal);
-            outline: none;
-            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
-        }
-
-.btn-guardar {
-    background-color: var(--color-principal);
-    color: white;
-    padding: 14px 24px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 600;
-    transition: background-color 0.3s;
-    width: 100%;
-    max-width: 200px;
-    margin-top: 10px;
-}
-
-    .btn-guardar:hover {
-        background-color: var(--color-acento);
-    }
-
-/* Estilo para el botón de "Editar Perfil" */
-.btn-editar-perfil {
-    background-color: #007bff;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-    .btn-editar-perfil:hover {
-        background-color: #0056b3;
-    }
-/* Estilos para Agendar Cita */
-.form-agendar-cita {
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    max-width: 700px;
-    margin: 0 auto;
-}
-
-.form-cita {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 15px;
-}
-
-.campo-form {
-    display: flex;
-    flex-direction: column;
-}
-
-    .campo-form label {
-        font-weight: bold;
-        margin-bottom: 5px;
-    }
-
-    .campo-form select, .campo-form input, .campo-form textarea {
-        padding: 10px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        font-size: 16px;
-    }
-
-    .campo-form textarea {
-        resize: vertical;
-    }
-
-.btn-agendar {
-    background-color: #4CAF50;
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background-color 0.3s;
-}
-
-    .btn-agendar:hover {
-        background-color: #45a049;
-    }
-
-/* Dropdown Perfil Paciente */
-.dropdown-perfil {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.btn-nombre-paciente {
-    background: none;
-    border: none;
-    color: var(--color-texto);
-    font-size: 1rem;
-    cursor: pointer;
-    margin-left: 8px;
-    display: flex;
-    align-items: center;
-    font-weight: 500;
-    padding: 0;
-}
-
-.dropdown-content-perfil {
-    display: none;
-    position: absolute;
-    top: 110%;
-    right: 0;
-    background: #fff;
-    min-width: 180px;
-    box-shadow: 0 8px 24px rgba(44,62,80,0.15);
-    z-index: 2000;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid var(--color-borde);
-    animation: fadeInPerfil 0.2s;
-}
-
-@keyframes fadeInPerfil {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.dropdown-content-perfil a {
-    color: var(--color-texto);
-    padding: 14px 20px;
-    text-decoration: none;
-    display: block;
-    font-size: 1rem;
-    transition: background 0.2s, color 0.2s;
-    border-bottom: 1px solid var(--color-borde);
-}
-
-    .dropdown-content-perfil a:last-child {
-        border-bottom: none;
-    }
-
-    .dropdown-content-perfil a:hover {
-        background: var(--color-fondo-claro);
-        color: var(--color-principal);
-    }
-
-.dropdown-perfil.active .dropdown-content-perfil {
-    display: block;
 }
