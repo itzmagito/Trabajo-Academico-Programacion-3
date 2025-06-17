@@ -129,19 +129,20 @@ public class MedicoMySQL implements MedicoDAO{
                 medico.setFechaNacimiento(rs.getDate("fechaNacimiento"));
                 medico.setSexo(rs.getString("genero").charAt(0));
                 medico.setFoto(rs.getBytes("foto"));
+                medico.setCodigoMedico(rs.getString("codigoMedico"));
+                medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
+                medico.setActivo(rs.getBoolean("activo"));
                 
+                Especialidad especialidad = new Especialidad();
+                especialidad.setIdEspecialidad(rs.getInt("idEspecialidad"));
+                especialidad.setNombre(rs.getString("nombreEspecialidad"));
+                medico.setEspecialidad(especialidad);
                 
+                /*
                 Usuario usuario = new Usuario();
                 usuario.setUsername(rs.getString("username"));
                 medico.setUsuario(usuario);
-                
-                medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
-                medico.setActivo(rs.getBoolean("activo"));
-
-                
-                Especialidad especialidad = new Especialidad();
-                especialidad.setNombre(rs.getString("nombreEspecialidad"));
-                medico.setEspecialidad(especialidad);
+                */
             }
 
             rs.close();
@@ -174,7 +175,7 @@ public class MedicoMySQL implements MedicoDAO{
                 medico.setFechaNacimiento(rs.getDate("fechaNacimiento"));
                 medico.setSexo(rs.getString("genero").charAt(0));
                 medico.setFoto(rs.getBytes("foto"));
-                
+                medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
                 medico.setActivo(rs.getBoolean("activo"));
                 
                 Especialidad especialidad = new Especialidad();
