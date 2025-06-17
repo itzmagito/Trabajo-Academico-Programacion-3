@@ -13,6 +13,13 @@ namespace ClinicaWeb.admin
         private DepartamentoWSClient boDepartamento = new DepartamentoWSClient();
         private CiudadWSClient boCiudad = new CiudadWSClient();
         private EspecialidadWSClient boEspecialidad = new EspecialidadWSClient();
+        private MedicoWSClient boMedico = new MedicoWSClient();
+
+        private List<consultorio> Consultorios
+        {
+            get => Session["Consultorios"] as List<consultorio> ?? new List<consultorio>();
+            set => Session["Consultorios"] = value;
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -30,6 +37,7 @@ namespace ClinicaWeb.admin
 
                 CargarDepartamentos();
                 CargarEspecialidades();
+                CargarMedicos();
                 CargarDatosLocal(idLocal);
             }
         }
@@ -48,9 +56,7 @@ namespace ClinicaWeb.admin
             foreach (var esp in boEspecialidad.listarEspecialidad())
             {
                 if (esp.activo)
-                {
                     chkEspecialidades.Items.Add(new ListItem(esp.nombre, esp.idEspecialidad.ToString()));
-                }
             }
         }
 
@@ -79,52 +85,52 @@ namespace ClinicaWeb.admin
             ddlDepartamento.SelectedValue = local.departamento.id.ToString();
             CargarCiudades(local.departamento.id);
             ddlCiudad.SelectedValue = local.ciudad.id.ToString();
-
             ddlEstado.SelectedValue = local.activo ? "1" : "0";
 
             foreach (ListItem item in chkEspecialidades.Items)
             {
                 if (local.especialidades != null && local.especialidades.Any(e => e.idEspecialidad.ToString() == item.Value))
                 {
-                    item.Selected = true; // Marca el checkbox si ya tiene la especialidad
+                    item.Selected = true;
                 }
             }
+
+            if (local.consultorios != null)
+            {
+                Consultorios = local.consultorios.ToList();
+            }
+            else
+            {
+                Consultorios = new List<consultorio>();
+            }
+            RefrescarGridConsultorios();
+
         }
 
         protected void btnGuardar_Click(object sender, EventArgs e)
         {
-            local localModificado = new local();
-            localModificado.idLocal = int.Parse(hfIdLocal.Value);
-            localModificado.direccion = txtDireccion.Text.Trim();
-            localModificado.ubigeo = txtUbigeo.Text.Trim();
+            ActualizarValoresConsultoriosDesdeGrid();
 
-            localModificado.departamento = new departamento
+            local localModificado = new local
             {
-                id = int.Parse(ddlDepartamento.SelectedValue)
+                idLocal = int.Parse(hfIdLocal.Value),
+                direccion = txtDireccion.Text.Trim(),
+                ubigeo = txtUbigeo.Text.Trim(),
+                departamento = new departamento { id = int.Parse(ddlDepartamento.SelectedValue) },
+                ciudad = new ciudad { id = int.Parse(ddlCiudad.SelectedValue) },
+                activo = ddlEstado.SelectedValue == "1",
+                empresa = new empresa { idEmpresa = 1 },
+                consultorios = Consultorios.ToArray()
             };
 
-            localModificado.ciudad = new ciudad
-            {
-                id = int.Parse(ddlCiudad.SelectedValue)
-            };
-
-            localModificado.activo = ddlEstado.SelectedValue == "1";
-
-            localModificado.empresa = new empresa
-            {
-                idEmpresa = 1 // Fijo o ajustable según lógica
-            };
-
-            // Obtener especialidades seleccionadas
             var especialidadesSeleccionadas = new List<especialidad>();
             var todasEspecialidades = boEspecialidad.listarEspecialidad();
-
             foreach (ListItem item in chkEspecialidades.Items)
             {
                 if (item.Selected)
                 {
                     int idEsp = int.Parse(item.Value);
-                    var esp = todasEspecialidades.FirstOrDefault(espItem => espItem.idEspecialidad == idEsp);
+                    var esp = todasEspecialidades.FirstOrDefault(eAux => eAux.idEspecialidad == idEsp);
                     if (esp != null)
                     {
                         esp.locales = null;
@@ -139,7 +145,6 @@ namespace ClinicaWeb.admin
             try
             {
                 int resultado = boLocal.modificarLocal(localModificado);
-                // Podrías validar el resultado si deseas mostrar un mensaje
             }
             catch (Exception ex)
             {
@@ -153,5 +158,106 @@ namespace ClinicaWeb.admin
         {
             Response.Redirect("locales.aspx");
         }
+
+        protected void btnAgregarConsultorio_Click(object sender, EventArgs e)
+        {
+            if (int.TryParse(txtNumConsultorio.Text.Trim(), out int num) &&
+                int.TryParse(txtPisoConsultorio.Text.Trim(), out int piso) &&
+                !string.IsNullOrWhiteSpace(ddlDoctores.SelectedValue))
+            {
+                var consultorio = new consultorio
+                {
+                    numConsultorio = num,
+                    piso = piso,
+                    activo = true,
+                    medico = new medico
+                    {
+                        codigoMedico = ddlDoctores.SelectedValue
+                    }
+                };
+
+                var lista = Consultorios;
+                lista.Add(consultorio);
+                Consultorios = lista;
+                RefrescarGridConsultorios();
+
+                txtNumConsultorio.Text = "";
+                txtPisoConsultorio.Text = "";
+                txtCodigoMedico.Text = "";
+                ddlDoctores.SelectedIndex = 0;
+            }
+        }
+
+
+
+        protected void gvConsultorios_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            if (e.CommandName == "Eliminar")
+            {
+                int numConsultorio = Convert.ToInt32(e.CommandArgument);
+                var lista = Consultorios;
+                var consultorio = lista.FirstOrDefault(c => c.numConsultorio == numConsultorio);
+                if (consultorio != null)
+                {
+                    lista.Remove(consultorio);
+                    Consultorios = lista;
+                    RefrescarGridConsultorios();
+                }
+
+            }
+        }
+
+        private void RefrescarGridConsultorios()
+        {
+            var data = Consultorios.Select((c, i) => new
+            {
+                numConsultorio = c.numConsultorio,
+                piso = c.piso,
+                codigoMedico = c.medico?.codigoMedico ?? "",
+                activo = c.activo ? "1" : "0"
+            }).ToList();
+
+            gvConsultorios.DataSource = data;
+            gvConsultorios.DataBind();
+        }
+
+        private void CargarMedicos()
+        {
+            var lista = boMedico.listarMedico();
+            ddlDoctores.Items.Clear();
+            ddlDoctores.Items.Add(new ListItem("[Seleccione un médico]", ""));
+
+            foreach (var m in lista)
+            {
+                string nombreCompleto = $"{m.nombre} {m.primerApellido} {m.segundoApellido}";
+                ddlDoctores.Items.Add(new ListItem(nombreCompleto, m.docIdentidad));
+            }
+        }
+
+        protected void ddlDoctores_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            txtCodigoMedico.Text = ddlDoctores.SelectedValue;
+        }
+
+        private void ActualizarValoresConsultoriosDesdeGrid()
+        {
+            for (int i = 0; i < gvConsultorios.Rows.Count; i++)
+            {
+                GridViewRow row = gvConsultorios.Rows[i];
+
+                DropDownList ddlEstado = (DropDownList)row.FindControl("ddlEstadoConsultorio");
+
+                if (ddlEstado != null)
+                {
+                    // Recuperamos el objeto Consultorio correspondiente
+                    consultorio consultorioAux = Consultorios[i];
+
+                    // Convertimos el valor seleccionado a boolean
+                    consultorioAux.activo = ddlEstado.SelectedValue == "1";
+                }
+            }
+        }
+
+
     }
 }

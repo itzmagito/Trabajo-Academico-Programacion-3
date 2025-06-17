@@ -31,4 +31,9 @@ public class ConsultorioBO {
     public Consultorio obtenerPorId(int idConsultorio) {
         return daoConsultorio.obtenerPorId(idConsultorio);
     }
+    
+    public ArrayList<Consultorio> listarPorIdLocal(int idLocal) {
+        return daoConsultorio.listarPorIdLocal(idLocal);
+    }
+
 }

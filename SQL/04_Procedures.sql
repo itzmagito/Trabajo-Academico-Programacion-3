@@ -949,23 +949,29 @@ CREATE PROCEDURE insertar_consultorio (
     IN _numConsultorio INT,
     IN _piso INT,
     IN _idLocal INT,
+    IN _codigoMedico VARCHAR(20),
     IN _activo BOOLEAN
 )
 BEGIN
-    INSERT INTO Consultorio (numConsultorio, piso, idLocal, activo)
-    VALUES (_numConsultorio, _piso, _idLocal, _activo);
-    SET _idConsultorio = @@last_insert_id;
+    INSERT INTO Consultorio (numConsultorio, piso, idLocal, codigoMedico, activo)
+    VALUES (_numConsultorio, _piso, _idLocal, _codigoMedico, _activo);
+    
+    SET _idConsultorio = LAST_INSERT_ID();
 END$$
 
 CREATE PROCEDURE modificar_consultorio (
     IN _idConsultorio INT,
     IN _numConsultorio INT,
-    IN _piso INT
+    IN _piso INT,
+    IN _codigoMedico VARCHAR(20),
+    IN _activo BOOLEAN
 )
 BEGIN
     UPDATE Consultorio
     SET numConsultorio = _numConsultorio,
-        piso = _piso
+        piso = _piso,
+        codigoMedico = _codigoMedico,
+        activo = _activo
     WHERE idConsultorio = _idConsultorio;
 END$$
 
@@ -987,8 +993,18 @@ END$$
 
 CREATE PROCEDURE listar_consultorios()
 BEGIN
-    SELECT * FROM Consultorio WHERE activo = 1;
+    SELECT * FROM Consultorio;
 END$$
+
+
+CREATE PROCEDURE listar_consultorios_por_local(
+    IN _idLocal INT
+)
+BEGIN
+    SELECT idConsultorio, numConsultorio, piso, activo, codigoMedico
+    FROM Consultorio
+    WHERE idLocal = _idLocal;
+END $$
 
 -- ===============
 -- | ESPECIALIDAD | -----------------------------------------------------------------------------------------------------------------
