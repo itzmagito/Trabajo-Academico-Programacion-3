@@ -275,17 +275,19 @@ BEGIN
     WHERE codigoMedico = p_docIdentidad;
 END $$
 
+DELIMITER $$
 CREATE PROCEDURE listar_medicos()
 BEGIN
     SELECT 
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
         p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
-        m.codigoMedico, m.numeroColegiatura, m.activo,
+        m.codigoMedico, m.numeroColegiatura, m.activo, 
+        m.idEspecialidad,
         e.nombre AS nombreEspecialidad
     FROM Persona p
     INNER JOIN Medico m ON p.docIdentidad = m.codigoMedico
     INNER JOIN Especialidad e ON m.idEspecialidad = e.idEspecialidad;
-END $$
+END$$
 
 CREATE PROCEDURE obtener_medico_por_id (
     IN p_codigoMedico VARCHAR(20)
