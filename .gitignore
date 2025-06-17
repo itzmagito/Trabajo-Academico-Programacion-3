@@ -28,3 +28,7 @@ replay_pid*
 # Archivos DLL y PDB (Windows)
 *.dll
 *.pdb
+*.inputfiles
+*.wsdl
+*.cache
+*.lst

@@ -3,6 +3,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head runat="server">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><asp:ContentPlaceHolder ID="TitleContent" runat="server" /></title>
@@ -25,6 +26,7 @@
                         <li><asp:LinkButton runat="server" ID="btnDashboard" OnClick="btnDashboard_Click"><i class="fas fa-home"></i> Dashboard</asp:LinkButton></li>
                         <li><asp:LinkButton runat="server" ID="btnUsuarios" OnClick="btnUsuarios_Click"><i class="fas fa-users"></i> Usuarios</asp:LinkButton></li>
                         <li><asp:LinkButton runat="server" ID="btnPersonas" OnClick="btnPersonas_Click"><i class="fas fa-user-friends"></i> Personas</asp:LinkButton></li>
+                        <li><asp:LinkButton runat="server" ID="btnAdministradores" OnClick="btnAdministradores_Click"><i class="fas fa-user-friends"></i> Administradores</asp:LinkButton></li>
                         <li><asp:LinkButton runat="server" ID="btnMedicos" OnClick="btnMedicos_Click"><i class="fas fa-user-md"></i> Médicos</asp:LinkButton></li>
                         <li><asp:LinkButton runat="server" ID="btnEspecialidades" OnClick="btnEspecialidades_Click"><i class="fas fa-stethoscope"></i> Especialidades</asp:LinkButton></li>
                         <li><asp:LinkButton runat="server" ID="btnLocales" OnClick="btnLocales_Click"><i class="fas fa-hospital"></i> Locales</asp:LinkButton></li>
@@ -124,3 +126,4 @@ document.addEventListener('click', function(event) {
     }
 });
 </script>
+

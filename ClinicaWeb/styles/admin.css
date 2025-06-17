@@ -1639,3 +1639,17 @@ body {
     max-height: 100vh;
 }
 
+.tarjeta-gestion {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.medico-acciones .btn {
+    min-width: 100px;
+}

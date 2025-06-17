@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\empresa\model\Especialidad.java
 C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\cita\model\Modalidad.java
 C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\usuario\model\Administrador.java
@@ -19,3 +20,26 @@ C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Back
 C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\usuario\model\Paciente.java
 C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\cita\model\Diagnostico.java
 C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\usuario\model\Rol.java
+=======
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\cita\model\CitaMedica.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\cita\model\Diagnostico.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\cita\model\EstadoCita.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\cita\model\HistorialClinico.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\cita\model\Modalidad.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\cita\model\Tratamiento.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\empresa\model\Ciudad.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\empresa\model\Consultorio.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\empresa\model\Departamento.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\empresa\model\Empresa.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\empresa\model\Especialidad.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\empresa\model\Local.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\usuario\model\Administrador.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\usuario\model\Dia.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\usuario\model\Disponibilidad.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\usuario\model\Medico.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\usuario\model\Paciente.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\usuario\model\Persona.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\usuario\model\Rol.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\usuario\model\TipoDeSangre.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaDomain\src\main\java\pe\edu\pucp\usuario\model\Usuario.java
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
