@@ -65,24 +65,32 @@ namespace ClinicaWeb.admin
             CurrentPage = 1;
             FiltrarAdministradores();
         }
-
         protected void btnBuscarId_Click(object sender, EventArgs e)
         {
-            string id = txtBuscarId.Text.Trim();
-            if (!string.IsNullOrEmpty(id))
+            string filtro = txtBuscarId.Text.Trim().ToLower();
+            if (!string.IsNullOrEmpty(filtro))
             {
-                var admin = ws.obtenerAdministradorPorId(id);
+                var lista = ws.listarAdministrador();
 
-                if (admin != null)
+                // Filtrar por estado si está seleccionado
+                string estado = ddlEstado.SelectedValue;
+                if (!string.IsNullOrEmpty(estado))
                 {
-                    rptAdmins.DataSource = new[] { admin };
-                    rptAdmins.DataBind();
+                    bool activo = estado == "activo";
+                    lista = lista.Where(a => a.activo == activo).ToArray();
                 }
-                else
-                {
-                    rptAdmins.DataSource = null;
-                    rptAdmins.DataBind();
-                }
+
+                // Filtrar por coincidencia parcial en cualquier campo relevante
+                var resultado = lista.Where(a =>
+                    a.docIdentidad.ToLower().Contains(filtro) ||
+                    a.nombre.ToLower().Contains(filtro) ||
+                    a.primerApellido.ToLower().Contains(filtro) ||
+                    a.segundoApellido.ToLower().Contains(filtro)
+                ).ToArray();
+
+                // Mostrar resultados o limpiar si no hay coincidencias
+                rptAdmins.DataSource = resultado.Length > 0 ? resultado : null;
+                rptAdmins.DataBind();
 
                 rptPaginas.DataSource = new int[0];
                 rptPaginas.DataBind();
@@ -133,7 +141,7 @@ namespace ClinicaWeb.admin
         {
             string codigoAdmin = e.CommandArgument.ToString();
             if (e.CommandName == "VerPerfil")
-                Response.Redirect($"PerfilAdministrador.aspx?codigoAdmin={codigoAdmin}");
+                Response.Redirect($"admin-perfil.aspx?codigoAdmin={codigoAdmin}");
         }
     }
 }

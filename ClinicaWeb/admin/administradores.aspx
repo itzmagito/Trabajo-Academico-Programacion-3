@@ -26,7 +26,7 @@
 
         <!-- Buscador -->
         <div class="form-grupo" style="margin-top:1rem; max-width: 400px;">
-            <label for="txtBuscarId">Buscar por Código de Administrador</label>
+            <label for="txtBuscarId">Buscar por código o nombre</label>
             <div style="display:flex;gap:0.5rem;">
                 <asp:TextBox ID="txtBuscarId" runat="server" CssClass="form-control" placeholder="Ingrese el código..." />
                 <asp:Button ID="btnBuscarId" runat="server" Text="Buscar" CssClass="btn-accion-principal" OnClick="btnBuscarId_Click" />
@@ -48,7 +48,7 @@
                         <h3><%# Eval("nombre") %> <%# Eval("primerApellido") %> <%# Eval("segundoApellido") %></h3>
                         <div class="detalle-item"><i class="fas fa-id-card"></i> Código: <%# Eval("docIdentidad") %></div>
                         <div class="detalle-item"><i class="fas fa-envelope"></i> Email: <%# Eval("email") %></div>
-                        <div class="medico-acciones">
+                        <div class="text-center mt-3">
                             <asp:Button runat="server" CssClass="btn btn-outline-primary" Text="Ver Perfil"
                                 CommandName="VerPerfil" CommandArgument='<%# Eval("docIdentidad") %>' />
                         </div>

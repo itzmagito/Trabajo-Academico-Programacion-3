@@ -468,7 +468,7 @@ BEGIN
         a.activo
     FROM Persona p
     INNER JOIN Administrador a ON p.docIdentidad = a.codigoAdministrador
-    WHERE a.codigoAdministrador = p_codigoAdministrador AND a.activo = 1;
+    WHERE a.codigoAdministrador = p_codigoAdministrador;
 END $$
 
 CREATE PROCEDURE eliminar_administrador (
