@@ -1329,3 +1329,30 @@ BEGIN
     FROM TipoDeSangre
     WHERE activo = TRUE;
 END$$
+DELIMITER $$
+
+CREATE PROCEDURE ObtenerNombrePersona (
+    IN p_idUsuario INT,
+    OUT p_nombre VARCHAR(50),
+    OUT p_apellido1 VARCHAR(50)
+)
+BEGIN
+    SELECT nombres, primerApellido  INTO p_nombre, p_apellido1 
+    FROM Persona
+    WHERE idUsuario = p_idUsuario;
+END $$
+
+DELIMITER ;
+DELIMITER $$
+
+CREATE PROCEDURE obtenerFotoPersona(
+    IN p_idUsuario INT,
+    OUT p_foto MEDIUMBLOB
+)
+BEGIN
+    SELECT foto INTO p_foto
+    FROM Persona
+    WHERE idUsuario = p_idUsuario;
+END $$
+
+DELIMITER ;
