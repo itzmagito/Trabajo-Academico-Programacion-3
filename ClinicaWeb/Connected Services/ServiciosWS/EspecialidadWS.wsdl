@@ -5,12 +5,60 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/EspecialidadWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+  <message name="eliminarEspecialidad">
+    <part name="parameters" element="tns:eliminarEspecialidad" />
+=======
+  <message name="listarPorIdLocal">
+    <part name="parameters" element="tns:listarPorIdLocal" />
+  </message>
+  <message name="listarPorIdLocalResponse">
+    <part name="parameters" element="tns:listarPorIdLocalResponse" />
+  </message>
+  <message name="listarEspecialidad">
+    <part name="parameters" element="tns:listarEspecialidad" />
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+  </message>
+  <message name="eliminarEspecialidadResponse">
+    <part name="parameters" element="tns:eliminarEspecialidadResponse" />
+  </message>
+<<<<<<< HEAD
+  <message name="insertarEspecialidad">
+    <part name="parameters" element="tns:insertarEspecialidad" />
+  </message>
+  <message name="insertarEspecialidadResponse">
+    <part name="parameters" element="tns:insertarEspecialidadResponse" />
+=======
+  <message name="eliminarEspecialidad">
+    <part name="parameters" element="tns:eliminarEspecialidad" />
+  </message>
+  <message name="eliminarEspecialidadResponse">
+    <part name="parameters" element="tns:eliminarEspecialidadResponse" />
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+  </message>
+  <message name="modificarEspecialidad">
+    <part name="parameters" element="tns:modificarEspecialidad" />
+  </message>
+  <message name="modificarEspecialidadResponse">
+    <part name="parameters" element="tns:modificarEspecialidadResponse" />
+  </message>
+<<<<<<< HEAD
+  <message name="listarPorIdLocal">
+    <part name="parameters" element="tns:listarPorIdLocal" />
+  </message>
+  <message name="listarPorIdLocalResponse">
+    <part name="parameters" element="tns:listarPorIdLocalResponse" />
+  </message>
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
   <message name="listarEspecialidad">
     <part name="parameters" element="tns:listarEspecialidad" />
   </message>
   <message name="listarEspecialidadResponse">
     <part name="parameters" element="tns:listarEspecialidadResponse" />
   </message>
+<<<<<<< HEAD
   <message name="listarPorIdLocal">
     <part name="parameters" element="tns:listarPorIdLocal" />
   </message>
@@ -23,42 +71,104 @@
   <message name="modificarEspecialidadResponse">
     <part name="parameters" element="tns:modificarEspecialidadResponse" />
   </message>
+=======
+  <portType name="EspecialidadWS">
+    <operation name="eliminarEspecialidad">
+      <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/eliminarEspecialidadRequest" message="tns:eliminarEspecialidad" />
+      <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/eliminarEspecialidadResponse" message="tns:eliminarEspecialidadResponse" />
+    </operation>
+    <operation name="insertarEspecialidad">
+      <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/insertarEspecialidadRequest" message="tns:insertarEspecialidad" />
+      <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/insertarEspecialidadResponse" message="tns:insertarEspecialidadResponse" />
+=======
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
   <message name="insertarEspecialidad">
     <part name="parameters" element="tns:insertarEspecialidad" />
   </message>
   <message name="insertarEspecialidadResponse">
     <part name="parameters" element="tns:insertarEspecialidadResponse" />
   </message>
-  <message name="eliminarEspecialidad">
-    <part name="parameters" element="tns:eliminarEspecialidad" />
-  </message>
-  <message name="eliminarEspecialidadResponse">
-    <part name="parameters" element="tns:eliminarEspecialidadResponse" />
-  </message>
   <portType name="EspecialidadWS">
     <operation name="listarEspecialidad">
       <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarEspecialidadRequest" message="tns:listarEspecialidad" />
       <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarEspecialidadResponse" message="tns:listarEspecialidadResponse" />
     </operation>
+<<<<<<< HEAD
     <operation name="listarPorIdLocal">
       <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarPorIdLocalRequest" message="tns:listarPorIdLocal" />
       <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarPorIdLocalResponse" message="tns:listarPorIdLocalResponse" />
+=======
+    <operation name="eliminarEspecialidad">
+      <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/eliminarEspecialidadRequest" message="tns:eliminarEspecialidad" />
+      <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/eliminarEspecialidadResponse" message="tns:eliminarEspecialidadResponse" />
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
     </operation>
     <operation name="modificarEspecialidad">
       <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/modificarEspecialidadRequest" message="tns:modificarEspecialidad" />
       <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/modificarEspecialidadResponse" message="tns:modificarEspecialidadResponse" />
     </operation>
+<<<<<<< HEAD
+    <operation name="listarPorIdLocal">
+      <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarPorIdLocalRequest" message="tns:listarPorIdLocal" />
+      <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarPorIdLocalResponse" message="tns:listarPorIdLocalResponse" />
+    </operation>
+    <operation name="listarEspecialidad">
+      <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarEspecialidadRequest" message="tns:listarEspecialidad" />
+      <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarEspecialidadResponse" message="tns:listarEspecialidadResponse" />
+=======
     <operation name="insertarEspecialidad">
       <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/insertarEspecialidadRequest" message="tns:insertarEspecialidad" />
       <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/insertarEspecialidadResponse" message="tns:insertarEspecialidadResponse" />
-    </operation>
-    <operation name="eliminarEspecialidad">
-      <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/eliminarEspecialidadRequest" message="tns:eliminarEspecialidad" />
-      <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/eliminarEspecialidadResponse" message="tns:eliminarEspecialidadResponse" />
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
     </operation>
   </portType>
   <binding name="EspecialidadWSPortBinding" type="tns:EspecialidadWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+<<<<<<< HEAD
+    <operation name="listarEspecialidad">
+=======
+<<<<<<< HEAD
+    <operation name="eliminarEspecialidad">
+=======
+    <operation name="listarPorIdLocal">
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="listarPorIdLocal">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="modificarEspecialidad">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="listarPorIdLocal">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
     <operation name="listarEspecialidad">
       <soap:operation soapAction="" />
       <input>
@@ -68,34 +178,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="listarPorIdLocal">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="modificarEspecialidad">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
     <operation name="insertarEspecialidad">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="eliminarEspecialidad">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

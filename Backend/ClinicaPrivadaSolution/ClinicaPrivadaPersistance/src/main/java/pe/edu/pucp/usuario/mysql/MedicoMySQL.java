@@ -177,6 +177,11 @@ public class MedicoMySQL implements MedicoDAO{
                 
                 medico.setActivo(rs.getBoolean("activo"));
                 
+                Especialidad especialidad = new Especialidad();
+                especialidad.setIdEspecialidad(rs.getInt("idEspecialidad"));
+                especialidad.setNombre(rs.getString("nombreEspecialidad"));
+                medico.setEspecialidad(especialidad);
+                
                 /*
                 Usuario usuario = new Usuario();
                 usuario.setUsername(rs.getString("username"));

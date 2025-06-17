@@ -5,6 +5,7 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/PacienteWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
+<<<<<<< HEAD
   <message name="insertarPaciente">
     <part name="parameters" element="tns:insertarPaciente" />
   </message>
@@ -16,6 +17,14 @@
   </message>
   <message name="listarPacienteResponse">
     <part name="parameters" element="tns:listarPacienteResponse" />
+=======
+<<<<<<< HEAD
+  <message name="obtenerPacientePorId">
+    <part name="parameters" element="tns:obtenerPacientePorId" />
+  </message>
+  <message name="obtenerPacientePorIdResponse">
+    <part name="parameters" element="tns:obtenerPacientePorIdResponse" />
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
   </message>
   <message name="modificarPaciente">
     <part name="parameters" element="tns:modificarPaciente" />
@@ -25,7 +34,44 @@
   </message>
   <message name="eliminarPaciente">
     <part name="parameters" element="tns:eliminarPaciente" />
+<<<<<<< HEAD
+=======
   </message>
+  <message name="eliminarPacienteResponse">
+    <part name="parameters" element="tns:eliminarPacienteResponse" />
+=======
+  <message name="insertarPaciente">
+    <part name="parameters" element="tns:insertarPaciente" />
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
+  </message>
+  <message name="eliminarPacienteResponse">
+    <part name="parameters" element="tns:eliminarPacienteResponse" />
+  </message>
+  <message name="modificarPaciente">
+    <part name="parameters" element="tns:modificarPaciente" />
+  </message>
+  <message name="modificarPacienteResponse">
+    <part name="parameters" element="tns:modificarPacienteResponse" />
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+  </message>
+  <message name="listarPaciente">
+    <part name="parameters" element="tns:listarPaciente" />
+  </message>
+  <message name="listarPacienteResponse">
+    <part name="parameters" element="tns:listarPacienteResponse" />
+  </message>
+  <message name="insertarPaciente">
+    <part name="parameters" element="tns:insertarPaciente" />
+  </message>
+<<<<<<< HEAD
+  <message name="insertarPacienteResponse">
+    <part name="parameters" element="tns:insertarPacienteResponse" />
+  </message>
+  <portType name="PacienteWS">
+    <operation name="obtenerPacientePorId">
+      <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/obtenerPacientePorIdRequest" message="tns:obtenerPacientePorId" />
+      <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/obtenerPacientePorIdResponse" message="tns:obtenerPacientePorIdResponse" />
+=======
   <message name="eliminarPacienteResponse">
     <part name="parameters" element="tns:eliminarPacienteResponse" />
   </message>
@@ -39,26 +85,51 @@
     <operation name="insertarPaciente">
       <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/insertarPacienteRequest" message="tns:insertarPaciente" />
       <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/insertarPacienteResponse" message="tns:insertarPacienteResponse" />
+<<<<<<< HEAD
+    </operation>
+    <operation name="listarPaciente">
+      <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteRequest" message="tns:listarPaciente" />
+      <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteResponse" message="tns:listarPacienteResponse" />
+=======
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
+    </operation>
+    <operation name="modificarPaciente">
+      <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/modificarPacienteRequest" message="tns:modificarPaciente" />
+      <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/modificarPacienteResponse" message="tns:modificarPacienteResponse" />
+<<<<<<< HEAD
+    </operation>
+    <operation name="eliminarPaciente">
+      <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteRequest" message="tns:eliminarPaciente" />
+      <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteResponse" message="tns:eliminarPacienteResponse" />
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
     </operation>
     <operation name="listarPaciente">
       <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteRequest" message="tns:listarPaciente" />
       <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteResponse" message="tns:listarPacienteResponse" />
     </operation>
-    <operation name="modificarPaciente">
-      <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/modificarPacienteRequest" message="tns:modificarPaciente" />
-      <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/modificarPacienteResponse" message="tns:modificarPacienteResponse" />
-    </operation>
+<<<<<<< HEAD
+    <operation name="insertarPaciente">
+      <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/insertarPacienteRequest" message="tns:insertarPaciente" />
+      <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/insertarPacienteResponse" message="tns:insertarPacienteResponse" />
+=======
     <operation name="eliminarPaciente">
       <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteRequest" message="tns:eliminarPaciente" />
       <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteResponse" message="tns:eliminarPacienteResponse" />
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
     </operation>
     <operation name="obtenerPacientePorId">
       <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/obtenerPacientePorIdRequest" message="tns:obtenerPacientePorId" />
       <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/obtenerPacientePorIdResponse" message="tns:obtenerPacientePorIdResponse" />
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
     </operation>
   </portType>
   <binding name="PacienteWSPortBinding" type="tns:PacienteWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+<<<<<<< HEAD
     <operation name="insertarPaciente">
       <soap:operation soapAction="" />
       <input>
@@ -69,6 +140,10 @@
       </output>
     </operation>
     <operation name="listarPaciente">
+=======
+<<<<<<< HEAD
+    <operation name="obtenerPacientePorId">
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -87,6 +162,45 @@
       </output>
     </operation>
     <operation name="eliminarPaciente">
+<<<<<<< HEAD
+=======
+=======
+    <operation name="insertarPaciente">
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+<<<<<<< HEAD
+=======
+    <operation name="modificarPaciente">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+    <operation name="listarPaciente">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+<<<<<<< HEAD
+    <operation name="insertarPaciente">
+=======
+    <operation name="eliminarPaciente">
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -96,6 +210,7 @@
       </output>
     </operation>
     <operation name="obtenerPacientePorId">
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

@@ -128,6 +128,7 @@ DROP PROCEDURE IF EXISTS modificar_consultorio;
 DROP PROCEDURE IF EXISTS eliminar_consultorio;
 DROP PROCEDURE IF EXISTS obtener_consultorio_por_id;
 DROP PROCEDURE IF EXISTS listar_consultorios;
+DROP PROCEDURE IF EXISTS listar_consultorios_por_local;
 
 -- ===============
 -- | Especialidad |

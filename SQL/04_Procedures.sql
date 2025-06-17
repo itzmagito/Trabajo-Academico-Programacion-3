@@ -275,17 +275,19 @@ BEGIN
     WHERE codigoMedico = p_docIdentidad;
 END $$
 
+DELIMITER $$
 CREATE PROCEDURE listar_medicos()
 BEGIN
     SELECT 
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
         p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
-        m.codigoMedico, m.numeroColegiatura, m.activo,
+        m.codigoMedico, m.numeroColegiatura, m.activo, 
+        m.idEspecialidad,
         e.nombre AS nombreEspecialidad
     FROM Persona p
     INNER JOIN Medico m ON p.docIdentidad = m.codigoMedico
     INNER JOIN Especialidad e ON m.idEspecialidad = e.idEspecialidad;
-END $$
+END$$
 
 CREATE PROCEDURE obtener_medico_por_id (
     IN p_codigoMedico VARCHAR(20)
@@ -949,23 +951,29 @@ CREATE PROCEDURE insertar_consultorio (
     IN _numConsultorio INT,
     IN _piso INT,
     IN _idLocal INT,
+    IN _codigoMedico VARCHAR(20),
     IN _activo BOOLEAN
 )
 BEGIN
-    INSERT INTO Consultorio (numConsultorio, piso, idLocal, activo)
-    VALUES (_numConsultorio, _piso, _idLocal, _activo);
-    SET _idConsultorio = @@last_insert_id;
+    INSERT INTO Consultorio (numConsultorio, piso, idLocal, codigoMedico, activo)
+    VALUES (_numConsultorio, _piso, _idLocal, _codigoMedico, _activo);
+    
+    SET _idConsultorio = LAST_INSERT_ID();
 END$$
 
 CREATE PROCEDURE modificar_consultorio (
     IN _idConsultorio INT,
     IN _numConsultorio INT,
-    IN _piso INT
+    IN _piso INT,
+    IN _codigoMedico VARCHAR(20),
+    IN _activo BOOLEAN
 )
 BEGIN
     UPDATE Consultorio
     SET numConsultorio = _numConsultorio,
-        piso = _piso
+        piso = _piso,
+        codigoMedico = _codigoMedico,
+        activo = _activo
     WHERE idConsultorio = _idConsultorio;
 END$$
 
@@ -987,8 +995,18 @@ END$$
 
 CREATE PROCEDURE listar_consultorios()
 BEGIN
-    SELECT * FROM Consultorio WHERE activo = 1;
+    SELECT * FROM Consultorio;
 END$$
+
+
+CREATE PROCEDURE listar_consultorios_por_local(
+    IN _idLocal INT
+)
+BEGIN
+    SELECT idConsultorio, numConsultorio, piso, activo, codigoMedico
+    FROM Consultorio
+    WHERE idLocal = _idLocal;
+END $$
 
 -- ===============
 -- | ESPECIALIDAD | -----------------------------------------------------------------------------------------------------------------

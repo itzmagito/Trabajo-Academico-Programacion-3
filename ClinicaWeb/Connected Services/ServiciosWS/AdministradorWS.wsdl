@@ -5,23 +5,28 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/AdministradorWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
+<<<<<<< HEAD
   <message name="eliminarAdministrador">
     <part name="parameters" element="tns:eliminarAdministrador" />
   </message>
   <message name="eliminarAdministradorResponse">
     <part name="parameters" element="tns:eliminarAdministradorResponse" />
   </message>
+=======
+<<<<<<< HEAD
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
   <message name="modificarAdministrador">
     <part name="parameters" element="tns:modificarAdministrador" />
   </message>
   <message name="modificarAdministradorResponse">
     <part name="parameters" element="tns:modificarAdministradorResponse" />
-  </message>
+=======
   <message name="obtenerAdministradorPorId">
     <part name="parameters" element="tns:obtenerAdministradorPorId" />
   </message>
   <message name="obtenerAdministradorPorIdResponse">
     <part name="parameters" element="tns:obtenerAdministradorPorIdResponse" />
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
   </message>
   <message name="listarAdministrador">
     <part name="parameters" element="tns:listarAdministrador" />
@@ -35,18 +40,56 @@
   <message name="insertarAdministradorResponse">
     <part name="parameters" element="tns:insertarAdministradorResponse" />
   </message>
+<<<<<<< HEAD
+  <message name="listarAdministrador">
+    <part name="parameters" element="tns:listarAdministrador" />
+  </message>
+  <message name="listarAdministradorResponse">
+    <part name="parameters" element="tns:listarAdministradorResponse" />
+=======
+  <message name="modificarAdministrador">
+    <part name="parameters" element="tns:modificarAdministrador" />
+  </message>
+  <message name="modificarAdministradorResponse">
+    <part name="parameters" element="tns:modificarAdministradorResponse" />
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+  </message>
+  <message name="eliminarAdministrador">
+    <part name="parameters" element="tns:eliminarAdministrador" />
+  </message>
+  <message name="eliminarAdministradorResponse">
+    <part name="parameters" element="tns:eliminarAdministradorResponse" />
+  </message>
+<<<<<<< HEAD
+  <message name="obtenerAdministradorPorId">
+    <part name="parameters" element="tns:obtenerAdministradorPorId" />
+  </message>
+  <message name="obtenerAdministradorPorIdResponse">
+    <part name="parameters" element="tns:obtenerAdministradorPorIdResponse" />
+  </message>
   <portType name="AdministradorWS">
+<<<<<<< HEAD
     <operation name="eliminarAdministrador">
       <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/eliminarAdministradorRequest" message="tns:eliminarAdministrador" />
       <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/eliminarAdministradorResponse" message="tns:eliminarAdministradorResponse" />
     </operation>
+=======
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
     <operation name="modificarAdministrador">
       <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/modificarAdministradorRequest" message="tns:modificarAdministrador" />
       <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/modificarAdministradorResponse" message="tns:modificarAdministradorResponse" />
-    </operation>
+=======
+  <message name="listarAdministrador">
+    <part name="parameters" element="tns:listarAdministrador" />
+  </message>
+  <message name="listarAdministradorResponse">
+    <part name="parameters" element="tns:listarAdministradorResponse" />
+  </message>
+  <portType name="AdministradorWS">
     <operation name="obtenerAdministradorPorId">
       <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdRequest" message="tns:obtenerAdministradorPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdResponse" message="tns:obtenerAdministradorPorIdResponse" />
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
     </operation>
     <operation name="listarAdministrador">
       <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorRequest" message="tns:listarAdministrador" />
@@ -56,10 +99,39 @@
       <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/insertarAdministradorRequest" message="tns:insertarAdministrador" />
       <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/insertarAdministradorResponse" message="tns:insertarAdministradorResponse" />
     </operation>
+<<<<<<< HEAD
+    <operation name="listarAdministrador">
+      <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorRequest" message="tns:listarAdministrador" />
+      <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorResponse" message="tns:listarAdministradorResponse" />
+=======
+    <operation name="modificarAdministrador">
+      <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/modificarAdministradorRequest" message="tns:modificarAdministrador" />
+      <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/modificarAdministradorResponse" message="tns:modificarAdministradorResponse" />
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+    </operation>
+    <operation name="eliminarAdministrador">
+      <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/eliminarAdministradorRequest" message="tns:eliminarAdministrador" />
+      <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/eliminarAdministradorResponse" message="tns:eliminarAdministradorResponse" />
+    </operation>
+<<<<<<< HEAD
+    <operation name="obtenerAdministradorPorId">
+      <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdRequest" message="tns:obtenerAdministradorPorId" />
+      <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdResponse" message="tns:obtenerAdministradorPorIdResponse" />
+=======
+    <operation name="listarAdministrador">
+      <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorRequest" message="tns:listarAdministrador" />
+      <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorResponse" message="tns:listarAdministradorResponse" />
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+    </operation>
   </portType>
   <binding name="AdministradorWSPortBinding" type="tns:AdministradorWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-    <operation name="eliminarAdministrador">
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+    <operation name="modificarAdministrador">
+=======
+    <operation name="obtenerAdministradorPorId">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -68,7 +140,50 @@
         <soap:body use="literal" />
       </output>
     </operation>
+    <operation name="insertarAdministrador">
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+<<<<<<< HEAD
+    <operation name="insertarAdministrador">
+=======
     <operation name="modificarAdministrador">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
+    <operation name="eliminarAdministrador">
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="listarAdministrador">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+<<<<<<< HEAD
+    <operation name="eliminarAdministrador">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -86,6 +201,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
+<<<<<<< HEAD
     <operation name="listarAdministrador">
       <soap:operation soapAction="" />
       <input>
@@ -104,6 +220,10 @@
         <soap:body use="literal" />
       </output>
     </operation>
+=======
+=======
+>>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
+>>>>>>> a639236725acc0c6585b100e783a926470b00b17
   </binding>
   <service name="AdministradorWS">
     <port name="AdministradorWSPort" binding="tns:AdministradorWSPortBinding">
