@@ -5,11 +5,11 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/HistorialClinicoWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
-  <message name="obtenerHistorialConCitas">
-    <part name="parameters" element="tns:obtenerHistorialConCitas" />
+  <message name="modificarHistorialClinico">
+    <part name="parameters" element="tns:modificarHistorialClinico" />
   </message>
-  <message name="obtenerHistorialConCitasResponse">
-    <part name="parameters" element="tns:obtenerHistorialConCitasResponse" />
+  <message name="modificarHistorialClinicoResponse">
+    <part name="parameters" element="tns:modificarHistorialClinicoResponse" />
   </message>
   <message name="insertarHistorialClinico">
     <part name="parameters" element="tns:insertarHistorialClinico" />
@@ -17,11 +17,11 @@
   <message name="insertarHistorialClinicoResponse">
     <part name="parameters" element="tns:insertarHistorialClinicoResponse" />
   </message>
-  <message name="modificarHistorialClinico">
-    <part name="parameters" element="tns:modificarHistorialClinico" />
+  <message name="obtenerHistorialConCitas">
+    <part name="parameters" element="tns:obtenerHistorialConCitas" />
   </message>
-  <message name="modificarHistorialClinicoResponse">
-    <part name="parameters" element="tns:modificarHistorialClinicoResponse" />
+  <message name="obtenerHistorialConCitasResponse">
+    <part name="parameters" element="tns:obtenerHistorialConCitasResponse" />
   </message>
   <message name="eliminarHistorialClinico">
     <part name="parameters" element="tns:eliminarHistorialClinico" />
@@ -30,17 +30,17 @@
     <part name="parameters" element="tns:eliminarHistorialClinicoResponse" />
   </message>
   <portType name="HistorialClinicoWS">
-    <operation name="obtenerHistorialConCitas">
-      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasRequest" message="tns:obtenerHistorialConCitas" />
-      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasResponse" message="tns:obtenerHistorialConCitasResponse" />
+    <operation name="modificarHistorialClinico">
+      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoRequest" message="tns:modificarHistorialClinico" />
+      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoResponse" message="tns:modificarHistorialClinicoResponse" />
     </operation>
     <operation name="insertarHistorialClinico">
       <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoRequest" message="tns:insertarHistorialClinico" />
       <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoResponse" message="tns:insertarHistorialClinicoResponse" />
     </operation>
-    <operation name="modificarHistorialClinico">
-      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoRequest" message="tns:modificarHistorialClinico" />
-      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoResponse" message="tns:modificarHistorialClinicoResponse" />
+    <operation name="obtenerHistorialConCitas">
+      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasRequest" message="tns:obtenerHistorialConCitas" />
+      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasResponse" message="tns:obtenerHistorialConCitasResponse" />
     </operation>
     <operation name="eliminarHistorialClinico">
       <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoRequest" message="tns:eliminarHistorialClinico" />
@@ -49,7 +49,7 @@
   </portType>
   <binding name="HistorialClinicoWSPortBinding" type="tns:HistorialClinicoWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-    <operation name="obtenerHistorialConCitas">
+    <operation name="modificarHistorialClinico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -67,7 +67,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="modificarHistorialClinico">
+    <operation name="obtenerHistorialConCitas">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

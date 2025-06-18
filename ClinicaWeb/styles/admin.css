@@ -190,12 +190,29 @@
     height: 2.5rem;
 }
 
-.profile-avatar img {
+.admin-profile-image {
     width: 100%;
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid var(--color-borde);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    display: none; /* Se mostrará con JavaScript si hay foto */
+}
+
+.admin-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: var(--color-principal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.admin-avatar-placeholder i {
+    font-size: 1rem;
+    color: var(--color-blanco);
 }
 
 .online-indicator {
@@ -303,30 +320,66 @@
 /* Responsive */
 @media (max-width: 768px) {
     .sidebar {
-        width: 60px;
-        padding: 1rem 0.5rem;
+        transform: translateX(-100%);
+        transition: var(--transition);
     }
-
-    .logo-sidebar h2,
-    .menu-admin span {
-        display: none;
+    
+    .sidebar.open {
+        transform: translateX(0);
     }
-
+    
     .contenido-principal {
-        margin-left: 60px;
+        margin-left: 0;
     }
-
+    
     .header-admin {
         padding: 0 1rem;
     }
-
+    
+    .admin-profile {
+        gap: 1rem;
+    }
+    
+    .profile-avatar {
+        width: 2rem;
+        height: 2rem;
+    }
+    
+    .admin-avatar-placeholder i {
+        font-size: 0.8rem;
+    }
+    
     .profile-info {
+        display: none; /* Ocultar información en móvil para ahorrar espacio */
+    }
+    
+    .profile-arrow {
         display: none;
     }
-
-    .profile-dropdown-menu {
-        right: -1rem;
-        min-width: 180px;
+    
+    .pagina-gestion {
+        padding: var(--espaciado-sm);
+    }
+    
+    .grid-gestion {
+        grid-template-columns: 1fr;
+        gap: var(--espaciado-sm);
+    }
+    
+    .encabezado-info h1 {
+        font-size: 1.5rem;
+    }
+    
+    .admin-acciones,
+    .medico-acciones,
+    .especialidad-acciones,
+    .local-acciones {
+        flex-direction: column;
+    }
+    
+    .btn-accion-principal,
+    .btn-accion-secundario {
+        width: 100%;
     }
 }
 

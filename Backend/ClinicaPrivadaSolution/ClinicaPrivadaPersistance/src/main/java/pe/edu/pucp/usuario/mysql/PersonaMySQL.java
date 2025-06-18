@@ -1,6 +1,7 @@
 
 package pe.edu.pucp.usuario.mysql;
 
+import java.sql.Blob;
 import java.sql.Date;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -180,7 +181,7 @@ public class PersonaMySQL implements PersonaDAO{
             parametrosEntrada.put(1, idUsuario);
             
             parametrosSalida.put(2, Types.VARCHAR);
-
+            parametrosSalida.put(3,Types.VARCHAR);
             
 
             // Ejecutar el procedimiento
@@ -188,12 +189,50 @@ public class PersonaMySQL implements PersonaDAO{
 
             // Obtener el resultado desde el parámetro de salida
             String nombre = (String) parametrosSalida.get(2);
-
-            return nombre;
+            String apellido=(String)parametrosSalida.get(3);
+            String completo = nombre+" "+apellido;
+            return completo;
 
         } catch (Exception e) {
             System.err.println("Error al obtener nombre: " + e.getMessage());
             return null;
         }
     }
+
+    @Override
+    public byte[] obtenerFotoXUser(int idUser) {
+        try {
+            Map<Integer, Object> parametrosEntrada = new HashMap<>();
+            Map<Integer, Object> parametrosSalida = new HashMap<>();
+
+            parametrosEntrada.put(1, idUser);
+            parametrosSalida.put(2, Types.BLOB); // Tipo de salida esperado
+
+            // Ejecutar el procedimiento
+            DBManager.getInstance().ejecutarProcedimiento("obtenerFotoPersona", parametrosEntrada, parametrosSalida);
+
+            Object resultado = parametrosSalida.get(2);
+
+            if (resultado == null) {
+                System.out.println("No se encontró la foto.");
+                return null;
+            }
+
+            if (resultado instanceof byte[]) {
+                return (byte[]) resultado;
+            } else if (resultado instanceof Blob) {
+                Blob blob = (Blob) resultado;
+                return blob.getBytes(1, (int) blob.length());
+            } else {
+                System.out.println("Tipo inesperado en la respuesta: " + resultado.getClass());
+                return null;
+            }
+
+        } catch (Exception e) {
+            System.err.println("Error al obtener foto: " + e.getMessage());
+            return null;
+        }
+    }
+
+
 }

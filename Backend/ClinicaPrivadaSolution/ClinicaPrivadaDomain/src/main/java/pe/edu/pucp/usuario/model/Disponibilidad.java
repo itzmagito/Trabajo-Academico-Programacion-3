@@ -1,24 +1,28 @@
 package pe.edu.pucp.usuario.model;
 
-import java.time.LocalTime;
-
+import java.util.Date;
+import javax.xml.datatype.XMLGregorianCalendar;
 public class Disponibilidad {
-    private static int i=1;
     private int idDisponibilidad;
     private Dia dia;
-    private LocalTime horaInicio;
-    private LocalTime horaFin;
+    private Date horaInicio;
+    private Date horaFin;
+    private Medico medico;
     private boolean activo;
-
-    //Constructores
+    
+    
     public Disponibilidad() {}
+    
+    public Medico getMedico() {
+        return medico;
+    }
 
-    public Disponibilidad(Dia dia, LocalTime horaInicio, LocalTime horaFin) {
-        this.idDisponibilidad = i;
-        this.dia = dia;
-        this.horaInicio = horaInicio;
-        this.horaFin = horaFin;
-        i++;
+    public void setMedico(Medico medico) {
+        this.medico = medico;
+    }
+    
+    public void setIdDisponibilidad(int idDisponibilidad) {
+        this.idDisponibilidad = idDisponibilidad;
     }
 
     //Getters y setters
@@ -34,19 +38,19 @@ public class Disponibilidad {
         this.dia = dia;
     }
 
-    public LocalTime getHoraInicio() {
+    public Date getHoraInicio() {
         return this.horaInicio;
     }
 
-    public void setHoraInicio(LocalTime horaInicio) {
+    public void setHoraInicio(Date horaInicio) {
         this.horaInicio = horaInicio;
     }
 
-    public LocalTime getHoraFin() {
+    public Date getHoraFin() {
         return this.horaFin;
     }
 
-    public void setHoraFin(LocalTime horaFin) {
+    public void setHoraFin(Date horaFin) {
         this.horaFin = horaFin;
     }
 

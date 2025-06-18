@@ -114,9 +114,7 @@
     <Content Include="admin\modificar-local.aspx" />
     <Content Include="admin\nueva-especialidad.aspx" />
     <Content Include="admin\nuevo-local.aspx" />
-    <Content Include="admin\PerfilPaciente.aspx" />
     <Content Include="admin\PerfilMedico.aspx" />
-    <Content Include="admin\pacientes.aspx" />
     <Content Include="admin\RegistroPersona.aspx" />
     <Content Include="admin\reportes.aspx" />
     <Content Include="admin\personas.aspx" />
@@ -416,6 +414,9 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerFotoXUserResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\ServiciosWS\ConsultorioWS.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -673,26 +674,12 @@
     <Compile Include="admin\nuevo-local.aspx.designer.cs">
       <DependentUpon>nuevo-local.aspx</DependentUpon>
     </Compile>
-    <Compile Include="admin\PerfilPaciente.aspx.cs">
-      <DependentUpon>PerfilPaciente.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="admin\PerfilPaciente.aspx.designer.cs">
-      <DependentUpon>PerfilPaciente.aspx</DependentUpon>
-    </Compile>
     <Compile Include="admin\PerfilMedico.aspx.cs">
       <DependentUpon>PerfilMedico.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="admin\PerfilMedico.aspx.designer.cs">
       <DependentUpon>PerfilMedico.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="admin\pacientes.aspx.cs">
-      <DependentUpon>pacientes.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="admin\pacientes.aspx.designer.cs">
-      <DependentUpon>pacientes.aspx</DependentUpon>
     </Compile>
     <Compile Include="admin\RegistroPersona.aspx.cs">
       <DependentUpon>RegistroPersona.aspx</DependentUpon>

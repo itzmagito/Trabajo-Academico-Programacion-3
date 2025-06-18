@@ -13,8 +13,22 @@
     <div class="registro-persona-container">
         <div class="registro-persona-card">
             <div class="registro-persona-header">
-                <div class="registro-persona-icon">
-                    <i class="fas fa-user-plus"></i>
+                <div class="header-content">
+                    <div class="admin-info-header">
+                        <div class="admin-avatar-header">
+                            <asp:Image ID="imgAdminFoto" runat="server" CssClass="admin-foto" />
+                            <div class="admin-avatar-placeholder" id="adminAvatarPlaceholder">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                        </div>
+                        <div class="admin-details-header">
+                            <h3 id="adminName">Administrador</h3>
+                            <span id="adminRole">Sistema NeoSalud</span>
+                        </div>
+                    </div>
+                    <div class="registro-persona-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
                 </div>
                 <div class="registro-persona-title">
                     <h2>Registro de Persona</h2>
@@ -130,13 +144,18 @@
                         <div class="form-group full-width">
                             <label for="fileFoto">
                                 <i class="fas fa-camera"></i>
-                                Foto
+                                Foto (Opcional)
                             </label>
                             <div class="file-upload-container">
-                                <asp:FileUpload ID="fileFoto" runat="server" CssClass="file-upload" accept="image/*" />
+                                <asp:FileUpload ID="fileFoto" runat="server" CssClass="file-upload" accept="image/*" onchange="validarArchivo(this)" />
                                 <div class="file-upload-info">
                                     <i class="fas fa-cloud-upload-alt"></i>
-                                    <span>Haga clic para seleccionar una imagen</span>
+                                    <span>Haga clic para seleccionar una imagen (JPG, PNG, GIF, BMP - Máximo 5MB)</span>
+                                </div>
+                                <div id="fileInfo" class="file-info" style="display: none;">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span id="fileName"></span>
+                                    <span id="fileSize"></span>
                                 </div>
                             </div>
                         </div>
@@ -315,7 +334,7 @@
 
     .form-input:focus {
         border-color: var(--color-principal);
-        box-shadow: 0 0 0 3px rgba(var(--color-principal-rgb), 0.1);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
         outline: none;
     }
 
@@ -330,8 +349,64 @@
 
     .form-select:focus {
         border-color: var(--color-principal);
-        box-shadow: 0 0 0 3px rgba(var(--color-principal-rgb), 0.1);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
         outline: none;
+    }
+
+    .file-upload-container {
+        border: 2px dashed #ddd;
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: center;
+        transition: border-color 0.3s, background-color 0.3s;
+        cursor: pointer;
+    }
+
+    .file-upload-container:hover {
+        border-color: var(--color-principal);
+        background-color: rgba(52, 152, 219, 0.05);
+    }
+
+    .file-upload {
+        display: none;
+    }
+
+    .file-upload-info {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .file-upload-info i {
+        font-size: 2rem;
+        color: var(--color-principal);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .file-info {
+        margin-top: 1rem;
+        padding: 0.75rem;
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        border-radius: 6px;
+        color: #155724;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .file-info.error {
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+        color: #721c24;
+    }
+
+    .file-info i {
+        color: #28a745;
+    }
+
+    .file-info.error i {
+        color: #dc3545;
     }
 
     .form-actions {
@@ -357,7 +432,7 @@
     }
 
     .btn-save:hover {
-        background: var(--color-principal-hover);
+        background: var(--color-acento);
     }
 
     .btn-cancel {
@@ -389,5 +464,78 @@
         color: #721c24;
         border: 1px solid #f5c6cb;
     }
+
+    .admin-info {
+        background-color: #e3f2fd;
+        border: 1px solid #bbdefb;
+        border-radius: 8px;
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: #1976d2;
+    }
+
+    .admin-info i {
+        font-size: 1.25rem;
+    }
+
+    .admin-info p {
+        margin: 0;
+        font-style: italic;
+    }
     </style>
+
+    <script>
+        function validarArchivo(input) {
+            const file = input.files[0];
+            const fileInfo = document.getElementById('fileInfo');
+            const fileName = document.getElementById('fileName');
+            const fileSize = document.getElementById('fileSize');
+            
+            if (file) {
+                // Validar tipo de archivo
+                const extensionesPermitidas = ['.jpg', '.jpeg', '.png', '.gif', '.bmp'];
+                const extension = '.' + file.name.split('.').pop().toLowerCase();
+                
+                if (!extensionesPermitidas.includes(extension)) {
+                    fileInfo.className = 'file-info error';
+                    fileInfo.innerHTML = '<i class="fas fa-times-circle"></i><span>Error: Solo se permiten archivos de imagen (JPG, PNG, GIF, BMP)</span>';
+                    fileInfo.style.display = 'flex';
+                    input.value = '';
+                    return;
+                }
+                
+                // Validar tamaño (5MB)
+                const maxSize = 5 * 1024 * 1024; // 5MB en bytes
+                if (file.size > maxSize) {
+                    fileInfo.className = 'file-info error';
+                    fileInfo.innerHTML = '<i class="fas fa-times-circle"></i><span>Error: El archivo es demasiado grande. Máximo 5MB permitido.</span>';
+                    fileInfo.style.display = 'flex';
+                    input.value = '';
+                    return;
+                }
+                
+                // Mostrar información del archivo
+                fileInfo.className = 'file-info';
+                fileName.textContent = file.name;
+                fileSize.textContent = '(' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
+                fileInfo.style.display = 'flex';
+            } else {
+                fileInfo.style.display = 'none';
+            }
+        }
+
+        // Hacer que el contenedor sea clickeable
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.file-upload-container');
+            const fileInput = document.getElementById('<%= fileFoto.ClientID %>');
+            
+            if (container && fileInput) {
+                container.addEventListener('click', function() {
+                    fileInput.click();
+                });
+            }
+        });
+    </script>
 </asp:Content>

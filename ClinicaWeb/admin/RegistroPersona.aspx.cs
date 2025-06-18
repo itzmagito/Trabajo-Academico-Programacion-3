@@ -36,6 +36,7 @@ namespace ClinicaWeb.admin
                 CargarEspecialidades();
                 CargarTipoDeSangre();
                 MostrarPanelSegunRol();
+               
             }
         }
 
@@ -78,11 +79,27 @@ namespace ClinicaWeb.admin
 
         private byte[] ConvertirImagenABytes()
         {
-            
             if (fileFoto.HasFile)
             {
                 try
                 {
+                    // Validar el tipo de archivo
+                    string extension = Path.GetExtension(fileFoto.FileName).ToLower();
+                    string[] extensionesPermitidas = { ".jpg", ".jpeg", ".png", ".gif", ".bmp" };
+                    
+                    if (!extensionesPermitidas.Contains(extension))
+                    {
+                        MostrarMensaje("Solo se permiten archivos de imagen (JPG, PNG, GIF, BMP)", false);
+                        return null;
+                    }
+
+                    // Validar el tamaño del archivo (máximo 5MB)
+                    if (fileFoto.PostedFile.ContentLength > 5 * 1024 * 1024)
+                    {
+                        MostrarMensaje("El archivo es demasiado grande. Máximo 5MB permitido.", false);
+                        return null;
+                    }
+
                     using (Stream fs = fileFoto.PostedFile.InputStream)
                     {
                         using (BinaryReader br = new BinaryReader(fs))
@@ -94,6 +111,7 @@ namespace ClinicaWeb.admin
                 catch (Exception ex)
                 {
                     MostrarMensaje("Error al procesar la imagen: " + ex.Message, false);
+                    return null;
                 }
             }
             return null;
@@ -149,12 +167,8 @@ namespace ClinicaWeb.admin
                 ddlCiudad.Items.Add(new ListItem(ciudad.nombre, ciudad.id.ToString()));
             }
         }
-
         protected void btnGuardar_Click(object sender, EventArgs e)
         {
-            boPersona= new PersonaWSClient();
-            
-            
             try
             {
                 if (!ValidarFormulario())
@@ -163,36 +177,37 @@ namespace ClinicaWeb.admin
                 }
 
                 string rol = Session["rolSeleccionado"].ToString();
-                byte[] foto = ConvertirImagenABytes();
-                            // Insertar según el rol
-                            switch (rol)
-                            {
-                                case "PACIENTE":
-                                    boPaciente =new PacienteWSClient();
-                                    InsertarPaciente();
-                                    break;
-                                case "MEDICO":
-                                    boMedico=new MedicoWSClient();
-                                    InsertarMedico();
-                                    
-                                    break;
-                                case "ADMINISTRADOR":
-                                    boAdministrador=new AdministradorWSClient();
-                                    InsertarAdministrador();
-                                    break;
-                            }
-                Response.Redirect("~/admin/usuarios.aspx");
+                
+                // Insertar según el rol
+                switch (rol)
+                {
+                    case "PACIENTE":
+                        boPaciente = new PacienteWSClient();
+                        InsertarPaciente();
+                        break;
+                    case "MEDICO":
+                        boMedico = new MedicoWSClient();
+                        InsertarMedico();
+                        break;
+                    case "ADMINISTRADOR":
+                        boAdministrador = new AdministradorWSClient();
+                        InsertarAdministrador();
+                        break;
+                    default:
+                        MostrarMensaje("Rol no válido", false);
+                        return;
+                }
 
-
-
-
-
+                // Solo redirigir si no hubo errores
+                if (string.IsNullOrEmpty(lblMensaje.Text) || lblMensaje.CssClass.Contains("success"))
+                {
+                    Response.Redirect("~/admin/usuarios.aspx");
+                }
             }
             catch (Exception ex)
             {
                 MostrarMensaje("Error al guardar: " + ex.Message, false);
             }
-            
         }
 
         private bool ValidarFormulario()
@@ -285,152 +300,163 @@ namespace ClinicaWeb.admin
         }
         private void InsertarPaciente()
         {
-            paciente = new paciente();
-            paciente.docIdentidad = txtDocIdentidad.Text;
-            paciente.nombre= txtNombre.Text;
-            paciente.primerApellido=txtPrimerApellido.Text;
-            paciente.segundoApellido= txtSegundoApellido.Text;
-            paciente.telefono= txtTelefono.Text;
-            paciente.direccion= txtDireccion.Text;
-            paciente.email= txtEmail.Text;
-            string fechaTexto = txtFechaNacimiento.Text;
-            DateTime fechaNacimiento;
-            if (DateTime.TryParse(fechaTexto, out fechaNacimiento))
+            try
             {
-                paciente.fechaNacimiento = fechaNacimiento;
-                paciente.fechaNacimientoSpecified = true;
-            }
-            else
-            {
-                Response.Write("La fecha ingresada no es válida.");
-            }
-            paciente.sexo= ddlSexo.SelectedValue[0];
-            paciente.activo = true;
-            byte[] fotoBytes = new byte[0];
-            paciente.foto = fotoBytes;
-
-            if (fileFoto.HasFile)
-            {
-                using (var binaryReader = new BinaryReader(fileFoto.PostedFile.InputStream))
+                paciente = new paciente();
+                paciente.docIdentidad = txtDocIdentidad.Text;
+                paciente.nombre = txtNombre.Text;
+                paciente.primerApellido = txtPrimerApellido.Text;
+                paciente.segundoApellido = txtSegundoApellido.Text;
+                paciente.telefono = txtTelefono.Text;
+                paciente.direccion = txtDireccion.Text;
+                paciente.email = txtEmail.Text;
+                
+                string fechaTexto = txtFechaNacimiento.Text;
+                DateTime fechaNacimiento;
+                if (DateTime.TryParse(fechaTexto, out fechaNacimiento))
                 {
-                    fotoBytes = binaryReader.ReadBytes(fileFoto.PostedFile.ContentLength);
+                    paciente.fechaNacimiento = fechaNacimiento;
+                    paciente.fechaNacimientoSpecified = true;
                 }
+                else
+                {
+                    MostrarMensaje("La fecha ingresada no es válida.", false);
+                    return;
+                }
+                
+                paciente.sexo = ddlSexo.SelectedValue[0];
+                paciente.activo = true;
+
+                // Manejo correcto de la foto
+                byte[] fotoBytes = ConvertirImagenABytes();
+                paciente.foto = fotoBytes ?? new byte[0];
+
+                paciente.departamento = new departamento();
+                paciente.departamento.id = int.Parse(ddlDepartamento.SelectedValue);
+                paciente.ciudad = new ciudad();
+                paciente.ciudad.id = int.Parse(ddlCiudad.SelectedValue);
+
+                paciente.usuario = new usuario();
+                paciente.usuario.idUsuario = Convert.ToInt32(Session["idUsario"]);
+                paciente.peso = Convert.ToDouble(txtPeso.Text);
+                paciente.altura = Convert.ToDouble(txtAltura.Text);
+                paciente.tipoSangreID = int.Parse(ddlTipoSangre.SelectedValue);
+
+                boPaciente = new PacienteWSClient();
+                boPaciente.insertarPaciente(paciente);
+                
+                MostrarMensaje("Paciente registrado exitosamente", true);
             }
-            else
+            catch (Exception ex)
             {
-                // No se subió archivo
+                MostrarMensaje("Error al registrar paciente: " + ex.Message, false);
             }
-            
-            paciente.departamento = new departamento();
-            paciente.departamento.id = int.Parse(ddlDepartamento.Text);
-            paciente.ciudad = new ciudad();
-            paciente.ciudad.id = int.Parse(ddlCiudad.Text);
-
-            paciente.usuario = new usuario();
-            paciente.usuario.idUsuario = Convert.ToInt32(Session["idUsario"]);
-            paciente.peso =Convert.ToDouble( txtPeso.Text);
-            paciente.altura = Convert.ToDouble(txtAltura.Text);
-            paciente.tipoSangreID = int.Parse(ddlTipoSangre.Text);
-
-            boPaciente = new PacienteWSClient();
-            boPaciente.insertarPaciente(paciente);
-
         }
 
         private void InsertarMedico()
         {
-            medico = new medico();
-            medico.docIdentidad = txtDocIdentidad.Text;
-            medico.nombre = txtNombre.Text;
-            medico.primerApellido = txtPrimerApellido.Text;
-            medico.segundoApellido = txtSegundoApellido.Text;
-            medico.telefono = txtTelefono.Text;
-            medico.direccion = txtDireccion.Text;
-            medico.email = txtEmail.Text;
-            string fechaTexto = txtFechaNacimiento.Text;
-            DateTime fechaNacimiento;
-            if (DateTime.TryParse(fechaTexto, out fechaNacimiento))
+            try
             {
-                medico.fechaNacimiento = fechaNacimiento;
-                medico.fechaNacimientoSpecified = true;
-            }
-            else
-            {
-                Response.Write("La fecha ingresada no es válida.");
-            }
-            medico.sexo = ddlSexo.SelectedValue[0];
-            medico.activo = true;
-            byte[] fotoBytes = new byte[0];
-            medico.foto = fotoBytes;
-
-            if (fileFoto.HasFile)
-            {
-                using (var binaryReader = new BinaryReader(fileFoto.PostedFile.InputStream))
+                medico = new medico();
+                medico.docIdentidad = txtDocIdentidad.Text;
+                medico.nombre = txtNombre.Text;
+                medico.primerApellido = txtPrimerApellido.Text;
+                medico.segundoApellido = txtSegundoApellido.Text;
+                medico.telefono = txtTelefono.Text;
+                medico.direccion = txtDireccion.Text;
+                medico.email = txtEmail.Text;
+                
+                string fechaTexto = txtFechaNacimiento.Text;
+                DateTime fechaNacimiento;
+                if (DateTime.TryParse(fechaTexto, out fechaNacimiento))
                 {
-                    fotoBytes = binaryReader.ReadBytes(fileFoto.PostedFile.ContentLength);
+                    medico.fechaNacimiento = fechaNacimiento;
+                    medico.fechaNacimientoSpecified = true;
                 }
+                else
+                {
+                    MostrarMensaje("La fecha ingresada no es válida.", false);
+                    return;
+                }
+                
+                medico.sexo = ddlSexo.SelectedValue[0];
+                medico.activo = true;
+
+                // Manejo correcto de la foto
+                byte[] fotoBytes = ConvertirImagenABytes();
+                medico.foto = fotoBytes ?? new byte[0];
+
+                medico.departamento = new departamento();
+                medico.departamento.id = int.Parse(ddlDepartamento.SelectedValue);
+                medico.ciudad = new ciudad();
+                medico.ciudad.id = int.Parse(ddlCiudad.SelectedValue);
+
+                medico.usuario = new usuario();
+                medico.usuario.idUsuario = Convert.ToInt32(Session["idUsario"]);
+                medico.numeroColegiatura = txtNumeroColegiatura.Text;
+                medico.especialidad = new especialidad();
+                medico.especialidad.idEspecialidad = int.Parse(ddlEspecialidad.SelectedValue);
+
+                boMedico = new MedicoWSClient();
+                boMedico.insertarMedico(medico);
+                
+                MostrarMensaje("Médico registrado exitosamente", true);
             }
-
-            medico.departamento = new departamento();
-            medico.departamento.id = int.Parse(ddlDepartamento.Text);
-            medico.ciudad = new ciudad();
-            medico.ciudad.id = int.Parse(ddlCiudad.Text);
-
-            medico.usuario = new usuario();
-            medico.usuario.idUsuario = Convert.ToInt32(Session["idUsario"]);
-            medico.numeroColegiatura = txtNumeroColegiatura.Text;
-            medico.especialidad = new especialidad();
-            medico.especialidad.idEspecialidad = int.Parse(ddlEspecialidad.SelectedValue);
-
-            boMedico = new MedicoWSClient();
-            boMedico.insertarMedico(medico);
+            catch (Exception ex)
+            {
+                MostrarMensaje("Error al registrar médico: " + ex.Message, false);
+            }
         }
 
         private void InsertarAdministrador()
         {
-            admin = new administrador();
-            admin.docIdentidad = txtDocIdentidad.Text;
-            admin.nombre = txtNombre.Text;
-            admin.primerApellido = txtPrimerApellido.Text;
-            admin.segundoApellido = txtSegundoApellido.Text;
-            admin.telefono = txtTelefono.Text;
-            admin.direccion = txtDireccion.Text;
-            admin.email = txtEmail.Text;
-            string fechaTexto = txtFechaNacimiento.Text;
-            DateTime fechaNacimiento;
-            if (DateTime.TryParse(fechaTexto, out fechaNacimiento))
+            try
             {
-                admin.fechaNacimiento = fechaNacimiento;
-                admin.fechaNacimientoSpecified = true;
-            }
-            else
-            {
-                Response.Write("La fecha ingresada no es válida.");
-            }
-            admin.sexo = ddlSexo.SelectedValue[0];
-            admin.activo = true;
-            byte[] fotoBytes = new byte[0]; 
-            admin.foto= fotoBytes;
-            if (fileFoto.HasFile)
-            {
-                using (var binaryReader = new BinaryReader(fileFoto.PostedFile.InputStream))
+                admin = new administrador();
+                admin.docIdentidad = txtDocIdentidad.Text;
+                admin.nombre = txtNombre.Text;
+                admin.primerApellido = txtPrimerApellido.Text;
+                admin.segundoApellido = txtSegundoApellido.Text;
+                admin.telefono = txtTelefono.Text;
+                admin.direccion = txtDireccion.Text;
+                admin.email = txtEmail.Text;
+                
+                string fechaTexto = txtFechaNacimiento.Text;
+                DateTime fechaNacimiento;
+                if (DateTime.TryParse(fechaTexto, out fechaNacimiento))
                 {
-                    fotoBytes = binaryReader.ReadBytes(fileFoto.PostedFile.ContentLength);
+                    admin.fechaNacimiento = fechaNacimiento;
+                    admin.fechaNacimientoSpecified = true;
                 }
+                else
+                {
+                    MostrarMensaje("La fecha ingresada no es válida.", false);
+                    return;
+                }
+                
+                admin.sexo = ddlSexo.SelectedValue[0];
+                admin.activo = true;
+
+                // Manejo correcto de la foto
+                byte[] fotoBytes = ConvertirImagenABytes();
+                admin.foto = fotoBytes ?? new byte[0];
+
+                admin.departamento = new departamento();
+                admin.departamento.id = int.Parse(ddlDepartamento.SelectedValue);
+                admin.ciudad = new ciudad();
+                admin.ciudad.id = int.Parse(ddlCiudad.SelectedValue);
+
+                admin.usuario = new usuario();
+                admin.usuario.idUsuario = Convert.ToInt32(Session["idUsario"]);
+                
+                boAdministrador.insertarAdministrador(admin);
+                
+                MostrarMensaje("Administrador registrado exitosamente", true);
             }
-            else
+            catch (Exception ex)
             {
-                // No se subió archivo
+                MostrarMensaje("Error al registrar administrador: " + ex.Message, false);
             }
-
-            admin.departamento = new departamento();
-            admin.departamento.id = int.Parse(ddlDepartamento.Text);
-            admin.ciudad = new ciudad();
-            admin.ciudad.id = int.Parse(ddlCiudad.Text);
-
-            admin.usuario = new usuario();
-            admin.usuario.idUsuario = Convert.ToInt32(Session["idUsario"]);
-            boAdministrador.insertarAdministrador(admin);
         }
 
         private void LimpiarFormulario()
@@ -469,9 +495,9 @@ namespace ClinicaWeb.admin
 
         private void MostrarMensaje(string mensaje, bool esExito)
         {
-            /*
             lblMensaje.Text = mensaje;
-            lblMensaje.CssClass = "mensaje-resultado " + (esExito ? "success" : "error");*/
+            lblMensaje.CssClass = "message-result " + (esExito ? "success" : "error");
+            lblMensaje.Visible = true;
         }
     }
 }

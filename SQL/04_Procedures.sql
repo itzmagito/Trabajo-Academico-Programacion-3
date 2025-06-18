@@ -911,14 +911,15 @@ CREATE PROCEDURE insertar_disponibilidad (
     IN _dia VARCHAR(10),  -- Cambiado a VARCHAR
     IN _horaInicio TIME,
     IN _horaFin TIME,
-    IN _codigoMedico VARCHAR(20)
+    IN _codigoMedico VARCHAR(20),
+    IN _activo TINYINT(1)
 )
 BEGIN
     -- Validar si el día es válido (opcional)
     IF _dia IN ('LUNES', 'MARTES', 'MIERCOLES', 'JUEVES', 'VIERNES', 'SABADO', 'DOMINGO') THEN
         -- Insertar la disponibilidad
-        INSERT INTO Disponibilidad (dia, horaInicio, horaFin, codigoMedico)
-        VALUES (_dia, _horaInicio, _horaFin, _codigoMedico);
+        INSERT INTO Disponibilidad (dia, horaInicio, horaFin, codigoMedico,activo)
+        VALUES (_dia, _horaInicio, _horaFin, _codigoMedico,_activo);
         
         -- Obtener el id de la disponibilidad insertada
         SET _idDisponibilidad = @@last_insert_id;
