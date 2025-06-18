@@ -14,4 +14,3 @@ pe\edu\pucp\empresa\bo\CiudadBO.class
 pe\edu\pucp\empresa\bo\EmpresaBO.class
 pe\edu\pucp\cita\bo\TratamientoBO.class
 pe\edu\pucp\usuario\bo\TipoDeSangreBO.class
-pe\edu\pucp\usuario\bo\UsuarioBO.class

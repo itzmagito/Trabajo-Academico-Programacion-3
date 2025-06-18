@@ -149,6 +149,8 @@ namespace ClinicaWeb.doctor
         protected void btnPublicar_Click(object sender, EventArgs e)
         {
             DisponibilidadWSClient client = new DisponibilidadWSClient();
+            UsuarioWSClient boUsuario = new UsuarioWSClient();
+            PersonaWSClient boPersona = new PersonaWSClient();
 
             // Lunes
             disponibilidad dispLunes = new disponibilidad();

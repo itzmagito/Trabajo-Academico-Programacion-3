@@ -10,16 +10,6 @@
   <xs:element name="modificarMedicoResponse" type="tns:modificarMedicoResponse" />
   <xs:element name="obtenerMedicoPorId" type="tns:obtenerMedicoPorId" />
   <xs:element name="obtenerMedicoPorIdResponse" type="tns:obtenerMedicoPorIdResponse" />
-  <xs:complexType name="eliminarMedico">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="idMedico" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="eliminarMedicoResponse">
-    <xs:sequence>
-      <xs:element name="return" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
   <xs:complexType name="obtenerMedicoPorId">
     <xs:sequence>
       <xs:element minOccurs="0" name="idMedico" type="xs:string" />
@@ -170,6 +160,16 @@
       <xs:element minOccurs="0" name="password" type="xs:string" />
       <xs:element minOccurs="0" name="rol" type="tns:rol" />
       <xs:element minOccurs="0" name="username" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="eliminarMedico">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="idMedico" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="eliminarMedicoResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="insertarMedico">

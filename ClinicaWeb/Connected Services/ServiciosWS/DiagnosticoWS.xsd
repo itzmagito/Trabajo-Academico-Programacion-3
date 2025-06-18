@@ -194,6 +194,14 @@
       <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
+  <xs:complexType name="listarDiagnosticos">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:complexType name="listarDiagnosticosResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="return" type="tns:diagnostico" />
+    </xs:sequence>
+  </xs:complexType>
   <xs:complexType name="obtenerDiagnosticoPorId">
     <xs:sequence>
       <xs:element name="idDiagnostico" type="xs:int" />
@@ -202,14 +210,6 @@
   <xs:complexType name="obtenerDiagnosticoPorIdResponse">
     <xs:sequence>
       <xs:element minOccurs="0" name="return" type="tns:diagnostico" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="listarDiagnosticos">
-    <xs:sequence />
-  </xs:complexType>
-  <xs:complexType name="listarDiagnosticosResponse">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="return" type="tns:diagnostico" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="eliminarDiagnostico">
