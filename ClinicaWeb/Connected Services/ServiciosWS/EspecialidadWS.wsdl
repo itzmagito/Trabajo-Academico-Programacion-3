@@ -11,25 +11,11 @@
   <message name="listarPorIdLocalResponse">
     <part name="parameters" element="tns:listarPorIdLocalResponse" />
   </message>
-<<<<<<< HEAD
   <message name="listarEspecialidad">
     <part name="parameters" element="tns:listarEspecialidad" />
   </message>
   <message name="listarEspecialidadResponse">
     <part name="parameters" element="tns:listarEspecialidadResponse" />
-=======
-  <message name="modificarEspecialidad">
-    <part name="parameters" element="tns:modificarEspecialidad" />
-  </message>
-  <message name="modificarEspecialidadResponse">
-    <part name="parameters" element="tns:modificarEspecialidadResponse" />
->>>>>>> origin/main
-  </message>
-  <message name="eliminarEspecialidad">
-    <part name="parameters" element="tns:eliminarEspecialidad" />
-  </message>
-  <message name="eliminarEspecialidadResponse">
-    <part name="parameters" element="tns:eliminarEspecialidadResponse" />
   </message>
   <message name="insertarEspecialidad">
     <part name="parameters" element="tns:insertarEspecialidad" />
@@ -54,19 +40,9 @@
       <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarPorIdLocalRequest" message="tns:listarPorIdLocal" />
       <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarPorIdLocalResponse" message="tns:listarPorIdLocalResponse" />
     </operation>
-<<<<<<< HEAD
     <operation name="listarEspecialidad">
       <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarEspecialidadRequest" message="tns:listarEspecialidad" />
       <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarEspecialidadResponse" message="tns:listarEspecialidadResponse" />
-=======
-    <operation name="modificarEspecialidad">
-      <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/modificarEspecialidadRequest" message="tns:modificarEspecialidad" />
-      <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/modificarEspecialidadResponse" message="tns:modificarEspecialidadResponse" />
->>>>>>> origin/main
-    </operation>
-    <operation name="eliminarEspecialidad">
-      <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/eliminarEspecialidadRequest" message="tns:eliminarEspecialidad" />
-      <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/eliminarEspecialidadResponse" message="tns:eliminarEspecialidadResponse" />
     </operation>
     <operation name="insertarEspecialidad">
       <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/insertarEspecialidadRequest" message="tns:insertarEspecialidad" />
@@ -92,7 +68,6 @@
         <soap:body use="literal" />
       </output>
     </operation>
-<<<<<<< HEAD
     <operation name="listarEspecialidad">
       <soap:operation soapAction="" />
       <input>
@@ -103,9 +78,6 @@
       </output>
     </operation>
     <operation name="insertarEspecialidad">
-=======
-    <operation name="modificarEspecialidad">
->>>>>>> origin/main
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -114,7 +86,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="eliminarEspecialidad">
+    <operation name="modificarEspecialidad">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

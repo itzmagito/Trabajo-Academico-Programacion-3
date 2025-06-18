@@ -154,22 +154,17 @@ namespace ClinicaWeb.doctor
 
             // Lunes
             disponibilidad dispLunes = new disponibilidad();
-            DateTime fechaini;
-            if (DateTime.TryParse(txtInicioLunes.Text, out fechaini))
-            {
-                dispLunes.horaInicio = fechaini;
-                dispLunes.horaInicioSpecified = true;
-            }
-            else
-            {
-                Response.Write("La fecha ingresada no es válida.");
-            }
+            dispLunes.horaInicio = DateTime.Parse(txtInicioLunes.Text);
+            dispLunes.horaInicioSpecified = true;
             dispLunes.horaFin = DateTime.Parse(txtFinLunes.Text);
             dispLunes.horaFinSpecified = true;
             dispLunes.activo = ViewState["LunesActivo"] as bool? ?? true;
             dispLunes.medico = new medico();
-            dispLunes.medico.codigoMedico = "12345678"; // Asignar el código del médico
-            client.insertarDisponibilidad(dispLunes, "LUNES");
+            dispLunes.medico.codigoMedico = "22211411"; // Asignar el código del médico
+            if (dispLunes.activo) {
+                dispLunes.activo = false;
+                client.insertarDisponibilidad(dispLunes, "LUNES");
+            };
 
             // Martes
             disponibilidad dispMartes = new disponibilidad();
@@ -180,8 +175,13 @@ namespace ClinicaWeb.doctor
             dispMartes.horaFinSpecified = true;
             dispMartes.activo = ViewState["MartesActivo"] as bool? ?? true;
             dispMartes.medico = new medico();
-            dispMartes.medico.codigoMedico = "12345678"; // Asignar el código del médico
-            client.insertarDisponibilidad(dispMartes, "MARTES");
+            dispMartes.medico.codigoMedico = "22211411"; // Asignar el código del médico
+            if (dispMartes.activo)
+            {
+                dispMartes.activo = false;
+                client.insertarDisponibilidad(dispMartes, "MARTES");
+            }
+            ;
 
             // Miércoles
             disponibilidad dispMiercoles = new disponibilidad();
@@ -192,8 +192,13 @@ namespace ClinicaWeb.doctor
             dispMiercoles.horaFinSpecified = true;
             dispMiercoles.activo = ViewState["MiercolesActivo"] as bool? ?? true;
             dispMiercoles.medico = new medico();
-            dispMiercoles.medico.codigoMedico = "12345678"; // Asignar el código del médico
-            client.insertarDisponibilidad(dispMiercoles, "MIERCOLES");
+            dispMiercoles.medico.codigoMedico = "22211411"; // Asignar el código del médico
+            if (dispMiercoles.activo)
+            {
+                dispMiercoles.activo = false;
+                client.insertarDisponibilidad(dispMiercoles, "MIERCOLES");
+            }
+            ;
 
             // Jueves
             disponibilidad dispJueves = new disponibilidad();
@@ -204,8 +209,13 @@ namespace ClinicaWeb.doctor
             dispJueves.horaFinSpecified = true;
             dispJueves.activo = ViewState["JuevesActivo"] as bool? ?? true;
             dispJueves.medico = new medico();
-            dispJueves.medico.codigoMedico = "12345678"; // Asignar el código del médico
-            client.insertarDisponibilidad(dispJueves, "JUEVES");
+            dispJueves.medico.codigoMedico = "22211411"; // Asignar el código del médico
+            if (dispJueves.activo)
+            {
+                dispJueves.activo = false;
+                client.insertarDisponibilidad(dispJueves, "JUEVES");
+            }
+            ;
 
             // Viernes
             disponibilidad dispViernes = new disponibilidad();
@@ -216,8 +226,13 @@ namespace ClinicaWeb.doctor
             dispViernes.horaFinSpecified = true;
             dispViernes.activo = ViewState["ViernesActivo"] as bool? ?? true;
             dispViernes.medico = new medico();
-            dispViernes.medico.codigoMedico = "12345678"; // Asignar el código del médico
-            client.insertarDisponibilidad(dispViernes, "VIERNES");
+            dispViernes.medico.codigoMedico = "22211411"; // Asignar el código del médico
+            if (dispViernes.activo)
+            {
+                dispViernes.activo = false;
+                client.insertarDisponibilidad(dispViernes, "VIERNES");
+            }
+            ;
 
             // Opcional: mostrar mensaje de éxito
             // lblMensaje.Text = "Disponibilidad publicada correctamente.";

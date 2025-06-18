@@ -483,6 +483,7 @@
     <Content Include="doctor\agenda.aspx" />
     <Content Include="doctor\configuracionCuenta.aspx" />
     <Content Include="doctor\dashboard.aspx" />
+    <Content Include="doctor\horarios.aspx" />
     <Content Include="doctor\notificaciones.aspx" />
     <Content Include="doctor\pacientes.aspx" />
     <Content Include="doctor\reportes.aspx" />
@@ -787,6 +788,13 @@
     </Compile>
     <Compile Include="doctor\DoctorMaster.Master.designer.cs">
       <DependentUpon>DoctorMaster.Master</DependentUpon>
+    </Compile>
+    <Compile Include="doctor\horarios.aspx.cs">
+      <DependentUpon>horarios.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="doctor\horarios.aspx.designer.cs">
+      <DependentUpon>horarios.aspx</DependentUpon>
     </Compile>
     <Compile Include="doctor\notificaciones.aspx.cs">
       <DependentUpon>notificaciones.aspx</DependentUpon>
