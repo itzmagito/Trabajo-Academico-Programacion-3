@@ -48,14 +48,18 @@ public class Principal {
         this.codigoAdministrador = getDocIdentidad();
         
     }*/
-        PersonaBO boPersona =new PersonaBO();
-        byte[] foto = boPersona.obtenerFotoXUser(49);
-        
-        if (foto != null) {
-            System.out.println("Foto asignada a persona. Tamaño: " + foto);
-        } else {
-            System.out.println("No se pudo obtener la foto.");
-        }
+//        PersonaBO boPersona =new PersonaBO();
+//        byte[] foto = boPersona.obtenerFotoXUser(49);
+//        
+//        if (foto != null) {
+//            System.out.println("Foto asignada a persona. Tamaño: " + foto);
+//        } else {
+//            System.out.println("No se pudo obtener la foto.");
+//        }
+          MedicoBO boMedico=new MedicoBO();
+          Medico prueba =new Medico();
+          prueba=boMedico.obtenerMedicoXUser(44);
+          System.out.println("El nombre es: " + prueba.getNombre()+ " Colegiatura"+prueba.getNumeroColegiatura());         
     }
 }
 

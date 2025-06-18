@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\CitaMedicaBO.java
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\DiagnosticoBO.java
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\HistorialClinicoBO.java
@@ -15,3 +16,22 @@ C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\PersonaBO.java
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\TipoDeSangreBO.java
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\UsuarioBO.java
+=======
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\CitaMedicaBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\DiagnosticoBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\HistorialClinicoBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\cita\bo\TratamientoBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\CiudadBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\ConsultorioBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\DepartamentoBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\EmpresaBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\EspecialidadBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\empresa\bo\LocalBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\AdministradorBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\DisponibilidadBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\MedicoBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\PacienteBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\PersonaBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\TipoDeSangreBO.java
+C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaBusiness\src\main\java\pe\edu\pucp\usuario\bo\UsuarioBO.java
+>>>>>>> origin/main

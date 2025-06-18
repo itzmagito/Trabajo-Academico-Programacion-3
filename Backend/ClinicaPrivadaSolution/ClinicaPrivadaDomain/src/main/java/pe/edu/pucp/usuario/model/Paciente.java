@@ -7,7 +7,7 @@ import pe.edu.pucp.cita.model.CitaMedica;
 public class Paciente extends Persona {
     
     private String codigoPaciente;
-    private int tipoSangreID;
+    private TipoDeSangre tipoSangreID;
     private double peso;
     private double altura;
     private boolean activo;
@@ -21,7 +21,7 @@ public class Paciente extends Persona {
 	
     public Paciente(String docIdentidad, String nombres, String primerApellido, String segundoApellido,
                     String telefono, String direccion, String email, Date fechaNacimiento, char genero,byte[] foto,
-                    Usuario usuario, int tipoSangreID, double peso, double altura) {
+                    Usuario usuario, TipoDeSangre tipoSangreID, double peso, double altura) {
         super(docIdentidad, nombres, primerApellido, segundoApellido, telefono, direccion, email, fechaNacimiento, genero,foto, usuario);
         this.codigoPaciente = getDocIdentidad();
         this.tipoSangreID = tipoSangreID;
@@ -40,11 +40,11 @@ public class Paciente extends Persona {
         this.codigoPaciente = codigoPaciente;
     }
 
-    public int getTipoSangre() {
+    public TipoDeSangre getTipoSangre() {
         return this.tipoSangreID;
     }
 
-    public void setTipoSangre(int tipoSangreID) {
+    public void setTipoSangre(TipoDeSangre tipoSangreID) {
         this.tipoSangreID = tipoSangreID;
     }
 
@@ -79,14 +79,6 @@ public class Paciente extends Persona {
     
     public void agregartCitasMedicas(CitaMedica citasMedica) {
         this.citasMedicas.add(citasMedica);
-    }
-    
-    public int getTipoSangreID() {
-        return tipoSangreID;
-    }
-
-    public void setTipoSangreID(int tipoSangreID) {
-        this.tipoSangreID = tipoSangreID;
     }
 }
 

@@ -5,6 +5,7 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/LocalWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
+<<<<<<< HEAD
   <message name="modificarLocal">
     <part name="parameters" element="tns:modificarLocal" />
   </message>
@@ -16,6 +17,13 @@
   </message>
   <message name="listarLocalesResponse">
     <part name="parameters" element="tns:listarLocalesResponse" />
+=======
+  <message name="obtenerLocalPorId">
+    <part name="parameters" element="tns:obtenerLocalPorId" />
+  </message>
+  <message name="obtenerLocalPorIdResponse">
+    <part name="parameters" element="tns:obtenerLocalPorIdResponse" />
+>>>>>>> origin/main
   </message>
   <message name="insertarLocal">
     <part name="parameters" element="tns:insertarLocal" />
@@ -35,7 +43,14 @@
   <message name="eliminarLocalResponse">
     <part name="parameters" element="tns:eliminarLocalResponse" />
   </message>
+  <message name="listarLocales">
+    <part name="parameters" element="tns:listarLocales" />
+  </message>
+  <message name="listarLocalesResponse">
+    <part name="parameters" element="tns:listarLocalesResponse" />
+  </message>
   <portType name="LocalWS">
+<<<<<<< HEAD
     <operation name="modificarLocal">
       <input wsam:Action="http://services.pucp.edu.pe/LocalWS/modificarLocalRequest" message="tns:modificarLocal" />
       <output wsam:Action="http://services.pucp.edu.pe/LocalWS/modificarLocalResponse" message="tns:modificarLocalResponse" />
@@ -43,6 +58,11 @@
     <operation name="listarLocales">
       <input wsam:Action="http://services.pucp.edu.pe/LocalWS/listarLocalesRequest" message="tns:listarLocales" />
       <output wsam:Action="http://services.pucp.edu.pe/LocalWS/listarLocalesResponse" message="tns:listarLocalesResponse" />
+=======
+    <operation name="obtenerLocalPorId">
+      <input wsam:Action="http://services.pucp.edu.pe/LocalWS/obtenerLocalPorIdRequest" message="tns:obtenerLocalPorId" />
+      <output wsam:Action="http://services.pucp.edu.pe/LocalWS/obtenerLocalPorIdResponse" message="tns:obtenerLocalPorIdResponse" />
+>>>>>>> origin/main
     </operation>
     <operation name="insertarLocal">
       <input wsam:Action="http://services.pucp.edu.pe/LocalWS/insertarLocalRequest" message="tns:insertarLocal" />
@@ -56,9 +76,14 @@
       <input wsam:Action="http://services.pucp.edu.pe/LocalWS/eliminarLocalRequest" message="tns:eliminarLocal" />
       <output wsam:Action="http://services.pucp.edu.pe/LocalWS/eliminarLocalResponse" message="tns:eliminarLocalResponse" />
     </operation>
+    <operation name="listarLocales">
+      <input wsam:Action="http://services.pucp.edu.pe/LocalWS/listarLocalesRequest" message="tns:listarLocales" />
+      <output wsam:Action="http://services.pucp.edu.pe/LocalWS/listarLocalesResponse" message="tns:listarLocalesResponse" />
+    </operation>
   </portType>
   <binding name="LocalWSPortBinding" type="tns:LocalWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+<<<<<<< HEAD
     <operation name="modificarLocal">
       <soap:operation soapAction="" />
       <input>
@@ -69,6 +94,9 @@
       </output>
     </operation>
     <operation name="listarLocales">
+=======
+    <operation name="obtenerLocalPorId">
+>>>>>>> origin/main
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -96,6 +124,15 @@
       </output>
     </operation>
     <operation name="eliminarLocal">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="listarLocales">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

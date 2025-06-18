@@ -172,6 +172,20 @@ namespace ClinicaWeb.admin
             }
         }
 
+        protected void btnPacientes_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                RegistrarActividad("Navegó a Gestión de Pacientes");
+                Response.Redirect("pacientes.aspx");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error en btnPacientes_Click: {ex.Message}");
+                Response.Redirect("pacientes.aspx");
+            }
+        }
+
         protected void btnEspecialidades_Click(object sender, EventArgs e)
         {
             try

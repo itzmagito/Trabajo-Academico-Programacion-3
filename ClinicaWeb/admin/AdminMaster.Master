@@ -35,12 +35,6 @@
                                 <span>Usuarios</span>
                             </asp:LinkButton>
                         </li>
-                        <li class="menu-item" id="menuPersonas">
-                            <asp:LinkButton runat="server" ID="btnPersonas" CssClass="menu-link" OnClick="btnPersonas_Click">
-                                <i class="fas fa-user-friends"></i>
-                                <span>Personas</span>
-                            </asp:LinkButton>
-                        </li>
                         <li class="menu-item" id="menuAdministradores">
                             <asp:LinkButton runat="server" ID="btnAdministradores" CssClass="menu-link" OnClick="btnAdministradores_Click">
                                 <i class="fas fa-user-shield"></i>
@@ -51,6 +45,12 @@
                             <asp:LinkButton runat="server" ID="btnMedicos" CssClass="menu-link" OnClick="btnMedicos_Click">
                                 <i class="fas fa-user-md"></i>
                                 <span>Médicos</span>
+                            </asp:LinkButton>
+                        </li>
+                        <li class="menu-item" id="menuPacientes">
+                            <asp:LinkButton runat="server" ID="btnPacientes" CssClass="menu-link" OnClick="btnPacientes_Click">
+                                <i class="fas fa-user-md"></i>
+                                <span>Pacientes</span>
                             </asp:LinkButton>
                         </li>
                         <li class="menu-item" id="menuEspecialidades">

@@ -115,9 +115,11 @@
     <Content Include="admin\nueva-especialidad.aspx" />
     <Content Include="admin\nuevo-local.aspx" />
     <Content Include="admin\PerfilMedico.aspx" />
+    <Content Include="admin\PerfilPaciente.aspx" />
     <Content Include="admin\RegistroPersona.aspx" />
     <Content Include="admin\reportes.aspx" />
     <Content Include="admin\personas.aspx" />
+    <Content Include="admin\pacientes.aspx" />
     <Content Include="admin\usuarios.aspx" />
     <Content Include="admin\AdminMaster.Master" />
     <None Include="Connected Services\ServiciosWS\AdministradorWS.wsdl" />
@@ -481,7 +483,6 @@
     <Content Include="doctor\agenda.aspx" />
     <Content Include="doctor\configuracionCuenta.aspx" />
     <Content Include="doctor\dashboard.aspx" />
-    <Content Include="doctor\horarios.aspx" />
     <Content Include="doctor\notificaciones.aspx" />
     <Content Include="doctor\pacientes.aspx" />
     <Content Include="doctor\reportes.aspx" />
@@ -688,6 +689,13 @@
     <Compile Include="admin\PerfilMedico.aspx.designer.cs">
       <DependentUpon>PerfilMedico.aspx</DependentUpon>
     </Compile>
+    <Compile Include="admin\PerfilPaciente.aspx.cs">
+      <DependentUpon>PerfilPaciente.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\PerfilPaciente.aspx.designer.cs">
+      <DependentUpon>PerfilPaciente.aspx</DependentUpon>
+    </Compile>
     <Compile Include="admin\RegistroPersona.aspx.cs">
       <DependentUpon>RegistroPersona.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -708,6 +716,13 @@
     </Compile>
     <Compile Include="admin\personas.aspx.designer.cs">
       <DependentUpon>personas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\pacientes.aspx.cs">
+      <DependentUpon>pacientes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\pacientes.aspx.designer.cs">
+      <DependentUpon>pacientes.aspx</DependentUpon>
     </Compile>
     <Compile Include="admin\usuarios.aspx.cs">
       <DependentUpon>usuarios.aspx</DependentUpon>
@@ -772,13 +787,6 @@
     </Compile>
     <Compile Include="doctor\DoctorMaster.Master.designer.cs">
       <DependentUpon>DoctorMaster.Master</DependentUpon>
-    </Compile>
-    <Compile Include="doctor\horarios.aspx.cs">
-      <DependentUpon>horarios.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="doctor\horarios.aspx.designer.cs">
-      <DependentUpon>horarios.aspx</DependentUpon>
     </Compile>
     <Compile Include="doctor\notificaciones.aspx.cs">
       <DependentUpon>notificaciones.aspx</DependentUpon>

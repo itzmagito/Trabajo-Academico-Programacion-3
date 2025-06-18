@@ -5,11 +5,19 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/MedicoWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
+<<<<<<< HEAD
   <message name="obtenerMedicoPorId">
     <part name="parameters" element="tns:obtenerMedicoPorId" />
   </message>
   <message name="obtenerMedicoPorIdResponse">
     <part name="parameters" element="tns:obtenerMedicoPorIdResponse" />
+=======
+  <message name="insertarMedico">
+    <part name="parameters" element="tns:insertarMedico" />
+  </message>
+  <message name="insertarMedicoResponse">
+    <part name="parameters" element="tns:insertarMedicoResponse" />
+>>>>>>> origin/main
   </message>
   <message name="modificarMedico">
     <part name="parameters" element="tns:modificarMedico" />
@@ -23,11 +31,17 @@
   <message name="eliminarMedicoResponse">
     <part name="parameters" element="tns:eliminarMedicoResponse" />
   </message>
-  <message name="insertarMedico">
-    <part name="parameters" element="tns:insertarMedico" />
+  <message name="eliminarMedico">
+    <part name="parameters" element="tns:eliminarMedico" />
   </message>
-  <message name="insertarMedicoResponse">
-    <part name="parameters" element="tns:insertarMedicoResponse" />
+  <message name="eliminarMedicoResponse">
+    <part name="parameters" element="tns:eliminarMedicoResponse" />
+  </message>
+  <message name="obtenerMedicoPorId">
+    <part name="parameters" element="tns:obtenerMedicoPorId" />
+  </message>
+  <message name="obtenerMedicoPorIdResponse">
+    <part name="parameters" element="tns:obtenerMedicoPorIdResponse" />
   </message>
   <message name="listarMedico">
     <part name="parameters" element="tns:listarMedico" />
@@ -36,9 +50,15 @@
     <part name="parameters" element="tns:listarMedicoResponse" />
   </message>
   <portType name="MedicoWS">
+<<<<<<< HEAD
     <operation name="obtenerMedicoPorId">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdRequest" message="tns:obtenerMedicoPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdResponse" message="tns:obtenerMedicoPorIdResponse" />
+=======
+    <operation name="insertarMedico">
+      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/insertarMedicoRequest" message="tns:insertarMedico" />
+      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/insertarMedicoResponse" message="tns:insertarMedicoResponse" />
+>>>>>>> origin/main
     </operation>
     <operation name="modificarMedico">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoRequest" message="tns:modificarMedico" />
@@ -48,9 +68,13 @@
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoRequest" message="tns:eliminarMedico" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoResponse" message="tns:eliminarMedicoResponse" />
     </operation>
-    <operation name="insertarMedico">
-      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/insertarMedicoRequest" message="tns:insertarMedico" />
-      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/insertarMedicoResponse" message="tns:insertarMedicoResponse" />
+    <operation name="eliminarMedico">
+      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoRequest" message="tns:eliminarMedico" />
+      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoResponse" message="tns:eliminarMedicoResponse" />
+    </operation>
+    <operation name="obtenerMedicoPorId">
+      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdRequest" message="tns:obtenerMedicoPorId" />
+      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdResponse" message="tns:obtenerMedicoPorIdResponse" />
     </operation>
     <operation name="listarMedico">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/listarMedicoRequest" message="tns:listarMedico" />
@@ -59,7 +83,11 @@
   </portType>
   <binding name="MedicoWSPortBinding" type="tns:MedicoWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+<<<<<<< HEAD
     <operation name="obtenerMedicoPorId">
+=======
+    <operation name="insertarMedico">
+>>>>>>> origin/main
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -86,7 +114,16 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="insertarMedico">
+    <operation name="eliminarMedico">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="obtenerMedicoPorId">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
