@@ -42,4 +42,11 @@ public class MedicoWS {
         boMedico = new MedicoBO();
         return boMedico.obtenerPorId(idMedico);
     }
+        
+    @WebMethod(operationName = "obtenerMedicoXUser")
+    public Medico obtenerMedicoXUser(
+            @WebParam(name = "idMedico") int idUser){
+        boMedico = new MedicoBO();
+        return boMedico.obtenerMedicoXUser(idUser);
+    }
 }

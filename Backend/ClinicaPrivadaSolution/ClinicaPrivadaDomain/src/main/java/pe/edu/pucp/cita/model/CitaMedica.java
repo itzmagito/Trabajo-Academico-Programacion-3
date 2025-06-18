@@ -2,14 +2,15 @@ package pe.edu.pucp.cita.model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Date;
 import pe.edu.pucp.empresa.model.Consultorio;
 import pe.edu.pucp.usuario.model.Medico;
 import pe.edu.pucp.usuario.model.Paciente;
 
 public class CitaMedica {
     private int idCita;
-    private LocalDate fecha;
-    private LocalTime hora;
+    private Date fecha;
+    private Date hora;
     private double precio;
     private EstadoCita estado;
     private Modalidad modalidad;
@@ -24,7 +25,7 @@ public class CitaMedica {
     //Constructores
     public CitaMedica(){}
 
-    public CitaMedica( LocalDate fecha, LocalTime hora, EstadoCita estado, 
+    public CitaMedica(Date fecha, Date hora, EstadoCita estado, 
                       double precio, Modalidad modalidad) {
         this.fecha = fecha;
         this.hora = hora;
@@ -52,19 +53,19 @@ public class CitaMedica {
         this.consultorio = consultorio;
     }
 
-    public LocalDate getFecha() {
+    public Date getFecha() {
         return this.fecha;
     }
 
-    public void setFecha(LocalDate fecha) {
+    public void setFecha(Date fecha) {
         this.fecha = fecha;
     }
 
-    public LocalTime getHora() {
+    public Date getHora() {
         return this.hora;
     }
 
-    public void setHora(LocalTime hora) {
+    public void setHora(Date hora) {
         this.hora = hora;
     }
     

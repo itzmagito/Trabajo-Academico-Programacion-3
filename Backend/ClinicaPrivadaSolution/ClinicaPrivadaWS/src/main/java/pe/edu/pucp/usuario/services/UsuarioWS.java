@@ -55,8 +55,10 @@ public class UsuarioWS {
     }
     
     @WebMethod(operationName = "obtenerUsuarioPorUsername")
-    public Usuario obtenerUsuarioPorUsername(
+    public int obtenerUsuarioPorUsername(
             @WebParam(name = "username") String username){
         return boUsuario.obtenerPorUsername(username);
     }
+
+    
 }

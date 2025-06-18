@@ -90,9 +90,9 @@
       <xs:element name="activo" type="xs:boolean" />
       <xs:element minOccurs="0" name="consultorio" type="tns:consultorio" />
       <xs:element minOccurs="0" name="estado" type="tns:estadoCita" />
-      <xs:element minOccurs="0" name="fecha" type="tns:localDate" />
+      <xs:element minOccurs="0" name="fecha" type="xs:dateTime" />
       <xs:element minOccurs="0" name="historialClinico" type="tns:historialClinico" />
-      <xs:element minOccurs="0" name="hora" type="tns:localTime" />
+      <xs:element minOccurs="0" name="hora" type="xs:dateTime" />
       <xs:element name="idCita" type="xs:int" />
       <xs:element minOccurs="0" name="medico" type="tns:medico" />
       <xs:element minOccurs="0" name="modalidad" type="tns:modalidad" />
@@ -156,9 +156,6 @@
     </xs:complexContent>
   </xs:complexType>
   <xs:complexType name="localDate" final="extension restriction">
-    <xs:sequence />
-  </xs:complexType>
-  <xs:complexType name="localTime" final="extension restriction">
     <xs:sequence />
   </xs:complexType>
   <xs:complexType name="usuario">

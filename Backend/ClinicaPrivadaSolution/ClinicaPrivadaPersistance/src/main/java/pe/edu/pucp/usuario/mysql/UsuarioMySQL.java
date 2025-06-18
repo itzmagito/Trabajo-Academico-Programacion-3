@@ -147,7 +147,7 @@ public class UsuarioMySQL implements UsuarioDAO{
     }
     
     @Override
-    public Usuario obtenerPorUsername(String username) {
+    public int obtenerPorUsername(String username) {
         Usuario usuario = null;
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
         parametrosEntrada.put(1, username);
@@ -167,7 +167,12 @@ public class UsuarioMySQL implements UsuarioDAO{
         }finally{
             DBManager.getInstance().cerrarConexion();
         }
-        return usuario;
+        if (usuario != null && usuario.getIdUsuario() > 0) {
+            return usuario.getIdUsuario();
+        } else {
+            return 0;
+        }
+
     }
     
     @Override

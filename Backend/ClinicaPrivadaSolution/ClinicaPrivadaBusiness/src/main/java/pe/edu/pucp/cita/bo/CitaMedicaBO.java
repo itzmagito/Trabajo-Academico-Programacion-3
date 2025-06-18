@@ -4,7 +4,7 @@ import pe.edu.pucp.cita.dao.CitaMedicaDAO;
 import pe.edu.pucp.cita.model.CitaMedica;
 import pe.edu.pucp.cita.mysql.CitaMedicaMySQL;
 
-import java.time.LocalDate;
+import java.util.Date;
 import java.util.ArrayList;
 
 public class CitaMedicaBO {
@@ -42,7 +42,7 @@ public class CitaMedicaBO {
         return daoCitaMedica.cancelarCitaMedica(idCitaMedica); 
     }
 
-    public ArrayList<CitaMedica> obtenerCitasPorFecha(LocalDate fechaInicio, LocalDate fechaFin) {
+    public ArrayList<CitaMedica> obtenerCitasPorFecha(Date fechaInicio, Date fechaFin) {
         return daoCitaMedica.obtenerCitasPorFecha(fechaInicio, fechaFin);     
     }
 }

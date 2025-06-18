@@ -3,7 +3,7 @@ package pe.edu.pucp.cita.services;
 import jakarta.jws.WebService;
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebParam;
-import java.time.LocalDate;
+import java.util.Date;
 import java.util.ArrayList;
 import pe.edu.pucp.cita.bo.CitaMedicaBO;
 import pe.edu.pucp.cita.model.CitaMedica;
@@ -57,8 +57,8 @@ public class CitaMedicaWS {
     
     @WebMethod(operationName = "obtenerCitasPorFecha")
     public ArrayList<CitaMedica> obtenerCitasPorFecha(
-            @WebParam(name = "fechaInicio")LocalDate fechaInicio, 
-            @WebParam(name = "fechaFin")LocalDate fechaFin){
+            @WebParam(name = "fechaInicio")Date fechaInicio, 
+            @WebParam(name = "fechaFin")Date fechaFin){
         boCitaMedica = new CitaMedicaBO();
         return boCitaMedica.obtenerCitasPorFecha(fechaInicio, fechaFin);
     }

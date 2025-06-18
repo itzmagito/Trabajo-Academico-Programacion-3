@@ -1889,3 +1889,18 @@
     opacity: 0.6;
     pointer-events: none;
 }
+
+.contenedor-citas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Alinea todo a la derecha */
+    gap: 10px; /* Separación entre citas */
+}
+
+.cita-item {
+    width: 800px;
+    background-color: #f5f5f5;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
