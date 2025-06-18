@@ -390,6 +390,7 @@ namespace ClinicaWeb.admin
                 byte[] fotoBytes = ConvertirImagenABytes();
                 medico.foto = fotoBytes ?? new byte[0];
 
+
                 medico.departamento = new departamento();
                 medico.departamento.id = int.Parse(ddlDepartamento.SelectedValue);
                 medico.ciudad = new ciudad();

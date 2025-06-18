@@ -78,7 +78,10 @@
                             <div class="profile-dropdown">
                                 <button type="button" class="profile-button" onclick="toggleProfileDropdown()">
                                     <div class="profile-avatar">
-                                        <img src="https://via.placeholder.com/40" alt="Médico" />
+                                        <asp:Image ID="imgDoctorFoto" runat="server" CssClass="doctor-profile-image" />
+                                        <div class="doctor-avatar-placeholder" id="doctorAvatarPlaceholder">
+                                            <i class="fas fa-user-md"></i>
+                                        </div>
                                         <div class="online-indicator"></div>
                                     </div>
                                     <div class="profile-info">
@@ -196,4 +199,38 @@ if (document.readyState === 'loading') {
 } else {
     detectCurrentPage();
 }
+
+// Función para mostrar la foto del doctor
+function mostrarFotoDoctor() {
+    const doctorFoto = document.getElementById('<%= imgDoctorFoto.ClientID %>');
+    const doctorAvatarPlaceholder = document.getElementById('doctorAvatarPlaceholder');
+    
+    // Obtener la foto desde el ViewState (se pasará como variable JavaScript)
+    const fotoUrl = '<%= ViewState["FotoDoctor"] %>';
+    
+    if (fotoUrl && fotoUrl !== '') {
+        // Mostrar la foto real
+        doctorFoto.src = fotoUrl;
+        doctorFoto.style.display = 'block';
+        if (doctorAvatarPlaceholder) {
+            doctorAvatarPlaceholder.style.display = 'none';
+        }
+    } else {
+        // Mostrar el placeholder
+        doctorFoto.style.display = 'none';
+        if (doctorAvatarPlaceholder) {
+            doctorAvatarPlaceholder.style.display = 'flex';
+        }
+    }
+}
+
+// Ejecutar al cargar la página para mostrar la foto
+document.addEventListener('DOMContentLoaded', function() {
+    mostrarFotoDoctor();
+});
+
+// También ejecutar cuando la página se carga completamente
+window.addEventListener('load', function() {
+    mostrarFotoDoctor();
+});
 </script>
