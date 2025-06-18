@@ -72,7 +72,10 @@
                             <div class="profile-dropdown">
                                 <button type="button" class="profile-button" onclick="toggleProfileDropdown()">
                                     <div class="profile-avatar">
-                                        <img src="https://via.placeholder.com/40" alt="Paciente" />
+                                        <asp:Image ID="imgPacienteFoto" runat="server" CssClass="paciente-profile-image" />
+                                        <div class="paciente-avatar-placeholder" id="pacienteAvatarPlaceholder">
+                                            <i class="fas fa-user"></i>
+                                        </div>
                                         <div class="online-indicator"></div>
                                     </div>
                                     <div class="profile-info">
@@ -191,4 +194,38 @@ if (document.readyState === 'loading') {
 } else {
     detectCurrentPage();
 }
+
+// Función para mostrar la foto del paciente
+function mostrarFotoPaciente() {
+    const pacienteFoto = document.getElementById('<%= imgPacienteFoto.ClientID %>');
+    const pacienteAvatarPlaceholder = document.getElementById('pacienteAvatarPlaceholder');
+    
+    // Obtener la foto desde el ViewState (se pasará como variable JavaScript)
+    const fotoUrl = '<%= ViewState["FotoPaciente"] %>';
+    
+    if (fotoUrl && fotoUrl !== '') {
+        // Mostrar la foto real
+        pacienteFoto.src = fotoUrl;
+        pacienteFoto.style.display = 'block';
+        if (pacienteAvatarPlaceholder) {
+            pacienteAvatarPlaceholder.style.display = 'none';
+        }
+    } else {
+        // Mostrar el placeholder
+        pacienteFoto.style.display = 'none';
+        if (pacienteAvatarPlaceholder) {
+            pacienteAvatarPlaceholder.style.display = 'flex';
+        }
+    }
+}
+
+// Ejecutar al cargar la página para mostrar la foto
+document.addEventListener('DOMContentLoaded', function() {
+    mostrarFotoPaciente();
+});
+
+// También ejecutar cuando la página se carga completamente
+window.addEventListener('load', function() {
+    mostrarFotoPaciente();
+});
 </script>

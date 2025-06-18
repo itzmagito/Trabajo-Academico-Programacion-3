@@ -14,8 +14,10 @@ namespace ClinicaWeb.patient
         private UsuarioWSClient boUsuario;
         protected void Page_Load(object sender, EventArgs e)
         {
+            
             if (!IsPostBack)
             {
+                
                 if (Session["Usuario"] == null || Session["rol"]?.ToString() != "PACIENTE")
                 {
                     string rol = Session["rol"]?.ToString();
@@ -31,6 +33,7 @@ namespace ClinicaWeb.patient
                             Response.Redirect("~/InicioSesion.aspx");
                             break;
                     }
+
                 }
                 if (Session["NombrePaciente"] == null)
                 {
@@ -41,9 +44,42 @@ namespace ClinicaWeb.patient
 
                     Session["NombrePaciente"] = nombre ?? "Paciente";
                 }
+                cargarFoto();
             }
         }
+        private void cargarFoto()
+        {
+            try
+            {
+                boPersona = new PersonaWSClient();
+                boUsuario = new UsuarioWSClient();
+                int id = boUsuario.obtenerUsuarioPorUsername(Session["Usuario"]?.ToString());
 
+                byte[] fotoBytes = boPersona.obtenerFotoXUser(id);
+
+
+
+                if (fotoBytes != null && fotoBytes.Length > 0)
+                {
+                    // Convertir bytes a base64 para mostrar en la imagen
+                    string base64String = Convert.ToBase64String(fotoBytes);
+                    string imageUrl = "data:image/jpeg;base64," + base64String;
+
+                    // Guardar la URL de la imagen en ViewState para acceder desde el frontend
+                    ViewState["FotoPaciente"] = imageUrl;
+                }
+                else
+                {
+                    ViewState["FotoPaciente"] = null;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Si hay error al cargar la foto, no mostrar nada
+                ViewState["FotoPaciente"] = null;
+                System.Diagnostics.Debug.WriteLine($"Error al cargar foto del administrador: {ex.Message}");
+            }
+        }
         protected void IrInicio(object sender, EventArgs e) => Response.Redirect("dashboard.aspx");
         protected void IrCitas(object sender, EventArgs e) => Response.Redirect("citas.aspx");
         protected void IrHistorial(object sender, EventArgs e) => Response.Redirect("historial.aspx");
