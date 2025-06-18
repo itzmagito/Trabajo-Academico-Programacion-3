@@ -3,8 +3,9 @@ package pe.edu.pucp.cita.mysql;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import pe.edu.pucp.cita.dao.CitaMedicaDAO;
@@ -13,10 +14,7 @@ import pe.edu.pucp.cita.model.EstadoCita;
 import pe.edu.pucp.cita.model.HistorialClinico;
 import pe.edu.pucp.cita.model.Modalidad;
 import pe.edu.pucp.config.DBManager;
-import pe.edu.pucp.empresa.model.Ciudad;
 import pe.edu.pucp.empresa.model.Consultorio;
-import pe.edu.pucp.empresa.model.Departamento;
-import pe.edu.pucp.empresa.model.Local;
 import pe.edu.pucp.usuario.model.Medico;
 import pe.edu.pucp.usuario.model.Paciente;
 
@@ -26,33 +24,33 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
     
     @Override
     public int insertar(CitaMedica citaMedica) {
-        
-        Map<Integer,Object> parametrosSalida = new HashMap<>();
-        Map<Integer,Object> parametrosEntrada = new HashMap<>();
-        parametrosSalida.put(1, Types.INTEGER);
-        parametrosEntrada.put(2, citaMedica.getIdCita());
-        parametrosEntrada.put(3, citaMedica.getFecha());
-        parametrosEntrada.put(4, citaMedica.getHora());
-        parametrosEntrada.put(5, citaMedica.getPrecio());
-        parametrosEntrada.put(6, citaMedica.getEstado().toString());
-        parametrosEntrada.put(7, citaMedica.getModalidad().toString());
-        parametrosEntrada.put(8, citaMedica.getPaciente().getCodigoPaciente());
-        parametrosEntrada.put(9, citaMedica.getMedico().getCodigoMedico());
-        parametrosEntrada.put(10, citaMedica.getConsultorio().getIdConsultorio());
-        parametrosEntrada.put(11, citaMedica.getHistorialClinico().getIdHistorial());
-        parametrosEntrada.put(12, citaMedica.isActivo());
-        DBManager.getInstance().ejecutarProcedimiento("insertar_cita_medica", parametrosEntrada, parametrosSalida);
-        citaMedica.setIdCita((int) parametrosSalida.get(1));
+        Map<Integer, Object> parametrosEntrada = new HashMap<>();
+
+        parametrosEntrada.put(1, citaMedica.getFecha());
+        parametrosEntrada.put(2, new java.sql.Time(citaMedica.getHora().getTime()));
+        parametrosEntrada.put(3, citaMedica.getPrecio());
+        parametrosEntrada.put(4, citaMedica.getEstado().toString());
+        parametrosEntrada.put(5, citaMedica.getModalidad().toString());
+        parametrosEntrada.put(6, citaMedica.getPaciente().getCodigoPaciente());
+        parametrosEntrada.put(7, citaMedica.getMedico().getCodigoMedico());
+        parametrosEntrada.put(8, citaMedica.getConsultorio().getIdConsultorio());
+        parametrosEntrada.put(9, citaMedica.getHistorialClinico().getIdHistorial());
+
+        DBManager.getInstance().ejecutarProcedimiento(
+            "insertar_cita_medica", parametrosEntrada, null
+        );
+
         System.out.println("Se ha realizado el registro de la cita");
-        return citaMedica.getIdCita();
+        return 1; 
     }
     
-    @Override
+        @Override
     public int modificar(CitaMedica citaMedica) {
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
         parametrosEntrada.put(1, citaMedica.getIdCita());
         parametrosEntrada.put(2, citaMedica.getFecha());
-        parametrosEntrada.put(3, citaMedica.getHora());
+        parametrosEntrada.put(3, new java.sql.Time(citaMedica.getHora().getTime()));
+
         parametrosEntrada.put(4, citaMedica.getPrecio());
         parametrosEntrada.put(5, citaMedica.getEstado().toString());
         parametrosEntrada.put(6, citaMedica.getModalidad().toString());
