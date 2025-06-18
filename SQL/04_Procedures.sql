@@ -930,18 +930,12 @@ END$$
 
 
 CREATE PROCEDURE modificar_disponibilidad(
-    IN _idDisponibilidad INT,
-    IN _dia ENUM('LUNES','MARTES','MIERCOLES','JUEVES','VIERNES','SABADO','DOMINGO'),
-    IN _horaInicio TIME,
-    IN _horaFin TIME,
+	IN _idDisponibilidad int,
     IN _activo TINYINT(2)
 )
 BEGIN
     UPDATE Disponibilidad
-    SET dia = _dia,
-        horaInicio = _horaInicio,
-        horaFin = _horaFin,
-        activo = _activo
+    SET activo = _activo
     WHERE idDisponibilidad = _idDisponibilidad;
 END$$
 
