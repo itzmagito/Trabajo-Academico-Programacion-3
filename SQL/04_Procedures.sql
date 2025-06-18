@@ -1195,8 +1195,58 @@ CREATE PROCEDURE reporte_citas_por_fecha (
     IN _fechaFin DATE
 )
 BEGIN
-    SELECT * FROM CitaMedica
-    WHERE fecha BETWEEN _fechaInicio AND _fechaFin;
+    SELECT
+        cm.idCitaMedica,
+        cm.fecha,
+        cm.hora,
+        cm.precio,
+        cm.estado,
+        cm.modalidad,
+
+        -- PACIENTE
+        pac.codigoPaciente,
+        perPac.nombres AS nombresPaciente,
+        perPac.primerApellido AS primerApellidoPaciente,
+        perPac.segundoApellido AS segundoApellidoPaciente,
+
+        -- MÉDICO
+        med.codigoMedico,
+        perMed.nombres AS nombresMedico,
+        perMed.primerApellido AS primerApellidoMedico,
+        perMed.segundoApellido AS segundoApellidoMedico,
+
+        -- CONSULTORIO
+        con.idConsultorio,
+        con.numConsultorio,
+        con.piso,
+
+        -- LOCAL
+        loc.idLocal,
+        loc.direccion AS direccionLocal,
+
+        -- CIUDAD Y DEPARTAMENTO
+        ciu.nombre AS ciudadLocal,
+        dep.nombre AS departamentoLocal,
+
+        -- HISTORIAL
+        IFNULL(h.idHistorial, 0) AS idHistorial
+
+    FROM CitaMedica cm
+    INNER JOIN Paciente pac ON cm.codigoPaciente = pac.codigoPaciente
+    INNER JOIN Persona perPac ON pac.codigoPaciente = perPac.docIdentidad
+
+    INNER JOIN Medico med ON cm.codigoMedico = med.codigoMedico
+    INNER JOIN Persona perMed ON med.codigoMedico = perMed.docIdentidad
+
+    INNER JOIN Consultorio con ON cm.idConsultorio = con.idConsultorio
+    INNER JOIN Local loc ON con.idLocal = loc.idLocal
+    INNER JOIN Ciudad ciu ON loc.ciudad_id = ciu.id
+    INNER JOIN Departamento dep ON loc.departamento_id = dep.id
+
+    LEFT JOIN HistorialClinico h ON cm.idHistorial = h.idHistorial
+
+    WHERE cm.fecha BETWEEN _fechaInicio AND _fechaFin
+      AND cm.activo = 1;
 END$$
 
 -- Diagnósticos por fecha
