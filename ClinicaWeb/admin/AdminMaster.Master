@@ -97,9 +97,9 @@
                                 <button type="button" class="profile-button" onclick="toggleProfileDropdown()">
                                     <div class="profile-avatar">
                                         <asp:Image ID="imgAdminFoto" runat="server" CssClass="admin-profile-image" />
-                                        <!--<div class="admin-avatar-placeholder" id="adminAvatarPlaceholder">
+                                        <div class="admin-avatar-placeholder" id="adminAvatarPlaceholder">
                                             <i class="fas fa-user-shield"></i>
-                                        </div>-->
+                                        </div>
                                         <div class="online-indicator"></div>
                                     </div>
                                     <div class="profile-info">
@@ -239,11 +239,15 @@ function mostrarFotoAdmin() {
         // Mostrar la foto real
         adminFoto.src = fotoUrl;
         adminFoto.style.display = 'block';
-        adminAvatarPlaceholder.style.display = 'none';
+        if (adminAvatarPlaceholder) {
+            adminAvatarPlaceholder.style.display = 'none';
+        }
     } else {
         // Mostrar el placeholder
         adminFoto.style.display = 'none';
-        adminAvatarPlaceholder.style.display = 'flex';
+        if (adminAvatarPlaceholder) {
+            adminAvatarPlaceholder.style.display = 'flex';
+        }
     }
 }
 
