@@ -35,6 +35,12 @@
   <message name="obtenerMedicoPorIdResponse">
     <part name="parameters" element="tns:obtenerMedicoPorIdResponse" />
   </message>
+  <message name="obtenerMedicoXUser">
+    <part name="parameters" element="tns:obtenerMedicoXUser" />
+  </message>
+  <message name="obtenerMedicoXUserResponse">
+    <part name="parameters" element="tns:obtenerMedicoXUserResponse" />
+  </message>
   <portType name="MedicoWS">
     <operation name="listarMedico">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/listarMedicoRequest" message="tns:listarMedico" />
@@ -55,6 +61,10 @@
     <operation name="obtenerMedicoPorId">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdRequest" message="tns:obtenerMedicoPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdResponse" message="tns:obtenerMedicoPorIdResponse" />
+    </operation>
+    <operation name="obtenerMedicoXUser">
+      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoXUserRequest" message="tns:obtenerMedicoXUser" />
+      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoXUserResponse" message="tns:obtenerMedicoXUserResponse" />
     </operation>
   </portType>
   <binding name="MedicoWSPortBinding" type="tns:MedicoWS">
@@ -96,6 +106,15 @@
       </output>
     </operation>
     <operation name="obtenerMedicoPorId">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="obtenerMedicoXUser">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

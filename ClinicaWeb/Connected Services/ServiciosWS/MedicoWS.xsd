@@ -10,6 +10,8 @@
   <xs:element name="modificarMedicoResponse" type="tns:modificarMedicoResponse" />
   <xs:element name="obtenerMedicoPorId" type="tns:obtenerMedicoPorId" />
   <xs:element name="obtenerMedicoPorIdResponse" type="tns:obtenerMedicoPorIdResponse" />
+  <xs:element name="obtenerMedicoXUser" type="tns:obtenerMedicoXUser" />
+  <xs:element name="obtenerMedicoXUserResponse" type="tns:obtenerMedicoXUserResponse" />
   <xs:complexType name="insertarMedico">
     <xs:sequence>
       <xs:element minOccurs="0" name="medico" type="tns:medico" />
@@ -184,6 +186,16 @@
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="obtenerMedicoPorIdResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:medico" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerMedicoXUser">
+    <xs:sequence>
+      <xs:element name="idMedico" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerMedicoXUserResponse">
     <xs:sequence>
       <xs:element minOccurs="0" name="return" type="tns:medico" />
     </xs:sequence>

@@ -151,6 +151,9 @@ namespace ClinicaWeb.doctor
             DisponibilidadWSClient client = new DisponibilidadWSClient();
             UsuarioWSClient boUsuario = new UsuarioWSClient();
             PersonaWSClient boPersona = new PersonaWSClient();
+            MedicoWSClient boMedico = new MedicoWSClient();
+            int id = boUsuario.obtenerUsuarioPorUsername(Session["Usuario"]?.ToString());
+            medico med = boMedico.obtenerMedicoXUser(id);
 
             // Lunes
             disponibilidad dispLunes = new disponibilidad();
@@ -160,7 +163,7 @@ namespace ClinicaWeb.doctor
             dispLunes.horaFinSpecified = true;
             dispLunes.activo = ViewState["LunesActivo"] as bool? ?? true;
             dispLunes.medico = new medico();
-            dispLunes.medico.codigoMedico = "22211411"; // Asignar el código del médico
+            dispLunes.medico.codigoMedico = med.codigoMedico; // Asignar el código del médico
             if (dispLunes.activo) {
                 dispLunes.activo = false;
                 client.insertarDisponibilidad(dispLunes, "LUNES");
@@ -175,7 +178,7 @@ namespace ClinicaWeb.doctor
             dispMartes.horaFinSpecified = true;
             dispMartes.activo = ViewState["MartesActivo"] as bool? ?? true;
             dispMartes.medico = new medico();
-            dispMartes.medico.codigoMedico = "22211411"; // Asignar el código del médico
+            dispMartes.medico.codigoMedico = med.codigoMedico; // Asignar el código del médico
             if (dispMartes.activo)
             {
                 dispMartes.activo = false;
@@ -192,7 +195,7 @@ namespace ClinicaWeb.doctor
             dispMiercoles.horaFinSpecified = true;
             dispMiercoles.activo = ViewState["MiercolesActivo"] as bool? ?? true;
             dispMiercoles.medico = new medico();
-            dispMiercoles.medico.codigoMedico = "22211411"; // Asignar el código del médico
+            dispMiercoles.medico.codigoMedico = med.codigoMedico; // Asignar el código del médico
             if (dispMiercoles.activo)
             {
                 dispMiercoles.activo = false;
@@ -209,7 +212,7 @@ namespace ClinicaWeb.doctor
             dispJueves.horaFinSpecified = true;
             dispJueves.activo = ViewState["JuevesActivo"] as bool? ?? true;
             dispJueves.medico = new medico();
-            dispJueves.medico.codigoMedico = "22211411"; // Asignar el código del médico
+            dispJueves.medico.codigoMedico = med.codigoMedico; // Asignar el código del médico
             if (dispJueves.activo)
             {
                 dispJueves.activo = false;
@@ -226,7 +229,7 @@ namespace ClinicaWeb.doctor
             dispViernes.horaFinSpecified = true;
             dispViernes.activo = ViewState["ViernesActivo"] as bool? ?? true;
             dispViernes.medico = new medico();
-            dispViernes.medico.codigoMedico = "22211411"; // Asignar el código del médico
+            dispViernes.medico.codigoMedico = med.codigoMedico; // Asignar el código del médico
             if (dispViernes.activo)
             {
                 dispViernes.activo = false;
