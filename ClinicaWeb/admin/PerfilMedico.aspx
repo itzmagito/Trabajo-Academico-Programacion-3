@@ -1,67 +1,41 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PerfilMedico.aspx.cs" Inherits="ClinicaWeb.admin.PerfilMedico" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/admin/AdminMaster.master" AutoEventWireup="true" CodeBehind="PerfilMedico.aspx.cs" Inherits="ClinicaWeb.admin.PerfilMedico" %>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Perfil Médico - NeoSalud</title>
-    <link rel="stylesheet" href="../../styles.css" />
-    <link rel="stylesheet" href="../../styles/admin.css" />
-    <link rel="stylesheet" href="../../styles/medicos.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-</head>
-<body>
-    <form id="form1" runat="server">
-        <div class="contenedor-admin">
-            <aside class="sidebar">
-                <div class="logo-sidebar">
-                    <i class="fas fa-heartbeat"></i>
-                    <h2>NeoSalud</h2>
-                </div>
-                <nav class="menu-admin">
-                    <ul>
-                        <li><asp:LinkButton runat="server" ID="btnDashboard" OnClick="btnDashboard_Click"><i class="fas fa-home"></i> Dashboard</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnUsuarios" OnClick="btnUsuarios_Click"><i class="fas fa-users"></i> Usuarios</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnMedicos" CssClass="activo" OnClick="btnMedicos_Click"><i class="fas fa-user-md"></i> Médicos</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnEspecialidades" OnClick="btnEspecialidades_Click"><i class="fas fa-stethoscope"></i> Especialidades</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnLocales" OnClick="btnLocales_Click"><i class="fas fa-hospital"></i> Locales</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnReportes" OnClick="btnReportes_Click"><i class="fas fa-chart-bar"></i> Reportes</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnConfiguracion" OnClick="btnConfiguracion_Click"><i class="fas fa-cog"></i> Configuración</asp:LinkButton></li>
-                    </ul>
-                </nav>
-            </aside>
-            <main class="contenido-principal">
-                <div class="pagina-gestion">
-                    <div class="encabezado-gestion">
-                        <h1>Perfil del Médico</h1>
-                    </div>
-                    <div class="tarjeta-gestion" style="max-width: 600px; margin: 0 auto;">
-                        <div class="tarjeta-contenido">
-                            <div class="info-basica">
-                                <h2 style="margin-bottom:0.2em;">
-                                    <asp:Label ID="lblNombreCompleto" runat="server" CssClass="perfil-label" />
-                                </h2>
-                            </div>
-                            <div class="medico-detalles">
-                                <div class="detalle-item"><i class="fas fa-id-badge"></i> <b>Código:</b> <asp:Label ID="lblCodigoMedico" runat="server" /></div>
-                                <div class="detalle-item"><i class="fas fa-envelope"></i> <b>Email:</b> <asp:Label ID="lblEmail" runat="server" /></div>
-                                <div class="detalle-item"><i class="fas fa-certificate"></i> <b>N° Colegiatura:</b> <asp:Label ID="lblNumColegiatura" runat="server" /></div>
-                                <div class="detalle-item"><i class="fas fa-phone"></i> <b>Teléfono:</b> <asp:Label ID="lblTelefono" runat="server" /></div>
-                                <div class="detalle-item"><i class="fas fa-map-marker-alt"></i> <b>Dirección:</b> <asp:Label ID="lblDireccion" runat="server" /></div>
-                                <div class="detalle-item"><i class="fas fa-venus-mars"></i> <b>Género:</b> <asp:Label ID="lblGenero" runat="server" /></div>
-                                <div class="detalle-item"><i class="fas fa-check-circle"></i> <b>Estado:</b> <asp:Label ID="lblEstado" runat="server" /></div>
-                                <div class="detalle-item"><i class="fas fa-stethoscope"></i> <b>Especialidad:</b> <asp:Label ID="lblEspecialidad" runat="server" /></div>
-                            </div>
-                            <div class="medico-acciones" style="margin-top:2rem; display:flex; gap:1rem;">
-                                <asp:Button ID="btnRegresar" runat="server" Text="Regresar" CssClass="btn-accion-secundario" OnClick="btnRegresar_Click" />
-                                <asp:Button ID="btnEditar" runat="server" Text="Editar" CssClass="btn-accion-principal" OnClick="btnEditar_Click" />
-                                <asp:Button ID="btnEliminar" runat="server" Text="Eliminar" CssClass="btn-accion-eliminar" OnClick="btnEliminar_Click" />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </main>
+<asp:Content ID="TitleContent" ContentPlaceHolderID="TitleContent" runat="server">
+    Perfil del Médico - NeoSalud
+</asp:Content>
+
+<asp:Content ID="HeadContent" ContentPlaceHolderID="HeadContent" runat="server">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</asp:Content>
+
+<asp:Content ID="MainContent" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="d-flex justify-content-center mt-4">
+        <div class="card shadow p-4" style="max-width: 600px; width: 100%;">
+            <h3 class="mb-4 text-center">Perfil del Médico</h3>
+            <h5 class="text-primary mb-4 text-center">
+                <asp:Label ID="lblNombreCompleto" runat="server" Text=""></asp:Label>
+            </h5>
+            <div class="mb-2"><i class="fas fa-id-card"></i> <strong>Código:</strong> <asp:Label ID="lblCodigo" runat="server" /></div>
+            <div class="mb-2"><i class="fas fa-envelope"></i> <strong>Email:</strong> <asp:Label ID="lblEmail" runat="server" /></div>
+            <div class="mb-2"><i class="fas fa-certificate"></i> <strong>N° Colegiatura:</strong> <asp:Label ID="lblColegiatura" runat="server" /></div>
+            <div class="mb-2"><i class="fas fa-phone"></i> <strong>Teléfono:</strong> <asp:Label ID="lblTelefono" runat="server" /></div>
+            <div class="mb-2"><i class="fas fa-map-marker-alt"></i> <strong>Dirección:</strong> <asp:Label ID="lblDireccion" runat="server" /></div>
+            <div class="mb-2"><i class="fas fa-venus-mars"></i> <strong>Género:</strong> <asp:Label ID="lblGenero" runat="server" /></div>
+            <div class="mb-2"><i class="fas fa-calendar-alt"></i> <strong>Fecha de Nacimiento:</strong> <asp:Label ID="lblFechaNacimiento" runat="server" /></div>
+            <div class="mb-2"><i class="fas fa-check-circle"></i> <strong>Estado:</strong> <asp:Label ID="lblEstado" runat="server" /></div>
+            <div class="mb-4"><i class="fas fa-stethoscope"></i> <strong>Especialidad:</strong> <asp:Label ID="lblEspecialidad" runat="server" /></div>
+            <div class="d-flex gap-2 justify-content-center">
+                <asp:Button runat="server" ID="btnRegresar" CssClass="btn btn-outline-secondary" Text="Regresar" OnClick="btnRegresar_Click" />
+                <asp:Button runat="server" ID="btnEditar" CssClass="btn btn-primary" Text="Editar" OnClick="btnEditar_Click" />
+                <asp:Button runat="server" ID="btnEliminar" CssClass="btn btn-danger" Text="Eliminar" OnClientClick="return confirmarEliminacion();" OnClick="btnEliminar_Click" />
+            </div>
         </div>
-    </form>
-</body>
-</html>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript">
+        function confirmarEliminacion() {
+            return confirm("¿Estás seguro de que deseas eliminar este médico?");
+        }
+    </script>
+</asp:Content>

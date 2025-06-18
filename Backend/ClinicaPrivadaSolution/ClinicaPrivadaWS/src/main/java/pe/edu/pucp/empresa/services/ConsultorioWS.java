@@ -42,4 +42,12 @@ public class ConsultorioWS {
         boConsultorio = new ConsultorioBO();
         return boConsultorio.obtenerPorId(idConsultorio);
     }
+    
+    @WebMethod(operationName = "listarConsultoriosPorIdLocal")
+    public ArrayList<Consultorio> listarConsultoriosPorIdLocal(
+            @WebParam(name = "idLocal") int idLocal){
+        boConsultorio = new ConsultorioBO();
+        return boConsultorio.listarPorIdLocal(idLocal);
+    }
+
 }

@@ -408,17 +408,19 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarPorIdLocalResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.insertarDisponibilidadResponse.datasource">
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerNombreXIdUserResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerFotoXUserResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Connected Services\ServiciosWS\ConsultorioWS.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ServiciosWS\DepartamentoWS.wsdl" />
-    <None Include="Connected Services\ServiciosWS\DisponibilidadWS.wsdl" />
-    <None Include="Connected Services\ServiciosWS\DisponibilidadWS.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Connected Services\ServiciosWS\EmpresaWS.wsdl" />
     <None Include="Connected Services\ServiciosWS\EspecialidadWS.wsdl" />
     <None Include="Connected Services\ServiciosWS\EspecialidadWS.xsd">

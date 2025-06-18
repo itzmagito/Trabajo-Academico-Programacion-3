@@ -35,20 +35,12 @@ import pe.edu.pucp.empresa.bo.EmpresaBO;
 import pe.edu.pucp.empresa.bo.EspecialidadBO;
 import pe.edu.pucp.empresa.bo.LocalBO;
 import pe.edu.pucp.empresa.model.Departamento;
+import pe.edu.pucp.usuario.bo.PersonaBO;
 import pe.edu.pucp.usuario.bo.UsuarioBO;
 
 public class Principal {
     public static void main(String[] args) throws IOException, Exception{
-        Rol rol1 = Rol.ADMINISTRADOR;
-        Usuario user=new Usuario("pruebaPersona3","pacienteprueba1",rol1);
-        UsuarioBO userBO= new UsuarioBO();
-        userBO.insertar(user);
-        //String rolVeri=userBO.verificar("probando3", "contraseña3");
-        //System.out.println("el rol es: "+rolVeri);
-        Administrador admin = new Administrador("992123123","prueba","pruebaApe1","pruebaApe2","+51 728291721","av prueba","prueba@hotmail.com",
-        new Date(99, 3, 17),'M',new byte[0],  user);
-        AdministradorBO adminBO=new AdministradorBO();
-        adminBO.insertar(admin);
+
         /*  public Administrador(String docIdentidad, String nombres, String primerApellido, String segundoApellido,
                         String telefono, String direccion, String email, Date fechaNacimiento, char genero,byte[] foto,
                         Usuario usuario){
@@ -56,6 +48,14 @@ public class Principal {
         this.codigoAdministrador = getDocIdentidad();
         
     }*/
+        PersonaBO boPersona =new PersonaBO();
+        byte[] foto = boPersona.obtenerFotoXUser(49);
+        
+        if (foto != null) {
+            System.out.println("Foto asignada a persona. Tamaño: " + foto);
+        } else {
+            System.out.println("No se pudo obtener la foto.");
+        }
     }
 }
 

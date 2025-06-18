@@ -5,6 +5,12 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/HistorialClinicoWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
+  <message name="modificarHistorialClinico">
+    <part name="parameters" element="tns:modificarHistorialClinico" />
+  </message>
+  <message name="modificarHistorialClinicoResponse">
+    <part name="parameters" element="tns:modificarHistorialClinicoResponse" />
+  </message>
   <message name="insertarHistorialClinico">
     <part name="parameters" element="tns:insertarHistorialClinico" />
   </message>
@@ -23,13 +29,11 @@
   <message name="eliminarHistorialClinicoResponse">
     <part name="parameters" element="tns:eliminarHistorialClinicoResponse" />
   </message>
-  <message name="modificarHistorialClinico">
-    <part name="parameters" element="tns:modificarHistorialClinico" />
-  </message>
-  <message name="modificarHistorialClinicoResponse">
-    <part name="parameters" element="tns:modificarHistorialClinicoResponse" />
-  </message>
   <portType name="HistorialClinicoWS">
+    <operation name="modificarHistorialClinico">
+      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoRequest" message="tns:modificarHistorialClinico" />
+      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoResponse" message="tns:modificarHistorialClinicoResponse" />
+    </operation>
     <operation name="insertarHistorialClinico">
       <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoRequest" message="tns:insertarHistorialClinico" />
       <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoResponse" message="tns:insertarHistorialClinicoResponse" />
@@ -42,13 +46,18 @@
       <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoRequest" message="tns:eliminarHistorialClinico" />
       <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoResponse" message="tns:eliminarHistorialClinicoResponse" />
     </operation>
-    <operation name="modificarHistorialClinico">
-      <input wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoRequest" message="tns:modificarHistorialClinico" />
-      <output wsam:Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoResponse" message="tns:modificarHistorialClinicoResponse" />
-    </operation>
   </portType>
   <binding name="HistorialClinicoWSPortBinding" type="tns:HistorialClinicoWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="modificarHistorialClinico">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
     <operation name="insertarHistorialClinico">
       <soap:operation soapAction="" />
       <input>
@@ -68,15 +77,6 @@
       </output>
     </operation>
     <operation name="eliminarHistorialClinico">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="modificarHistorialClinico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

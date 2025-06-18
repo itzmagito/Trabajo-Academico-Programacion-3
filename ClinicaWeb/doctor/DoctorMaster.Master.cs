@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ClinicaWeb.ServiciosWS;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -9,8 +10,11 @@ namespace ClinicaWeb.doctor
 {
     public partial class DoctorMaster : System.Web.UI.MasterPage
     {
+        private PersonaWSClient boPersona;
+        private UsuarioWSClient boUsuario;
         protected void Page_Load(object sender, EventArgs e)
         {
+            cargarFoto();
             if (!IsPostBack)
             {
                 if (Session["Usuario"] == null || Session["rol"]?.ToString() != "MEDICO")
@@ -29,9 +33,45 @@ namespace ClinicaWeb.doctor
                             break;
                     }
                 }
+                if (Session["NombreDoctor"] == null)
+                {
+                    boUsuario = new UsuarioWSClient();
+                    boPersona = new PersonaWSClient();
+                    int id = boUsuario.obtenerUsuarioPorUsername(Session["Usuario"]?.ToString());
+                    string nombre = boPersona.obtenerNombreXIdUser(id);
+
+                    Session["NombreDoctor"] = nombre ?? "Doctor";
+                }
             }
         }
 
+        private void cargarFoto()
+        {
+            try
+            {
+                boPersona = new PersonaWSClient();
+                byte[] fotoBytes = boPersona.obtenerFotoXUser(Convert.ToInt32(Session["idUsario"]));
+
+                if (fotoBytes != null && fotoBytes.Length > 0)
+                {
+                    // Convertir bytes a base64 para mostrar en la imagen
+                    string base64String = Convert.ToBase64String(fotoBytes);
+                    string imageUrl = "data:image/jpeg;base64," + base64String;
+
+                    // Guardar la URL de la imagen en ViewState para acceder desde el frontend
+                    ViewState["FotoUsuario"] = imageUrl;
+                }
+                else
+                {
+                    ViewState["FotoUsuario"] = null;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Si hay error al cargar la foto, no mostrar nada
+                ViewState["FotoUsuario"] = null;
+            }
+        }
         protected void IrDashboard(object sender, EventArgs e) => Response.Redirect("dashboard.aspx");
         protected void IrAgenda(object sender, EventArgs e) => Response.Redirect("agenda.aspx");
         protected void IrPacientes(object sender, EventArgs e) => Response.Redirect("pacientes.aspx");

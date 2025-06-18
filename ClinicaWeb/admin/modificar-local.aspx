@@ -42,7 +42,7 @@
                     <label for="ddlDepartamento">Departamento</label>
                     <asp:UpdatePanel ID="upDepartamentoCiudad" runat="server">
                         <ContentTemplate>
-                            <asp:DropDownList ID="ddlDepartamento" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlDepartamento_SelectedIndexChanged" />
+                            <asp:DropDownList ID="ddlDepartamento" runat="server" CssClass="form-control" />
                             <br />
                             <label for="ddlCiudad">Ciudad</label>
                             <asp:DropDownList ID="ddlCiudad" runat="server" CssClass="form-control" />
@@ -62,6 +62,65 @@
                         <asp:ListItem Text="Inactivo" Value="0"></asp:ListItem>
                     </asp:DropDownList>
                 </div>
+
+                <!-- Consultorios -->
+                <div class="form-grupo">
+                    <label>Consultorios</label>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <asp:TextBox ID="txtNumConsultorio" runat="server" CssClass="form-control" placeholder="N° Consultorio" />
+                        </div>
+                        <div class="col-md-4">
+                            <asp:TextBox ID="txtPisoConsultorio" runat="server" CssClass="form-control" placeholder="Piso" />
+                        </div>
+                        <div class="col-md-4">
+                            <asp:DropDownList ID="ddlDoctores" runat="server" CssClass="form-control" onchange="actualizarCodigoMedico()">
+                            </asp:DropDownList>
+                            <asp:TextBox ID="txtCodigoMedico" runat="server" CssClass="form-control mt-2" placeholder="Código Médico" ReadOnly="true" 
+                                Style="background-color: #e9ecef;" />
+
+                        </div>
+                    </div>
+
+                    <asp:LinkButton ID="btnAgregarConsultorio" runat="server" CssClass="btn btn-info mt-2" OnClick="btnAgregarConsultorio_Click">
+                        <i class="fas fa-plus"></i> Agregar Consultorio
+                    </asp:LinkButton>
+
+                    <asp:GridView ID="gvConsultorios" runat="server" AutoGenerateColumns="False"
+                    OnRowCommand="gvConsultorios_RowCommand"
+                    DataKeyNames="numConsultorio" CssClass="table table-striped">
+                        <Columns>
+                            <asp:BoundField DataField="numConsultorio" HeaderText="N° Consultorio" />
+                            <asp:BoundField DataField="piso" HeaderText="Piso" />
+                            <asp:TemplateField HeaderText="Código Médico">
+                                <ItemTemplate>
+                                    <%# Eval("codigoMedico") %>
+                                </ItemTemplate>
+                            </asp:TemplateField>
+
+                            <asp:TemplateField HeaderText="Estado">
+                                <ItemTemplate>
+                                    <asp:DropDownList ID="ddlEstadoConsultorio" runat="server" CssClass="form-control"
+                                        SelectedValue='<%# Eval("activo") %>'>
+                                        <asp:ListItem Text="Activo" Value="1" />
+                                        <asp:ListItem Text="Inactivo" Value="0" />
+                                    </asp:DropDownList>
+                                </ItemTemplate>
+                            </asp:TemplateField>
+                        </Columns>
+                    </asp:GridView>
+                </div>
+                <!-- Fin Consultorios -->
+
+                <script type="text/javascript">
+                    function actualizarCodigoMedico() {
+                        var ddl = document.getElementById("<%= ddlDoctores.ClientID %>");
+                        var txt = document.getElementById("<%= txtCodigoMedico.ClientID %>");
+                        txt.value = ddl.value;
+                    }
+                </script>
+
             </div>
         </div>
     </div>

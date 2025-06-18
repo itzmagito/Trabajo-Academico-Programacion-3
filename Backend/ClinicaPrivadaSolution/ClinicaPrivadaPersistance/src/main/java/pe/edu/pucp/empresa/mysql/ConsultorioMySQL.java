@@ -10,6 +10,7 @@ import java.util.Map;
 import pe.edu.pucp.config.DBManager;
 import pe.edu.pucp.empresa.dao.ConsultorioDAO;
 import pe.edu.pucp.empresa.model.Consultorio;
+import pe.edu.pucp.empresa.model.Local;
 
 public class ConsultorioMySQL implements ConsultorioDAO {
 
@@ -115,4 +116,37 @@ public class ConsultorioMySQL implements ConsultorioDAO {
     public int eliminar(String idModelo) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
+    
+    @Override
+    public ArrayList<Consultorio> listarPorIdLocal(int idLocal) {
+        ArrayList<Consultorio> consultorios = new ArrayList<>();
+        Map<Integer, Object> parametros = new HashMap<>();
+        parametros.put(1, idLocal);
+
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_consultorios_por_local", parametros);
+
+        try {
+            while (rs.next()) {
+                Consultorio consultorio = new Consultorio();
+                consultorio.setIdConsultorio(rs.getInt("idConsultorio"));
+                consultorio.setNumConsultorio(rs.getInt("numConsultorio"));
+                consultorio.setPiso(rs.getInt("piso"));
+                consultorio.setActivo(rs.getBoolean("activo"));
+
+                // Asocia el local al consultorio
+                Local local = new Local();
+                local.setIdLocal(idLocal);
+                consultorio.setLocal(local);
+
+                consultorios.add(consultorio);
+            }
+        } catch (SQLException ex) {
+            System.out.println("ERROR: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+
+        return consultorios;
+    }
+
 }

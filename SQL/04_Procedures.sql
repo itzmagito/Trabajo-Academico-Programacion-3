@@ -275,18 +275,21 @@ BEGIN
     WHERE codigoMedico = p_docIdentidad;
 END $$
 
+DELIMITER $$
 CREATE PROCEDURE listar_medicos()
 BEGIN
     SELECT 
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
         p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
-        m.codigoMedico, m.numeroColegiatura, m.activo,
+        m.codigoMedico, m.numeroColegiatura, m.activo, 
+        m.idEspecialidad,
         e.nombre AS nombreEspecialidad
     FROM Persona p
     INNER JOIN Medico m ON p.docIdentidad = m.codigoMedico
     INNER JOIN Especialidad e ON m.idEspecialidad = e.idEspecialidad;
-END $$
+END$$
 
+DELIMITER $$
 CREATE PROCEDURE obtener_medico_por_id (
     IN p_codigoMedico VARCHAR(20)
 )
@@ -295,6 +298,7 @@ BEGIN
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
         p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
         m.codigoMedico, m.numeroColegiatura, m.activo,
+        m.idEspecialidad,
         e.nombre AS nombreEspecialidad
     FROM Persona p
     INNER JOIN Medico m ON p.docIdentidad = m.codigoMedico
@@ -887,14 +891,15 @@ CREATE PROCEDURE insertar_disponibilidad (
     IN _dia VARCHAR(10),  -- Cambiado a VARCHAR
     IN _horaInicio TIME,
     IN _horaFin TIME,
-    IN _codigoMedico VARCHAR(20)
+    IN _codigoMedico VARCHAR(20),
+    IN _activo TINYINT(1)
 )
 BEGIN
     -- Validar si el día es válido (opcional)
     IF _dia IN ('LUNES', 'MARTES', 'MIERCOLES', 'JUEVES', 'VIERNES', 'SABADO', 'DOMINGO') THEN
         -- Insertar la disponibilidad
-        INSERT INTO Disponibilidad (dia, horaInicio, horaFin, codigoMedico)
-        VALUES (_dia, _horaInicio, _horaFin, _codigoMedico);
+        INSERT INTO Disponibilidad (dia, horaInicio, horaFin, codigoMedico,activo)
+        VALUES (_dia, _horaInicio, _horaFin, _codigoMedico,_activo);
         
         -- Obtener el id de la disponibilidad insertada
         SET _idDisponibilidad = @@last_insert_id;
@@ -949,23 +954,29 @@ CREATE PROCEDURE insertar_consultorio (
     IN _numConsultorio INT,
     IN _piso INT,
     IN _idLocal INT,
+    IN _codigoMedico VARCHAR(20),
     IN _activo BOOLEAN
 )
 BEGIN
-    INSERT INTO Consultorio (numConsultorio, piso, idLocal, activo)
-    VALUES (_numConsultorio, _piso, _idLocal, _activo);
-    SET _idConsultorio = @@last_insert_id;
+    INSERT INTO Consultorio (numConsultorio, piso, idLocal, codigoMedico, activo)
+    VALUES (_numConsultorio, _piso, _idLocal, _codigoMedico, _activo);
+    
+    SET _idConsultorio = LAST_INSERT_ID();
 END$$
 
 CREATE PROCEDURE modificar_consultorio (
     IN _idConsultorio INT,
     IN _numConsultorio INT,
-    IN _piso INT
+    IN _piso INT,
+    IN _codigoMedico VARCHAR(20),
+    IN _activo BOOLEAN
 )
 BEGIN
     UPDATE Consultorio
     SET numConsultorio = _numConsultorio,
-        piso = _piso
+        piso = _piso,
+        codigoMedico = _codigoMedico,
+        activo = _activo
     WHERE idConsultorio = _idConsultorio;
 END$$
 
@@ -987,8 +998,18 @@ END$$
 
 CREATE PROCEDURE listar_consultorios()
 BEGIN
-    SELECT * FROM Consultorio WHERE activo = 1;
+    SELECT * FROM Consultorio;
 END$$
+
+
+CREATE PROCEDURE listar_consultorios_por_local(
+    IN _idLocal INT
+)
+BEGIN
+    SELECT idConsultorio, numConsultorio, piso, activo, codigoMedico
+    FROM Consultorio
+    WHERE idLocal = _idLocal;
+END $$
 
 -- ===============
 -- | ESPECIALIDAD | -----------------------------------------------------------------------------------------------------------------
@@ -1309,3 +1330,30 @@ BEGIN
     FROM TipoDeSangre
     WHERE activo = TRUE;
 END$$
+DELIMITER $$
+
+CREATE PROCEDURE ObtenerNombrePersona (
+    IN p_idUsuario INT,
+    OUT p_nombre VARCHAR(50),
+    OUT p_apellido1 VARCHAR(50)
+)
+BEGIN
+    SELECT nombres, primerApellido  INTO p_nombre, p_apellido1 
+    FROM Persona
+    WHERE idUsuario = p_idUsuario;
+END $$
+
+DELIMITER ;
+DELIMITER $$
+
+CREATE PROCEDURE obtenerFotoPersona(
+    IN p_idUsuario INT,
+    OUT p_foto MEDIUMBLOB
+)
+BEGIN
+    SELECT foto INTO p_foto
+    FROM Persona
+    WHERE idUsuario = p_idUsuario;
+END $$
+
+DELIMITER ;

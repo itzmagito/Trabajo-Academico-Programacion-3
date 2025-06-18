@@ -5,45 +5,33 @@ namespace ClinicaWeb.admin
 {
     public partial class PerfilMedico : System.Web.UI.Page
     {
-        private MedicoWSClient ws = new MedicoWSClient();
-        private static string codigoMedicoActual = "";
+        private MedicoWSClient wsMedico = new MedicoWSClient();
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                string codigoMedico = Request.QueryString["codigoMedico"];
-                if (!string.IsNullOrEmpty(codigoMedico))
-                {
-                    codigoMedicoActual = codigoMedico;
-                    CargarDatosMedico(codigoMedico);
-                }
-                else
-                {
-                    Response.Redirect("medicos.aspx");
-                }
+                string codigo = Request.QueryString["codigoMedico"];
+                if (!string.IsNullOrEmpty(codigo))
+                    CargarDatos(codigo);
             }
         }
 
-        private void CargarDatosMedico(string codigo)
+        private void CargarDatos(string codigo)
         {
-            var medico = ws.obtenerMedicoPorId(codigo);
-            if (medico != null)
-            {
-                lblCodigoMedico.Text = medico.codigoMedico;
-                lblNombreCompleto.Text = $"{medico.nombre} {medico.primerApellido} {medico.segundoApellido}";
-                lblNumColegiatura.Text = medico.numeroColegiatura;
-                lblEmail.Text = medico.email;
-                lblTelefono.Text = medico.telefono;
-                lblDireccion.Text = medico.direccion;
-                lblGenero.Text = medico.sexo == 'M' ? "Masculino" : "Femenino";
-                lblEstado.Text = medico.activo ? "Activo" : "Inactivo";
-                lblEspecialidad.Text = medico.especialidad != null ? medico.especialidad.nombre : "";
-            }
-            else
-            {
-                Response.Redirect("medicos.aspx");
-            }
+            var medico = wsMedico.obtenerMedicoPorId(codigo);
+            if (medico == null) return;
+
+            lblNombreCompleto.Text = "Dr. " + medico.nombre + " " + medico.primerApellido + " " + medico.segundoApellido;
+            lblCodigo.Text = medico.codigoMedico ?? "-";
+            lblEmail.Text = medico.email ?? "-";
+            lblColegiatura.Text = medico.numeroColegiatura ?? "-";
+            lblTelefono.Text = medico.telefono ?? "-";
+            lblDireccion.Text = medico.direccion ?? "-";
+            lblGenero.Text = medico.sexo == 'M' ? "Masculino" : medico.sexo == 'F' ? "Femenino" : "-";
+            lblFechaNacimiento.Text = medico.fechaNacimiento.ToShortDateString();
+            lblEstado.Text = medico.activo ? "Activo" : "Inactivo";
+            lblEspecialidad.Text = medico.especialidad?.nombre ?? "-";
         }
 
         protected void btnRegresar_Click(object sender, EventArgs e)
@@ -53,21 +41,18 @@ namespace ClinicaWeb.admin
 
         protected void btnEditar_Click(object sender, EventArgs e)
         {
-            Response.Redirect($"EditarMedico.aspx?codigoMedico={codigoMedicoActual}");
+            string codigo = Request.QueryString["codigoMedico"];
+            Response.Redirect($"EditarMedico.aspx?codigoMedico={codigo}");
         }
 
         protected void btnEliminar_Click(object sender, EventArgs e)
         {
-            ws.eliminarMedico(lblCodigoMedico.Text);
-            Response.Redirect("medicos.aspx");
+            string codigo = Request.QueryString["codigoMedico"];
+            if (!string.IsNullOrEmpty(codigo))
+            {
+                wsMedico.eliminarMedico(codigo);
+                Response.Redirect("medicos.aspx");
+            }
         }
-
-        protected void btnDashboard_Click(object sender, EventArgs e) => Response.Redirect("dashboard.aspx");
-        protected void btnUsuarios_Click(object sender, EventArgs e) => Response.Redirect("usuarios.aspx");
-        protected void btnMedicos_Click(object sender, EventArgs e) => Response.Redirect("medicos.aspx");
-        protected void btnEspecialidades_Click(object sender, EventArgs e) => Response.Redirect("especialidades.aspx");
-        protected void btnLocales_Click(object sender, EventArgs e) => Response.Redirect("locales.aspx");
-        protected void btnReportes_Click(object sender, EventArgs e) => Response.Redirect("reportes.aspx");
-        protected void btnConfiguracion_Click(object sender, EventArgs e) => Response.Redirect("configuracion.aspx");
     }
 }

@@ -35,7 +35,8 @@ public class UsuarioBO {
         return daoUsuario.obtenerPorId(idUsuario);
     }
     
-    public Usuario obtenerPorUsername(String username) {
+    public int obtenerPorUsername(String username) {
         return daoUsuario.obtenerPorUsername(username);
     }
+
 }
