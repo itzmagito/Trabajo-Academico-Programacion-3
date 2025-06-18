@@ -16,4 +16,5 @@
   <contractRef ref="http://localhost:8080/ClinicaPrivadaWS/UsuarioWS?WSDL" xmlns="http://schemas.xmlsoap.org/disco/scl/" />
   <contractRef ref="http://localhost:8080/ClinicaPrivadaWS/PersonaWS?WSDL" xmlns="http://schemas.xmlsoap.org/disco/scl/" />
   <contractRef ref="http://localhost:8080/ClinicaPrivadaWS/TipoDeSangreWS?WSDL" xmlns="http://schemas.xmlsoap.org/disco/scl/" />
+  <contractRef ref="http://localhost:8080/ClinicaPrivadaWS/DisponibilidadWS?WSDL" xmlns="http://schemas.xmlsoap.org/disco/scl/" />
 </discovery>
