@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/admin/AdminMaster.master" AutoEventWireup="true" CodeBehind="pacientes.aspx.cs" Inherits="ClinicaWeb.admin.pacientes" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="pacientes.aspx.cs" Inherits="ClinicaWeb.admin.pacientes" MasterPageFile="~/admin/AdminMaster.master" %>
 
 <asp:Content ID="TitleContent" ContentPlaceHolderID="TitleContent" runat="server">
     Pacientes - NeoSalud
@@ -41,17 +41,17 @@
                                 </div>
                             </div>
                             <div class="tarjeta-contenido">
-                                <h3><%# Eval("nombre") + " " + Eval("primerApellido") + " " + Eval("segundoApellido") %></h3>
-                                <div class="detalle-item"><i class="fas fa-id-card"></i> <strong>Código:</strong> <%# Eval("docIdentidad") %></div>
-                                <div class="detalle-item"><i class="fas fa-envelope"></i> <strong>Email:</strong><br /><span style="margin-left: 1rem;"><%# Eval("email") %></span></div>
-                                <div class="detalle-item"><strong>Fec. Nacimiento:</strong> <%# Eval("fechaNacimiento", "{0:dd/MM/yyyy}") %></div>
-                                <div class="detalle-item"><strong>Tipo de Sangre:</strong> <%# Eval("tipoSangre") != null ? Eval("tipoSangre.tipo") : "Sin especificar" %>
-                                <div class="detalle-item"><strong>Peso:</strong> <%# Eval("peso") %> kg | <strong>Altura:</strong> <%# Eval("altura") %> m</div>
+                                <h3 class="mb-3"><%# Eval("nombre") + " " + Eval("primerApellido") + " " + Eval("segundoApellido") %></h3>
+                                <div class="detalle-item mb-2"><i class="fas fa-id-card"></i> <strong>Código:</strong> <%# Eval("docIdentidad") %></div>
+                                <div class="detalle-item mb-2">
+                                    <i class="fas fa-envelope"></i> <strong>Email:</strong><br />
+                                    <span class="ms-4"><%# Eval("email") %></span>
+                                </div>
                             </div>
                         </div>
                         <div class="d-flex gap-2 mt-3 justify-content-center">
                             <asp:Button runat="server"
-                                CssClass="btn btn-info text-white btn-sm px-3"
+                                CssClass="btn btn-primary text-white btn-sm px-3"
                                 Text="Ver Historia Clínica"
                                 CommandName="VerHistoria"
                                 CommandArgument='<%# Eval("docIdentidad") %>' />

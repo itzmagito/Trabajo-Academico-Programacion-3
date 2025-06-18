@@ -42,7 +42,7 @@ namespace ClinicaWeb.admin
         protected void btnEditar_Click(object sender, EventArgs e)
         {
             string codigo = Request.QueryString["codigoMedico"];
-            Response.Redirect($"EditarMedico.aspx?codigoMedico={codigo}");
+            Response.Redirect($"RegistroPersona.aspx?codigoMedico={codigo}");
         }
 
         protected void btnEliminar_Click(object sender, EventArgs e)

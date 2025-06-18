@@ -11,7 +11,7 @@ namespace ClinicaWeb.admin
 {
 
 
-    public partial class paciente_perfil
+    public partial class PerfilPaciente
     {
 
         /// <summary>
