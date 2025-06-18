@@ -5,49 +5,12 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/EmpresaWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
-  <message name="modificarEmpresa">
-    <part name="parameters" element="tns:modificarEmpresa" />
-  </message>
-  <message name="modificarEmpresaResponse">
-    <part name="parameters" element="tns:modificarEmpresaResponse" />
-  </message>
-  <message name="eliminarEmpresa">
-    <part name="parameters" element="tns:eliminarEmpresa" />
-  </message>
-  <message name="eliminarEmpresaResponse">
-    <part name="parameters" element="tns:eliminarEmpresaResponse" />
-  </message>
-  <message name="insertarEmpresa">
-    <part name="parameters" element="tns:insertarEmpresa" />
-  </message>
-  <message name="insertarEmpresaResponse">
-    <part name="parameters" element="tns:insertarEmpresaResponse" />
-  </message>
->>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
->>>>>>> a639236725acc0c6585b100e783a926470b00b17
   <message name="listarEmpresa">
     <part name="parameters" element="tns:listarEmpresa" />
   </message>
   <message name="listarEmpresaResponse">
     <part name="parameters" element="tns:listarEmpresaResponse" />
   </message>
-<<<<<<< HEAD
-  <message name="eliminarEmpresa">
-    <part name="parameters" element="tns:eliminarEmpresa" />
-  </message>
-  <message name="eliminarEmpresaResponse">
-    <part name="parameters" element="tns:eliminarEmpresaResponse" />
-  </message>
-  <message name="modificarEmpresa">
-    <part name="parameters" element="tns:modificarEmpresa" />
-  </message>
-  <message name="modificarEmpresaResponse">
-    <part name="parameters" element="tns:modificarEmpresaResponse" />
-  </message>
   <message name="insertarEmpresa">
     <part name="parameters" element="tns:insertarEmpresa" />
   </message>
@@ -60,38 +23,17 @@
   <message name="eliminarEmpresaResponse">
     <part name="parameters" element="tns:eliminarEmpresaResponse" />
   </message>
+  <message name="modificarEmpresa">
+    <part name="parameters" element="tns:modificarEmpresa" />
+  </message>
+  <message name="modificarEmpresaResponse">
+    <part name="parameters" element="tns:modificarEmpresaResponse" />
+  </message>
   <portType name="EmpresaWS">
-<<<<<<< HEAD
-=======
-=======
-  <portType name="EmpresaWS">
-    <operation name="modificarEmpresa">
-      <input wsam:Action="http://services.pucp.edu.pe/EmpresaWS/modificarEmpresaRequest" message="tns:modificarEmpresa" />
-      <output wsam:Action="http://services.pucp.edu.pe/EmpresaWS/modificarEmpresaResponse" message="tns:modificarEmpresaResponse" />
-    </operation>
-    <operation name="eliminarEmpresa">
-      <input wsam:Action="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaRequest" message="tns:eliminarEmpresa" />
-      <output wsam:Action="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaResponse" message="tns:eliminarEmpresaResponse" />
-    </operation>
-    <operation name="insertarEmpresa">
-      <input wsam:Action="http://services.pucp.edu.pe/EmpresaWS/insertarEmpresaRequest" message="tns:insertarEmpresa" />
-      <output wsam:Action="http://services.pucp.edu.pe/EmpresaWS/insertarEmpresaResponse" message="tns:insertarEmpresaResponse" />
-    </operation>
->>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
->>>>>>> a639236725acc0c6585b100e783a926470b00b17
     <operation name="listarEmpresa">
       <input wsam:Action="http://services.pucp.edu.pe/EmpresaWS/listarEmpresaRequest" message="tns:listarEmpresa" />
       <output wsam:Action="http://services.pucp.edu.pe/EmpresaWS/listarEmpresaResponse" message="tns:listarEmpresaResponse" />
     </operation>
-<<<<<<< HEAD
-    <operation name="eliminarEmpresa">
-      <input wsam:Action="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaRequest" message="tns:eliminarEmpresa" />
-      <output wsam:Action="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaResponse" message="tns:eliminarEmpresaResponse" />
-    </operation>
-    <operation name="modificarEmpresa">
-      <input wsam:Action="http://services.pucp.edu.pe/EmpresaWS/modificarEmpresaRequest" message="tns:modificarEmpresa" />
-      <output wsam:Action="http://services.pucp.edu.pe/EmpresaWS/modificarEmpresaResponse" message="tns:modificarEmpresaResponse" />
-    </operation>
     <operation name="insertarEmpresa">
       <input wsam:Action="http://services.pucp.edu.pe/EmpresaWS/insertarEmpresaRequest" message="tns:insertarEmpresa" />
       <output wsam:Action="http://services.pucp.edu.pe/EmpresaWS/insertarEmpresaResponse" message="tns:insertarEmpresaResponse" />
@@ -100,44 +42,13 @@
       <input wsam:Action="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaRequest" message="tns:eliminarEmpresa" />
       <output wsam:Action="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaResponse" message="tns:eliminarEmpresaResponse" />
     </operation>
-  </portType>
-  <binding name="EmpresaWSPortBinding" type="tns:EmpresaWS">
-    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-<<<<<<< HEAD
-=======
-=======
-  </portType>
-  <binding name="EmpresaWSPortBinding" type="tns:EmpresaWS">
-    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
     <operation name="modificarEmpresa">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
+      <input wsam:Action="http://services.pucp.edu.pe/EmpresaWS/modificarEmpresaRequest" message="tns:modificarEmpresa" />
+      <output wsam:Action="http://services.pucp.edu.pe/EmpresaWS/modificarEmpresaResponse" message="tns:modificarEmpresaResponse" />
     </operation>
-    <operation name="eliminarEmpresa">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="insertarEmpresa">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
->>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
->>>>>>> a639236725acc0c6585b100e783a926470b00b17
+  </portType>
+  <binding name="EmpresaWSPortBinding" type="tns:EmpresaWS">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
     <operation name="listarEmpresa">
       <soap:operation soapAction="" />
       <input>
@@ -147,7 +58,15 @@
         <soap:body use="literal" />
       </output>
     </operation>
-<<<<<<< HEAD
+    <operation name="insertarEmpresa">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
     <operation name="eliminarEmpresa">
       <soap:operation soapAction="" />
       <input>
@@ -166,29 +85,6 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="insertarEmpresa">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-<<<<<<< HEAD
-    <operation name="eliminarEmpresa">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-=======
-=======
->>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
->>>>>>> a639236725acc0c6585b100e783a926470b00b17
   </binding>
   <service name="EmpresaWS">
     <port name="EmpresaWSPort" binding="tns:EmpresaWSPortBinding">

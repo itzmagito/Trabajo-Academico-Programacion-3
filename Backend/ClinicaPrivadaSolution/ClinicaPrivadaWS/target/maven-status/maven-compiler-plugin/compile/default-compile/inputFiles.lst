@@ -1,39 +1,3 @@
-<<<<<<< HEAD
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\CitaMedicaWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\DiagnosticoWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\HistorialClinicoWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\TratamientoWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\CiudadWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\ConsultorioWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\DepartamentoWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EmpresaWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EspecialidadWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\LocalWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\AdministradorWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\MedicoWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\PacienteWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\PersonaWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\TipoDeSangreWS.java
-C:\Users\kotem\Downloads\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\UsuarioWS.java
-=======
-<<<<<<< HEAD
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\CitaMedicaWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\DiagnosticoWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\HistorialClinicoWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\TratamientoWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\CiudadWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\ConsultorioWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\DepartamentoWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EmpresaWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EspecialidadWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\LocalWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\AdministradorWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\MedicoWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\PacienteWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\PersonaWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\TipoDeSangreWS.java
-C:\Users\user\Desktop\PUCP\2025-1\PROGRA3\TA Alt F4\LAB12_Grupo_AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\UsuarioWS.java
-=======
 D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\CitaMedicaWS.java
 D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\DiagnosticoWS.java
 D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\HistorialClinicoWS.java
@@ -50,5 +14,3 @@ D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe
 D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\PersonaWS.java
 D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\TipoDeSangreWS.java
 D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\UsuarioWS.java
->>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
->>>>>>> a639236725acc0c6585b100e783a926470b00b17

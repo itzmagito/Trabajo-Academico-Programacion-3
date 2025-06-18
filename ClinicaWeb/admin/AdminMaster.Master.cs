@@ -84,10 +84,6 @@ namespace ClinicaWeb.admin
                         if (menuUsuarios != null)
                             menuUsuarios.Attributes["class"] = "menu-item active";
                         break;
-                    case "personas.aspx":
-                        if (menuPersonas != null)
-                            menuPersonas.Attributes["class"] = "menu-item active";
-                        break;
                     case "administradores.aspx":
                         if (menuAdministradores != null)
                             menuAdministradores.Attributes["class"] = "menu-item active";
@@ -95,6 +91,10 @@ namespace ClinicaWeb.admin
                     case "medicos.aspx":
                         if (menuMedicos != null)
                             menuMedicos.Attributes["class"] = "menu-item active";
+                        break;
+                    case "pacientes.aspx":
+                        if (menuPacientes != null)
+                            menuPacientes.Attributes["class"] = "menu-item active";
                         break;
                     case "especialidades.aspx":
                         if (menuEspecialidades != null)
@@ -181,15 +181,15 @@ namespace ClinicaWeb.admin
                 if (menuUsuarios != null)
                     menuUsuarios.Attributes["class"] = "menu-item";
                 
-                if (menuPersonas != null)
-                    menuPersonas.Attributes["class"] = "menu-item";
-                
                 if (menuAdministradores != null)
                     menuAdministradores.Attributes["class"] = "menu-item";
                 
                 if (menuMedicos != null)
                     menuMedicos.Attributes["class"] = "menu-item";
-                
+
+                if (menuPacientes != null)
+                    menuPacientes.Attributes["class"] = "menu-item";
+
                 if (menuEspecialidades != null)
                     menuEspecialidades.Attributes["class"] = "menu-item";
                 
@@ -240,19 +240,6 @@ namespace ClinicaWeb.admin
             }
         }
 
-        protected void btnPersonas_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                RegistrarActividad("Navegó a Gestión de Personas");
-                Response.Redirect("personas.aspx");
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"Error en btnPersonas_Click: {ex.Message}");
-                Response.Redirect("personas.aspx");
-            }
-        }
 
         protected void btnAdministradores_Click(object sender, EventArgs e)
         {
@@ -279,6 +266,20 @@ namespace ClinicaWeb.admin
             {
                 System.Diagnostics.Debug.WriteLine($"Error en btnMedicos_Click: {ex.Message}");
                 Response.Redirect("medicos.aspx");
+            }
+        }
+
+        protected void btnPacientes_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                RegistrarActividad("Navegó a Gestión de Pacientes");
+                Response.Redirect("pacientes.aspx");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error en btnPacientes_Click: {ex.Message}");
+                Response.Redirect("pacientes.aspx");
             }
         }
 

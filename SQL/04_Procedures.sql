@@ -390,15 +390,27 @@ BEGIN
     WHERE docIdentidad = p_codigoPaciente;
 END $$
 
+DELIMITER $$
+
 CREATE PROCEDURE listar_pacientes()
 BEGIN
     SELECT 
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
         p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
-        pa.codigoPaciente, pa.tipoDeSangreID, pa.peso, pa.altura, pa.activo
+        pa.codigoPaciente, pa.tipoDeSangreID, pa.peso, pa.altura, pa.activo,
+        
+        c.idCiudad AS ciudad_id, c.nombre AS ciudad_nombre,
+        d.idDepartamento AS departamento_id, d.nombre AS departamento_nombre,
+        ts.idTipoDeSangre AS tipoDeSangreID, ts.tipo AS tipoSangre_nombre
+
     FROM Persona p
-    INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente;
+    INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente
+    INNER JOIN Ciudad c ON p.idCiudad = c.idCiudad
+    INNER JOIN Departamento d ON p.idDepartamento = d.idDepartamento
+    INNER JOIN TipoDeSangre ts ON pa.tipoDeSangreID = ts.idTipoDeSangre;
 END $$
+
+DELIMITER $$
 
 CREATE PROCEDURE obtener_paciente_por_id (
     IN p_codigoPaciente VARCHAR(20)
@@ -407,9 +419,17 @@ BEGIN
     SELECT 
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
         p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
-        pa.codigoPaciente, pa.tipoDeSangreID, pa.peso, pa.altura, pa.activo
+        pa.codigoPaciente, pa.tipoDeSangreID, pa.peso, pa.altura, pa.activo,
+
+        c.idCiudad AS ciudad_id, c.nombre AS ciudad_nombre,
+        d.idDepartamento AS departamento_id, d.nombre AS departamento_nombre,
+        ts.idTipoDeSangre AS tipoDeSangreID, ts.tipo AS tipoSangre_nombre
+
     FROM Persona p
     INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente
+    INNER JOIN Ciudad c ON p.idCiudad = c.idCiudad
+    INNER JOIN Departamento d ON p.idDepartamento = d.idDepartamento
+    INNER JOIN TipoDeSangre ts ON pa.tipoDeSangreID = ts.idTipoDeSangre
     WHERE pa.codigoPaciente = p_codigoPaciente;
 END $$
 
@@ -1342,7 +1362,6 @@ BEGIN
     WHERE idUsuario = p_idUsuario;
 END $$
 
-DELIMITER ;
 DELIMITER $$
 
 CREATE PROCEDURE obtenerFotoPersona(
@@ -1355,4 +1374,3 @@ BEGIN
     WHERE idUsuario = p_idUsuario;
 END $$
 
-DELIMITER ;
