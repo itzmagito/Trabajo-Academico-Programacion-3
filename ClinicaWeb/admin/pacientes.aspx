@@ -4,6 +4,10 @@
     Pacientes - NeoSalud
 </asp:Content>
 
+<asp:Content ID="HeadContent" ContentPlaceHolderID="HeadContent" runat="server">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</asp:Content>
+
 <asp:Content ID="MainContent" ContentPlaceHolderID="MainContent" runat="server">
     <div class="pagina-gestion">
         <h1>Gestión de Pacientes</h1>
@@ -23,9 +27,9 @@
         <div class="form-grupo mb-4" style="max-width: 400px;">
             <label for="txtBuscarId">Buscar por Código o Nombre</label>
             <div style="display:flex;gap:0.5rem;">
-                <asp:TextBox ID="txtBuscarId" runat="server" CssClass="form-control" placeholder="Ingrese código o nombre..." />
-                <asp:Button ID="btnBuscarId" runat="server" Text="Buscar" CssClass="btn btn-primary" OnClick="btnBuscarId_Click" />
-                <asp:Button ID="btnLimpiarBusqueda" runat="server" Text="Limpiar" CssClass="btn btn-outline-secondary" OnClick="btnLimpiarBusqueda_Click" />
+                <asp:TextBox ID="txtBuscarId" runat="server" CssClass="form-control" placeholder="Buscar" />
+                <asp:Button ID="btnBuscarId" runat="server" Text="Buscar" CssClass="btn-accion-principal" OnClick="btnBuscarId_Click" />
+                <asp:Button ID="btnLimpiarBusqueda" runat="server" Text="Limpiar" CssClass="btn-accion-secundario" OnClick="btnLimpiarBusqueda_Click" />
             </div>
         </div>
 
@@ -33,7 +37,7 @@
         <asp:Repeater ID="rptPacientes" runat="server" OnItemCommand="rptPacientes_ItemCommand">
             <HeaderTemplate><div class="grid-gestion"></HeaderTemplate>
                 <ItemTemplate>
-                    <div class="tarjeta-gestion h-100 d-flex flex-column justify-content-between">
+                    <div class="tarjeta-gestion h-100 d-flex flex-column justify-content-between pb-3">
                         <div>
                             <div class="tarjeta-header">
                                 <div class="estado <%# ((bool)Eval("activo")) ? "activo" : "inactivo" %>">
@@ -43,20 +47,23 @@
                             <div class="tarjeta-contenido">
                                 <h3 class="mb-3"><%# Eval("nombre") + " " + Eval("primerApellido") + " " + Eval("segundoApellido") %></h3>
                                 <div class="detalle-item mb-2"><i class="fas fa-id-card"></i> <strong>Código:</strong> <%# Eval("docIdentidad") %></div>
-                                <div class="detalle-item mb-2">
-                                    <i class="fas fa-envelope"></i> <strong>Email:</strong><br />
-                                    <span class="ms-4"><%# Eval("email") %></span>
+                                <div class="detalle-item d-flex align-items-start">
+                                    <i class="fas fa-envelope mt-1 me-1"></i>
+                                    <div>
+                                        <strong>Email:</strong><br />
+                                        <%# Eval("email") %>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex gap-2 mt-3 justify-content-center">
+                        <div class="d-flex justify-content-center gap-2 mt-3">
                             <asp:Button runat="server"
-                                CssClass="btn btn-primary text-white btn-sm px-3"
+                                CssClass="btn btn-primary text-white"
                                 Text="Ver Historia Clínica"
                                 CommandName="VerHistoria"
                                 CommandArgument='<%# Eval("docIdentidad") %>' />
                             <asp:Button runat="server"
-                                CssClass="btn btn-outline-secondary btn-sm px-3"
+                                CssClass="btn btn-outline-primary"
                                 Text="Ver Perfil"
                                 CommandName="VerPerfil"
                                 CommandArgument='<%# Eval("docIdentidad") %>' />

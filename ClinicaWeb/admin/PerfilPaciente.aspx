@@ -31,8 +31,8 @@
                 <div class="mb-2"><i class="fas fa-check-circle"></i> <strong>Estado:</strong> <asp:Label ID="lblEstado" runat="server" /></div>
 
                 <div class="text-center mt-4">
-                    <asp:Button ID="btnRegresar" runat="server" Text="Regresar" CssClass="btn btn-outline-secondary me-2" OnClick="btnRegresar_Click" />
-                    <asp:Button ID="btnEditar" runat="server" Text="Editar" CssClass="btn btn-primary me-2" OnClick="btnEditar_Click" />
+                    <asp:Button ID="btnRegresar" runat="server" Text="Regresar" CssClass="btn btn-secondary" OnClick="btnRegresar_Click" />
+                    <asp:Button ID="btnEditar" runat="server" Text="Editar" CssClass="btn btn-primary" OnClick="btnEditar_Click" />
                     <asp:Button ID="btnEliminar" runat="server" Text="Eliminar" CssClass="btn btn-danger" OnClick="btnEliminar_Click" />
                 </div>
             </div>

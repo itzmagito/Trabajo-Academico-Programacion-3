@@ -14,7 +14,10 @@ import pe.edu.pucp.cita.model.EstadoCita;
 import pe.edu.pucp.cita.model.HistorialClinico;
 import pe.edu.pucp.cita.model.Modalidad;
 import pe.edu.pucp.config.DBManager;
+import pe.edu.pucp.empresa.model.Ciudad;
 import pe.edu.pucp.empresa.model.Consultorio;
+import pe.edu.pucp.empresa.model.Departamento;
+import pe.edu.pucp.empresa.model.Local;
 import pe.edu.pucp.usuario.model.Medico;
 import pe.edu.pucp.usuario.model.Paciente;
 

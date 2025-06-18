@@ -31,9 +31,9 @@
         <div class="form-grupo mb-4" style="max-width: 400px;">
             <label for="txtBuscarId">Buscar por Código, Nombre o Especialidad</label>
             <div style="display:flex;gap:0.5rem;">
-                <asp:TextBox ID="txtBuscarId" runat="server" CssClass="form-control" placeholder="Ingrese el término..." />
-                <asp:Button ID="btnBuscarId" runat="server" Text="Buscar" CssClass="btn btn-primary" OnClick="btnBuscarId_Click" />
-                <asp:Button ID="btnLimpiarBusqueda" runat="server" Text="Limpiar" CssClass="btn btn-outline-secondary" OnClick="btnLimpiarBusqueda_Click" />
+                <asp:TextBox ID="txtBuscarId" runat="server" CssClass="form-control" placeholder="Buscar" />
+                <asp:Button ID="btnBuscarId" runat="server" Text="Buscar" CssClass="btn-accion-principal" OnClick="btnBuscarId_Click" />
+                <asp:Button ID="btnLimpiarBusqueda" runat="server" Text="Limpiar" CssClass="btn-accion-secundario" OnClick="btnLimpiarBusqueda_Click" />
             </div>
         </div>
 
@@ -41,7 +41,7 @@
         <asp:Repeater ID="rptMedicos" runat="server" OnItemCommand="rptMedicos_ItemCommand">
             <HeaderTemplate><div class="grid-gestion"></HeaderTemplate>
                 <ItemTemplate>
-                  <div class="tarjeta-gestion h-100 d-flex flex-column justify-content-between pb-3">
+                  <div class="tarjeta-gestion">
                     <div>
                       <div class="tarjeta-header">
                         <div class="estado <%# ((bool)Eval("activo")) ? "activo" : "inactivo" %>">
@@ -63,7 +63,7 @@
                     </div>
                     <div class="d-flex justify-content-center gap-2 mt-3">
                       <asp:Button runat="server" CssClass="btn btn-primary btn-sm px-3 text-white" Text="Ver Agenda" CommandName="VerAgenda" CommandArgument='<%# Eval("docIdentidad") %>' />
-                      <asp:Button runat="server" CssClass="btn btn-outline-secondary btn-sm px-3" Text="Ver Perfil" CommandName="VerPerfil" CommandArgument='<%# Eval("docIdentidad") %>' />
+                      <asp:Button runat="server" CssClass="btn btn-outline-primary" Text="Ver Perfil" CommandName="VerPerfil" CommandArgument='<%# Eval("docIdentidad") %>' />
                     </div>
                   </div>
                 </ItemTemplate>

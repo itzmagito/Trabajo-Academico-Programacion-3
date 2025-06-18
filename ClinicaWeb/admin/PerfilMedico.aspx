@@ -25,7 +25,7 @@
             <div class="mb-2"><i class="fas fa-check-circle"></i> <strong>Estado:</strong> <asp:Label ID="lblEstado" runat="server" /></div>
             <div class="mb-4"><i class="fas fa-stethoscope"></i> <strong>Especialidad:</strong> <asp:Label ID="lblEspecialidad" runat="server" /></div>
             <div class="d-flex gap-2 justify-content-center">
-                <asp:Button runat="server" ID="btnRegresar" CssClass="btn btn-outline-secondary" Text="Regresar" OnClick="btnRegresar_Click" />
+                <asp:Button runat="server" ID="btnRegresar" CssClass="btn btn-secondary" Text="Regresar" OnClick="btnRegresar_Click" />
                 <asp:Button runat="server" ID="btnEditar" CssClass="btn btn-primary" Text="Editar" OnClick="btnEditar_Click" />
                 <asp:Button runat="server" ID="btnEliminar" CssClass="btn btn-danger" Text="Eliminar" OnClientClick="return confirmarEliminacion();" OnClick="btnEliminar_Click" />
             </div>

@@ -28,7 +28,7 @@
         <div class="form-grupo" style="margin-top:1rem; max-width: 400px;">
             <label for="txtBuscarId">Buscar por código o nombre</label>
             <div style="display:flex;gap:0.5rem;">
-                <asp:TextBox ID="txtBuscarId" runat="server" CssClass="form-control" placeholder="Ingrese el código..." />
+                <asp:TextBox ID="txtBuscarId" runat="server" CssClass="form-control" placeholder="Buscar" />
                 <asp:Button ID="btnBuscarId" runat="server" Text="Buscar" CssClass="btn-accion-principal" OnClick="btnBuscarId_Click" />
                 <asp:Button ID="btnLimpiarBusqueda" runat="server" Text="Limpiar" CssClass="btn-accion-secundario" OnClick="btnLimpiarBusqueda_Click" />
             </div>
@@ -38,7 +38,7 @@
         <asp:Repeater ID="rptAdmins" runat="server" OnItemCommand="rptAdmins_ItemCommand">
             <HeaderTemplate><div class="grid-gestion"></HeaderTemplate>
             <ItemTemplate>
-                <div class="tarjeta-gestion">
+                <div class="tarjeta-gestion h-100 d-flex flex-column justify-content-between pb-3">
                     <div class="tarjeta-header">
                         <div class="estado <%# ((bool)Eval("activo")) ? "activo" : "inactivo" %>">
                             <%# ((bool)Eval("activo")) ? "Activo" : "Inactivo" %>
@@ -46,9 +46,15 @@
                     </div>
                     <div class="tarjeta-contenido">
                         <h3><%# Eval("nombre") %> <%# Eval("primerApellido") %> <%# Eval("segundoApellido") %></h3>
-                        <div class="detalle-item"><i class="fas fa-id-card"></i> Código: <%# Eval("docIdentidad") %></div>
-                        <div class="detalle-item"><i class="fas fa-envelope"></i> Email: <%# Eval("email") %></div>
-                        <div class="text-center mt-3">
+                        <div class="detalle-item"><i class="fas fa-id-card"></i> <strong>Código:</strong> <%# Eval("docIdentidad") %></div>
+                        <div class="detalle-item d-flex align-items-start">
+                            <i class="fas fa-envelope mt-1 me-1"></i>
+                            <div>
+                                <strong>Email:</strong><br />
+                                <%# Eval("email") %>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center gap-2 mt-3">
                             <asp:Button runat="server" CssClass="btn btn-outline-primary" Text="Ver Perfil"
                                 CommandName="VerPerfil" CommandArgument='<%# Eval("docIdentidad") %>' />
                         </div>

@@ -5,23 +5,17 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/PersonaWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
-  <message name="obtenerNombreXIdUser">
-    <part name="parameters" element="tns:obtenerNombreXIdUser" />
-  </message>
-  <message name="obtenerNombreXIdUserResponse">
-    <part name="parameters" element="tns:obtenerNombreXIdUserResponse" />
-  </message>
   <message name="obtenerPersonaPorDocIndentidad">
     <part name="parameters" element="tns:obtenerPersonaPorDocIndentidad" />
   </message>
   <message name="obtenerPersonaPorDocIndentidadResponse">
     <part name="parameters" element="tns:obtenerPersonaPorDocIndentidadResponse" />
   </message>
-  <message name="obtenerFotoXUser">
-    <part name="parameters" element="tns:obtenerFotoXUser" />
+  <message name="insertarPersona">
+    <part name="parameters" element="tns:insertarPersona" />
   </message>
-  <message name="obtenerFotoXUserResponse">
-    <part name="parameters" element="tns:obtenerFotoXUserResponse" />
+  <message name="insertarPersonaResponse">
+    <part name="parameters" element="tns:insertarPersonaResponse" />
   </message>
   <message name="modificarPersona">
     <part name="parameters" element="tns:modificarPersona" />
@@ -35,11 +29,11 @@
   <message name="eliminarPersonaResponse">
     <part name="parameters" element="tns:eliminarPersonaResponse" />
   </message>
-  <message name="insertarPersona">
-    <part name="parameters" element="tns:insertarPersona" />
+  <message name="obtenerFotoXUser">
+    <part name="parameters" element="tns:obtenerFotoXUser" />
   </message>
-  <message name="insertarPersonaResponse">
-    <part name="parameters" element="tns:insertarPersonaResponse" />
+  <message name="obtenerFotoXUserResponse">
+    <part name="parameters" element="tns:obtenerFotoXUserResponse" />
   </message>
   <message name="listarPersona">
     <part name="parameters" element="tns:listarPersona" />
@@ -47,18 +41,20 @@
   <message name="listarPersonaResponse">
     <part name="parameters" element="tns:listarPersonaResponse" />
   </message>
+  <message name="obtenerNombreXIdUser">
+    <part name="parameters" element="tns:obtenerNombreXIdUser" />
+  </message>
+  <message name="obtenerNombreXIdUserResponse">
+    <part name="parameters" element="tns:obtenerNombreXIdUserResponse" />
+  </message>
   <portType name="PersonaWS">
-    <operation name="obtenerNombreXIdUser">
-      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerNombreXIdUserRequest" message="tns:obtenerNombreXIdUser" />
-      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerNombreXIdUserResponse" message="tns:obtenerNombreXIdUserResponse" />
-    </operation>
     <operation name="obtenerPersonaPorDocIndentidad">
       <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadRequest" message="tns:obtenerPersonaPorDocIndentidad" />
       <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadResponse" message="tns:obtenerPersonaPorDocIndentidadResponse" />
     </operation>
-    <operation name="obtenerFotoXUser">
-      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerFotoXUserRequest" message="tns:obtenerFotoXUser" />
-      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerFotoXUserResponse" message="tns:obtenerFotoXUserResponse" />
+    <operation name="insertarPersona">
+      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/insertarPersonaRequest" message="tns:insertarPersona" />
+      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/insertarPersonaResponse" message="tns:insertarPersonaResponse" />
     </operation>
     <operation name="modificarPersona">
       <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/modificarPersonaRequest" message="tns:modificarPersona" />
@@ -68,26 +64,21 @@
       <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaRequest" message="tns:eliminarPersona" />
       <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaResponse" message="tns:eliminarPersonaResponse" />
     </operation>
-    <operation name="insertarPersona">
-      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/insertarPersonaRequest" message="tns:insertarPersona" />
-      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/insertarPersonaResponse" message="tns:insertarPersonaResponse" />
+    <operation name="obtenerFotoXUser">
+      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerFotoXUserRequest" message="tns:obtenerFotoXUser" />
+      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerFotoXUserResponse" message="tns:obtenerFotoXUserResponse" />
     </operation>
     <operation name="listarPersona">
       <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/listarPersonaRequest" message="tns:listarPersona" />
       <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/listarPersonaResponse" message="tns:listarPersonaResponse" />
     </operation>
+    <operation name="obtenerNombreXIdUser">
+      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerNombreXIdUserRequest" message="tns:obtenerNombreXIdUser" />
+      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerNombreXIdUserResponse" message="tns:obtenerNombreXIdUserResponse" />
+    </operation>
   </portType>
   <binding name="PersonaWSPortBinding" type="tns:PersonaWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-    <operation name="obtenerNombreXIdUser">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
     <operation name="obtenerPersonaPorDocIndentidad">
       <soap:operation soapAction="" />
       <input>
@@ -97,7 +88,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="obtenerFotoXUser">
+    <operation name="insertarPersona">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -124,7 +115,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="insertarPersona">
+    <operation name="obtenerFotoXUser">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -134,6 +125,15 @@
       </output>
     </operation>
     <operation name="listarPersona">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="obtenerNombreXIdUser">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
