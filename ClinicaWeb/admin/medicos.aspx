@@ -51,13 +51,19 @@
                       <div class="tarjeta-contenido">
                         <h3><%# "Dr. " + Eval("nombre") + " " + Eval("primerApellido") + " " + Eval("segundoApellido") %></h3>
                         <div class="detalle-item"><strong>Especialidad:</strong> <%# Eval("especialidad") != null ? Eval("especialidad.nombre") : "-" %></div>
-                        <div class="detalle-item"><i class="fas fa-id-card"></i> <strong>Código:</strong> <%# Eval("codigoMedico") ?? Eval("docIdentidad") %></div>
-                        <div class="detalle-item"><i class="fas fa-envelope"></i> <strong>Email:</strong><br /><span class="text-break"><%# Eval("email") %></span></div>
+                        <div class="detalle-item"><i class="fas fa-id-card"></i> <strong>Código:</strong> <%# Eval("docIdentidad") %></div>
+                        <div class="detalle-item d-flex align-items-start">
+                            <i class="fas fa-envelope mt-1 me-1"></i>
+                            <div>
+                                <strong>Email:</strong><br />
+                                <%# Eval("email") %>
+                            </div>
+                        </div>
                       </div>
                     </div>
                     <div class="d-flex justify-content-center gap-2 mt-3">
-                      <asp:Button runat="server" CssClass="btn btn-primary btn-sm px-3 text-white" Text="Ver Agenda" CommandName="VerAgenda" CommandArgument='<%# Eval("codigoMedico") %>' />
-                      <asp:Button runat="server" CssClass="btn btn-outline-secondary btn-sm px-3" Text="Ver Perfil" CommandName="VerPerfil" CommandArgument='<%# Eval("codigoMedico") %>' />
+                      <asp:Button runat="server" CssClass="btn btn-primary btn-sm px-3 text-white" Text="Ver Agenda" CommandName="VerAgenda" CommandArgument='<%# Eval("docIdentidad") %>' />
+                      <asp:Button runat="server" CssClass="btn btn-outline-secondary btn-sm px-3" Text="Ver Perfil" CommandName="VerPerfil" CommandArgument='<%# Eval("docIdentidad") %>' />
                     </div>
                   </div>
                 </ItemTemplate>

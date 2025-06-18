@@ -15,6 +15,7 @@ pe\edu\pucp\empresa\mysql\ConsultorioMySQL.class
 pe\edu\pucp\empresa\mysql\LocalMySQL.class
 pe\edu\pucp\usuario\mysql\PersonaMySQL.class
 pe\edu\pucp\cita\dao\TratamientoDAO.class
+pe\edu\pucp\usuario\mysql\DisponibilidadMySQL.class
 pe\edu\pucp\empresa\dao\ConsultorioDAO.class
 pe\edu\pucp\usuario\dao\PersonaDAO.class
 pe\edu\pucp\usuario\dao\DisponibilidadDAO.class

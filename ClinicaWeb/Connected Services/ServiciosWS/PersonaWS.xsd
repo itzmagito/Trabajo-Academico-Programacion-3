@@ -8,6 +8,10 @@
   <xs:element name="listarPersonaResponse" type="tns:listarPersonaResponse" />
   <xs:element name="modificarPersona" type="tns:modificarPersona" />
   <xs:element name="modificarPersonaResponse" type="tns:modificarPersonaResponse" />
+  <xs:element name="obtenerFotoXUser" type="tns:obtenerFotoXUser" />
+  <xs:element name="obtenerFotoXUserResponse" type="tns:obtenerFotoXUserResponse" />
+  <xs:element name="obtenerNombreXIdUser" type="tns:obtenerNombreXIdUser" />
+  <xs:element name="obtenerNombreXIdUserResponse" type="tns:obtenerNombreXIdUserResponse" />
   <xs:element name="obtenerPersonaPorDocIndentidad" type="tns:obtenerPersonaPorDocIndentidad" />
   <xs:element name="obtenerPersonaPorDocIndentidadResponse" type="tns:obtenerPersonaPorDocIndentidadResponse" />
   <xs:complexType name="modificarPersona">
@@ -64,9 +68,9 @@
       <xs:element name="activo" type="xs:boolean" />
       <xs:element minOccurs="0" name="consultorio" type="tns:consultorio" />
       <xs:element minOccurs="0" name="estado" type="tns:estadoCita" />
-      <xs:element minOccurs="0" name="fecha" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="fecha" type="tns:localDate" />
       <xs:element minOccurs="0" name="historialClinico" type="tns:historialClinico" />
-      <xs:element minOccurs="0" name="hora" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="hora" type="tns:localTime" />
       <xs:element name="idCita" type="xs:int" />
       <xs:element minOccurs="0" name="medico" type="tns:medico" />
       <xs:element minOccurs="0" name="modalidad" type="tns:modalidad" />
@@ -129,6 +133,12 @@
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
+  <xs:complexType name="localDate" final="extension restriction">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:complexType name="localTime" final="extension restriction">
+    <xs:sequence />
+  </xs:complexType>
   <xs:complexType name="paciente">
     <xs:complexContent mixed="false">
       <xs:extension base="tns:persona">
@@ -136,14 +146,17 @@
           <xs:element name="altura" type="xs:double" />
           <xs:element minOccurs="0" name="codigoPaciente" type="xs:string" />
           <xs:element name="peso" type="xs:double" />
-          <xs:element name="tipoSangre" type="xs:int" />
-          <xs:element name="tipoSangreID" type="xs:int" />
+          <xs:element minOccurs="0" name="tipoSangre" type="tns:tipoDeSangre" />
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
-  <xs:complexType name="localDate" final="extension restriction">
-    <xs:sequence />
+  <xs:complexType name="tipoDeSangre">
+    <xs:sequence>
+      <xs:element name="activo" type="xs:boolean" />
+      <xs:element name="id" type="xs:int" />
+      <xs:element minOccurs="0" name="tipo" type="xs:string" />
+    </xs:sequence>
   </xs:complexType>
   <xs:complexType name="usuario">
     <xs:sequence>
@@ -169,6 +182,16 @@
       <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
+  <xs:complexType name="obtenerFotoXUser">
+    <xs:sequence>
+      <xs:element name="docIdentidad" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerFotoXUserResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" nillable="true" type="xs:base64Binary" />
+    </xs:sequence>
+  </xs:complexType>
   <xs:complexType name="obtenerPersonaPorDocIndentidad">
     <xs:sequence>
       <xs:element minOccurs="0" name="docIdentidad" type="xs:string" />
@@ -185,6 +208,16 @@
   <xs:complexType name="listarPersonaResponse">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="return" type="tns:persona" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerNombreXIdUser">
+    <xs:sequence>
+      <xs:element name="docIdentidad" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerNombreXIdUserResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="insertarPersona">

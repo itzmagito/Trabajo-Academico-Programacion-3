@@ -115,9 +115,11 @@
     <Content Include="admin\nueva-especialidad.aspx" />
     <Content Include="admin\nuevo-local.aspx" />
     <Content Include="admin\PerfilMedico.aspx" />
+    <Content Include="admin\PerfilPaciente.aspx" />
     <Content Include="admin\RegistroPersona.aspx" />
     <Content Include="admin\reportes.aspx" />
     <Content Include="admin\personas.aspx" />
+    <Content Include="admin\pacientes.aspx" />
     <Content Include="admin\usuarios.aspx" />
     <Content Include="admin\AdminMaster.Master" />
     <None Include="Connected Services\ServiciosWS\AdministradorWS.wsdl" />
@@ -408,7 +410,16 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarPorIdLocalResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerNombreXIdUserResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerFotoXUserResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.insertarDisponibilidadResponse1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerMedicoXUserResponse.datasource">
@@ -418,6 +429,10 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ServiciosWS\DepartamentoWS.wsdl" />
+    <None Include="Connected Services\ServiciosWS\DisponibilidadWS.wsdl" />
+    <None Include="Connected Services\ServiciosWS\DisponibilidadWS.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\ServiciosWS\EmpresaWS.wsdl" />
     <None Include="Connected Services\ServiciosWS\EspecialidadWS.wsdl" />
     <None Include="Connected Services\ServiciosWS\EspecialidadWS.xsd">
@@ -678,6 +693,13 @@
     <Compile Include="admin\PerfilMedico.aspx.designer.cs">
       <DependentUpon>PerfilMedico.aspx</DependentUpon>
     </Compile>
+    <Compile Include="admin\PerfilPaciente.aspx.cs">
+      <DependentUpon>PerfilPaciente.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\PerfilPaciente.aspx.designer.cs">
+      <DependentUpon>PerfilPaciente.aspx</DependentUpon>
+    </Compile>
     <Compile Include="admin\RegistroPersona.aspx.cs">
       <DependentUpon>RegistroPersona.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -698,6 +720,13 @@
     </Compile>
     <Compile Include="admin\personas.aspx.designer.cs">
       <DependentUpon>personas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\pacientes.aspx.cs">
+      <DependentUpon>pacientes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\pacientes.aspx.designer.cs">
+      <DependentUpon>pacientes.aspx</DependentUpon>
     </Compile>
     <Compile Include="admin\usuarios.aspx.cs">
       <DependentUpon>usuarios.aspx</DependentUpon>

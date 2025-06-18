@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ClinicaWeb.ServiciosWS;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -9,6 +10,8 @@ namespace ClinicaWeb.patient
 {
     public partial class PacienteMaster : System.Web.UI.MasterPage
     {
+        private PersonaWSClient boPersona;
+        private UsuarioWSClient boUsuario;
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -28,6 +31,15 @@ namespace ClinicaWeb.patient
                             Response.Redirect("~/InicioSesion.aspx");
                             break;
                     }
+                }
+                if (Session["NombrePaciente"] == null)
+                {
+                    boUsuario = new UsuarioWSClient();
+                    boPersona = new PersonaWSClient();
+                    int id = boUsuario.obtenerUsuarioPorUsername(Session["Usuario"]?.ToString());
+                    string nombre = boPersona.obtenerNombreXIdUser(id);
+
+                    Session["NombrePaciente"] = nombre ?? "Paciente";
                 }
             }
         }

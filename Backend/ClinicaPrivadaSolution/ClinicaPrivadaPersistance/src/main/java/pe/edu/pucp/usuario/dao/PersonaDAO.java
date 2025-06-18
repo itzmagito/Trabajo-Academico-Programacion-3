@@ -5,4 +5,6 @@ import pe.edu.pucp.usuario.model.Persona;
 
 public interface PersonaDAO extends ICrud<Persona>{
     int obtenerPorDocIdentidad(String docIdentidad);
+    String obtenerNombreXIdUser(int idUsuario);
+    byte[] obtenerFotoXUser(int idUser);
 }

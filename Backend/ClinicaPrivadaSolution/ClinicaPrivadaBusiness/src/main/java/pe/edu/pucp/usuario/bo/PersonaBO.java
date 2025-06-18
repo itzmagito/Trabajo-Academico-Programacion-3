@@ -27,4 +27,10 @@ public class PersonaBO {
     public int obtenerPorDocIdentidad(String docIdentidad) {
         return daoPaciente.obtenerPorDocIdentidad(docIdentidad);
     }
+    public String obtenerNombreXIdUser(int idUser) {
+        return daoPaciente.obtenerNombreXIdUser(idUser);
+    }
+    public byte[] obtenerFotoXUser(int idUser) {
+        return daoPaciente.obtenerFotoXUser(idUser);
+    }
 }

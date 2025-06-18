@@ -8,9 +8,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import pe.edu.pucp.config.DBManager;
+import pe.edu.pucp.empresa.model.Ciudad;
+import pe.edu.pucp.empresa.model.Departamento;
 import pe.edu.pucp.usuario.dao.PacienteDAO;
 import pe.edu.pucp.usuario.dao.PersonaDAO;
 import pe.edu.pucp.usuario.model.Paciente;
+import pe.edu.pucp.usuario.model.TipoDeSangre;
 import pe.edu.pucp.usuario.model.Usuario;
 
 
@@ -39,7 +42,7 @@ public class PacienteMySQL implements PacienteDAO{
             DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosPersona, null);
 
             Map<Integer, Object> parametrosPaciente = new HashMap<>();
-            parametrosPaciente.put(1, paciente.getTipoSangreID());
+            parametrosPaciente.put(1, paciente.getTipoSangre().getTipo());
             parametrosPaciente.put(2, paciente.getPeso());
             parametrosPaciente.put(3, paciente.getAltura());
             parametrosPaciente.put(4, paciente.getDocIdentidad());
@@ -73,7 +76,7 @@ public class PacienteMySQL implements PacienteDAO{
             parametros.put(9, String.valueOf(paciente.getSexo()));
             parametros.put(10, paciente.getFoto());
             parametros.put(11, paciente.getUsuario().getUsername());
-            parametros.put(11, paciente.getTipoSangre());
+            parametros.put(11, paciente.getTipoSangre().getTipo());
             parametros.put(12, paciente.getPeso());
             parametros.put(13, paciente.getAltura());
 
@@ -145,7 +148,25 @@ public class PacienteMySQL implements PacienteDAO{
                 paciente.setSexo(rs.getString("genero").charAt(0));
                 paciente.setFoto(rs.getBytes("foto"));
                 
+                Ciudad ciudad = new Ciudad();
+                ciudad.setId(rs.getInt("ciudad_id"));
+                ciudad.setNombre(rs.getString("ciudad_nombre"));
+                paciente.setCiudad(ciudad);
+                
+                Departamento departamento = new Departamento();
+                departamento.setId(rs.getInt("departamento_id"));
+                departamento.setNombre(rs.getString("departamento_nombre"));
+                paciente.setDepartamento(departamento);
+                
                 paciente.setActivo(rs.getBoolean("activo"));
+                
+                paciente.setPeso(rs.getDouble("peso"));
+                paciente.setAltura(rs.getDouble("altura"));
+                
+                TipoDeSangre tipoSangre = new TipoDeSangre();
+                tipoSangre.setId(rs.getInt("tipoDeSangreID"));
+                tipoSangre.setTipo(rs.getString("tipoSangre_nombre"));
+                paciente.setTipoSangre(tipoSangre);
                 
                 /*
                 Usuario usuario = new Usuario();
@@ -153,7 +174,6 @@ public class PacienteMySQL implements PacienteDAO{
                 paciente.setUsuario(usuario);
                 */
 
-                //admin.setCodigoAdministrador(rs.getString("docIdentidad")); 
 
                 pacientes.add(paciente);
             }
@@ -191,15 +211,25 @@ public class PacienteMySQL implements PacienteDAO{
                 paciente.setFechaNacimiento(rs.getDate("fechaNacimiento"));
                 paciente.setSexo(rs.getString("genero").charAt(0));
                 paciente.setFoto(rs.getBytes("foto"));
+                Ciudad ciudad = new Ciudad();
+                ciudad.setId(rs.getInt("ciudad_id"));
+                ciudad.setNombre(rs.getString("ciudad_nombre"));
+                paciente.setCiudad(ciudad);
                 
-                Usuario usuario = new Usuario();
-                usuario.setUsername(rs.getString("username"));
-                paciente.setUsuario(usuario);
+                Departamento departamento = new Departamento();
+                departamento.setId(rs.getInt("departamento_id"));
+                departamento.setNombre(rs.getString("departamento_nombre"));
+                paciente.setDepartamento(departamento);
                 
-                paciente.setTipoSangre(rs.getInt("tipoDeSangreID"));
+                paciente.setActivo(rs.getBoolean("activo"));
+                
                 paciente.setPeso(rs.getDouble("peso"));
                 paciente.setAltura(rs.getDouble("altura"));
-                paciente.setActivo(rs.getBoolean("activo"));
+                
+                TipoDeSangre tipoSangre = new TipoDeSangre();
+                tipoSangre.setId(rs.getInt("tipoDeSangreID"));
+                tipoSangre.setTipo(rs.getString("tipoSangre_nombre"));
+                paciente.setTipoSangre(tipoSangre);
             }
 
             rs.close();

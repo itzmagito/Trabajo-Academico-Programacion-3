@@ -289,6 +289,7 @@ BEGIN
     INNER JOIN Especialidad e ON m.idEspecialidad = e.idEspecialidad;
 END$$
 
+DELIMITER $$
 CREATE PROCEDURE obtener_medico_por_id (
     IN p_codigoMedico VARCHAR(20)
 )
@@ -297,6 +298,7 @@ BEGIN
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
         p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
         m.codigoMedico, m.numeroColegiatura, m.activo,
+        m.idEspecialidad,
         e.nombre AS nombreEspecialidad
     FROM Persona p
     INNER JOIN Medico m ON p.docIdentidad = m.codigoMedico
@@ -325,6 +327,7 @@ END $$
 -- ============
 -- | PACIENTE | -----------------------------------------------------------------------------------------------------------------
 -- ============
+DELIMITER $$
 
 CREATE PROCEDURE insertar_paciente (
     IN p_tipoSangre INT,
@@ -388,26 +391,44 @@ BEGIN
     WHERE docIdentidad = p_codigoPaciente;
 END $$
 
+DELIMITER $$
+
 CREATE PROCEDURE listar_pacientes()
 BEGIN
-    SELECT 
+    SELECT
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
-        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
-        pa.codigoPaciente, pa.tipoDeSangreID, pa.peso, pa.altura, pa.activo
+        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero,
+        p.foto, pa.codigoPaciente, pa.tipoDeSangreID, pa.peso,
+        pa.altura, pa.activo,
+        c.id AS ciudad_id, c.nombre AS ciudad_nombre,
+        d.id AS departamento_id, d.nombre AS departamento_nombre,
+        ts.id AS tipoDeSangre_id, ts.tipo AS tipoSangre_nombre
     FROM Persona p
-    INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente;
+    INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente
+    INNER JOIN Ciudad c ON p.ciudad_id = c.id
+    INNER JOIN Departamento d ON p.departamento_id = d.id
+    INNER JOIN TipoDeSangre ts ON pa.tipoDeSangreID = ts.id;
 END $$
+
+DELIMITER $$
 
 CREATE PROCEDURE obtener_paciente_por_id (
     IN p_codigoPaciente VARCHAR(20)
 )
 BEGIN
-    SELECT 
+    SELECT
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
-        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
-        pa.codigoPaciente, pa.tipoDeSangreID, pa.peso, pa.altura, pa.activo
+        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero,
+        p.foto, pa.codigoPaciente, pa.tipoDeSangreID, pa.peso,
+        pa.altura, pa.activo,
+        c.id AS ciudad_id, c.nombre AS ciudad_nombre,
+        d.id AS departamento_id, d.nombre AS departamento_nombre,
+        ts.id AS tipoDeSangre_id, ts.tipo AS tipoSangre_nombre
     FROM Persona p
     INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente
+    INNER JOIN Ciudad c ON p.ciudad_id = c.id
+    INNER JOIN Departamento d ON p.departamento_id = d.id
+    INNER JOIN TipoDeSangre ts ON pa.tipoDeSangreID = ts.id
     WHERE pa.codigoPaciente = p_codigoPaciente;
 END $$
 
@@ -889,14 +910,15 @@ CREATE PROCEDURE insertar_disponibilidad (
     IN _dia VARCHAR(10),  -- Cambiado a VARCHAR
     IN _horaInicio TIME,
     IN _horaFin TIME,
-    IN _codigoMedico VARCHAR(20)
+    IN _codigoMedico VARCHAR(20),
+    IN _activo TINYINT(1)
 )
 BEGIN
     -- Validar si el día es válido (opcional)
     IF _dia IN ('LUNES', 'MARTES', 'MIERCOLES', 'JUEVES', 'VIERNES', 'SABADO', 'DOMINGO') THEN
         -- Insertar la disponibilidad
-        INSERT INTO Disponibilidad (dia, horaInicio, horaFin, codigoMedico)
-        VALUES (_dia, _horaInicio, _horaFin, _codigoMedico);
+        INSERT INTO Disponibilidad (dia, horaInicio, horaFin, codigoMedico,activo)
+        VALUES (_dia, _horaInicio, _horaFin, _codigoMedico,_activo);
         
         -- Obtener el id de la disponibilidad insertada
         SET _idDisponibilidad = @@last_insert_id;
@@ -907,17 +929,19 @@ BEGIN
 END$$
 
 
-CREATE PROCEDURE modificar_disponibilidad (
+CREATE PROCEDURE modificar_disponibilidad(
     IN _idDisponibilidad INT,
     IN _dia ENUM('LUNES','MARTES','MIERCOLES','JUEVES','VIERNES','SABADO','DOMINGO'),
     IN _horaInicio TIME,
-    IN _horaFin TIME
+    IN _horaFin TIME,
+    IN _activo TINYINT(2)
 )
 BEGIN
     UPDATE Disponibilidad
     SET dia = _dia,
         horaInicio = _horaInicio,
-        horaFin = _horaFin
+        horaFin = _horaFin,
+        activo = _activo
     WHERE idDisponibilidad = _idDisponibilidad;
 END$$
 
@@ -1377,9 +1401,30 @@ BEGIN
     FROM TipoDeSangre
     WHERE activo = TRUE;
 END$$
+DELIMITER $$
 
+CREATE PROCEDURE ObtenerNombrePersona (
+    IN p_idUsuario INT,
+    OUT p_nombre VARCHAR(50),
+    OUT p_apellido1 VARCHAR(50)
+)
+BEGIN
+    SELECT nombres, primerApellido  INTO p_nombre, p_apellido1 
+    FROM Persona
+    WHERE idUsuario = p_idUsuario;
+END $$
 
 DELIMITER $$
+
+CREATE PROCEDURE obtenerFotoPersona(
+    IN p_idUsuario INT,
+    OUT p_foto MEDIUMBLOB
+)
+BEGIN
+    SELECT foto INTO p_foto
+    FROM Persona
+    WHERE idUsuario = p_idUsuario;
+END $$
 
 CREATE PROCEDURE obtenerDatosMedicoPorUsuario(
     IN p_idUsuario INT

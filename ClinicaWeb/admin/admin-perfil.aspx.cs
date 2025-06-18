@@ -39,7 +39,7 @@ namespace ClinicaWeb.admin
         {
             // Aquí puedes implementar redirección al formulario de edición
             string codigo = lblCodigo.Text;
-            Response.Redirect($"agregar-admin.aspx?accion=editar&id={codigo}");
+            Response.Redirect($"RegistroPersona.aspx?accion=editar&id={codigo}");
         }
 
         protected void btnEliminar_Click(object sender, EventArgs e)

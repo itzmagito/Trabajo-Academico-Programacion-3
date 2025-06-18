@@ -6,7 +6,7 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <div class="dashboard-contenido">
         <div class="encabezado-dashboard">
-            <h1>Bienvenido, Dr. García</h1>
+            <h1>Bienvenido, Dr. <%: Session["NombreDoctor"] ?? "Doctor" %></h1>
             <div class="filtros-fecha">
                 <button class="btn-fecha activo">Hoy</button>
                 <button class="btn-fecha">Mañana</button>

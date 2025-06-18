@@ -23,39 +23,102 @@
                 </div>
                 <nav class="menu-admin">
                     <ul>
-                        <li><asp:LinkButton runat="server" ID="btnDashboard" OnClick="btnDashboard_Click"><i class="fas fa-home"></i> Dashboard</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnUsuarios" OnClick="btnUsuarios_Click"><i class="fas fa-users"></i> Usuarios</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnPersonas" OnClick="btnPersonas_Click"><i class="fas fa-user-friends"></i> Personas</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnAdministradores" OnClick="btnAdministradores_Click"><i class="fas fa-user-friends"></i> Administradores</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnMedicos" OnClick="btnMedicos_Click"><i class="fas fa-user-md"></i> Médicos</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnEspecialidades" OnClick="btnEspecialidades_Click"><i class="fas fa-stethoscope"></i> Especialidades</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnLocales" OnClick="btnLocales_Click"><i class="fas fa-hospital"></i> Locales</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnReportes" OnClick="btnReportes_Click"><i class="fas fa-chart-bar"></i> Reportes</asp:LinkButton></li>
-                        <li><asp:LinkButton runat="server" ID="btnConfiguracion" OnClick="btnConfiguracion_Click"><i class="fas fa-cog"></i> Configuración</asp:LinkButton></li>
+                        <li class="menu-item" id="menuDashboard">
+                            <asp:LinkButton runat="server" ID="btnDashboard" CssClass="menu-link" OnClick="btnDashboard_Click">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </asp:LinkButton>
+                        </li>
+                        <li class="menu-item" id="menuUsuarios">
+                            <asp:LinkButton runat="server" ID="btnUsuarios" CssClass="menu-link" OnClick="btnUsuarios_Click">
+                                <i class="fas fa-users"></i>
+                                <span>Usuarios</span>
+                            </asp:LinkButton>
+                        </li>
+                        <li class="menu-item" id="menuAdministradores">
+                            <asp:LinkButton runat="server" ID="btnAdministradores" CssClass="menu-link" OnClick="btnAdministradores_Click">
+                                <i class="fas fa-user-shield"></i>
+                                <span>Administradores</span>
+                            </asp:LinkButton>
+                        </li>
+                        <li class="menu-item" id="menuMedicos">
+                            <asp:LinkButton runat="server" ID="btnMedicos" CssClass="menu-link" OnClick="btnMedicos_Click">
+                                <i class="fas fa-user-md"></i>
+                                <span>Médicos</span>
+                            </asp:LinkButton>
+                        </li>
+                        <li class="menu-item" id="menuPacientes">
+                            <asp:LinkButton runat="server" ID="btnPacientes" CssClass="menu-link" OnClick="btnPacientes_Click">
+                                <i class="fas fa-user-md"></i>
+                                <span>Pacientes</span>
+                            </asp:LinkButton>
+                        </li>
+                        <li class="menu-item" id="menuEspecialidades">
+                            <asp:LinkButton runat="server" ID="btnEspecialidades" CssClass="menu-link" OnClick="btnEspecialidades_Click">
+                                <i class="fas fa-stethoscope"></i>
+                                <span>Especialidades</span>
+                            </asp:LinkButton>
+                        </li>
+                        <li class="menu-item" id="menuLocales">
+                            <asp:LinkButton runat="server" ID="btnLocales" CssClass="menu-link" OnClick="btnLocales_Click">
+                                <i class="fas fa-hospital"></i>
+                                <span>Locales</span>
+                            </asp:LinkButton>
+                        </li>
+                        <li class="menu-item" id="menuReportes">
+                            <asp:LinkButton runat="server" ID="btnReportes" CssClass="menu-link" OnClick="btnReportes_Click">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Reportes</span>
+                            </asp:LinkButton>
+                        </li>
+                        <li class="menu-item" id="menuConfiguracion">
+                            <asp:LinkButton runat="server" ID="btnConfiguracion" CssClass="menu-link" OnClick="btnConfiguracion_Click">
+                                <i class="fas fa-cog"></i>
+                                <span>Configuración</span>
+                            </asp:LinkButton>
+                        </li>
                     </ul>
                 </nav>
             </aside>
+            
             <!-- Contenido Principal -->
             <main class="contenido-principal">
                 <header class="header-admin">
-                    <div class="vacio"></div>
-                    <div class="perfil-admin">
-                        <span class="notificaciones">
-                            <i class="fas fa-bell"></i>
-                            <span class="badge">3</span>
-                        </span>
-                        <div class="admin-info dropdown-perfil">
-                            <img src="https://via.placeholder.com/40" alt="Admin" />
-                            <button type="button" class="btn-nombre-admin" onclick="toggleDropdownPerfil()">
-                                <%: Session["NombreAdmin"] ?? "Admin" %> <i class="fas fa-caret-down"></i>
-                            </button>
-                            <div id="dropdownPerfil" class="dropdown-content-perfil">
-                                <asp:LinkButton ID="btnPerfilAdmin" runat="server" CssClass="dropdown-link" OnClick="IrConfigCuenta">
-                                    <i class="fas fa-user"></i> Configuracion de Cuenta
-                                </asp:LinkButton>
-                                <asp:LinkButton ID="btnCerrarSesion" runat="server" CssClass="dropdown-link" OnClick="CerrarSesion">
-                                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
-                                </asp:LinkButton>
+                    <div class="header-left">
+                        <!-- Espacio vacío para mantener el layout -->
+                    </div>
+                    <div class="header-right">
+                        <div class="admin-profile">
+                            <div class="notifications">
+                                <i class="fas fa-bell"></i>
+                                <span class="notification-badge">3</span>
+                            </div>
+                            <div class="profile-dropdown">
+                                <button type="button" class="profile-button" onclick="toggleProfileDropdown()">
+                                    <div class="profile-avatar">
+                                        <asp:Image ID="imgAdminFoto" runat="server" CssClass="admin-profile-image" />
+                                        <!--<div class="admin-avatar-placeholder" id="adminAvatarPlaceholder">
+                                            <i class="fas fa-user-shield"></i>
+                                        </div>-->
+                                        <div class="online-indicator"></div>
+                                    </div>
+                                    <div class="profile-info">
+                                        <span class="profile-name"><%: Session["NombreAdmin"] ?? "Admin" %></span>
+                                        <span class="profile-role">Administrador</span>
+                                    </div>
+                                    <i class="fas fa-chevron-down profile-arrow"></i>
+                                </button>
+                                <div id="profileDropdown" class="profile-dropdown-menu">
+                                    <asp:LinkButton ID="btnPerfilAdmin" runat="server" CssClass="dropdown-item" OnClick="IrConfigCuenta">
+                                        <i class="fas fa-user"></i>
+                                        <span>Configuración de Cuenta</span>
+                                    </asp:LinkButton>
+                                    <div class="dropdown-divider"></div>
+                                    <asp:LinkButton ID="btnCerrarSesion" runat="server" CssClass="dropdown-item" OnClick="CerrarSesion">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                        <span>Cerrar Sesión</span>
+                                    </asp:LinkButton>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -67,63 +130,131 @@
 </body>
 </html>
 
-<style>
-.dropdown-perfil {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-.btn-nombre-admin {
-    background: none;
-    border: none;
-    color: #333;
-    font-size: 1rem;
-    cursor: pointer;
-    margin-left: 8px;
-    display: flex;
-    align-items: center;
-}
-.dropdown-content-perfil {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    background: #fff;
-    min-width: 160px;
-    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-    z-index: 1000;
-    border-radius: 6px;
-    overflow: hidden;
-}
-.dropdown-link {
-    color: #333;
-    padding: 12px 16px;
-    text-decoration: none;
-    display: block;
-    transition: background 0.2s;
-    cursor: pointer;
-}
-.dropdown-link:hover {
-    background: #f1f1f1;
-}
-.dropdown-perfil.active .dropdown-content-perfil {
-    display: block;
-}
-</style>
-
 <script>
-function toggleDropdownPerfil() {
-    const dropdown = document.getElementById('dropdownPerfil');
-    const container = dropdown.parentElement;
-    container.classList.toggle('active');
+// Función para manejar el dropdown del perfil
+function toggleProfileDropdown() {
+    const dropdown = document.getElementById('profileDropdown');
+    const button = document.querySelector('.profile-button');
+    const arrow = document.querySelector('.profile-arrow');
+    
+    dropdown.classList.toggle('show');
+    button.classList.toggle('active');
+    arrow.classList.toggle('rotate');
 }
+
+// Cerrar dropdown al hacer clic fuera
 document.addEventListener('click', function(event) {
-    const dropdown = document.getElementById('dropdownPerfil');
-    if (!dropdown) return;
-    const container = dropdown.parentElement;
-    if (!container.contains(event.target)) {
-        container.classList.remove('active');
+    const dropdown = document.getElementById('profileDropdown');
+    const button = document.querySelector('.profile-button');
+    
+    if (!button.contains(event.target) && !dropdown.contains(event.target)) {
+        dropdown.classList.remove('show');
+        button.classList.remove('active');
+        document.querySelector('.profile-arrow').classList.remove('rotate');
     }
+});
+
+// Función para marcar la página activa
+function setActivePage(pageId) {
+    console.log('Setting active page:', pageId);
+    
+    // Remover clase activa de todos los elementos del menú
+    document.querySelectorAll('.menu-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    
+    // Agregar clase activa al elemento correspondiente
+    const activeItem = document.getElementById(pageId);
+    if (activeItem) {
+        activeItem.classList.add('active');
+        console.log('Active item found and class added');
+    } else {
+        console.log('Active item not found for ID:', pageId);
+    }
+}
+
+// Detectar la página actual basada en la URL
+function detectCurrentPage() {
+    const path = window.location.pathname;
+    console.log('Current path:', path);
+    
+    // Extraer solo el nombre del archivo de la URL
+    const fileName = path.split('/').pop();
+    console.log('FileName:', fileName);
+    
+    // Mapeo por nombre de archivo
+    const fileNameMap = {
+        'dashboard.aspx': 'menuDashboard',
+        'usuarios.aspx': 'menuUsuarios',
+        'personas.aspx': 'menuPersonas',
+        'administradores.aspx': 'menuAdministradores',
+        'medicos.aspx': 'menuMedicos',
+        'especialidades.aspx': 'menuEspecialidades',
+        'locales.aspx': 'menuLocales',
+        'reportes.aspx': 'menuReportes',
+        'configuracion.aspx': 'menuConfiguracion',
+        'RegistroPersona.aspx': 'menuUsuarios',
+        'agregar-usuario.aspx': 'menuUsuarios',
+        'agregar-medico.aspx': 'menuMedicos',
+        'nueva-especialidad.aspx': 'menuEspecialidades',
+        'nuevo-local.aspx': 'menuLocales',
+        'modificar-local.aspx': 'menuLocales',
+        'PerfilMedico.aspx': 'menuMedicos',
+        'admin-perfil.aspx': 'menuConfiguracion'
+    };
+    
+    const pageId = fileNameMap[fileName] || 'menuDashboard';
+    console.log('Detected page ID:', pageId);
+    setActivePage(pageId);
+}
+
+// Ejecutar al cargar la página
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM loaded, detecting current page...');
+    detectCurrentPage();
+});
+
+// También ejecutar cuando la página se carga completamente
+window.addEventListener('load', function() {
+    console.log('Window loaded, detecting current page...');
+    detectCurrentPage();
+});
+
+// Ejecutar inmediatamente si el DOM ya está cargado
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', detectCurrentPage);
+} else {
+    detectCurrentPage();
+}
+
+// Función para mostrar la foto del administrador
+function mostrarFotoAdmin() {
+    const adminFoto = document.getElementById('<%= imgAdminFoto.ClientID %>');
+    const adminAvatarPlaceholder = document.getElementById('adminAvatarPlaceholder');
+    
+    // Obtener la foto desde el ViewState (se pasará como variable JavaScript)
+    const fotoUrl = '<%= ViewState["FotoAdmin"] %>';
+    
+    if (fotoUrl && fotoUrl !== '') {
+        // Mostrar la foto real
+        adminFoto.src = fotoUrl;
+        adminFoto.style.display = 'block';
+        adminAvatarPlaceholder.style.display = 'none';
+    } else {
+        // Mostrar el placeholder
+        adminFoto.style.display = 'none';
+        adminAvatarPlaceholder.style.display = 'flex';
+    }
+}
+
+// Ejecutar al cargar la página para mostrar la foto
+document.addEventListener('DOMContentLoaded', function() {
+    mostrarFotoAdmin();
+});
+
+// También ejecutar cuando la página se carga completamente
+window.addEventListener('load', function() {
+    mostrarFotoAdmin();
 });
 </script>
 
