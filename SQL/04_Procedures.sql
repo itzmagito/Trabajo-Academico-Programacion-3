@@ -1374,3 +1374,26 @@ BEGIN
     WHERE idUsuario = p_idUsuario;
 END $$
 
+CREATE PROCEDURE obtenerDatosMedicoPorUsuario(
+    IN p_idUsuario INT
+)
+BEGIN
+    SELECT 
+        m.codigoMedico,
+        m.numeroColegiatura,
+        m.idEspecialidad,
+        m.activo AS medicoActivo,
+        p.nombres,
+        p.primerApellido,
+        p.segundoApellido,
+        p.email,
+        p.telefono,
+        p.foto,
+        p.direccion,
+        p.fechaNacimiento,
+        p.genero,
+        p.activo AS personaActiva
+    FROM Persona p
+    INNER JOIN Medico m ON p.docIdentidad = m.codigoMedico
+    WHERE p.idUsuario = p_idUsuario;
+END $$
