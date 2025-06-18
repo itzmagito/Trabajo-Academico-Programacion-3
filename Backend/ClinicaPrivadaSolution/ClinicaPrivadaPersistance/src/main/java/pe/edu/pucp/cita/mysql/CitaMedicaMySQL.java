@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import java.sql.Types;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import pe.edu.pucp.cita.dao.CitaMedicaDAO;
@@ -23,33 +24,33 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
     
     @Override
     public int insertar(CitaMedica citaMedica) {
-        
-        Map<Integer,Object> parametrosSalida = new HashMap<>();
-        Map<Integer,Object> parametrosEntrada = new HashMap<>();
-        parametrosSalida.put(1, Types.INTEGER);
-        parametrosEntrada.put(2, citaMedica.getIdCita());
-        parametrosEntrada.put(3, citaMedica.getFecha());
-        parametrosEntrada.put(4, citaMedica.getHora());
-        parametrosEntrada.put(5, citaMedica.getPrecio());
-        parametrosEntrada.put(6, citaMedica.getEstado().toString());
-        parametrosEntrada.put(7, citaMedica.getModalidad().toString());
-        parametrosEntrada.put(8, citaMedica.getPaciente().getCodigoPaciente());
-        parametrosEntrada.put(9, citaMedica.getMedico().getCodigoMedico());
-        parametrosEntrada.put(10, citaMedica.getConsultorio().getIdConsultorio());
-        parametrosEntrada.put(11, citaMedica.getHistorialClinico().getIdHistorial());
-        parametrosEntrada.put(12, citaMedica.isActivo());
-        DBManager.getInstance().ejecutarProcedimiento("insertar_cita_medica", parametrosEntrada, parametrosSalida);
-        citaMedica.setIdCita((int) parametrosSalida.get(1));
+        Map<Integer, Object> parametrosEntrada = new HashMap<>();
+
+        parametrosEntrada.put(1, citaMedica.getFecha());
+        parametrosEntrada.put(2, new java.sql.Time(citaMedica.getHora().getTime()));
+        parametrosEntrada.put(3, citaMedica.getPrecio());
+        parametrosEntrada.put(4, citaMedica.getEstado().toString());
+        parametrosEntrada.put(5, citaMedica.getModalidad().toString());
+        parametrosEntrada.put(6, citaMedica.getPaciente().getCodigoPaciente());
+        parametrosEntrada.put(7, citaMedica.getMedico().getCodigoMedico());
+        parametrosEntrada.put(8, citaMedica.getConsultorio().getIdConsultorio());
+        parametrosEntrada.put(9, citaMedica.getHistorialClinico().getIdHistorial());
+
+        DBManager.getInstance().ejecutarProcedimiento(
+            "insertar_cita_medica", parametrosEntrada, null
+        );
+
         System.out.println("Se ha realizado el registro de la cita");
-        return citaMedica.getIdCita();
+        return 1; 
     }
     
-    @Override
+        @Override
     public int modificar(CitaMedica citaMedica) {
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
         parametrosEntrada.put(1, citaMedica.getIdCita());
         parametrosEntrada.put(2, citaMedica.getFecha());
-        parametrosEntrada.put(3, citaMedica.getHora());
+        parametrosEntrada.put(3, new java.sql.Time(citaMedica.getHora().getTime()));
+
         parametrosEntrada.put(4, citaMedica.getPrecio());
         parametrosEntrada.put(5, citaMedica.getEstado().toString());
         parametrosEntrada.put(6, citaMedica.getModalidad().toString());
@@ -84,8 +85,8 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
                 
                 // Asignar los valores desde el ResultSet a los atributos del objeto CitaMedica
                 cita.setIdCita(rs.getInt("idCitaMedica"));
-                cita.setFecha(rs.getDate("fecha").toLocalDate());
-                cita.setHora(rs.getTime("hora").toLocalTime());
+                cita.setFecha(rs.getDate("fecha"));
+                cita.setHora(rs.getDate("hora"));
                 cita.setPrecio(rs.getDouble("precio"));
                 // Manejamos con ENUM
                 cita.setEstado(EstadoCita.valueOf(rs.getString("estado")));
@@ -164,14 +165,17 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
     }
     
     @Override
-    public ArrayList<CitaMedica> obtenerCitasPorFecha(LocalDate fechaInicio, LocalDate fechaFin) {
+    public ArrayList<CitaMedica> obtenerCitasPorFecha(Date fechaInicio, Date fechaFin) {
         ArrayList<CitaMedica> citas = new ArrayList<>();
-        
+
+        System.out.println("==== INICIANDO OBTENCIÓN DE CITAS POR FECHA ====");
+        System.out.println("Fecha Inicio: " + fechaInicio);
+        System.out.println("Fecha Fin: " + fechaFin);
+
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
         parametrosEntrada.put(1, fechaInicio);
         parametrosEntrada.put(2, fechaFin);
-        
-        // Ejecutar el procedimiento para obtener citas médicas por fecha
+
         rs = DBManager.getInstance().ejecutarProcedimientoLectura("reporte_citas_por_fecha", parametrosEntrada);
 
         System.out.println("Lectura de citas médicas entre las fechas " + fechaInicio + " y " + fechaFin);
@@ -180,32 +184,81 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
             while (rs.next()) {
                 CitaMedica cita = new CitaMedica();
                 cita.setIdCita(rs.getInt("idCitaMedica"));
-                cita.setFecha(rs.getDate("fecha").toLocalDate());
-                cita.setHora(rs.getTime("hora").toLocalTime());
+                cita.setFecha(rs.getDate("fecha"));
+                cita.setHora(rs.getTime("hora")); // Asegúrate de usar getTime si es TIME
                 cita.setPrecio(rs.getDouble("precio"));
                 cita.setEstado(EstadoCita.valueOf(rs.getString("estado")));
                 cita.setModalidad(Modalidad.valueOf(rs.getString("modalidad")));
-                
-                // Obtener relaciones de otras tablas
+
+                // Paciente con nombres y apellidos
                 Paciente paciente = new Paciente();
                 paciente.setCodigoPaciente(rs.getString("codigoPaciente"));
+                paciente.setNombre(rs.getString("nombresPaciente"));
+                paciente.setPrimerApellido(rs.getString("primerApellidoPaciente"));
+                paciente.setSegundoApellido(rs.getString("segundoApellidoPaciente"));
                 cita.setPaciente(paciente);
-                
+
+                // Médico con nombres y apellidos
                 Medico medico = new Medico();
                 medico.setCodigoMedico(rs.getString("codigoMedico"));
+                medico.setNombre(rs.getString("nombresMedico"));
+                medico.setPrimerApellido(rs.getString("primerApellidoMedico"));
+                medico.setSegundoApellido(rs.getString("segundoApellidoMedico"));
                 cita.setMedico(medico);
-                
+
+                // Consultorio y Local
                 Consultorio consultorio = new Consultorio();
                 consultorio.setIdConsultorio(rs.getInt("idConsultorio"));
+                consultorio.setNumConsultorio(rs.getInt("numConsultorio"));
+                consultorio.setPiso(rs.getInt("piso"));
+
+                Local local = new Local();
+                local.setIdLocal(rs.getInt("idLocal"));
+                local.setDireccion(rs.getString("direccionLocal"));
+
+                // Crear Departamento
+                Departamento departamento = new Departamento();
+                departamento.setNombre(rs.getString("departamentoLocal"));
+
+                // Crear Ciudad y asignar Departamento
+                Ciudad ciudad = new Ciudad();
+                ciudad.setNombre(rs.getString("ciudadLocal"));
+                ciudad.setDepartamento(departamento);
+
+                // Asignar ciudad y departamento al local
+                local.setCiudad(ciudad);
+                local.setDepartamento(departamento);
+
+
+                consultorio.setLocal(local);
                 cita.setConsultorio(consultorio);
-                
+
+                // Historial clínico
                 HistorialClinico historial = new HistorialClinico();
                 historial.setIdHistorial(rs.getInt("idHistorial"));
                 cita.setHistorialClinico(historial);
-                
-                cita.setActivo(true);
 
+                cita.setActivo(true);
                 citas.add(cita);
+
+                // Debug
+                System.out.println("   - ID: " + cita.getIdCita());
+                System.out.println("   - Fecha: " + cita.getFecha());
+                System.out.println("   - Hora: " + cita.getHora());
+                System.out.println("   - Estado: " + cita.getEstado());
+                System.out.println("   - Modalidad: " + cita.getModalidad());
+
+                System.out.println("   - Paciente: " + paciente.getCodigoPaciente() + " - " + paciente.getNombre() + " " + paciente.getPrimerApellido() + " " + paciente.getSegundoApellido());
+                System.out.println("   - Médico: " + medico.getCodigoMedico() + " - " + medico.getNombre() + " " + medico.getPrimerApellido() + " " + medico.getSegundoApellido());
+
+                System.out.println("   - Consultorio ID: " + consultorio.getIdConsultorio());
+                System.out.println("       * Número: " + consultorio.getNumConsultorio());
+                System.out.println("       * Piso: " + consultorio.getPiso());
+                System.out.println("       * Dirección: " + local.getDireccion());
+                System.out.println("       * Ciudad: " + local.getCiudad().getNombre());
+                System.out.println("       * Departamento: " + local.getDepartamento().getNombre());
+
+                System.out.println("   - Historial ID: " + historial.getIdHistorial());
             }
         } catch (SQLException ex) {
             System.out.println("ERROR: " + ex.getMessage());
@@ -215,6 +268,7 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
 
         return citas;
     }
+
 
     @Override
     public int eliminar(String idModelo) {

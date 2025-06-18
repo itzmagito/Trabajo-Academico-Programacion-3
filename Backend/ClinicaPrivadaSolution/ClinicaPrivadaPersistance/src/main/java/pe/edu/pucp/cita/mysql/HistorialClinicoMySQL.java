@@ -6,6 +6,7 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Date;
 import pe.edu.pucp.cita.dao.HistorialClinicoDAO;
 import pe.edu.pucp.cita.model.CitaMedica;
 import pe.edu.pucp.cita.model.EstadoCita;
@@ -88,8 +89,8 @@ public class HistorialClinicoMySQL implements HistorialClinicoDAO{
             while (rs.next()) {
                 CitaMedica cita = new CitaMedica();
                 cita.setIdCita(rs.getInt("idCitaMedica"));
-                cita.setFecha(rs.getDate("fecha").toLocalDate());
-                cita.setHora(rs.getTime("hora").toLocalTime());
+                cita.setFecha(rs.getDate("fecha"));
+                cita.setHora(rs.getDate("hora"));
                 cita.setPrecio(rs.getDouble("precio"));
                 cita.setEstado(EstadoCita.valueOf(rs.getString("estado")));
                 cita.setModalidad(Modalidad.valueOf(rs.getString("modalidad")));

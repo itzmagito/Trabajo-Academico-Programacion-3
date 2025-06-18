@@ -5,10 +5,6 @@
         <div class="encabezado-dashboard">
             <h1>Mi Agenda</h1>
             <div class="acciones-agenda">
-                <button class="btn-nueva-cita">
-                    <i class="fas fa-plus"></i>
-                    Nueva Cita
-                </button>
                 <button class="btn-exportar">
                     <i class="fas fa-download"></i>
                     Exportar Agenda
@@ -20,81 +16,117 @@
         <div class="filtros-agenda">
             <div class="busqueda-agenda">
                 <i class="fas fa-search"></i>
-                <input type="text" placeholder="Buscar por paciente o motivo...">
+                <input type="text" id="txtBuscarPaciente" placeholder="Buscar por paciente...">
             </div>
             <div class="filtros-estado">
-                <button class="btn-filtro activo">Todas</button>
-                <button class="btn-filtro">Confirmadas</button>
-                <button class="btn-filtro">En Espera</button>
-                <button class="btn-filtro">Completadas</button>
+                <button class="btn-filtro activo" data-estado="TODAS">Todas</button>
+                <button class="btn-filtro" data-estado="PROGRAMADA">PROGRAMADA</button>
+                <button class="btn-filtro" data-estado="CANCELADA">CANCELADA</button>
+                <button class="btn-filtro" data-estado="REALIZADA">REALIZADA</button>
             </div>
         </div>
 
         <!-- Vista de Agenda -->
         <div class="vista-agenda">
             <!-- Selector de Mes -->
-            <div class="mes-selector">
-                <button class="btn-mes"><i class="fas fa-chevron-left"></i></button>
-                <h2>Marzo 2024</h2>
-                <button class="btn-mes"><i class="fas fa-chevron-right"></i></button>
+            <div class="mes-selector" style="text-align:center;">
+                <h2 style="margin: 0;">Filtrar por fecha</h2>
             </div>
+            <!-- Mostrar título de fecha seleccionada -->
+            <h3 runat="server" id="lblFechaTitulo" style="margin: 10px 0;"></h3>
 
             <!-- Calendario y Lista de Citas -->
             <div class="grid-agenda">
                 <!-- Calendario -->
                 <div class="calendario">
-                    <div class="dias-semana">
-                        <span>Lun</span>
-                        <span>Mar</span>
-                        <span>Mié</span>
-                        <span>Jue</span>
-                        <span>Vie</span>
-                        <span>Sáb</span>
-                        <span>Dom</span>
-                    </div>
-                    <div class="dias-mes">
-                        <div class="dia-mes inactivo">26</div>
-                        <div class="dia-mes inactivo">27</div>
-                        <div class="dia-mes inactivo">28</div>
-                        <div class="dia-mes">1</div>
-                        <div class="dia-mes">2</div>
-                        <div class="dia-mes">3</div>
-                        <div class="dia-mes">4</div>
-                        <div class="dia-mes activo">18</div>
-                        <div class="dia-mes">19</div>
-                        <div class="dia-mes">20</div>
-                        <!-- ... -->
-                    </div>
+                    <asp:Calendar ID="Calendar1" runat="server" CssClass="mi-calendario"
+                        OnSelectionChanged="Calendar1_SelectionChanged"
+                        DayHeaderStyle-BackColor="#CCE5FF"
+                        TitleStyle-BackColor="#CCE5FF"
+                        TitleStyle-ForeColor="Black"
+                        TitleStyle-Font-Bold="true"
+                        SelectedDayStyle-BackColor="#0099FF"
+                        SelectedDayStyle-ForeColor="White" />
                 </div>
 
+
                 <!-- Lista de Citas -->
-                <div class="lista-citas-dia">
-                    <h3>Citas del 18 de Marzo</h3>
-                    <div class="citas-horario">
-                        <div class="cita-item">
-                            <div class="hora-cita">09:00</div>
-                            <div class="info-cita">
-                                <div class="paciente-cita">
-                                    <img src="https://via.placeholder.com/40" alt="Paciente">
-                                    <div>
-                                        <h4>Juan Pérez</h4>
-                                        <p>Consulta General</p>
+                <div class="contenedor-citas">
+                    <asp:Repeater ID="rptCitas" runat="server">
+                        <ItemTemplate>
+                            <div class="cita-item" data-estado='<%# Eval("estado") %>' data-paciente='<%# Eval("paciente") %>' style="display: flex; justify-content: space-between; align-items: center;">
+                                <!-- Hora a la izquierda -->
+                                <div class="hora-cita"><%# Eval("hora") %></div>
+
+                                <!-- Info de la cita -->
+                                <div class="info-cita" style="flex-grow: 1; margin-left: 15px;">
+                                    <div class="paciente-cita" style="display: flex; align-items: center;">
+                                        <img src="https://via.placeholder.com/40" alt="Paciente" style="margin-right: 10px;" />
+                                        <div>
+                                            <h4><%# Eval("paciente") %></h4>
+                                            <p>Modalidad: <%# Eval("modalidad") %></p>
+                                            <p>Dirección: <%# Eval("direccionLocal") %></p>
+                                            <p>Consultorio N° <%# Eval("numConsultorio") %> - Piso <%# Eval("pisoConsultorio") %></p>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="estado-cita">
-                                    <span class="estado atendido">Atendido</span>
-                                    <div class="acciones-cita">
-                                        <button class="btn-ver-historial">Ver Historial</button>
-                                        <button class="btn-notas">Agregar Notas</button>
-                                    </div>
+
+                                <!-- Estado a la derecha -->
+                                <div class="estado-cita" style="margin-left: 15px; white-space: nowrap;">
+                                    <%# Eval("estado") %>
                                 </div>
                             </div>
-                        </div>
+                        </ItemTemplate>
+                    </asp:Repeater>
 
-                        <!-- Más citas... -->
-                    </div>
                 </div>
             </div>
         </div>
-    </div>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const botonesFiltro = document.querySelectorAll(".btn-filtro");
+                const citas = document.querySelectorAll(".cita-item");
+
+                botonesFiltro.forEach(btn => {
+                    btn.addEventListener("click", function () {
+                        // Quitar clase 'activo' a todos
+                        botonesFiltro.forEach(b => b.classList.remove("activo"));
+                        this.classList.add("activo");
+
+                        const estadoSeleccionado = this.getAttribute("data-estado");
+
+                        citas.forEach(cita => {
+                            const estadoCita = cita.getAttribute("data-estado");
+                            if (estadoSeleccionado === "TODAS" || estadoCita === estadoSeleccionado) {
+                                cita.style.display = "flex";
+                            } else {
+                                cita.style.display = "none";
+                            }
+                        });
+                    });
+                });
+            });
+        </script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const inputBuscar = document.getElementById("txtBuscarPaciente");
+                const citas = document.querySelectorAll(".cita-item");
+
+                inputBuscar.addEventListener("input", function () {
+                    const texto = this.value.toLowerCase();
+
+                    citas.forEach(cita => {
+                        const nombrePaciente = cita.getAttribute("data-paciente").toLowerCase();
+
+                        if (nombrePaciente.includes(texto)) {
+                            cita.style.display = "flex";
+                        } else {
+                            cita.style.display = "none";
+                        }
+                    });
+                });
+            });
+        </script>
+
 </asp:Content>
