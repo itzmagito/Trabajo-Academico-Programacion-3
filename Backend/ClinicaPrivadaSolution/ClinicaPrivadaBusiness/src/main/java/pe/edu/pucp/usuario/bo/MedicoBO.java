@@ -28,4 +28,7 @@ public class MedicoBO {
     public Medico obtenerPorId(String codigoMedico) {
         return daoMedico.obtenerPorId(codigoMedico);
     }
+    public Medico obtenerMedicoXUser(int id) {
+        return daoMedico.obtenerMedicoXUser(id);
+    }
 }

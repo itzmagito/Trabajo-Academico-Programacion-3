@@ -200,4 +200,44 @@ public class MedicoMySQL implements MedicoDAO{
         }
         return medicos;
     }
+
+    @Override
+    public Medico obtenerMedicoXUser(int idUser) {
+         Medico medico = null;
+            Map<Integer, Object> parametros = new HashMap<>();
+            parametros.put(1, idUser);
+        try {
+            rs = DBManager.getInstance().ejecutarProcedimientoLectura("obtenerDatosMedicoPorUsuario", parametros);
+            System.out.println("Buscando médico por user...");
+
+            if (rs.next()) {
+                medico = new Medico();
+
+                // Asignar valores al objeto Medico desde el ResultSet
+                medico.setCodigoMedico(rs.getString("codigoMedico"));
+                medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
+              
+                medico.setActivo(rs.getBoolean("medicoActivo"));
+
+                // Suponiendo que tu clase Medico hereda o incluye datos de Persona
+                medico.setNombre(rs.getString("nombres"));
+                medico.setPrimerApellido(rs.getString("primerApellido"));
+                medico.setSegundoApellido(rs.getString("segundoApellido"));
+                medico.setEmail(rs.getString("email"));
+                medico.setTelefono(rs.getString("telefono"));
+                medico.setDireccion(rs.getString("direccion"));
+                medico.setFechaNacimiento(rs.getDate("fechaNacimiento"));
+                medico.setSexo(rs.getString("genero").charAt(0));
+                medico.setFoto(rs.getBytes("foto"));
+                Especialidad esp = new Especialidad();
+                esp.setIdEspecialidad(rs.getInt("idEspecialidad"));
+                medico.setEspecialidad(esp);
+            }
+
+        } catch (Exception e) {
+            System.err.println("Error al obtener datos del médico: " + e.getMessage());
+        }
+
+        return medico;
+    }
 }
