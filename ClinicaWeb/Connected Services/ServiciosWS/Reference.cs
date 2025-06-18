@@ -3971,6 +3971,24 @@ namespace ClinicaWeb.ServiciosWS {
     public interface DisponibilidadWS {
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadPorIdRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadPorIdResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse obtenerDisponibilidadPorId(ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadPorIdRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadPorIdResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse> obtenerDisponibilidadPorIdAsync(ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/modificarDisponibilidadRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/modificarDisponibilidadResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.modificarDisponibilidadResponse modificarDisponibilidad(ClinicaWeb.ServiciosWS.modificarDisponibilidadRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/modificarDisponibilidadRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/modificarDisponibilidadResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarDisponibilidadResponse> modificarDisponibilidadAsync(ClinicaWeb.ServiciosWS.modificarDisponibilidadRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -3978,6 +3996,89 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarDisponibilidadResponse> insertarDisponibilidadAsync(ClinicaWeb.ServiciosWS.insertarDisponibilidadRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadXMedicoRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadXMedicoResponse" +
+            "")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoResponse obtenerDisponibilidadXMedico(ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadXMedicoRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadXMedicoResponse" +
+            "")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoResponse> obtenerDisponibilidadXMedicoAsync(ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoRequest request);
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerDisponibilidadPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerDisponibilidadPorIdRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int disponibilidad;
+        
+        public obtenerDisponibilidadPorIdRequest() {
+        }
+        
+        public obtenerDisponibilidadPorIdRequest(int disponibilidad) {
+            this.disponibilidad = disponibilidad;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerDisponibilidadPorIdResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerDisponibilidadPorIdResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.disponibilidad @return;
+        
+        public obtenerDisponibilidadPorIdResponse() {
+        }
+        
+        public obtenerDisponibilidadPorIdResponse(ClinicaWeb.ServiciosWS.disponibilidad @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarDisponibilidad", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class modificarDisponibilidadRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.disponibilidad disponibilidad;
+        
+        public modificarDisponibilidadRequest() {
+        }
+        
+        public modificarDisponibilidadRequest(ClinicaWeb.ServiciosWS.disponibilidad disponibilidad) {
+            this.disponibilidad = disponibilidad;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarDisponibilidadResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class modificarDisponibilidadResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int @return;
+        
+        public modificarDisponibilidadResponse() {
+        }
+        
+        public modificarDisponibilidadResponse(int @return) {
+            this.@return = @return;
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4021,6 +4122,42 @@ namespace ClinicaWeb.ServiciosWS {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerDisponibilidadXMedico", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerDisponibilidadXMedicoRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public string disponibilidad;
+        
+        public obtenerDisponibilidadXMedicoRequest() {
+        }
+        
+        public obtenerDisponibilidadXMedicoRequest(string disponibilidad) {
+            this.disponibilidad = disponibilidad;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerDisponibilidadXMedicoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerDisponibilidadXMedicoResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.disponibilidad[] @return;
+        
+        public obtenerDisponibilidadXMedicoResponse() {
+        }
+        
+        public obtenerDisponibilidadXMedicoResponse(ClinicaWeb.ServiciosWS.disponibilidad[] @return) {
+            this.@return = @return;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface DisponibilidadWSChannel : ClinicaWeb.ServiciosWS.DisponibilidadWS, System.ServiceModel.IClientChannel {
     }
@@ -4049,6 +4186,52 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse ClinicaWeb.ServiciosWS.DisponibilidadWS.obtenerDisponibilidadPorId(ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest request) {
+            return base.Channel.obtenerDisponibilidadPorId(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.disponibilidad obtenerDisponibilidadPorId(int disponibilidad) {
+            ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest();
+            inValue.disponibilidad = disponibilidad;
+            ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse retVal = ((ClinicaWeb.ServiciosWS.DisponibilidadWS)(this)).obtenerDisponibilidadPorId(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse> ClinicaWeb.ServiciosWS.DisponibilidadWS.obtenerDisponibilidadPorIdAsync(ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest request) {
+            return base.Channel.obtenerDisponibilidadPorIdAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse> obtenerDisponibilidadPorIdAsync(int disponibilidad) {
+            ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest();
+            inValue.disponibilidad = disponibilidad;
+            return ((ClinicaWeb.ServiciosWS.DisponibilidadWS)(this)).obtenerDisponibilidadPorIdAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.modificarDisponibilidadResponse ClinicaWeb.ServiciosWS.DisponibilidadWS.modificarDisponibilidad(ClinicaWeb.ServiciosWS.modificarDisponibilidadRequest request) {
+            return base.Channel.modificarDisponibilidad(request);
+        }
+        
+        public int modificarDisponibilidad(ClinicaWeb.ServiciosWS.disponibilidad disponibilidad) {
+            ClinicaWeb.ServiciosWS.modificarDisponibilidadRequest inValue = new ClinicaWeb.ServiciosWS.modificarDisponibilidadRequest();
+            inValue.disponibilidad = disponibilidad;
+            ClinicaWeb.ServiciosWS.modificarDisponibilidadResponse retVal = ((ClinicaWeb.ServiciosWS.DisponibilidadWS)(this)).modificarDisponibilidad(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarDisponibilidadResponse> ClinicaWeb.ServiciosWS.DisponibilidadWS.modificarDisponibilidadAsync(ClinicaWeb.ServiciosWS.modificarDisponibilidadRequest request) {
+            return base.Channel.modificarDisponibilidadAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarDisponibilidadResponse> modificarDisponibilidadAsync(ClinicaWeb.ServiciosWS.disponibilidad disponibilidad) {
+            ClinicaWeb.ServiciosWS.modificarDisponibilidadRequest inValue = new ClinicaWeb.ServiciosWS.modificarDisponibilidadRequest();
+            inValue.disponibilidad = disponibilidad;
+            return ((ClinicaWeb.ServiciosWS.DisponibilidadWS)(this)).modificarDisponibilidadAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.insertarDisponibilidadResponse ClinicaWeb.ServiciosWS.DisponibilidadWS.insertarDisponibilidad(ClinicaWeb.ServiciosWS.insertarDisponibilidadRequest request) {
             return base.Channel.insertarDisponibilidad(request);
         }
@@ -4071,6 +4254,29 @@ namespace ClinicaWeb.ServiciosWS {
             inValue.disponibilidad = disponibilidad;
             inValue.arg1 = arg1;
             return ((ClinicaWeb.ServiciosWS.DisponibilidadWS)(this)).insertarDisponibilidadAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoResponse ClinicaWeb.ServiciosWS.DisponibilidadWS.obtenerDisponibilidadXMedico(ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoRequest request) {
+            return base.Channel.obtenerDisponibilidadXMedico(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.disponibilidad[] obtenerDisponibilidadXMedico(string disponibilidad) {
+            ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoRequest inValue = new ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoRequest();
+            inValue.disponibilidad = disponibilidad;
+            ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoResponse retVal = ((ClinicaWeb.ServiciosWS.DisponibilidadWS)(this)).obtenerDisponibilidadXMedico(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoResponse> ClinicaWeb.ServiciosWS.DisponibilidadWS.obtenerDisponibilidadXMedicoAsync(ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoRequest request) {
+            return base.Channel.obtenerDisponibilidadXMedicoAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoResponse> obtenerDisponibilidadXMedicoAsync(string disponibilidad) {
+            ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoRequest inValue = new ClinicaWeb.ServiciosWS.obtenerDisponibilidadXMedicoRequest();
+            inValue.disponibilidad = disponibilidad;
+            return ((ClinicaWeb.ServiciosWS.DisponibilidadWS)(this)).obtenerDisponibilidadXMedicoAsync(inValue);
         }
     }
     

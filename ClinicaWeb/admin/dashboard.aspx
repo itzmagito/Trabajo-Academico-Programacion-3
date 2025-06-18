@@ -175,47 +175,78 @@
                     <div class="seccion">
                         <div class="seccion-header">
                             <h2>Horarios Pendientes</h2>
-                            <a href="horarios-pendientes.html" class="btn-nuevo">
-                                <i class="fas fa-clock"></i> Gestionar
-                            </a>
                         </div>
                         <div class="seccion-contenido">
                             <div class="lista-horarios">
-                                <div class="horario-item">
-                                    <div class="info-horario">
-                                        <h4>Dr. García</h4>
-                                        <p>Cardiología</p>
-                                        <span class="estado pendiente">3 horarios por revisar</span>
-                                    </div>
-                                    <a href="horarios-pendientes.html" class="btn-accion" title="Ver Detalles">
-                                        <i class="fas fa-arrow-right"></i>
-                                    </a>
-                                </div>
-
-                                <div class="horario-item">
-                                    <div class="info-horario">
-                                        <h4>Dra. Martínez</h4>
-                                        <p>Pediatría</p>
-                                        <span class="estado pendiente">2 horarios por revisar</span>
-                                    </div>
-                                    <a href="horarios-pendientes.html" class="btn-accion" title="Ver Detalles">
-                                        <i class="fas fa-arrow-right"></i>
-                                    </a>
-                                </div>
-
-                                <div class="horario-item">
-                                    <div class="info-horario">
-                                        <h4>Dr. Sánchez</h4>
-                                        <p>Dermatología</p>
-                                        <span class="estado pendiente">1 horario por revisar</span>
-                                    </div>
-                                    <a href="horarios-pendientes.html" class="btn-accion" title="Ver Detalles">
-                                        <i class="fas fa-arrow-right"></i>
-                                    </a>
-                                </div>
+                                <asp:Repeater ID="rptHorarios" runat="server">
+                                    <ItemTemplate>
+                                        <div class="horario-item">
+                                            <div class="info-horario">
+                                                <h4><%# Eval("Nombre") %></h4>
+                                                <p><%# Eval("Especialidad") %></p>
+                                                <span class="estado pendiente"><%# Eval("Pendientes") %> horarios por revisar</span>
+                                            </div>
+                                            <asp:Button runat="server" CssClass="btn-accion3"
+                                                CommandName="VerDisponibilidades"
+                                                CommandArgument='<%# Eval("CodigoMedico") + "|" + Eval("Nombre") %>'
+                                                Text='Gestionar Horarios' />
+                                        </div>
+                                    </ItemTemplate>
+                                </asp:Repeater>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
+<!-- Modal de Disponibilidades -->
+<div class="modal fade" id="modalDisponibilidades" tabindex="-1" aria-labelledby="modalDisponibilidadesLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalDisponibilidadesLabel">Disponibilidades de <span id="nombreMedicoModal"></span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <asp:Repeater ID="rptDisponibilidades" runat="server">
+          <HeaderTemplate>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Día</th>
+                  <th>Hora Inicio</th>
+                  <th>Hora Fin</th>
+                  <th>Estado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+          </HeaderTemplate>
+          <ItemTemplate>
+            <tr>
+                <td><%# Eval("dia")%></td>
+                <td><%# ((DateTime)Eval("horaInicio")).ToString("HH:mm") %></td>
+                <td><%# ((DateTime)Eval("horaFin")).ToString("HH:mm") %></td>
+              <td>
+                <%# (bool)Eval("activo") ? "Activo" : "Inactivo" %>
+              </td>
+              <td>
+                <asp:Button runat="server" ID="btnCambiarEstado"
+                    CssClass="btn btn-sm"
+                    Text='<%# (bool)Eval("activo") ? "Inactivar" : "Activar" %>'
+                    CommandName="CambiarEstado"
+                    CommandArgument='<%# Eval("idDisponibilidad") %>'/>
+              </td>
+            </tr>
+          </ItemTemplate>
+          <FooterTemplate>
+              </tbody>
+            </table>
+          </FooterTemplate>
+        </asp:Repeater>
+      </div>
+    </div>
+  </div>
+</div>
 </asp:Content>
+

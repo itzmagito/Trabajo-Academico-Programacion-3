@@ -7,6 +7,7 @@ package pe.edu.pucp.usuario.services;
 import jakarta.jws.WebService;
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebParam;
+import java.util.ArrayList;
 import pe.edu.pucp.usuario.bo.DisponibilidadBO;
 import pe.edu.pucp.usuario.model.Dia;
 import pe.edu.pucp.usuario.model.Disponibilidad;
@@ -22,5 +23,23 @@ public class DisponibilidadWS {
         Dia dianew = Dia.valueOf(dia);
         disponibilidad.setDia(dianew);
         return boDisponibilidad.insertar(disponibilidad);
+    }
+    
+    @WebMethod(operationName = "obtenerDisponibilidadXMedico")
+    public ArrayList<Disponibilidad>  obtenerDisponibilidadXMedico(@WebParam(name = "disponibilidad") String codigoMedico) {
+        boDisponibilidad = new DisponibilidadBO();
+        return boDisponibilidad.obtenerDisponibilidadXMedico(codigoMedico);
+    }
+    
+        @WebMethod(operationName = "obtenerDisponibilidadPorId")
+    public Disponibilidad  obtenerDisponibilidadPorId(@WebParam(name = "disponibilidad") int id) {
+        boDisponibilidad = new DisponibilidadBO();
+        return boDisponibilidad.obtenerPorId(id);
+    }
+    
+    @WebMethod(operationName = "modificarDisponibilidad")
+    public int  modificarDisponibilidad(@WebParam(name = "disponibilidad") Disponibilidad disponibilidad) {
+        boDisponibilidad = new DisponibilidadBO();
+        return boDisponibilidad.modificar(disponibilidad);
     }
 }

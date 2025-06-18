@@ -2,10 +2,20 @@
 <xs:schema xmlns:tns="http://services.pucp.edu.pe" targetNamespace="http://services.pucp.edu.pe" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:element name="insertarDisponibilidad" type="tns:insertarDisponibilidad" />
   <xs:element name="insertarDisponibilidadResponse" type="tns:insertarDisponibilidadResponse" />
-  <xs:complexType name="insertarDisponibilidad">
+  <xs:element name="modificarDisponibilidad" type="tns:modificarDisponibilidad" />
+  <xs:element name="modificarDisponibilidadResponse" type="tns:modificarDisponibilidadResponse" />
+  <xs:element name="obtenerDisponibilidadPorId" type="tns:obtenerDisponibilidadPorId" />
+  <xs:element name="obtenerDisponibilidadPorIdResponse" type="tns:obtenerDisponibilidadPorIdResponse" />
+  <xs:element name="obtenerDisponibilidadXMedico" type="tns:obtenerDisponibilidadXMedico" />
+  <xs:element name="obtenerDisponibilidadXMedicoResponse" type="tns:obtenerDisponibilidadXMedicoResponse" />
+  <xs:complexType name="obtenerDisponibilidadXMedico">
     <xs:sequence>
-      <xs:element minOccurs="0" name="disponibilidad" type="tns:disponibilidad" />
-      <xs:element minOccurs="0" name="arg1" type="xs:string" />
+      <xs:element minOccurs="0" name="disponibilidad" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerDisponibilidadXMedicoResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="return" type="tns:disponibilidad" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="disponibilidad">
@@ -164,6 +174,32 @@
       <xs:element minOccurs="0" name="password" type="xs:string" />
       <xs:element minOccurs="0" name="rol" type="tns:rol" />
       <xs:element minOccurs="0" name="username" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="modificarDisponibilidad">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="disponibilidad" type="tns:disponibilidad" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="modificarDisponibilidadResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerDisponibilidadPorId">
+    <xs:sequence>
+      <xs:element name="disponibilidad" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerDisponibilidadPorIdResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:disponibilidad" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="insertarDisponibilidad">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="disponibilidad" type="tns:disponibilidad" />
+      <xs:element minOccurs="0" name="arg1" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="insertarDisponibilidadResponse">

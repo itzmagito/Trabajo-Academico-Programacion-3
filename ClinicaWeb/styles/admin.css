@@ -1873,3 +1873,35 @@ body {
         color: white;
         border-color: #2563eb;
     }
+
+
+.btn-accion3 {
+    background: linear-gradient(90deg, #4e54c8 0%, #8f94fb 100%);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(78, 84, 200, 0.15);
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    cursor: pointer;
+    outline: none;
+    margin: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+    .btn-accion3:hover, .btn-accion3:focus {
+        background: linear-gradient(90deg, #8f94fb 0%, #4e54c8 100%);
+        color: #fff;
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 4px 16px rgba(78, 84, 200, 0.25);
+        text-decoration: none;
+    }
+
+    .btn-accion3 i {
+        font-size: 1.1em;
+        margin-right: 4px;
+    }
