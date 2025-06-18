@@ -1397,3 +1397,11 @@ BEGIN
     INNER JOIN Medico m ON p.docIdentidad = m.codigoMedico
     WHERE p.idUsuario = p_idUsuario;
 END $$
+
+create procedure obtener_disponibilidad_por_medico(
+in _codigoMedico VARCHAR(20)
+)
+begin
+	SELECT * FROM Disponibilidad
+    where codigoMedico = _codigoMedico;
+END $$
