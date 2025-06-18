@@ -45,7 +45,7 @@
                                 <div class="detalle-item"><i class="fas fa-id-card"></i> <strong>Código:</strong> <%# Eval("docIdentidad") %></div>
                                 <div class="detalle-item"><i class="fas fa-envelope"></i> <strong>Email:</strong><br /><span style="margin-left: 1rem;"><%# Eval("email") %></span></div>
                                 <div class="detalle-item"><strong>Fec. Nacimiento:</strong> <%# Eval("fechaNacimiento", "{0:dd/MM/yyyy}") %></div>
-                                <div class="detalle-item"><strong>Tipo de Sangre:</strong> <%# Eval("tipoSangreID") %></div>
+                                <div class="detalle-item"><strong>Tipo de Sangre:</strong> <%# Eval("tipoSangre") != null ? Eval("tipoSangre.tipo") : "Sin especificar" %>
                                 <div class="detalle-item"><strong>Peso:</strong> <%# Eval("peso") %> kg | <strong>Altura:</strong> <%# Eval("altura") %> m</div>
                             </div>
                         </div>

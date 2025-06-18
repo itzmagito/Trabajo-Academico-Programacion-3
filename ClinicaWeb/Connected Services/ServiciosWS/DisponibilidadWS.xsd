@@ -145,11 +145,17 @@
           <xs:element name="altura" type="xs:double" />
           <xs:element minOccurs="0" name="codigoPaciente" type="xs:string" />
           <xs:element name="peso" type="xs:double" />
-          <xs:element name="tipoSangre" type="xs:int" />
-          <xs:element name="tipoSangreID" type="xs:int" />
+          <xs:element minOccurs="0" name="tipoSangre" type="tns:tipoDeSangre" />
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="tipoDeSangre">
+    <xs:sequence>
+      <xs:element name="activo" type="xs:boolean" />
+      <xs:element name="id" type="xs:int" />
+      <xs:element minOccurs="0" name="tipo" type="xs:string" />
+    </xs:sequence>
   </xs:complexType>
   <xs:complexType name="usuario">
     <xs:sequence>

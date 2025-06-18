@@ -155,11 +155,17 @@
           <xs:element name="altura" type="xs:double" />
           <xs:element minOccurs="0" name="codigoPaciente" type="xs:string" />
           <xs:element name="peso" type="xs:double" />
-          <xs:element name="tipoSangre" type="xs:int" />
-          <xs:element name="tipoSangreID" type="xs:int" />
+          <xs:element minOccurs="0" name="tipoSangre" type="tns:tipoDeSangre" />
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="tipoDeSangre">
+    <xs:sequence>
+      <xs:element name="activo" type="xs:boolean" />
+      <xs:element name="id" type="xs:int" />
+      <xs:element minOccurs="0" name="tipo" type="xs:string" />
+    </xs:sequence>
   </xs:complexType>
   <xs:complexType name="usuario">
     <xs:sequence>
@@ -188,22 +194,22 @@
       <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="modificarCitaMedico">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="citaMedica" type="tns:citaMedica" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="modificarCitaMedicoResponse">
-    <xs:sequence>
-      <xs:element name="return" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
   <xs:complexType name="modificarCitaMedicaPaciente">
     <xs:sequence>
       <xs:element minOccurs="0" name="citaMedica" type="tns:citaMedica" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="modificarCitaMedicaPacienteResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="modificarCitaMedico">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="citaMedica" type="tns:citaMedica" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="modificarCitaMedicoResponse">
     <xs:sequence>
       <xs:element name="return" type="xs:int" />
     </xs:sequence>

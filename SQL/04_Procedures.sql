@@ -327,6 +327,7 @@ END $$
 -- ============
 -- | PACIENTE | -----------------------------------------------------------------------------------------------------------------
 -- ============
+DELIMITER $$
 
 CREATE PROCEDURE insertar_paciente (
     IN p_tipoSangre INT,
@@ -394,20 +395,19 @@ DELIMITER $$
 
 CREATE PROCEDURE listar_pacientes()
 BEGIN
-    SELECT 
+    SELECT
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
-        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
-        pa.codigoPaciente, pa.tipoDeSangreID, pa.peso, pa.altura, pa.activo,
-        
-        c.idCiudad AS ciudad_id, c.nombre AS ciudad_nombre,
-        d.idDepartamento AS departamento_id, d.nombre AS departamento_nombre,
-        ts.idTipoDeSangre AS tipoDeSangreID, ts.tipo AS tipoSangre_nombre
-
+        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero,
+        p.foto, pa.codigoPaciente, pa.tipoDeSangreID, pa.peso,
+        pa.altura, pa.activo,
+        c.id AS ciudad_id, c.nombre AS ciudad_nombre,
+        d.id AS departamento_id, d.nombre AS departamento_nombre,
+        ts.id AS tipoDeSangre_id, ts.tipo AS tipoSangre_nombre
     FROM Persona p
     INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente
-    INNER JOIN Ciudad c ON p.idCiudad = c.idCiudad
-    INNER JOIN Departamento d ON p.idDepartamento = d.idDepartamento
-    INNER JOIN TipoDeSangre ts ON pa.tipoDeSangreID = ts.idTipoDeSangre;
+    INNER JOIN Ciudad c ON p.ciudad_id = c.id
+    INNER JOIN Departamento d ON p.departamento_id = d.id
+    INNER JOIN TipoDeSangre ts ON pa.tipoDeSangreID = ts.id;
 END $$
 
 DELIMITER $$
@@ -416,20 +416,19 @@ CREATE PROCEDURE obtener_paciente_por_id (
     IN p_codigoPaciente VARCHAR(20)
 )
 BEGIN
-    SELECT 
+    SELECT
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
-        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
-        pa.codigoPaciente, pa.tipoDeSangreID, pa.peso, pa.altura, pa.activo,
-
-        c.idCiudad AS ciudad_id, c.nombre AS ciudad_nombre,
-        d.idDepartamento AS departamento_id, d.nombre AS departamento_nombre,
-        ts.idTipoDeSangre AS tipoDeSangreID, ts.tipo AS tipoSangre_nombre
-
+        p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero,
+        p.foto, pa.codigoPaciente, pa.tipoDeSangreID, pa.peso,
+        pa.altura, pa.activo,
+        c.id AS ciudad_id, c.nombre AS ciudad_nombre,
+        d.id AS departamento_id, d.nombre AS departamento_nombre,
+        ts.id AS tipoDeSangre_id, ts.tipo AS tipoSangre_nombre
     FROM Persona p
     INNER JOIN Paciente pa ON p.docIdentidad = pa.codigoPaciente
-    INNER JOIN Ciudad c ON p.idCiudad = c.idCiudad
-    INNER JOIN Departamento d ON p.idDepartamento = d.idDepartamento
-    INNER JOIN TipoDeSangre ts ON pa.tipoDeSangreID = ts.idTipoDeSangre
+    INNER JOIN Ciudad c ON p.ciudad_id = c.id
+    INNER JOIN Departamento d ON p.departamento_id = d.id
+    INNER JOIN TipoDeSangre ts ON pa.tipoDeSangreID = ts.id
     WHERE pa.codigoPaciente = p_codigoPaciente;
 END $$
 

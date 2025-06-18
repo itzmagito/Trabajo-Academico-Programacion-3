@@ -28,7 +28,7 @@ namespace ClinicaWeb.admin
 
                         lblPeso.Text = paciente.peso.ToString("0.0") + " kg";
                         lblAltura.Text = paciente.altura.ToString("0.00") + " m";
-                        lblTipoSangre.Text = paciente.tipoSangre > 0 ? paciente.tipoSangre.ToString() : "Sin especificar";
+                        lblTipoSangre.Text = paciente.tipoSangre != null ? paciente.tipoSangre.tipo : "Sin especificar";
                         lblCiudad.Text = paciente.ciudad?.nombre ?? "No asignada";
                         lblDepartamento.Text = paciente.departamento?.nombre ?? "No asignado";
                     }

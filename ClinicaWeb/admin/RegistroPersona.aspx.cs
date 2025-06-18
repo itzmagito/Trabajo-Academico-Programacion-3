@@ -340,7 +340,11 @@ namespace ClinicaWeb.admin
                 paciente.usuario.idUsuario = Convert.ToInt32(Session["idUsario"]);
                 paciente.peso = Convert.ToDouble(txtPeso.Text);
                 paciente.altura = Convert.ToDouble(txtAltura.Text);
-                paciente.tipoSangreID = int.Parse(ddlTipoSangre.SelectedValue);
+                paciente.tipoSangre = new tipoDeSangre
+                {
+                    id = int.Parse(ddlTipoSangre.SelectedValue)
+                };
+
 
                 boPaciente = new PacienteWSClient();
                 boPaciente.insertarPaciente(paciente);
