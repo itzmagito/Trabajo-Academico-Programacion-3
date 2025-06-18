@@ -42,15 +42,6 @@ namespace ClinicaWeb.admin
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
 
         /// <summary>
-        /// Control menuDashboard.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl menuDashboard;
-
-        /// <summary>
         /// Control btnDashboard.
         /// </summary>
         /// <remarks>
@@ -58,15 +49,6 @@ namespace ClinicaWeb.admin
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnDashboard;
-
-        /// <summary>
-        /// Control menuUsuarios.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl menuUsuarios;
 
         /// <summary>
         /// Control btnUsuarios.
@@ -78,15 +60,6 @@ namespace ClinicaWeb.admin
         protected global::System.Web.UI.WebControls.LinkButton btnUsuarios;
 
         /// <summary>
-        /// Control menuPersonas.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl menuPersonas;
-
-        /// <summary>
         /// Control btnPersonas.
         /// </summary>
         /// <remarks>
@@ -94,15 +67,6 @@ namespace ClinicaWeb.admin
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnPersonas;
-
-        /// <summary>
-        /// Control menuAdministradores.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl menuAdministradores;
 
         /// <summary>
         /// Control btnAdministradores.
@@ -114,15 +78,6 @@ namespace ClinicaWeb.admin
         protected global::System.Web.UI.WebControls.LinkButton btnAdministradores;
 
         /// <summary>
-        /// Control menuMedicos.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl menuMedicos;
-
-        /// <summary>
         /// Control btnMedicos.
         /// </summary>
         /// <remarks>
@@ -130,15 +85,6 @@ namespace ClinicaWeb.admin
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnMedicos;
-
-        /// <summary>
-        /// Control menuEspecialidades.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl menuEspecialidades;
 
         /// <summary>
         /// Control btnEspecialidades.
@@ -150,15 +96,6 @@ namespace ClinicaWeb.admin
         protected global::System.Web.UI.WebControls.LinkButton btnEspecialidades;
 
         /// <summary>
-        /// Control menuLocales.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl menuLocales;
-
-        /// <summary>
         /// Control btnLocales.
         /// </summary>
         /// <remarks>
@@ -166,15 +103,6 @@ namespace ClinicaWeb.admin
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnLocales;
-
-        /// <summary>
-        /// Control menuReportes.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl menuReportes;
 
         /// <summary>
         /// Control btnReportes.
@@ -186,15 +114,6 @@ namespace ClinicaWeb.admin
         protected global::System.Web.UI.WebControls.LinkButton btnReportes;
 
         /// <summary>
-        /// Control menuConfiguracion.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl menuConfiguracion;
-
-        /// <summary>
         /// Control btnConfiguracion.
         /// </summary>
         /// <remarks>
@@ -202,6 +121,15 @@ namespace ClinicaWeb.admin
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnConfiguracion;
+
+        /// <summary>
+        /// Control imgAdminFoto.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Image imgAdminFoto;
 
         /// <summary>
         /// Control btnPerfilAdmin.

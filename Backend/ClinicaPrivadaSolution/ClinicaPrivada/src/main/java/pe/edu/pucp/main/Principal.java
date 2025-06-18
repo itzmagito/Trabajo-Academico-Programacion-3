@@ -49,8 +49,13 @@ public class Principal {
         
     }*/
         PersonaBO boPersona =new PersonaBO();
-        String nombre=boPersona.obtenerNombreXIdUser(41);
-        System.out.println("El nombre es: "+nombre);
+        byte[] foto = boPersona.obtenerFotoXUser(49);
+        
+        if (foto != null) {
+            System.out.println("Foto asignada a persona. Tamaño: " + foto);
+        } else {
+            System.out.println("No se pudo obtener la foto.");
+        }
     }
 }
 

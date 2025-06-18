@@ -8,6 +8,8 @@
   <xs:element name="listarPersonaResponse" type="tns:listarPersonaResponse" />
   <xs:element name="modificarPersona" type="tns:modificarPersona" />
   <xs:element name="modificarPersonaResponse" type="tns:modificarPersonaResponse" />
+  <xs:element name="obtenerFotoXUser" type="tns:obtenerFotoXUser" />
+  <xs:element name="obtenerFotoXUserResponse" type="tns:obtenerFotoXUserResponse" />
   <xs:element name="obtenerNombreXIdUser" type="tns:obtenerNombreXIdUser" />
   <xs:element name="obtenerNombreXIdUserResponse" type="tns:obtenerNombreXIdUserResponse" />
   <xs:element name="obtenerPersonaPorDocIndentidad" type="tns:obtenerPersonaPorDocIndentidad" />
@@ -172,6 +174,16 @@
   <xs:complexType name="eliminarPersonaResponse">
     <xs:sequence>
       <xs:element name="return" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerFotoXUser">
+    <xs:sequence>
+      <xs:element name="docIdentidad" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerFotoXUserResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" nillable="true" type="xs:base64Binary" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="obtenerPersonaPorDocIndentidad">

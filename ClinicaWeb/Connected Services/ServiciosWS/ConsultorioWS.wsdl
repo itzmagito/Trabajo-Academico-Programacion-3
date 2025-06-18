@@ -5,28 +5,11 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/ConsultorioWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
-<<<<<<< HEAD
-  <message name="eliminarConsultorio">
-    <part name="parameters" element="tns:eliminarConsultorio" />
-  </message>
-  <message name="eliminarConsultorioResponse">
-    <part name="parameters" element="tns:eliminarConsultorioResponse" />
-=======
-<<<<<<< HEAD
-=======
   <message name="listarConsultorios">
     <part name="parameters" element="tns:listarConsultorios" />
   </message>
   <message name="listarConsultoriosResponse">
     <part name="parameters" element="tns:listarConsultoriosResponse" />
-  </message>
->>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
-  <message name="insertarConsultorio">
-    <part name="parameters" element="tns:insertarConsultorio" />
-  </message>
-  <message name="insertarConsultorioResponse">
-    <part name="parameters" element="tns:insertarConsultorioResponse" />
->>>>>>> a639236725acc0c6585b100e783a926470b00b17
   </message>
   <message name="modificarConsultorio">
     <part name="parameters" element="tns:modificarConsultorio" />
@@ -34,116 +17,59 @@
   <message name="modificarConsultorioResponse">
     <part name="parameters" element="tns:modificarConsultorioResponse" />
   </message>
-<<<<<<< HEAD
+  <message name="obtenerConsultorioPorId">
+    <part name="parameters" element="tns:obtenerConsultorioPorId" />
+  </message>
+  <message name="obtenerConsultorioPorIdResponse">
+    <part name="parameters" element="tns:obtenerConsultorioPorIdResponse" />
+  </message>
+  <message name="eliminarConsultorio">
+    <part name="parameters" element="tns:eliminarConsultorio" />
+  </message>
+  <message name="eliminarConsultorioResponse">
+    <part name="parameters" element="tns:eliminarConsultorioResponse" />
+  </message>
   <message name="insertarConsultorio">
     <part name="parameters" element="tns:insertarConsultorio" />
   </message>
   <message name="insertarConsultorioResponse">
     <part name="parameters" element="tns:insertarConsultorioResponse" />
   </message>
-  <message name="obtenerConsultorioPorId">
-    <part name="parameters" element="tns:obtenerConsultorioPorId" />
+  <message name="listarConsultoriosPorIdLocal">
+    <part name="parameters" element="tns:listarConsultoriosPorIdLocal" />
   </message>
-  <message name="obtenerConsultorioPorIdResponse">
-    <part name="parameters" element="tns:obtenerConsultorioPorIdResponse" />
-  </message>
-  <message name="listarConsultorios">
-    <part name="parameters" element="tns:listarConsultorios" />
-=======
-  <message name="eliminarConsultorio">
-    <part name="parameters" element="tns:eliminarConsultorio" />
->>>>>>> a639236725acc0c6585b100e783a926470b00b17
-  </message>
-  <message name="listarConsultoriosResponse">
-    <part name="parameters" element="tns:listarConsultoriosResponse" />
-  </message>
-  <message name="obtenerConsultorioPorId">
-    <part name="parameters" element="tns:obtenerConsultorioPorId" />
-  </message>
-  <message name="obtenerConsultorioPorIdResponse">
-    <part name="parameters" element="tns:obtenerConsultorioPorIdResponse" />
+  <message name="listarConsultoriosPorIdLocalResponse">
+    <part name="parameters" element="tns:listarConsultoriosPorIdLocalResponse" />
   </message>
   <portType name="ConsultorioWS">
-<<<<<<< HEAD
-    <operation name="eliminarConsultorio">
-      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/eliminarConsultorioRequest" message="tns:eliminarConsultorio" />
-      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/eliminarConsultorioResponse" message="tns:eliminarConsultorioResponse" />
-=======
-<<<<<<< HEAD
-    <operation name="insertarConsultorio">
-      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioRequest" message="tns:insertarConsultorio" />
-      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioResponse" message="tns:insertarConsultorioResponse" />
-=======
     <operation name="listarConsultorios">
       <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosRequest" message="tns:listarConsultorios" />
       <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosResponse" message="tns:listarConsultoriosResponse" />
-    </operation>
-    <operation name="insertarConsultorio">
-      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioRequest" message="tns:insertarConsultorio" />
-      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioResponse" message="tns:insertarConsultorioResponse" />
->>>>>>> a639236725acc0c6585b100e783a926470b00b17
-    </operation>
-    <operation name="eliminarConsultorio">
-      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/eliminarConsultorioRequest" message="tns:eliminarConsultorio" />
-      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/eliminarConsultorioResponse" message="tns:eliminarConsultorioResponse" />
->>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
     </operation>
     <operation name="modificarConsultorio">
       <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioRequest" message="tns:modificarConsultorio" />
       <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioResponse" message="tns:modificarConsultorioResponse" />
     </operation>
-<<<<<<< HEAD
+    <operation name="obtenerConsultorioPorId">
+      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdRequest" message="tns:obtenerConsultorioPorId" />
+      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdResponse" message="tns:obtenerConsultorioPorIdResponse" />
+    </operation>
+    <operation name="eliminarConsultorio">
+      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/eliminarConsultorioRequest" message="tns:eliminarConsultorio" />
+      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/eliminarConsultorioResponse" message="tns:eliminarConsultorioResponse" />
+    </operation>
     <operation name="insertarConsultorio">
       <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioRequest" message="tns:insertarConsultorio" />
       <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioResponse" message="tns:insertarConsultorioResponse" />
     </operation>
-    <operation name="obtenerConsultorioPorId">
-      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdRequest" message="tns:obtenerConsultorioPorId" />
-      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdResponse" message="tns:obtenerConsultorioPorIdResponse" />
-    </operation>
-    <operation name="listarConsultorios">
-      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosRequest" message="tns:listarConsultorios" />
-      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosResponse" message="tns:listarConsultoriosResponse" />
-=======
-    <operation name="eliminarConsultorio">
-      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/eliminarConsultorioRequest" message="tns:eliminarConsultorio" />
-      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/eliminarConsultorioResponse" message="tns:eliminarConsultorioResponse" />
->>>>>>> a639236725acc0c6585b100e783a926470b00b17
-    </operation>
-    <operation name="obtenerConsultorioPorId">
-      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdRequest" message="tns:obtenerConsultorioPorId" />
-      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdResponse" message="tns:obtenerConsultorioPorIdResponse" />
+    <operation name="listarConsultoriosPorIdLocal">
+      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalRequest" message="tns:listarConsultoriosPorIdLocal" />
+      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalResponse" message="tns:listarConsultoriosPorIdLocalResponse" />
     </operation>
   </portType>
   <binding name="ConsultorioWSPortBinding" type="tns:ConsultorioWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-<<<<<<< HEAD
-    <operation name="eliminarConsultorio">
-=======
-<<<<<<< HEAD
-    <operation name="insertarConsultorio">
-=======
     <operation name="listarConsultorios">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="insertarConsultorio">
->>>>>>> a639236725acc0c6585b100e783a926470b00b17
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="eliminarConsultorio">
->>>>>>> 1ec62a71643b87b129b735e332f4b7ba916fb076
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -161,7 +87,24 @@
         <soap:body use="literal" />
       </output>
     </operation>
-<<<<<<< HEAD
+    <operation name="obtenerConsultorioPorId">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="eliminarConsultorio">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
     <operation name="insertarConsultorio">
       <soap:operation soapAction="" />
       <input>
@@ -171,23 +114,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="obtenerConsultorioPorId">
-=======
-    <operation name="eliminarConsultorio">
->>>>>>> a639236725acc0c6585b100e783a926470b00b17
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-<<<<<<< HEAD
-    <operation name="listarConsultorios">
-=======
-    <operation name="obtenerConsultorioPorId">
->>>>>>> a639236725acc0c6585b100e783a926470b00b17
+    <operation name="listarConsultoriosPorIdLocal">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

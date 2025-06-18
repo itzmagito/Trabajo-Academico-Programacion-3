@@ -96,7 +96,10 @@
                             <div class="profile-dropdown">
                                 <button type="button" class="profile-button" onclick="toggleProfileDropdown()">
                                     <div class="profile-avatar">
-                                        <img src="https://via.placeholder.com/40" alt="Admin" />
+                                        <asp:Image ID="imgAdminFoto" runat="server" CssClass="admin-profile-image" />
+                                        <!--<div class="admin-avatar-placeholder" id="adminAvatarPlaceholder">
+                                            <i class="fas fa-user-shield"></i>
+                                        </div>-->
                                         <div class="online-indicator"></div>
                                     </div>
                                     <div class="profile-info">
@@ -223,5 +226,35 @@ if (document.readyState === 'loading') {
 } else {
     detectCurrentPage();
 }
+
+// Función para mostrar la foto del administrador
+function mostrarFotoAdmin() {
+    const adminFoto = document.getElementById('<%= imgAdminFoto.ClientID %>');
+    const adminAvatarPlaceholder = document.getElementById('adminAvatarPlaceholder');
+    
+    // Obtener la foto desde el ViewState (se pasará como variable JavaScript)
+    const fotoUrl = '<%= ViewState["FotoAdmin"] %>';
+    
+    if (fotoUrl && fotoUrl !== '') {
+        // Mostrar la foto real
+        adminFoto.src = fotoUrl;
+        adminFoto.style.display = 'block';
+        adminAvatarPlaceholder.style.display = 'none';
+    } else {
+        // Mostrar el placeholder
+        adminFoto.style.display = 'none';
+        adminAvatarPlaceholder.style.display = 'flex';
+    }
+}
+
+// Ejecutar al cargar la página para mostrar la foto
+document.addEventListener('DOMContentLoaded', function() {
+    mostrarFotoAdmin();
+});
+
+// También ejecutar cuando la página se carga completamente
+window.addEventListener('load', function() {
+    mostrarFotoAdmin();
+});
 </script>
 

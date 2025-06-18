@@ -55,160 +55,50 @@ namespace ClinicaWeb.admin
                     Session["NombreAdmin"] = nombre ?? "Administrador";
                 }
 
-                // Configurar la página activa en el menú
-                ConfigurarMenuActivo();
+                // Cargar la foto del administrador
+                cargarFoto();
+
+                
             }
         }
 
         /// <summary>
-        /// Configura qué elemento del menú debe estar activo basado en la página actual
+        /// Carga la foto del administrador desde la base de datos
         /// </summary>
-        private void ConfigurarMenuActivo()
+        private void cargarFoto()
         {
             try
             {
-                // Obtener el nombre del archivo actual
-                string currentPage = System.IO.Path.GetFileName(Request.Url.AbsolutePath);
+                boPersona = new PersonaWSClient();
+                boUsuario = new UsuarioWSClient();
+                int id = boUsuario.obtenerUsuarioPorUsername(Session["Usuario"]?.ToString());
                 
-                // Limpiar todas las clases activas primero
-                LimpiarMenuActivo();
-
-                // Configurar la página activa basada en el archivo actual
-                switch (currentPage.ToLower())
+                byte[] fotoBytes = boPersona.obtenerFotoXUser(id);
+                
+                if (fotoBytes != null && fotoBytes.Length > 0)
                 {
-                    case "dashboard.aspx":
-                        if (menuDashboard != null)
-                            menuDashboard.Attributes["class"] = "menu-item active";
-                        break;
-                    case "usuarios.aspx":
-                        if (menuUsuarios != null)
-                            menuUsuarios.Attributes["class"] = "menu-item active";
-                        break;
-                    case "personas.aspx":
-                        if (menuPersonas != null)
-                            menuPersonas.Attributes["class"] = "menu-item active";
-                        break;
-                    case "administradores.aspx":
-                        if (menuAdministradores != null)
-                            menuAdministradores.Attributes["class"] = "menu-item active";
-                        break;
-                    case "medicos.aspx":
-                        if (menuMedicos != null)
-                            menuMedicos.Attributes["class"] = "menu-item active";
-                        break;
-                    case "especialidades.aspx":
-                        if (menuEspecialidades != null)
-                            menuEspecialidades.Attributes["class"] = "menu-item active";
-                        break;
-                    case "locales.aspx":
-                        if (menuLocales != null)
-                            menuLocales.Attributes["class"] = "menu-item active";
-                        break;
-                    case "reportes.aspx":
-                        if (menuReportes != null)
-                            menuReportes.Attributes["class"] = "menu-item active";
-                        break;
-                    case "configuracion.aspx":
-                        if (menuConfiguracion != null)
-                            menuConfiguracion.Attributes["class"] = "menu-item active";
-                        break;
-                    case "registropersona.aspx":
-                        if (menuUsuarios != null)
-                            menuUsuarios.Attributes["class"] = "menu-item active";
-                        break;
-                    case "agregar-usuario.aspx":
-                        if (menuUsuarios != null)
-                            menuUsuarios.Attributes["class"] = "menu-item active";
-                        break;
-                    case "agregar-medico.aspx":
-                        if (menuMedicos != null)
-                            menuMedicos.Attributes["class"] = "menu-item active";
-                        break;
-                    case "nueva-especialidad.aspx":
-                        if (menuEspecialidades != null)
-                            menuEspecialidades.Attributes["class"] = "menu-item active";
-                        break;
-                    case "nuevo-local.aspx":
-                        if (menuLocales != null)
-                            menuLocales.Attributes["class"] = "menu-item active";
-                        break;
-                    case "modificar-local.aspx":
-                        if (menuLocales != null)
-                            menuLocales.Attributes["class"] = "menu-item active";
-                        break;
-                    case "perfilmedico.aspx":
-                        if (menuMedicos != null)
-                            menuMedicos.Attributes["class"] = "menu-item active";
-                        break;
-                    case "admin-perfil.aspx":
-                        if (menuConfiguracion != null)
-                            menuConfiguracion.Attributes["class"] = "menu-item active";
-                        break;
-                    default:
-                        // Si no coincide ninguna, marcar dashboard como activo
-                        if (menuDashboard != null)
-                            menuDashboard.Attributes["class"] = "menu-item active";
-                        break;
+                    // Convertir bytes a base64 para mostrar en la imagen
+                    string base64String = Convert.ToBase64String(fotoBytes);
+                    string imageUrl = "data:image/jpeg;base64," + base64String;
+                    
+                    // Guardar la URL de la imagen en ViewState para acceder desde el frontend
+                    ViewState["FotoAdmin"] = imageUrl;
                 }
-
-                // Registrar la actividad
-                RegistrarActividad($"Accedió a la página: {currentPage}");
+                else
+                {
+                    ViewState["FotoAdmin"] = null;
+                }
             }
             catch (Exception ex)
             {
-                // Log del error pero no fallar la aplicación
-                System.Diagnostics.Debug.WriteLine($"Error al configurar menú activo: {ex.Message}");
-                System.Diagnostics.Debug.WriteLine($"StackTrace: {ex.StackTrace}");
-                
-                // Fallback: marcar dashboard como activo
-                LimpiarMenuActivo();
-                if (menuDashboard != null)
-                    menuDashboard.Attributes["class"] = "menu-item active";
+                // Si hay error al cargar la foto, no mostrar nada
+                ViewState["FotoAdmin"] = null;
+                System.Diagnostics.Debug.WriteLine($"Error al cargar foto del administrador: {ex.Message}");
             }
         }
+        
 
-        /// <summary>
-        /// Limpia todas las clases activas del menú
-        /// </summary>
-        private void LimpiarMenuActivo()
-        {
-            try
-            {
-                // Verificar que los controles existan antes de intentar acceder a ellos
-                if (menuDashboard != null)
-                    menuDashboard.Attributes["class"] = "menu-item";
-                
-                if (menuUsuarios != null)
-                    menuUsuarios.Attributes["class"] = "menu-item";
-                
-                if (menuPersonas != null)
-                    menuPersonas.Attributes["class"] = "menu-item";
-                
-                if (menuAdministradores != null)
-                    menuAdministradores.Attributes["class"] = "menu-item";
-                
-                if (menuMedicos != null)
-                    menuMedicos.Attributes["class"] = "menu-item";
-                
-                if (menuEspecialidades != null)
-                    menuEspecialidades.Attributes["class"] = "menu-item";
-                
-                if (menuLocales != null)
-                    menuLocales.Attributes["class"] = "menu-item";
-                
-                if (menuReportes != null)
-                    menuReportes.Attributes["class"] = "menu-item";
-                
-                if (menuConfiguracion != null)
-                    menuConfiguracion.Attributes["class"] = "menu-item";
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"Error al limpiar menú activo: {ex.Message}");
-                System.Diagnostics.Debug.WriteLine($"StackTrace: {ex.StackTrace}");
-            }
-        }
-
+        
         #region Navegación del Menú Principal
 
         protected void btnDashboard_Click(object sender, EventArgs e)
