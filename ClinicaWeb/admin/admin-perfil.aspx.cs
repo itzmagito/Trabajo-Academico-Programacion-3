@@ -39,7 +39,8 @@ namespace ClinicaWeb.admin
         {
             // Aquí puedes implementar redirección al formulario de edición
             string codigo = lblCodigo.Text;
-            Response.Redirect($"RegistroPersona.aspx?accion=editar&id={codigo}");
+            Session["rolSeleccionado"] = "ADMINISTRADOR";
+            Response.Redirect($"ModificarPersona.aspx?rol=ADMINISTRADOR&id={codigo}");
         }
 
         protected void btnEliminar_Click(object sender, EventArgs e)

@@ -7,6 +7,8 @@ import pe.edu.pucp.usuario.dao.MedicoDAO;
 import pe.edu.pucp.usuario.model.Medico;
 import java.util.HashMap;
 import java.util.Map;
+import pe.edu.pucp.empresa.model.Ciudad;
+import pe.edu.pucp.empresa.model.Departamento;
 import pe.edu.pucp.empresa.model.Especialidad;
 import pe.edu.pucp.usuario.dao.PersonaDAO;
 import pe.edu.pucp.usuario.model.Usuario;
@@ -70,6 +72,8 @@ public class MedicoMySQL implements MedicoDAO{
         parametrosEntrada.put(9, String.valueOf(medico.getSexo()));
         parametrosEntrada.put(10, medico.getFoto());
         parametrosEntrada.put(11, medico.getUsuario().getUsername());
+        parametrosEntrada.put(12, medico.getCiudad().getId());
+        parametrosEntrada.put(13, medico.getDepartamento().getId());
         parametrosEntrada.put(11, medico.getEspecialidad().getIdEspecialidad());
         parametrosEntrada.put(12, medico.getNumeroColegiatura());
 
@@ -131,6 +135,17 @@ public class MedicoMySQL implements MedicoDAO{
                 medico.setFoto(rs.getBytes("foto"));
                 medico.setCodigoMedico(rs.getString("codigoMedico"));
                 medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
+                
+                Ciudad ciudad = new Ciudad();
+                ciudad.setId(rs.getInt("ciudad_id"));
+                ciudad.setNombre(rs.getString("ciudad_nombre"));
+                medico.setCiudad(ciudad);
+                
+                Departamento departamento = new Departamento();
+                departamento.setId(rs.getInt("departamento_id"));
+                departamento.setNombre(rs.getString("departamento_nombre"));
+                medico.setDepartamento(departamento);
+                
                 medico.setActivo(rs.getBoolean("activo"));
                 
                 Especialidad especialidad = new Especialidad();
@@ -176,6 +191,17 @@ public class MedicoMySQL implements MedicoDAO{
                 medico.setSexo(rs.getString("genero").charAt(0));
                 medico.setFoto(rs.getBytes("foto"));
                 medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
+                
+                Ciudad ciudad = new Ciudad();
+                ciudad.setId(rs.getInt("ciudad_id"));
+                ciudad.setNombre(rs.getString("ciudad_nombre"));
+                medico.setCiudad(ciudad);
+                
+                Departamento departamento = new Departamento();
+                departamento.setId(rs.getInt("departamento_id"));
+                departamento.setNombre(rs.getString("departamento_nombre"));
+                medico.setDepartamento(departamento);
+                
                 medico.setActivo(rs.getBoolean("activo"));
                 
                 Especialidad especialidad = new Especialidad();

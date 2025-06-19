@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import pe.edu.pucp.config.DBManager;
+import pe.edu.pucp.empresa.model.Ciudad;
+import pe.edu.pucp.empresa.model.Departamento;
 import pe.edu.pucp.usuario.dao.AdministradorDAO;
 import pe.edu.pucp.usuario.dao.PersonaDAO;
 import pe.edu.pucp.usuario.model.Administrador;
@@ -68,6 +70,8 @@ public class AdministradorMySQL implements AdministradorDAO{
         parametrosEntrada.put(9, String.valueOf(admin.getSexo()));
         parametrosEntrada.put(10, admin.getFoto());
         parametrosEntrada.put(11, admin.getUsuario().getUsername());
+        parametrosEntrada.put(12, admin.getCiudad().getId());
+        parametrosEntrada.put(13, admin.getDepartamento().getId());
 
         int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_administrador", parametrosEntrada, null);
 
@@ -115,6 +119,16 @@ public class AdministradorMySQL implements AdministradorDAO{
                 admin.setSexo(rs.getString("genero").charAt(0));
                 admin.setFoto(rs.getBytes("foto"));
                 
+                Ciudad ciudad = new Ciudad();
+                ciudad.setId(rs.getInt("ciudad_id"));
+                ciudad.setNombre(rs.getString("ciudad_nombre"));
+                admin.setCiudad(ciudad);
+                
+                Departamento departamento = new Departamento();
+                departamento.setId(rs.getInt("departamento_id"));
+                departamento.setNombre(rs.getString("departamento_nombre"));
+                admin.setDepartamento(departamento);
+                
                 admin.setActivo(rs.getBoolean("activo"));
                 
                 /*
@@ -160,10 +174,18 @@ public class AdministradorMySQL implements AdministradorDAO{
                 admin.setFechaNacimiento(rs.getDate("fechaNacimiento"));
                 admin.setSexo(rs.getString("genero").charAt(0));
                 admin.setFoto(rs.getBytes("foto"));
+                
+                Ciudad ciudad = new Ciudad();
+                ciudad.setId(rs.getInt("ciudad_id"));
+                ciudad.setNombre(rs.getString("ciudad_nombre"));
+                admin.setCiudad(ciudad);
+                
+                Departamento departamento = new Departamento();
+                departamento.setId(rs.getInt("departamento_id"));
+                departamento.setNombre(rs.getString("departamento_nombre"));
+                admin.setDepartamento(departamento);
+                
                 admin.setActivo(rs.getBoolean("activo"));
-                Usuario usuario = new Usuario();
-                usuario.setUsername(rs.getString("username"));
-                admin.setUsuario(usuario);
 
                 admin.setCodigoAdministrador(rs.getString("docIdentidad")); 
             }
