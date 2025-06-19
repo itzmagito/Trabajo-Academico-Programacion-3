@@ -75,12 +75,12 @@ public class PacienteMySQL implements PacienteDAO{
             parametros.put(8, paciente.getFechaNacimiento());
             parametros.put(9, String.valueOf(paciente.getSexo()));
             parametros.put(10, paciente.getFoto());
-            parametros.put(11, paciente.getUsuario().getUsername());
-            parametros.put(12, paciente.getCiudad().getId());
-            parametros.put(13, paciente.getDepartamento().getId());
-            parametros.put(11, paciente.getTipoSangre().getTipo());
-            parametros.put(12, paciente.getPeso());
-            parametros.put(13, paciente.getAltura());
+            //parametros.put(11, paciente.getUsuario().getUsername());
+            parametros.put(11, paciente.getCiudad().getId());
+            parametros.put(12, paciente.getDepartamento().getId());
+            parametros.put(13, paciente.getTipoSangre().getTipo());
+            parametros.put(14, paciente.getPeso());
+            parametros.put(15, paciente.getAltura());
 
             int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_paciente", parametros, null);
             System.out.println("Paciente modificado correctamente.");

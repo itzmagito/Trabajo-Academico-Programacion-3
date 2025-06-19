@@ -183,6 +183,7 @@ namespace ClinicaWeb.admin
                 p.altura = double.Parse(txtAltura.Text);
 
                 boPaciente.modificarPaciente(p);
+                Response.Redirect("pacientes.aspx");
             }
             else if (rol == "MEDICO")
             {
@@ -201,6 +202,7 @@ namespace ClinicaWeb.admin
                 m.especialidad = new especialidad { idEspecialidad = int.Parse(ddlEspecialidad.SelectedValue) };
 
                 boMedico.modificarMedico(m);
+                Response.Redirect("medicos.aspx");
             }
             else if (rol == "ADMINISTRADOR")
             {
@@ -217,9 +219,8 @@ namespace ClinicaWeb.admin
                 a.departamento = new departamento { id = int.Parse(ddlDepartamento.SelectedValue) };
 
                 boAdministrador.modificarAdministrador(a);
+                Response.Redirect("administradores.aspx");
             }
-
-            Response.Redirect("usuarios.aspx");
         }
     }
 }

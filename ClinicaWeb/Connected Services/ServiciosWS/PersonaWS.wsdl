@@ -29,17 +29,17 @@
   <message name="eliminarPersonaResponse">
     <part name="parameters" element="tns:eliminarPersonaResponse" />
   </message>
-  <message name="obtenerFotoXUser">
-    <part name="parameters" element="tns:obtenerFotoXUser" />
-  </message>
-  <message name="obtenerFotoXUserResponse">
-    <part name="parameters" element="tns:obtenerFotoXUserResponse" />
-  </message>
   <message name="listarPersona">
     <part name="parameters" element="tns:listarPersona" />
   </message>
   <message name="listarPersonaResponse">
     <part name="parameters" element="tns:listarPersonaResponse" />
+  </message>
+  <message name="obtenerFotoXUser">
+    <part name="parameters" element="tns:obtenerFotoXUser" />
+  </message>
+  <message name="obtenerFotoXUserResponse">
+    <part name="parameters" element="tns:obtenerFotoXUserResponse" />
   </message>
   <message name="obtenerNombreXIdUser">
     <part name="parameters" element="tns:obtenerNombreXIdUser" />
@@ -64,13 +64,13 @@
       <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaRequest" message="tns:eliminarPersona" />
       <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaResponse" message="tns:eliminarPersonaResponse" />
     </operation>
-    <operation name="obtenerFotoXUser">
-      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerFotoXUserRequest" message="tns:obtenerFotoXUser" />
-      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerFotoXUserResponse" message="tns:obtenerFotoXUserResponse" />
-    </operation>
     <operation name="listarPersona">
       <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/listarPersonaRequest" message="tns:listarPersona" />
       <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/listarPersonaResponse" message="tns:listarPersonaResponse" />
+    </operation>
+    <operation name="obtenerFotoXUser">
+      <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerFotoXUserRequest" message="tns:obtenerFotoXUser" />
+      <output wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerFotoXUserResponse" message="tns:obtenerFotoXUserResponse" />
     </operation>
     <operation name="obtenerNombreXIdUser">
       <input wsam:Action="http://services.pucp.edu.pe/PersonaWS/obtenerNombreXIdUserRequest" message="tns:obtenerNombreXIdUser" />
@@ -115,7 +115,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="obtenerFotoXUser">
+    <operation name="listarPersona">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -124,7 +124,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="listarPersona">
+    <operation name="obtenerFotoXUser">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

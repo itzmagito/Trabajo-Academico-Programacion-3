@@ -43,7 +43,7 @@ namespace ClinicaWeb.admin
         {
             string codigo = Request.QueryString["codigoMedico"];
             Session["rolSeleccionado"] = "MEDICO";
-            Response.Redirect($"ModificarPersona.aspx&codigoMedico={codigo}");
+            Response.Redirect($"ModificarPersona.aspx?rol=MEDICO&codigoMedico={codigo}");
         }
 
         protected void btnEliminar_Click(object sender, EventArgs e)

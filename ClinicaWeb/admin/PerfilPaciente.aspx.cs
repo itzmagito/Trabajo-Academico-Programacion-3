@@ -45,7 +45,7 @@ namespace ClinicaWeb.admin
         {
             string codigo = lblCodigo.Text;
             Session["rolSeleccionado"] = "PACIENTE";
-            Response.Redirect($"ModificarPersona.aspx&id={codigo}");
+            Response.Redirect($"ModificarPersona.aspx?rol=PACIENTE&id={codigo}");
         }
 
         protected void btnEliminar_Click(object sender, EventArgs e)

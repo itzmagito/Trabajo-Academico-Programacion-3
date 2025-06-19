@@ -11,6 +11,12 @@
   <message name="insertarPacienteResponse">
     <part name="parameters" element="tns:insertarPacienteResponse" />
   </message>
+  <message name="listarPaciente">
+    <part name="parameters" element="tns:listarPaciente" />
+  </message>
+  <message name="listarPacienteResponse">
+    <part name="parameters" element="tns:listarPacienteResponse" />
+  </message>
   <message name="eliminarPaciente">
     <part name="parameters" element="tns:eliminarPaciente" />
   </message>
@@ -23,12 +29,6 @@
   <message name="modificarPacienteResponse">
     <part name="parameters" element="tns:modificarPacienteResponse" />
   </message>
-  <message name="listarPaciente">
-    <part name="parameters" element="tns:listarPaciente" />
-  </message>
-  <message name="listarPacienteResponse">
-    <part name="parameters" element="tns:listarPacienteResponse" />
-  </message>
   <message name="obtenerPacientePorId">
     <part name="parameters" element="tns:obtenerPacientePorId" />
   </message>
@@ -40,6 +40,10 @@
       <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/insertarPacienteRequest" message="tns:insertarPaciente" />
       <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/insertarPacienteResponse" message="tns:insertarPacienteResponse" />
     </operation>
+    <operation name="listarPaciente">
+      <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteRequest" message="tns:listarPaciente" />
+      <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteResponse" message="tns:listarPacienteResponse" />
+    </operation>
     <operation name="eliminarPaciente">
       <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteRequest" message="tns:eliminarPaciente" />
       <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteResponse" message="tns:eliminarPacienteResponse" />
@@ -47,10 +51,6 @@
     <operation name="modificarPaciente">
       <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/modificarPacienteRequest" message="tns:modificarPaciente" />
       <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/modificarPacienteResponse" message="tns:modificarPacienteResponse" />
-    </operation>
-    <operation name="listarPaciente">
-      <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteRequest" message="tns:listarPaciente" />
-      <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteResponse" message="tns:listarPacienteResponse" />
     </operation>
     <operation name="obtenerPacientePorId">
       <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/obtenerPacientePorIdRequest" message="tns:obtenerPacientePorId" />
@@ -68,6 +68,15 @@
         <soap:body use="literal" />
       </output>
     </operation>
+    <operation name="listarPaciente">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
     <operation name="eliminarPaciente">
       <soap:operation soapAction="" />
       <input>
@@ -78,15 +87,6 @@
       </output>
     </operation>
     <operation name="modificarPaciente">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="listarPaciente">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

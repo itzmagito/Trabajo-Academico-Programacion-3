@@ -165,4 +165,297 @@
             </div>
         </div>
     </div>
+    
+    <style>
+    .registro-persona-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 100px);
+        padding: 2rem;
+        background-color: #f8f9fa;
+    }
+
+    .registro-persona-card {
+        width: 100%;
+        max-width: 800px;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .registro-persona-header {
+        background: var(--color-principal);
+        padding: 2rem;
+        color: white;
+        text-align: center;
+    }
+
+    .registro-persona-header h2 {
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: 600;
+    }
+
+    .registro-persona-header p {
+        margin: 0.5rem 0 0;
+        opacity: 0.9;
+    }
+
+    .registro-persona-content {
+        padding: 2rem;
+    }
+
+    .form-section {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    .form-section:last-child {
+        border-bottom: none;
+    }
+
+    .section-header {
+        color: var(--color-principal);
+        margin-bottom: 1.5rem;
+        font-size: 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #333;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .form-input:focus {
+        border-color: var(--color-principal);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        outline: none;
+    }
+
+    .form-select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .form-select:focus {
+        border-color: var(--color-principal);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        outline: none;
+    }
+
+    .file-upload-container {
+        border: 2px dashed #ddd;
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: center;
+        transition: border-color 0.3s, background-color 0.3s;
+        cursor: pointer;
+    }
+
+    .file-upload-container:hover {
+        border-color: var(--color-principal);
+        background-color: rgba(52, 152, 219, 0.05);
+    }
+
+    .file-upload {
+        display: none;
+    }
+
+    .file-upload-info {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .file-upload-info i {
+        font-size: 2rem;
+        color: var(--color-principal);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .file-info {
+        margin-top: 1rem;
+        padding: 0.75rem;
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        border-radius: 6px;
+        color: #155724;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .file-info.error {
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+        color: #721c24;
+    }
+
+    .file-info i {
+        color: #28a745;
+    }
+
+    .file-info.error i {
+        color: #dc3545;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .btn-cancel, .btn-save {
+        flex: 1;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .btn-save {
+        background: var(--color-principal);
+        color: white;
+    }
+
+    .btn-save:hover {
+        background: var(--color-acento);
+    }
+
+    .btn-cancel {
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn-cancel:hover {
+        background: #c82333;
+    }
+
+    .message-result {
+        display: block;
+        margin-top: 1rem;
+        padding: 0.75rem;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 500;
+    }
+
+    .message-result.success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .message-result.error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .admin-info {
+        background-color: #e3f2fd;
+        border: 1px solid #bbdefb;
+        border-radius: 8px;
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: #1976d2;
+    }
+
+    .admin-info i {
+        font-size: 1.25rem;
+    }
+
+    .admin-info p {
+        margin: 0;
+        font-style: italic;
+    }
+    </style>
+
+    <script>
+        function validarArchivo(input) {
+            const file = input.files[0];
+            const fileInfo = document.getElementById('fileInfo');
+            const fileName = document.getElementById('fileName');
+            const fileSize = document.getElementById('fileSize');
+            
+            if (file) {
+                // Validar tipo de archivo
+                const extensionesPermitidas = ['.jpg', '.jpeg', '.png', '.gif', '.bmp'];
+                const extension = '.' + file.name.split('.').pop().toLowerCase();
+                
+                if (!extensionesPermitidas.includes(extension)) {
+                    fileInfo.className = 'file-info error';
+                    fileInfo.innerHTML = '<i class="fas fa-times-circle"></i><span>Error: Solo se permiten archivos de imagen (JPG, PNG, GIF, BMP)</span>';
+                    fileInfo.style.display = 'flex';
+                    input.value = '';
+                    return;
+                }
+                
+                // Validar tamaño (5MB)
+                const maxSize = 5 * 1024 * 1024; // 5MB en bytes
+                if (file.size > maxSize) {
+                    fileInfo.className = 'file-info error';
+                    fileInfo.innerHTML = '<i class="fas fa-times-circle"></i><span>Error: El archivo es demasiado grande. Máximo 5MB permitido.</span>';
+                    fileInfo.style.display = 'flex';
+                    input.value = '';
+                    return;
+                }
+                
+                // Mostrar información del archivo
+                fileInfo.className = 'file-info';
+                fileName.textContent = file.name;
+                fileSize.textContent = '(' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
+                fileInfo.style.display = 'flex';
+            } else {
+                fileInfo.style.display = 'none';
+            }
+        }
+
+        // Hacer que el contenedor sea clickeable
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.file-upload-container');
+            const fileInput = document.getElementById('<%= fileFoto.ClientID %>');
+            
+            if (container && fileInput) {
+                container.addEventListener('click', function() {
+                    fileInput.click();
+                });
+            }
+        });
+    </script>
 </asp:Content>

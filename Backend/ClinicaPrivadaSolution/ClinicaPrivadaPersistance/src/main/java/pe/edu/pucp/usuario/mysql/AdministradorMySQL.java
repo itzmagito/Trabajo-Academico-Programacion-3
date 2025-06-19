@@ -69,9 +69,9 @@ public class AdministradorMySQL implements AdministradorDAO{
         parametrosEntrada.put(8, admin.getFechaNacimiento());
         parametrosEntrada.put(9, String.valueOf(admin.getSexo()));
         parametrosEntrada.put(10, admin.getFoto());
-        parametrosEntrada.put(11, admin.getUsuario().getUsername());
-        parametrosEntrada.put(12, admin.getCiudad().getId());
-        parametrosEntrada.put(13, admin.getDepartamento().getId());
+//        parametrosEntrada.put(11, admin.getUsuario().getUsername());
+        parametrosEntrada.put(11, admin.getCiudad().getId());
+        parametrosEntrada.put(12, admin.getDepartamento().getId());
 
         int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_administrador", parametrosEntrada, null);
 
