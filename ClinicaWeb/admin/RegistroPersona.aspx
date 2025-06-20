@@ -427,21 +427,29 @@
     }
 
     .btn-save {
-        background: var(--color-principal);
+        background-color: #1a73e8;
         color: white;
+        border: none;
+        border-radius: 8px;
+        transition: background-color 0.3s ease, transform 0.2s ease;
     }
 
     .btn-save:hover {
-        background: var(--color-acento);
+        background-color: #1558b0;
+        transform: scale(1.02);
     }
 
     .btn-cancel {
         background: #dc3545;
         color: white;
+        border: none;
+        border-radius: 8px;
+        transition: background-color 0.3s ease, transform 0.2s ease;
     }
 
     .btn-cancel:hover {
         background: #c82333;
+        transform: scale(1.02);
     }
 
     .message-result {

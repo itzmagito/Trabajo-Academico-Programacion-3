@@ -51,6 +51,7 @@ namespace ClinicaWeb.admin
             var medicos = wsMedico.listarMedico();
             string estado = ddlEstado.SelectedValue;
             int idEspecialidad = int.Parse(ddlEspecialidad.SelectedValue);
+            string criterio = txtBuscarId.Text.Trim().ToLower();  // << AÑADIDO
 
             // Filtro por estado
             if (!string.IsNullOrEmpty(estado))
@@ -59,11 +60,25 @@ namespace ClinicaWeb.admin
                 medicos = medicos.Where(m => m.activo == activo).ToArray();
             }
 
-            // Filtro por especialidad (dropdown)
+            // Filtro por especialidad
             if (idEspecialidad != 0)
             {
-                medicos = medicos.Where(m => m.especialidad != null && m.especialidad.idEspecialidad == idEspecialidad).ToArray();
+                medicos = medicos.Where(m => m.especialidad != null &&
+                                             m.especialidad.idEspecialidad == idEspecialidad).ToArray();
             }
+
+            // Filtro por texto (nombre, apellidos, código y especialidad)
+            if (!string.IsNullOrEmpty(criterio))
+            {
+                medicos = medicos.Where(m =>
+                    (m.docIdentidad != null && m.docIdentidad.Trim().ToLower().Contains(criterio)) ||
+                    (m.nombre != null && m.nombre.ToLower().Contains(criterio)) ||
+                    (m.primerApellido != null && m.primerApellido.ToLower().Contains(criterio)) ||
+                    (m.segundoApellido != null && m.segundoApellido.ToLower().Contains(criterio)) ||
+                    (m.especialidad != null && m.especialidad.nombre != null && m.especialidad.nombre.ToLower().Contains(criterio))
+                ).ToArray();
+            }
+
 
             int total = medicos.Length;
             int pageCount = (int)Math.Ceiling(total / (double)PageSize);
@@ -81,6 +96,7 @@ namespace ClinicaWeb.admin
             btnPagNext.Enabled = CurrentPage < pageCount;
         }
 
+
         protected void ddlEstado_SelectedIndexChanged(object sender, EventArgs e)
         {
             CurrentPage = 1;
@@ -95,30 +111,10 @@ namespace ClinicaWeb.admin
 
         protected void btnBuscarId_Click(object sender, EventArgs e)
         {
-            string id = txtBuscarId.Text.Trim().ToLower();
-            if (!string.IsNullOrEmpty(id))
-            {
-                var medicos = wsMedico.listarMedico();
-                var filtrados = medicos.Where(m =>
-                    (m.codigoMedico != null && m.codigoMedico.ToLower().Contains(id)) ||
-                    (m.nombre != null && m.nombre.ToLower().Contains(id)) ||
-                    (m.primerApellido != null && m.primerApellido.ToLower().Contains(id)) ||
-                    (m.segundoApellido != null && m.segundoApellido.ToLower().Contains(id)) ||
-                    (m.especialidad != null && m.especialidad.nombre != null && m.especialidad.nombre.ToLower().Contains(id))
-                ).ToArray();
-
-                string estado = ddlEstado.SelectedValue;
-                bool activo = estado == "activo";
-                filtrados = filtrados.Where(m => m.activo == activo).ToArray();
-
-                rptMedicos.DataSource = filtrados;
-                rptMedicos.DataBind();
-                rptPaginas.DataSource = new int[0];
-                rptPaginas.DataBind();
-                btnPagPrev.Enabled = false;
-                btnPagNext.Enabled = false;
-            }
+            CurrentPage = 1;
+            FiltrarMedicos();
         }
+
 
         protected void btnLimpiarBusqueda_Click(object sender, EventArgs e)
         {

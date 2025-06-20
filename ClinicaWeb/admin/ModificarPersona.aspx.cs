@@ -201,7 +201,7 @@ namespace ClinicaWeb.admin
                 {
                     using (var binaryReader = new BinaryReader(fileFoto.PostedFile.InputStream))
                     {
-                        a.foto = binaryReader.ReadBytes(fileFoto.PostedFile.ContentLength);
+                        p.foto = binaryReader.ReadBytes(fileFoto.PostedFile.ContentLength);
                     }
                 }
 
@@ -231,7 +231,7 @@ namespace ClinicaWeb.admin
                 {
                     using (var binaryReader = new BinaryReader(fileFoto.PostedFile.InputStream))
                     {
-                        a.foto = binaryReader.ReadBytes(fileFoto.PostedFile.ContentLength);
+                        m.foto = binaryReader.ReadBytes(fileFoto.PostedFile.ContentLength);
                     }
                 }
 

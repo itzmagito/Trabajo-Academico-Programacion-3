@@ -22,6 +22,7 @@ namespace ClinicaWeb.admin
                     lblTitulo.Text = "Registrar Usuario";
                     panelEstado.Visible = false; // Ocultar dropdown de estado al registrar
                     Session["estadoActual"] = estado;
+                    btnGuardar.Text = "<i class='fa-solid fa-arrow-right me-1'></i> Siguiente";
                 }
                 else if (accion == "modificar")
                 {
@@ -39,6 +40,7 @@ namespace ClinicaWeb.admin
 
                     // Guardar en sesión el estado actual
                     Session["estadoActual"] = estado;
+                    btnGuardar.Text = "<i class='fa-solid fa-floppy-disk me-1'></i> Guardar";
                 }
             }
             else
