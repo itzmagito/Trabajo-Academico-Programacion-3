@@ -67,7 +67,7 @@ namespace ClinicaWeb.admin
         private void CargarDepartamentos()
         {
             ddlDepartamento.Items.Clear();
-            ddlDepartamento.Items.Add(new ListItem("Seleccione un departamento", ""));
+            //ddlDepartamento.Items.Add(new ListItem("Seleccione un departamento", ""));
             foreach (var dep in boDepartamento.listarDepartamentos())
             {
                 ddlDepartamento.Items.Add(new ListItem(dep.nombre, dep.id.ToString()));
@@ -88,7 +88,7 @@ namespace ClinicaWeb.admin
         private void CargarEspecialidades()
         {
             ddlEspecialidad.Items.Clear();
-            ddlEspecialidad.Items.Add(new ListItem("Seleccione especialidad", ""));
+            //ddlEspecialidad.Items.Add(new ListItem("Seleccione especialidad", ""));
             foreach (var esp in boEspecialidad.listarEspecialidad())
                 ddlEspecialidad.Items.Add(new ListItem(esp.nombre, esp.idEspecialidad.ToString()));
         }
@@ -96,7 +96,7 @@ namespace ClinicaWeb.admin
         private void CargarTipoDeSangre()
         {
             ddlTipoSangre.Items.Clear();
-            ddlTipoSangre.Items.Add(new ListItem("Seleccione tipo de sangre", ""));
+            //ddlTipoSangre.Items.Add(new ListItem("Seleccione tipo de sangre", ""));
             foreach (var ts in boTipoSangre.listarTipoSangre())
                 ddlTipoSangre.Items.Add(new ListItem(ts.tipo, ts.id.ToString()));
         }
@@ -195,6 +195,16 @@ namespace ClinicaWeb.admin
                 p.peso = double.Parse(txtPeso.Text);
                 p.altura = double.Parse(txtAltura.Text);
 
+                if (fileFoto.HasFile &&
+                    (fileFoto.PostedFile.ContentType == "image/jpeg" ||
+                     fileFoto.PostedFile.ContentType == "image/png"))
+                {
+                    using (var binaryReader = new BinaryReader(fileFoto.PostedFile.InputStream))
+                    {
+                        a.foto = binaryReader.ReadBytes(fileFoto.PostedFile.ContentLength);
+                    }
+                }
+
                 boPaciente.modificarPaciente(p);
                 Response.Redirect("pacientes.aspx");
             }
@@ -215,6 +225,16 @@ namespace ClinicaWeb.admin
                 m.numeroColegiatura = txtNumeroColegiatura.Text;
                 m.especialidad = new especialidad { idEspecialidad = int.Parse(ddlEspecialidad.SelectedValue) };
 
+                if (fileFoto.HasFile &&
+                    (fileFoto.PostedFile.ContentType == "image/jpeg" ||
+                     fileFoto.PostedFile.ContentType == "image/png"))
+                {
+                    using (var binaryReader = new BinaryReader(fileFoto.PostedFile.InputStream))
+                    {
+                        a.foto = binaryReader.ReadBytes(fileFoto.PostedFile.ContentLength);
+                    }
+                }
+
                 boMedico.modificarMedico(m);
                 Response.Redirect("medicos.aspx");
             }
@@ -231,6 +251,17 @@ namespace ClinicaWeb.admin
                 a.sexo = ddlSexo.SelectedValue[0];
                 a.ciudad = new ciudad { id = int.Parse(ddlCiudad.SelectedValue) };
                 a.departamento = new departamento { id = int.Parse(ddlDepartamento.SelectedValue) };
+
+                if (fileFoto.HasFile &&
+                    (fileFoto.PostedFile.ContentType == "image/jpeg" ||
+                     fileFoto.PostedFile.ContentType == "image/png"))
+                {
+                    using (var binaryReader = new BinaryReader(fileFoto.PostedFile.InputStream))
+                    {
+                        a.foto = binaryReader.ReadBytes(fileFoto.PostedFile.ContentLength);
+                    }
+                }
+
 
                 boAdministrador.modificarAdministrador(a);
                 Response.Redirect("administradores.aspx");

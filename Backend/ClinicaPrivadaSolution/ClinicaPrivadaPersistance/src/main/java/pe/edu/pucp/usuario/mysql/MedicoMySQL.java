@@ -70,11 +70,11 @@ public class MedicoMySQL implements MedicoDAO{
         parametrosEntrada.put(7, medico.getEmail());
         parametrosEntrada.put(8, medico.getFechaNacimiento());
         parametrosEntrada.put(9, String.valueOf(medico.getSexo()));
-        //parametrosEntrada.put(10, medico.getFoto());
-        parametrosEntrada.put(10, medico.getCiudad().getId());
-        parametrosEntrada.put(11, medico.getDepartamento().getId());
-        parametrosEntrada.put(12, medico.getNumeroColegiatura());
-        parametrosEntrada.put(13, medico.getEspecialidad().getIdEspecialidad());
+        parametrosEntrada.put(10, medico.getFoto());
+        parametrosEntrada.put(11, medico.getCiudad().getId());
+        parametrosEntrada.put(12, medico.getDepartamento().getId());
+        parametrosEntrada.put(13, medico.getNumeroColegiatura());
+        parametrosEntrada.put(14, medico.getEspecialidad().getIdEspecialidad());
         
         int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_medico", parametrosEntrada, null);
         System.out.println("medico modificado correctamente.");
