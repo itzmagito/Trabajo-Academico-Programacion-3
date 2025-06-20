@@ -41,9 +41,9 @@ namespace ClinicaWeb.admin
 
         protected void btnEditar_Click(object sender, EventArgs e)
         {
-            string codigo = Request.QueryString["codigoMedico"];
+            string codigo = lblCodigo.Text;
             Session["rolSeleccionado"] = "MEDICO";
-            Response.Redirect($"ModificarPersona.aspx?rol=MEDICO&codigoMedico={codigo}");
+            Response.Redirect($"ModificarPersona.aspx?rol=MEDICO&id={codigo}");
         }
 
         protected void btnEliminar_Click(object sender, EventArgs e)

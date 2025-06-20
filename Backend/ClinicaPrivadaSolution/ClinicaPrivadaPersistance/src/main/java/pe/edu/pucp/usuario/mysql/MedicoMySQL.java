@@ -77,7 +77,7 @@ public class MedicoMySQL implements MedicoDAO{
         parametrosEntrada.put(13, medico.getEspecialidad().getIdEspecialidad());
         parametrosEntrada.put(14, medico.getNumeroColegiatura());
 
-        int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_administrador", parametrosEntrada, null);
+        int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_medico", parametrosEntrada, null);
         System.out.println("medico modificado correctamente.");
         return resultado;
     }
@@ -122,7 +122,6 @@ public class MedicoMySQL implements MedicoDAO{
 
             if (rs.next()) {
                 medico = new Medico();
-                medico.setCodigoMedico(rs.getString("codigoMedico"));
                 medico.setDocIdentidad(rs.getString("docIdentidad"));
                 medico.setNombre(rs.getString("nombres"));
                 medico.setPrimerApellido(rs.getString("primerApellido"));
@@ -133,8 +132,15 @@ public class MedicoMySQL implements MedicoDAO{
                 medico.setFechaNacimiento(rs.getDate("fechaNacimiento"));
                 medico.setSexo(rs.getString("genero").charAt(0));
                 medico.setFoto(rs.getBytes("foto"));
+                
                 medico.setCodigoMedico(rs.getString("codigoMedico"));
                 medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
+                medico.setActivo(rs.getBoolean("activo"));
+                
+                Especialidad especialidad = new Especialidad();
+                especialidad.setIdEspecialidad(rs.getInt("idEspecialidad"));
+                especialidad.setNombre(rs.getString("nombreEspecialidad"));
+                medico.setEspecialidad(especialidad);
                 
                 Ciudad ciudad = new Ciudad();
                 ciudad.setId(rs.getInt("ciudad_id"));
@@ -145,13 +151,6 @@ public class MedicoMySQL implements MedicoDAO{
                 departamento.setId(rs.getInt("departamento_id"));
                 departamento.setNombre(rs.getString("departamento_nombre"));
                 medico.setDepartamento(departamento);
-                
-                medico.setActivo(rs.getBoolean("activo"));
-                
-                Especialidad especialidad = new Especialidad();
-                especialidad.setIdEspecialidad(rs.getInt("idEspecialidad"));
-                especialidad.setNombre(rs.getString("nombreEspecialidad"));
-                medico.setEspecialidad(especialidad);
                 
                 /*
                 Usuario usuario = new Usuario();
@@ -183,7 +182,6 @@ public class MedicoMySQL implements MedicoDAO{
                 medico.setNombre(rs.getString("nombres"));
                 medico.setPrimerApellido(rs.getString("primerApellido"));
                 medico.setSegundoApellido(rs.getString("segundoApellido"));
-                
                 medico.setTelefono(rs.getString("telefono"));
                 medico.setDireccion(rs.getString("direccion"));
                 medico.setEmail(rs.getString("email"));

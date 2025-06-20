@@ -78,7 +78,7 @@ public class PacienteMySQL implements PacienteDAO{
             //parametros.put(11, paciente.getUsuario().getUsername());
             parametros.put(11, paciente.getCiudad().getId());
             parametros.put(12, paciente.getDepartamento().getId());
-            parametros.put(13, paciente.getTipoSangre().getTipo());
+            parametros.put(13, paciente.getTipoSangre().getId());
             parametros.put(14, paciente.getPeso());
             parametros.put(15, paciente.getAltura());
 

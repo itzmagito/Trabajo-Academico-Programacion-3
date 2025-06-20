@@ -103,7 +103,6 @@
   <ItemGroup>
     <Content Include="About.aspx" />
     <Content Include="admin\admin-perfil.aspx" />
-    <Content Include="admin\agregar-medico.aspx" />
     <Content Include="admin\agregar-usuario.aspx" />
     <Content Include="admin\configuracion.aspx" />
     <Content Include="admin\dashboard.aspx" />
@@ -621,13 +620,6 @@
     </Compile>
     <Compile Include="admin\AdminMaster.Master.designer.cs">
       <DependentUpon>AdminMaster.Master</DependentUpon>
-    </Compile>
-    <Compile Include="admin\agregar-medico.aspx.cs">
-      <DependentUpon>agregar-medico.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="admin\agregar-medico.aspx.designer.cs">
-      <DependentUpon>agregar-medico.aspx</DependentUpon>
     </Compile>
     <Compile Include="admin\agregar-usuario.aspx.cs">
       <DependentUpon>agregar-usuario.aspx</DependentUpon>

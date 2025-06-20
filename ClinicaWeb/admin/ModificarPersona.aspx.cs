@@ -156,7 +156,20 @@ namespace ClinicaWeb.admin
 
         protected void btnCancelar_Click(object sender, EventArgs e)
         {
-            Response.Redirect("usuarios.aspx");
+            string rol = Session["rolSeleccionado"].ToString();
+
+            if (rol == "PACIENTE")
+            {
+                Response.Redirect("pacientes.aspx");
+            }
+            else if (rol == "MEDICO")
+            {
+                Response.Redirect("medicos.aspx");
+            }
+            else if (rol == "ADMINISTRADOR")
+            {
+                Response.Redirect("administradores.aspx");
+            }
         }
 
         protected void btnGuardar_Click(object sender, EventArgs e)
