@@ -60,7 +60,7 @@ public class MedicoMySQL implements MedicoDAO{
     @Override
     public int modificar(Medico medico) {
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
-
+        
         parametrosEntrada.put(1, medico.getDocIdentidad());
         parametrosEntrada.put(2, medico.getNombre());
         parametrosEntrada.put(3, medico.getPrimerApellido());
@@ -70,13 +70,12 @@ public class MedicoMySQL implements MedicoDAO{
         parametrosEntrada.put(7, medico.getEmail());
         parametrosEntrada.put(8, medico.getFechaNacimiento());
         parametrosEntrada.put(9, String.valueOf(medico.getSexo()));
-        parametrosEntrada.put(10, medico.getFoto());
-        //parametrosEntrada.put(11, medico.getUsuario().getUsername());
-        parametrosEntrada.put(11, medico.getCiudad().getId());
-        parametrosEntrada.put(12, medico.getDepartamento().getId());
+        //parametrosEntrada.put(10, medico.getFoto());
+        parametrosEntrada.put(10, medico.getCiudad().getId());
+        parametrosEntrada.put(11, medico.getDepartamento().getId());
+        parametrosEntrada.put(12, medico.getNumeroColegiatura());
         parametrosEntrada.put(13, medico.getEspecialidad().getIdEspecialidad());
-        parametrosEntrada.put(14, medico.getNumeroColegiatura());
-
+        
         int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_medico", parametrosEntrada, null);
         System.out.println("medico modificado correctamente.");
         return resultado;

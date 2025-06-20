@@ -201,6 +201,7 @@ namespace ClinicaWeb.admin
             else if (rol == "MEDICO")
             {
                 var m = boMedico.obtenerMedicoPorId(id);
+
                 m.nombre = txtNombre.Text;
                 m.primerApellido = txtPrimerApellido.Text;
                 m.segundoApellido = txtSegundoApellido.Text;
