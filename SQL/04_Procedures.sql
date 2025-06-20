@@ -29,7 +29,8 @@ BEGIN
         direccion, email, fechaNacimiento, genero, foto, idUsuario, ciudad_id, departamento_id
     ) VALUES (
         p_docIdentidad, p_nombres, p_primerApellido, p_segundoApellido, p_telefono,
-        p_direccion, p_email, p_fechaNacimiento, p_genero, p_foto, p_idUsuario
+        p_direccion, p_email, p_fechaNacimiento, p_genero, p_foto, p_idUsuario,p_idDepartamento,
+     	p_idCiudad
     );
 END $$
 
