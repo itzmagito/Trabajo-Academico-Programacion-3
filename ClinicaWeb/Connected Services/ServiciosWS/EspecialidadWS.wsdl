@@ -11,12 +11,6 @@
   <message name="listarEspecialidadResponse">
     <part name="parameters" element="tns:listarEspecialidadResponse" />
   </message>
-  <message name="listarPorIdLocal">
-    <part name="parameters" element="tns:listarPorIdLocal" />
-  </message>
-  <message name="listarPorIdLocalResponse">
-    <part name="parameters" element="tns:listarPorIdLocalResponse" />
-  </message>
   <message name="insertarEspecialidad">
     <part name="parameters" element="tns:insertarEspecialidad" />
   </message>
@@ -35,14 +29,16 @@
   <message name="eliminarEspecialidadResponse">
     <part name="parameters" element="tns:eliminarEspecialidadResponse" />
   </message>
+  <message name="listarPorIdLocal">
+    <part name="parameters" element="tns:listarPorIdLocal" />
+  </message>
+  <message name="listarPorIdLocalResponse">
+    <part name="parameters" element="tns:listarPorIdLocalResponse" />
+  </message>
   <portType name="EspecialidadWS">
     <operation name="listarEspecialidad">
       <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarEspecialidadRequest" message="tns:listarEspecialidad" />
       <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarEspecialidadResponse" message="tns:listarEspecialidadResponse" />
-    </operation>
-    <operation name="listarPorIdLocal">
-      <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarPorIdLocalRequest" message="tns:listarPorIdLocal" />
-      <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarPorIdLocalResponse" message="tns:listarPorIdLocalResponse" />
     </operation>
     <operation name="insertarEspecialidad">
       <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/insertarEspecialidadRequest" message="tns:insertarEspecialidad" />
@@ -56,19 +52,14 @@
       <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/eliminarEspecialidadRequest" message="tns:eliminarEspecialidad" />
       <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/eliminarEspecialidadResponse" message="tns:eliminarEspecialidadResponse" />
     </operation>
+    <operation name="listarPorIdLocal">
+      <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarPorIdLocalRequest" message="tns:listarPorIdLocal" />
+      <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/listarPorIdLocalResponse" message="tns:listarPorIdLocalResponse" />
+    </operation>
   </portType>
   <binding name="EspecialidadWSPortBinding" type="tns:EspecialidadWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
     <operation name="listarEspecialidad">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="listarPorIdLocal">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -96,6 +87,15 @@
       </output>
     </operation>
     <operation name="eliminarEspecialidad">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="listarPorIdLocal">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

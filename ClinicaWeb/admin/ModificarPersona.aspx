@@ -415,12 +415,12 @@
             const fileInfo = document.getElementById('fileInfo');
             const fileName = document.getElementById('fileName');
             const fileSize = document.getElementById('fileSize');
-            
+
             if (file) {
                 // Validar tipo de archivo
                 const extensionesPermitidas = ['.jpg', '.jpeg', '.png', '.gif', '.bmp'];
                 const extension = '.' + file.name.split('.').pop().toLowerCase();
-                
+
                 if (!extensionesPermitidas.includes(extension)) {
                     fileInfo.className = 'file-info error';
                     fileInfo.innerHTML = '<i class="fas fa-times-circle"></i><span>Error: Solo se permiten archivos de imagen (JPG, PNG, GIF, BMP)</span>';
@@ -428,7 +428,7 @@
                     input.value = '';
                     return;
                 }
-                
+
                 // Validar tamaño (5MB)
                 const maxSize = 5 * 1024 * 1024; // 5MB en bytes
                 if (file.size > maxSize) {
@@ -438,7 +438,7 @@
                     input.value = '';
                     return;
                 }
-                
+
                 // Mostrar información del archivo
                 fileInfo.className = 'file-info';
                 fileName.textContent = file.name;
@@ -450,12 +450,12 @@
         }
 
         // Hacer que el contenedor sea clickeable
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const container = document.querySelector('.file-upload-container');
             const fileInput = document.getElementById('<%= fileFoto.ClientID %>');
-            
+
             if (container && fileInput) {
-                container.addEventListener('click', function() {
+                container.addEventListener('click', function () {
                     fileInput.click();
                 });
             }

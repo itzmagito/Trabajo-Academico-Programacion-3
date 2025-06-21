@@ -12,8 +12,8 @@
     <div class="d-flex justify-content-center align-items-center mt-5">
         <div class="card shadow-lg" style="width: 40rem;">
             <div class="card-body">
-                <h4 class="card-title mb-3">Perfil del Administrador</h4>
-                <h5 class="card-subtitle mb-4 text-primary fw-bold"><asp:Label ID="lblNombreCompleto" runat="server" /></h5>
+                <h4 class="card-title mb-3 text-center">Perfil del Administrador</h4>
+                <h5 class="card-subtitle mb-4 text-primary text-center"><asp:Label ID="lblNombreCompleto" runat="server" /></h5>
 
                 <p><i class="fas fa-id-card me-2"></i><b>Código:</b> <asp:Label ID="lblCodigo" runat="server" /></p>
                 <p><i class="fas fa-envelope me-2"></i><b>Email:</b> <asp:Label ID="lblEmail" runat="server" /></p>
