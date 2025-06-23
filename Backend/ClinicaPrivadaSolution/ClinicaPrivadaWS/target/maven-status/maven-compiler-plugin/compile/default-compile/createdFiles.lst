@@ -1,0 +1,6 @@
+pe\edu\pucp\usuario\services\PacienteWS.class
+pe\edu\pucp\usuario\services\PersonaWS.class
+pe\edu\pucp\usuario\services\TipoDeSangreWS.class
+pe\edu\pucp\usuario\services\UsuarioWS.class
+pe\edu\pucp\usuario\services\MedicoWS.class
+pe\edu\pucp\usuario\services\DisponibilidadWS.class

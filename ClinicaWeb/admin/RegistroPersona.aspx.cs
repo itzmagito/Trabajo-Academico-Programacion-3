@@ -7,10 +7,14 @@ using System.Data.SqlClient;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Net.Mail;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using WebGrease.Activities;
+using SendGrid;
+using SendGrid.Helpers.Mail;
 
 namespace ClinicaWeb.admin
 {
@@ -348,7 +352,11 @@ namespace ClinicaWeb.admin
 
                 boPaciente = new PacienteWSClient();
                 boPaciente.insertarPaciente(paciente);
-                
+                Task.Run(async () =>
+                {
+                    await EnviarCorreoCredencialesAsync(paciente.email, paciente.nombre, 
+                        Session["usuarioUsername"].ToString(), Session["usuarioPassword"].ToString(), Session["rolSeleccionado"].ToString());
+                });
                 MostrarMensaje("Paciente registrado exitosamente", true);
             }
             catch (Exception ex)
@@ -404,7 +412,11 @@ namespace ClinicaWeb.admin
 
                 boMedico = new MedicoWSClient();
                 boMedico.insertarMedico(medico);
-                
+                Task.Run(async () =>
+                {
+                    await EnviarCorreoCredencialesAsync(paciente.email, paciente.nombre,
+                        Session["usuarioUsername"].ToString(), Session["usuarioPassword"].ToString(), Session["rolSeleccionado"].ToString());
+                });
                 MostrarMensaje("Médico registrado exitosamente", true);
             }
             catch (Exception ex)
@@ -455,7 +467,11 @@ namespace ClinicaWeb.admin
                 admin.usuario.idUsuario = Convert.ToInt32(Session["idUsario"]);
                 
                 boAdministrador.insertarAdministrador(admin);
-                
+                Task.Run(async () =>
+                {
+                    await EnviarCorreoCredencialesAsync(paciente.email, paciente.nombre,
+                        Session["usuarioUsername"].ToString(), Session["usuarioPassword"].ToString(), Session["rolSeleccionado"].ToString());
+                });
                 MostrarMensaje("Administrador registrado exitosamente", true);
             }
             catch (Exception ex)
@@ -503,6 +519,44 @@ namespace ClinicaWeb.admin
             lblMensaje.Text = mensaje;
             lblMensaje.CssClass = "message-result " + (esExito ? "success" : "error");
             lblMensaje.Visible = true;
+        }
+
+        private async Task EnviarCorreoCredencialesAsync(string correoDestino,string nombreDestino,string usuario,string contrasena, string rol) {
+
+            var apiKey = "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";
+            var client = new SendGridClient(apiKey);
+
+            var from = new EmailAddress("nelvier200@gmail.com", "NEOSALUD");
+            var subject = "Credenciales de acceso - NEOSALUD";
+            var to = new EmailAddress(correoDestino, nombreDestino);
+            var plainTextContent = $"Se registró su usuario en la clínica privada NEOSALUD. Usuario: {usuario} - Contraseña: {contrasena}";
+            var htmlContent = @"
+            <div style='font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; background-color: #f9f9f9;'>
+              <h2 style='color: #2c3e50;'>👨‍⚕️ Bienvenido a NEOSALUD</h2>
+              <p>Hola <strong>{nombre}</strong>,</p>
+              <p>Su usuario ha sido registrado exitosamente con el rol de <strong>{rol}</strong>.</p>
+
+              <div style='background-color: #ffffff; padding: 15px; border: 1px solid #dcdcdc; border-radius: 6px; margin-top: 20px;'>
+                <p style='margin: 0 0 10px 0;'><strong>👤 Usuario:</strong> {usuario}</p>
+                <p style='margin: 0 0 10px 0;'><strong>🔒 Contraseña:</strong> {contrasena}</p>
+              </div>
+
+              <p style='margin-top: 20px;'>Le recomendamos cambiar su contraseña luego de iniciar sesión por primera vez.</p>
+
+              <p style='margin-top: 30px; font-size: 0.9em; color: #888;'>Este es un mensaje automático, por favor no responder.</p>
+              <p style='font-size: 0.9em; color: #888;'>NEOSALUD - Plataforma de gestión médica</p>
+            </div>";
+            htmlContent = htmlContent.Replace("{nombre}", nombreDestino)
+                         .Replace("{usuario}", usuario)
+                         .Replace("{contrasena}", contrasena)
+                         .Replace("{rol}",rol);
+
+            var msg = MailHelper.CreateSingleEmail(from, to, subject, plainTextContent, htmlContent);
+
+            var response = await client.SendEmailAsync(msg);
+
+            Console.WriteLine($"Resultado: {response.StatusCode}");
+
         }
     }
 }
