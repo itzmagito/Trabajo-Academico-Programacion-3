@@ -338,3 +338,7 @@ C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\Microsoft.AspNet.FriendlyUrls.xml
 C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
 C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\es\System.Web.Optimization.resources.dll
 C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\es\Microsoft.AspNet.FriendlyUrls.resources.dll
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\SendGrid.dll
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\StarkbankEcdsa.dll
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\SendGrid.pdb
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\SendGrid.xml
