@@ -29,6 +29,12 @@ public class ReporteCitasXPaciente extends HttpServlet{
             //Establecemos los parametros que necesita el reporte
             HashMap parametros = new HashMap();
             parametros.put("codigoPaciente", "11112222");
+            //Referenciamos los subreportes
+            URL subreporteMedicos = getClass().getResource("/pe/edu/pucp/reportes/RepPacienteCitasXMedico.jasper");
+            //Generamos los objetos necesarios en el reporte
+            String rutaSubreporteMedicos = URLDecoder.decode(subreporteMedicos.getPath(), "UTF-8");
+            //Colocamos los parámetros
+            parametros.put("rutaSubreporteMedicos",rutaSubreporteMedicos);
             //Establecemos la conexión
             Connection con = DBManager.getInstance().getConnection();
             //Poblamos el reporte
