@@ -5,4 +5,5 @@ import pe.edu.pucp.usuario.model.Paciente;
 
 public interface PacienteDAO extends ICrud<Paciente>{
     Paciente obtenerPorId (String codigoPaciente);
+    public Paciente obtenerPacienteXUser(int idUsuario);
 }

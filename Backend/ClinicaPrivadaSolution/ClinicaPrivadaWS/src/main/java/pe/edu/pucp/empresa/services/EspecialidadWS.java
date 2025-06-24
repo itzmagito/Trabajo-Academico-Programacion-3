@@ -42,4 +42,10 @@ public class EspecialidadWS {
         return boEspecialidad.listarPorIdLocal(idLocal);
     }
 
+    @WebMethod(operationName = "obtenerEspecialidadPorId")
+    public Especialidad obtenerEspecialidadPorId(@WebParam(name = "idEspecialidad") int idEspecialidad) {
+        boEspecialidad = new EspecialidadBO();
+        return boEspecialidad.obtenerPorId(idEspecialidad);
+    }
+
 }

@@ -49,4 +49,15 @@ public class MedicoWS {
         boMedico = new MedicoBO();
         return boMedico.obtenerMedicoXUser(idUser);
     }
+    
+    @WebMethod(operationName = "obtenerMedicosParaCitaMedica")
+    public ArrayList<Medico> obtenerMedicosParaCitaMedica(
+        @WebParam(name = "idLocal") int idLocal,
+        @WebParam(name = "idEspecialidad") int idEspecialidad,
+        @WebParam(name = "dia") String dia
+    ) {
+        boMedico = new MedicoBO();
+        return boMedico.obtenerMedicosParaCitaMedica(idLocal, idEspecialidad, dia);
+    }
+
 }

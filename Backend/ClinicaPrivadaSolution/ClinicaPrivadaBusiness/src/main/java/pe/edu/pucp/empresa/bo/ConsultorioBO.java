@@ -36,4 +36,8 @@ public class ConsultorioBO {
         return daoConsultorio.listarPorIdLocal(idLocal);
     }
 
+    public ArrayList<Consultorio> listarPorIdLocalYMedico(int idLocal, String codigoMedico) {
+        return daoConsultorio.listarPorIdLocalYMedico(idLocal, codigoMedico);
+    }
+
 }

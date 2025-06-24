@@ -42,4 +42,12 @@ public class PacienteWS {
         boPaciente = new PacienteBO();
         return boPaciente.obtenerPorId(idPaciente);
     }
+    
+    @WebMethod(operationName = "obtenerPacienteXUser")
+    public Paciente obtenerPacienteXUser(
+            @WebParam(name = "idUsuario") int idUsuario) {
+        boPaciente = new PacienteBO();
+        return boPaciente.obtenerPacienteXUser(idUsuario);
+    }
+
 }

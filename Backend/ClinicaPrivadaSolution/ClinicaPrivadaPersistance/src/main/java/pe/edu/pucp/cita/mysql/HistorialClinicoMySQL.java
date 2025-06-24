@@ -81,7 +81,7 @@ public class HistorialClinicoMySQL implements HistorialClinicoDAO{
             if (rs.next()) {
                 historial = new HistorialClinico();
                 historial.setIdHistorial(rs.getInt("idHistorial"));
-                historial.setFechaCreacion(rs.getDate("fechaCreacion").toLocalDate());  
+                historial.setFechaCreacion(rs.getDate("fechaCreacion"));  
                 historial.setObsGenerales(rs.getString("obsGenerales"));
                 historial.setActivo(true);
             }

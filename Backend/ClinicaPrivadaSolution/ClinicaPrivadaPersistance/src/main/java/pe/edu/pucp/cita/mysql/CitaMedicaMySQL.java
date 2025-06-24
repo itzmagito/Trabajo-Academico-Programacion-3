@@ -37,7 +37,11 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
         parametrosEntrada.put(6, citaMedica.getPaciente().getCodigoPaciente());
         parametrosEntrada.put(7, citaMedica.getMedico().getCodigoMedico());
         parametrosEntrada.put(8, citaMedica.getConsultorio().getIdConsultorio());
-        parametrosEntrada.put(9, citaMedica.getHistorialClinico().getIdHistorial());
+        Integer idHistorial = null;
+        if (citaMedica.getHistorialClinico() != null) {
+            idHistorial = citaMedica.getHistorialClinico().getIdHistorial();
+        }
+        parametrosEntrada.put(9, idHistorial);
 
         DBManager.getInstance().ejecutarProcedimiento(
             "insertar_cita_medica", parametrosEntrada, null
@@ -130,7 +134,7 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
     public int modificarCitaMedico(CitaMedica citaMedica) {
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
         parametrosEntrada.put(1, citaMedica.getIdCita());
-        parametrosEntrada.put(2, citaMedica.getHora());
+        parametrosEntrada.put(2, new java.sql.Time(citaMedica.getHora().getTime()));
         parametrosEntrada.put(3, citaMedica.getEstado().toString());
         parametrosEntrada.put(4, citaMedica.getModalidad().toString());
         parametrosEntrada.put(5, citaMedica.isActivo());
@@ -143,16 +147,21 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
 
         parametrosEntrada.put(1, citaMedica.getIdCita());
-        parametrosEntrada.put(2, citaMedica.getHora()); 
+        parametrosEntrada.put(2, new java.sql.Time(citaMedica.getHora().getTime()));
         parametrosEntrada.put(3, citaMedica.getModalidad().toString()); 
         parametrosEntrada.put(4, citaMedica.isActivo()); 
 
-        int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_cita_medica_paciente", parametrosEntrada, null);
+        int resultado = DBManager.getInstance().ejecutarProcedimiento(
+            "modificar_cita_medica_paciente", 
+            parametrosEntrada, 
+            null
+        );
 
         System.out.println("Se ha realizado la modificación de la cita médica.");
 
         return resultado; 
     }
+
 
     
     @Override
@@ -277,4 +286,101 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
     public int eliminar(String idModelo) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
+    
+    @Override
+    public ArrayList<CitaMedica> listarCitasPorPaciente(String codigoPaciente) {
+        ArrayList<CitaMedica> citas = new ArrayList<>();
+        Map<Integer, Object> parametrosEntrada = new HashMap<>();
+        parametrosEntrada.put(1, codigoPaciente);
+
+        ResultSet rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_citas_por_paciente", parametrosEntrada);
+
+        try {
+            while (rs.next()) {
+                CitaMedica cita = new CitaMedica();
+                cita.setIdCita(rs.getInt("idCitaMedica"));
+                cita.setFecha(rs.getDate("fecha"));
+                cita.setHora(rs.getTime("hora"));
+                cita.setPrecio(rs.getDouble("precio"));
+                cita.setEstado(EstadoCita.valueOf(rs.getString("estado")));
+                cita.setModalidad(Modalidad.valueOf(rs.getString("modalidad")));
+
+                Paciente paciente = new Paciente();
+                paciente.setCodigoPaciente(rs.getString("codigoPaciente"));
+                cita.setPaciente(paciente);
+
+                Medico medico = new Medico();
+                medico.setCodigoMedico(rs.getString("codigoMedico"));
+                cita.setMedico(medico);
+
+                Consultorio consultorio = new Consultorio();
+                consultorio.setIdConsultorio(rs.getInt("idConsultorio"));
+                cita.setConsultorio(consultorio);
+
+                HistorialClinico historial = new HistorialClinico();
+                historial.setIdHistorial(rs.getInt("idHistorial"));
+                cita.setHistorialClinico(historial);
+
+                cita.setActivo(rs.getBoolean("activo"));
+
+                citas.add(cita);
+            }
+        } catch (SQLException ex) {
+            System.out.println("Error al listar citas por paciente: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+
+        return citas;
+    }
+    
+    @Override
+    public CitaMedica obtenerPorId(int idCitaMedica) {
+        CitaMedica cita = null;
+        try {
+            Map<Integer, Object> parametrosEntrada = new HashMap<>();
+            parametrosEntrada.put(1, idCitaMedica);
+
+            ResultSet rs = DBManager.getInstance().ejecutarProcedimientoLectura("obtener_cita_medica_por_id", parametrosEntrada);
+
+            if (rs.next()) {
+                cita = new CitaMedica();
+                cita.setIdCita(rs.getInt("idCitaMedica"));
+                cita.setFecha(rs.getDate("fecha"));
+                cita.setHora(rs.getTime("hora"));
+                cita.setPrecio(rs.getDouble("precio"));
+                cita.setEstado(EstadoCita.valueOf(rs.getString("estado")));
+                cita.setModalidad(Modalidad.valueOf(rs.getString("modalidad")));
+
+                Paciente paciente = new Paciente();
+                paciente.setCodigoPaciente(rs.getString("codigoPaciente"));
+                cita.setPaciente(paciente);
+
+                Medico medico = new Medico();
+                medico.setCodigoMedico(rs.getString("codigoMedico"));
+                cita.setMedico(medico);
+
+                Consultorio consultorio = new Consultorio();
+                consultorio.setIdConsultorio(rs.getInt("idConsultorio"));
+                cita.setConsultorio(consultorio);
+
+                int idHistorial = rs.getInt("idHistorial");
+                if (!rs.wasNull()) {
+                    HistorialClinico historial = new HistorialClinico();
+                    historial.setIdHistorial(idHistorial);
+                    cita.setHistorialClinico(historial);
+                }
+
+                cita.setActivo(rs.getBoolean("activo"));
+            }
+        } catch (SQLException ex) {
+            System.err.println("Error al obtener cita por ID: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+
+        return cita;
+    }
+
+
 }

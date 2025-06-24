@@ -82,27 +82,62 @@ public class EspecialidadMySQL implements EspecialidadDAO {
     
     @Override
     public ArrayList<Especialidad> listarPorIdLocal(int idLocal) {
+        ArrayList<Integer> idsEspecialidades = new ArrayList<>();
         ArrayList<Especialidad> especialidades = new ArrayList<>();
+
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
         parametrosEntrada.put(1, idLocal);
 
-        ResultSet rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_especialidades_por_local", parametrosEntrada);
+        ResultSet rs = DBManager.getInstance()
+                                .ejecutarProcedimientoLectura("listar_especialidades_por_local", parametrosEntrada);
 
         try {
             while (rs.next()) {
-                Especialidad especialidad = new Especialidad();
-                especialidad.setIdEspecialidad(rs.getInt("idEspecialidad"));
-                especialidad.setNombre(rs.getString("nombre"));
-                especialidades.add(especialidad);
+                idsEspecialidades.add(rs.getInt("idEspecialidad"));
             }
         } catch (SQLException ex) {
             System.out.println("Error al listar especialidades por local: " + ex.getMessage());
         } finally {
-            DBManager.getInstance().cerrarConexion();
+            DBManager.getInstance().cerrarConexion(); // Cerramos solo después de terminar el while
+        }
+
+        for (int idEsp : idsEspecialidades) {
+            Especialidad esp = obtenerPorId(idEsp);
+            if (esp != null && esp.isActivo()) {
+                especialidades.add(esp);
+            }
         }
 
         return especialidades;
-}
+    }
 
     
+    @Override
+    public Especialidad obtenerPorId(int idEspecialidad) {
+        Especialidad especialidad = null;
+
+        try {
+            Map<Integer, Object> parametrosEntrada = new HashMap<>();
+            parametrosEntrada.put(1, idEspecialidad);
+
+            ResultSet rs = DBManager.getInstance()
+                                    .ejecutarProcedimientoLectura("obtener_especialidad_por_id", parametrosEntrada);
+
+            if (rs.next()) {
+                especialidad = new Especialidad();
+                especialidad.setIdEspecialidad(rs.getInt("idEspecialidad"));
+                especialidad.setNombre(rs.getString("nombre"));
+                especialidad.setActivo(rs.getBoolean("activo"));
+            }
+
+        } catch (SQLException ex) {
+            System.out.println("Error al obtener especialidad por ID: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+
+        return especialidad;
+    }
+
+  
 }

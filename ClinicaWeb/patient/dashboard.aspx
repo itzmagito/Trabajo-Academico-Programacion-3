@@ -4,10 +4,10 @@
             <div class="dashboard-contenido">
                 <div class="encabezado-dashboard">
                     <h1>Bienvenido, Juan</h1>
-                    <button class="btn-nueva-cita" onclick="window.location.href='agendarCita.html'">
+                    <a class="btn-nueva-cita" href="agendarCita.aspx">
                         <i class="fas fa-plus"></i>
                         Nueva Cita
-                    </button>
+                    </a>
                 </div>
 
                 <!-- Próxima Cita -->
@@ -72,7 +72,10 @@
                                 <div class="info-medico">
                                     <h4>Dra. Ana García</h4>
                                     <p>Cardiología</p>
-                                    <button class="btn-agendar" onclick="window.location.href='agendarCita.html'">Agendar Cita</button>
+                                    <a class="btn-nueva-cita" href="agendarCita.aspx">
+                                        <i class="fas fa-plus"></i>
+                                        Nueva Cita
+                                    </a>
                                 </div>
                             </div>
                             <div class="medico-item">
@@ -80,7 +83,11 @@
                                 <div class="info-medico">
                                     <h4>Dr. Carlos Ruiz</h4>
                                     <p>Traumatología</p>
-                                    <button class="btn-agendar" onclick="window.location.href='agendarCita.html'">Agendar Cita</button>
+                                    <a class="btn-nueva-cita" href="agendarCita.aspx">
+                                        <i class="fas fa-plus"></i>
+                                        Nueva Cita
+                                    </a>
+
                                 </div>
                             </div>
                         </div>

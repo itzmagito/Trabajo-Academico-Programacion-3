@@ -31,6 +31,7 @@ DROP PROCEDURE IF EXISTS modificar_medico;
 DROP PROCEDURE IF EXISTS eliminar_medico;
 DROP PROCEDURE IF EXISTS obtener_medico_por_id;
 DROP PROCEDURE IF EXISTS listar_medicos;
+DROP PROCEDURE IF EXISTS obtener_medicos_para_cita_medica;
 
 -- ============
 -- | Paciente |
@@ -60,6 +61,7 @@ DROP PROCEDURE IF EXISTS modificar_cita_medica_paciente;
 DROP PROCEDURE IF EXISTS eliminar_cita_medica;
 DROP PROCEDURE IF EXISTS cancelar_cita;
 DROP PROCEDURE IF EXISTS listar_citas_medicas;
+DROP PROCEDURE IF EXISTS obtener_cita_medica_por_id;
 
 -- ===============
 -- | Diagnostico |
@@ -119,7 +121,6 @@ DROP PROCEDURE IF EXISTS obtener_disponibilidad_por_id;
 DROP PROCEDURE IF EXISTS listar_todas_disponibilidades;
 DROP PROCEDURE IF EXISTS eliminar_disponibilidad;
 
-
 -- ===============
 -- | Consultorio |
 -- ===============
@@ -129,6 +130,7 @@ DROP PROCEDURE IF EXISTS eliminar_consultorio;
 DROP PROCEDURE IF EXISTS obtener_consultorio_por_id;
 DROP PROCEDURE IF EXISTS listar_consultorios;
 DROP PROCEDURE IF EXISTS listar_consultorios_por_local;
+DROP PROCEDURE IF EXISTS listar_consultorios_por_local_y_medico;
 
 -- ===============
 -- | Especialidad |
@@ -137,6 +139,7 @@ DROP PROCEDURE IF EXISTS insertar_especialidad;
 DROP PROCEDURE IF EXISTS modificar_especialidad;
 DROP PROCEDURE IF EXISTS eliminar_especialidad;
 DROP PROCEDURE IF EXISTS listar_especialidades;
+DROP PROCEDURE IF EXISTS obtener_especialidad_por_id;
 
 -- ===============
 -- | Departamento |

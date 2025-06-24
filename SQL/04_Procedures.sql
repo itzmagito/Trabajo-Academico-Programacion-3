@@ -325,6 +325,41 @@ BEGIN
 END $$
 
 
+CREATE PROCEDURE obtener_medicos_para_cita_medica (
+    IN _idLocal INT,
+    IN _idEspecialidad INT,
+    IN _diaSemana ENUM('LUNES','MARTES','MIERCOLES','JUEVES','VIERNES','SABADO','DOMINGO')
+)
+BEGIN
+    SELECT DISTINCT 
+        m.codigoMedico,
+        p.nombres,
+        p.primerApellido,
+        p.segundoApellido,
+        m.numeroColegiatura,
+        e.idEspecialidad,
+        e.nombre AS nombreEspecialidad,
+        m.activo
+    FROM Medico m
+    INNER JOIN Persona p ON m.codigoMedico = p.docIdentidad
+    INNER JOIN Especialidad e ON m.idEspecialidad = e.idEspecialidad
+    INNER JOIN Consultorio c ON m.codigoMedico = c.codigoMedico
+    INNER JOIN Local l ON c.idLocal = l.idLocal
+    INNER JOIN Disponibilidad d ON m.codigoMedico = d.codigoMedico
+    INNER JOIN LocalEspecialidad le ON le.idLocal = l.idLocal AND le.idEspecialidad = e.idEspecialidad
+    WHERE m.activo = TRUE
+      AND e.activo = TRUE
+      AND c.activo = TRUE
+      AND l.activo = TRUE
+      AND d.activo = TRUE
+      AND le.activo = TRUE
+      AND l.idLocal = _idLocal
+      AND e.idEspecialidad = _idEspecialidad
+      AND d.dia = _diaSemana;
+END$$
+
+
+
 -- ============
 -- | PACIENTE | -----------------------------------------------------------------------------------------------------------------
 -- ============
@@ -577,6 +612,7 @@ BEGIN
     AND codigoMedico = (SELECT codigoMedico FROM CitaMedica WHERE idCitaMedica = p_idCitaMedica);
 END$$
 
+
 CREATE PROCEDURE modificar_cita_medica_paciente (
     IN p_idCitaMedica INT,
     IN p_hora TIME,
@@ -584,13 +620,22 @@ CREATE PROCEDURE modificar_cita_medica_paciente (
     IN p_activo BOOLEAN
 )
 BEGIN
+    DECLARE v_codigoPaciente VARCHAR(20);
+
+    -- Guardar el código del paciente en una variable temporal
+    SELECT codigoPaciente 
+    INTO v_codigoPaciente 
+    FROM CitaMedica 
+    WHERE idCitaMedica = p_idCitaMedica;
+
+    -- Realizar el update
     UPDATE CitaMedica
     SET 
         hora = p_hora,
         modalidad = p_modalidad,
         activo = p_activo
     WHERE idCitaMedica = p_idCitaMedica
-    AND codigoPaciente = (SELECT codigoPaciente FROM CitaMedica WHERE idCitaMedica = p_idCitaMedica);
+      AND codigoPaciente = v_codigoPaciente;
 END$$
 
 
@@ -616,6 +661,29 @@ CREATE PROCEDURE listar_citas_medicas()
 BEGIN
     SELECT * FROM CitaMedica;
 END$$
+
+CREATE PROCEDURE obtener_cita_medica_por_id (
+    IN p_idCitaMedica INT
+)
+BEGIN
+    SELECT 
+        cm.idCitaMedica,
+        cm.fecha,
+        cm.hora,
+        cm.precio,
+        cm.estado,
+        cm.modalidad,
+        cm.codigoPaciente,
+        cm.codigoMedico,
+        cm.idConsultorio,
+        cm.idHistorial,
+        cm.activo
+    FROM 
+        CitaMedica cm
+    WHERE 
+        cm.idCitaMedica = p_idCitaMedica;
+END$$
+
 
 -- ===============
 -- | DIAGNÓSTICO | -----------------------------------------------------------------------------------------------------------------
@@ -1027,6 +1095,19 @@ BEGIN
     WHERE idLocal = _idLocal;
 END $$
 
+
+CREATE PROCEDURE listar_consultorios_por_local_y_medico (
+    IN p_id_local INT,
+    IN p_codigo_medico VARCHAR(20)
+)
+BEGIN
+    SELECT *
+    FROM Consultorio
+    WHERE idLocal = p_id_local
+      AND codigoMedico = p_codigo_medico
+      AND activo = 1;
+END$$
+
 -- ===============
 -- | ESPECIALIDAD | -----------------------------------------------------------------------------------------------------------------
 -- ===============
@@ -1065,6 +1146,15 @@ END$$
 CREATE PROCEDURE listar_especialidades()
 BEGIN
     SELECT * FROM Especialidad;
+END$$
+
+CREATE PROCEDURE obtener_especialidad_por_id (
+    IN _idEspecialidad INT
+)
+BEGIN
+    SELECT idEspecialidad, nombre, activo
+    FROM Especialidad
+    WHERE idEspecialidad = _idEspecialidad;
 END$$
 
 -- ===============
@@ -1444,6 +1534,38 @@ BEGIN
     INNER JOIN Medico m ON p.docIdentidad = m.codigoMedico
     WHERE p.idUsuario = p_idUsuario;
 END $$
+
+CREATE PROCEDURE obtenerDatosPacientePorUsuario(
+    IN p_idUsuario INT
+)
+BEGIN
+    SELECT 
+        pa.codigoPaciente,
+        pa.peso,
+        pa.altura,
+        pa.tipoDeSangreID,
+        pa.activo AS pacienteActivo,
+        
+        pe.nombres,
+        pe.primerApellido,
+        pe.segundoApellido,
+        pe.email,
+        pe.telefono,
+        pe.foto,
+        pe.direccion,
+        pe.fechaNacimiento,
+        pe.genero,
+        pe.activo AS personaActiva,
+        
+        pe.idUsuario,
+        pe.ciudad_id,
+        pe.departamento_id
+
+    FROM Persona pe
+    INNER JOIN Paciente pa ON pe.docIdentidad = pa.codigoPaciente
+    WHERE pe.idUsuario = p_idUsuario;
+END $$
+
 
 create procedure obtener_disponibilidad_por_medico(
 in _codigoMedico VARCHAR(20)

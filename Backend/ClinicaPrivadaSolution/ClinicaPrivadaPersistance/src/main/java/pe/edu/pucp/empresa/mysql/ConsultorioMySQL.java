@@ -101,8 +101,11 @@ public class ConsultorioMySQL implements ConsultorioDAO {
                 consultorio.setPiso(rs.getInt("piso"));
                 consultorio.setActivo(rs.getBoolean("activo"));
 
-                // Puedes completar relaciones aquí también
+                Local local = new Local();
+                local.setIdLocal(rs.getInt("idLocal"));
+                consultorio.setLocal(local);
             }
+
         } catch (SQLException ex) {
             System.out.println("ERROR: " + ex.getMessage());
         } finally {
@@ -134,6 +137,39 @@ public class ConsultorioMySQL implements ConsultorioDAO {
                 consultorio.setActivo(rs.getBoolean("activo"));
 
                 // Asocia el local al consultorio
+                Local local = new Local();
+                local.setIdLocal(idLocal);
+                consultorio.setLocal(local);
+
+                consultorios.add(consultorio);
+            }
+        } catch (SQLException ex) {
+            System.out.println("ERROR: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+
+        return consultorios;
+    }
+
+    @Override
+    public ArrayList<Consultorio> listarPorIdLocalYMedico(int idLocal, String codigoMedico) {
+        ArrayList<Consultorio> consultorios = new ArrayList<>();
+        Map<Integer, Object> parametros = new HashMap<>();
+        parametros.put(1, idLocal);
+        parametros.put(2, codigoMedico);
+
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_consultorios_por_local_y_medico", parametros);
+
+        try {
+            while (rs.next()) {
+                Consultorio consultorio = new Consultorio();
+                consultorio.setIdConsultorio(rs.getInt("idConsultorio"));
+                consultorio.setNumConsultorio(rs.getInt("numConsultorio"));
+                consultorio.setPiso(rs.getInt("piso"));
+                consultorio.setActivo(rs.getBoolean("activo"));
+
+                // Asocia el local
                 Local local = new Local();
                 local.setIdLocal(idLocal);
                 consultorio.setLocal(local);

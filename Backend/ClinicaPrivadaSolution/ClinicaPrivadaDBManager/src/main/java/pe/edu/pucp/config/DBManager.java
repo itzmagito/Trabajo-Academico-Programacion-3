@@ -177,24 +177,31 @@ public final class DBManager {
         for (Map.Entry<Integer, Object> entry : parametros.entrySet()) {
             Integer key = entry.getKey();
             Object value = entry.getValue();
+
+            if (value == null) {
+                cs.setNull(key, Types.INTEGER); // o el tipo que necesites
+                continue;
+            }
+
             switch (value) {
                 case Integer entero -> cs.setInt(key, entero);
                 case String cadena -> cs.setString(key, cadena);
                 case Double decimal -> cs.setDouble(key, decimal);
                 case Boolean booleano -> cs.setBoolean(key, booleano);
-                case java.sql.Time hora -> cs.setTime(key, hora); // <--- Agregado
+                case java.sql.Time hora -> cs.setTime(key, hora);
                 case java.util.Date fecha -> cs.setDate(key, new java.sql.Date(fecha.getTime()));
                 case byte[] archivo -> cs.setBytes(key, archivo);
                 default -> {
                     if (value instanceof java.util.Date d) {
-                     
                         cs.setTime(key, new java.sql.Time(d.getTime()));
+                    } else {
+                        cs.setObject(key, value);
+                    }
                 }
-                // ...otros tipos si necesitas
             }
         }
     }
-}
+
     
     private void registrarParametrosSalida(CallableStatement cst, Map<Integer, Object> params) throws SQLException {
         for (Map.Entry<Integer, Object> entry : params.entrySet()) {
