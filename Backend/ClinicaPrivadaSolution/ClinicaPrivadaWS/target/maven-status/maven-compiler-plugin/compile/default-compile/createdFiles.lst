@@ -14,4 +14,5 @@ pe\edu\pucp\usuario\services\DisponibilidadWS.class
 pe\edu\pucp\cita\services\DiagnosticoWS.class
 pe\edu\pucp\empresa\services\DepartamentoWS.class
 pe\edu\pucp\usuario\services\AdministradorWS.class
+pe\edu\pucp\servlets\ReporteCitasXPaciente.class
 pe\edu\pucp\empresa\services\ConsultorioWS.class

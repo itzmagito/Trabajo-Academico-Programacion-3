@@ -79,10 +79,11 @@ namespace ClinicaWeb.admin
             }
 
             usuario.username = txtUsername.Text;
-
+            Session["usuarioUsername"] = usuario.username;
             if (!string.IsNullOrWhiteSpace(txtPassword.Text))
             {
                 usuario.password = txtPassword.Text; // solo actualiza si se ingresa una nueva
+                Session["usuarioPassword"] = usuario.password; // Guardar la contraseña en sesión
             }
 
             usuario.activo = (ddlEstado.SelectedValue == "Activo");
