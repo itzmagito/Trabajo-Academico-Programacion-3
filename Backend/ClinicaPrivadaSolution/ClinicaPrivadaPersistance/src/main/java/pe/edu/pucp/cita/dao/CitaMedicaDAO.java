@@ -10,4 +10,6 @@ public interface CitaMedicaDAO extends ICrud<CitaMedica>{
     int modificarCitaPaciente(CitaMedica citaMedica);
     int cancelarCitaMedica(int idCitaMedica);
     ArrayList<CitaMedica> obtenerCitasPorFecha(Date fechaInicio, Date fechaFin);
+    ArrayList<CitaMedica> listarCitasPorPaciente(String codigoPaciente);
+    CitaMedica obtenerPorId(int idCitaMedica);
 }

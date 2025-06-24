@@ -3,135 +3,229 @@
             <div class="dashboard-contenido">
                 <div class="encabezado-dashboard">
                     <h1>Mis Citas</h1>
-                    <button class="btn-nueva-cita" onclick="window.location.href='agendarCita.html'">
+                    <a class="btn-nueva-cita" href="agendarCita.aspx">
                         <i class="fas fa-plus"></i>
                         Nueva Cita
-                    </button>
+                    </a>
                 </div>
 
                 <!-- Filtros -->
                 <div class="filtros-citas">
-                    <div class="busqueda-citas">
-                        <i class="fas fa-search"></i>
-                        <input type="text" placeholder="Buscar por médico o especialidad...">
-                    </div>
                     <div class="filtros-estado">
-                        <button class="btn-filtro activo">Todas</button>
-                        <button class="btn-filtro">Próximas</button>
-                        <button class="btn-filtro">Completadas</button>
-                        <button class="btn-filtro">Canceladas</button>
+                        <asp:Button ID="btnTodas" runat="server" Text="Todas" CssClass="btn-filtro activo" OnClick="btnFiltrar_Click" CommandArgument="TODAS" />
+                        <asp:Button ID="btnProgramadas" runat="server" Text="PROGRAMADA" CssClass="btn-filtro" OnClick="btnFiltrar_Click" CommandArgument="PROGRAMADA" />
+                        <asp:Button ID="btnRealizadas" runat="server" Text="REALIZADA" CssClass="btn-filtro" OnClick="btnFiltrar_Click" CommandArgument="REALIZADA" />
+                        <asp:Button ID="btnCanceladas" runat="server" Text="CANCELADA" CssClass="btn-filtro" OnClick="btnFiltrar_Click" CommandArgument="CANCELADA" />
                     </div>
                 </div>
-
-                <!-- Calendario de Citas -->
-                <div class="calendario-citas">
-                    <div class="mes-selector">
-                        <button class="btn-mes"><i class="fas fa-chevron-left"></i></button>
-                        <h2>Marzo 2024</h2>
-                        <button class="btn-mes"><i class="fas fa-chevron-right"></i></button>
-                    </div>
                     
                     <!-- Lista de Citas -->
-                    <div class="lista-citas-detallada">
-                        <!-- Cita Próxima -->
-                        <div class="cita-detallada proxima">
-                            <div class="fecha-cita-grande">
-                                <span class="dia">20</span>
-                                <span class="mes">Mar</span>
-                                <span class="hora">10:30 AM</span>
-                            </div>
-                            <div class="info-cita-detallada">
-                                <h3>Consulta con Dra. Ana García</h3>
-                                <p class="especialidad">Cardiología</p>
-                                <p class="local"><i class="fas fa-hospital"></i> Clínica Central - Consultorio 302</p>
-                                <div class="estado-cita">
-                                    <span class="estado confirmada">Programada</span>
-                                    <div class="acciones-cita">
-                                        <button class="btn-cancelar">Cancelar</button>
+                <div class="contenedor-citas">
+                    <asp:Repeater ID="rptCitas" runat="server" OnItemCommand="rptCitas_ItemCommand">
+                        <ItemTemplate>
+                            <div class='cita-detallada <%# Eval("estado").ToString().ToLower() %>'>
+                                <!-- Fecha a la izquierda -->
+                                <div class='fecha-cita-grande'>
+                                    <span class='dia'><%# Eval("fecha", "{0:dd}") %></span>
+                                    <span class='mes'><%# Eval("fecha", "{0:MMM}") %></span>
+                                    <span class='hora'><%# Eval("hora", "{0:hh\\:mm}") %></span>
+                                </div>
+
+                                <!-- Info y acciones -->
+                                <div class='info-cita-contenido'>
+                                    <!-- Info del doctor -->
+                                    <div class='info-cita-detallada'>
+                                        <h3>Dr. <%# Eval("medico.nombre") %> <%# Eval("medico.primerApellido") %> <%# Eval("medico.segundoApellido") %></h3>
+                                        <p class='especialidad'><%# Eval("medico.especialidad.nombre") %></p>
+                                        <p class='modalidad'><%# Eval("modalidad") %></p>
+                                        <p class='local' style="margin-top: 5px;">
+                                            <i class='fas fa-hospital'></i>
+                                            <%# "Consultorio " + Eval("consultorio.numConsultorio") + ", Piso " + Eval("consultorio.piso") + ". " + Eval("consultorio.local.direccion") %>
+                                        </p>
+                                    </div>
+
+                                    <!-- Estado y botones -->
+                                    <div class='estado-cita alineado-derecha'>
+                                        <span class='estado <%# Eval("estado").ToString().ToLower() %>'><%# Eval("estado") %></span>
+
+                                        <asp:Button runat="server"
+                                            CssClass="btn-cancelar"
+                                            Text="Cancelar Cita"
+                                            CommandName="Cancelar"
+                                            CommandArgument='<%# Eval("idCita") %>'
+                                            Visible='<%# Eval("estado").ToString() == "PROGRAMADA" %>' />
+
+                                        <asp:Button runat="server"
+                                            CssClass="btn-modificar"
+                                            Text="Modificar Cita"
+                                            CommandName="Modificar"
+                                            CommandArgument='<%# Eval("idCita") %>' 
+                                            OnCommand="btnModificar_Command" />
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </ItemTemplate>
 
-                        <!-- Citas Pasadas -->
-                        <div class="cita-detallada completada">
-                            <div class="fecha-cita-grande">
-                                <span class="dia">15</span>
-                                <span class="mes">Mar</span>
-                                <span class="hora">09:00 AM</span>
-                            </div>
-                            <div class="info-cita-detallada">
-                                <h3>Control con Dr. Carlos Ruiz</h3>
-                                <p class="especialidad">Traumatología</p>
-                                <p class="local"><i class="fas fa-hospital"></i> Clínica Norte - Consultorio 105</p>
-                                <div class="estado-cita">
-                                    <span class="estado completada">Completada</span>
-                                    <button class="btn-reprogramar">Ver Cita</button>
-                                </div>
-                            </div>
-                        </div>
+                    </asp:Repeater>
+                </div>
+                    <!-- Modal para modificar cita -->
+                    <div id="modalModificar" class="modal" style="display: none;">
+                        <div class="modal-contenido">
+                            <h2>Modificar Cita</h2>
+                            <asp:HiddenField ID="hfIdCitaModificar" runat="server" />
 
-                        <div class="cita-detallada cancelada">
-                            <div class="fecha-cita-grande">
-                                <span class="dia">10</span>
-                                <span class="mes">Mar</span>
-                                <span class="hora">11:30 AM</span>
-                            </div>
-                            <div class="info-cita-detallada">
-                                <h3>Consulta con Dra. María López</h3>
-                                <p class="especialidad">Dermatología</p>
-                                <p class="local"><i class="fas fa-hospital"></i> Clínica Sur - Consultorio 208</p>
-                                <div class="estado-cita">
-                                    <span class="estado cancelada">Cancelada</span>
-                                    <button class="btn-reprogramar">Reagendar</button>
-                                </div>
+                            <label for="ddlModalidad">Modalidad:</label>
+                            <asp:DropDownList ID="ddlModalidad" runat="server" CssClass="input-modalidad">
+                                <asp:ListItem Text="PRESENCIAL" Value="PRESENCIAL" />
+                                <asp:ListItem Text="VIRTUAL" Value="VIRTUAL" />
+                            </asp:DropDownList>
+
+                            <label for="ddlHoraNueva">Hora:</label>
+                            <asp:DropDownList ID="ddlHoraNueva" runat="server" CssClass="input-hora"></asp:DropDownList>
+
+                            <div class="modal-botones">
+                                <asp:Button ID="btnGuardarCambios" runat="server" Text="Guardar Cambios" CssClass="btn-guardar" OnClick="btnGuardarCambios_Click" />
+                                <button type="button" onclick="cerrarModal()">Cancelar</button>
                             </div>
                         </div>
                     </div>
+
                 </div>
-            </div>
 
             <style>
-            .dropdown-perfil {
-                position: relative;
+            .contenedor-citas {
                 display: flex;
-                align-items: center;
+                flex-direction: column;
+                gap: 20px;
             }
-            .btn-nombre-paciente {
-                background: none;
-                border: none;
-                color: #333;
+
+            /* Cada cita en un contenedor horizontal */
+            .cita-detallada {
+                display: flex;
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: flex-start;
+                background-color: #f9f9fb;
+                border: 1px solid #e0e0e0;
+                border-radius: 8px;
+                padding: 20px;
+                box-sizing: border-box;
+                width: 100%;
+                gap: 20px;
+            }
+
+            /* Fecha a la izquierda */
+            .fecha-cita-grande {
+                width: 80px;
+                text-align: center;
+                font-weight: bold;
                 font-size: 1rem;
-                cursor: pointer;
-                margin-left: 8px;
+                color: #2c3e50;
+                flex-shrink: 0;
+            }
+
+            .fecha-cita-grande .dia {
+                font-size: 2rem;
+            }
+
+            .fecha-cita-grande .mes {
+                font-size: 0.9rem;
+                color: #666;
+            }
+
+            .fecha-cita-grande .hora {
+                display: block;
+                font-size: 0.85rem;
+                margin-top: 5px;
+                color: #007bff;
+            }
+
+            /* Contenedor de la info del médico y botones */
+            .info-cita-contenido {
                 display: flex;
-                align-items: center;
+                justify-content: space-between;
+                flex: 1;
+                gap: 20px;
+                flex-wrap: wrap;
             }
-            .dropdown-content-perfil {
-                display: none;
-                position: absolute;
-                top: 100%;
-                right: 0;
-                background: #fff;
-                min-width: 160px;
-                box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-                z-index: 1000;
-                border-radius: 6px;
-                overflow: hidden;
+
+            /* Parte izquierda del contenido */
+            .info-cita-detallada {
+                flex: 1;
             }
-            .dropdown-content-perfil a {
-                color: #333;
-                padding: 12px 16px;
-                text-decoration: none;
-                display: block;
-                transition: background 0.2s;
+
+            /* Estado y botones a la derecha */
+            .estado-cita.alineado-derecha {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+                min-width: 150px;
+                gap: 10px;
             }
-            .dropdown-content-perfil a:hover {
-                background: #f1f1f1;
+
+            /* Etiqueta de estado */
+            .estado {
+                font-weight: bold;
+                color: #2c3e50;
+                padding: 5px 10px;
+                background-color: #ecf0f1;
+                border-radius: 4px;
             }
-            .dropdown-perfil.active .dropdown-content-perfil {
-                display: block;
+
+            .estado.programada {
+                background-color: #d4edda;
+                color: #155724;
+                border: 1px solid #c3e6cb;
             }
+
+            .estado.realizada {
+                background-color: #dee2e6;
+                color: #343a40;
+                border: 1px solid #ced4da;
+            }
+
+            .estado.cancelada {
+                background-color: #f8d7da;
+                color: #721c24;
+                border: 1px solid #f5c6cb;
+            }
+
+            .especialidad {
+                font-size: 0.95rem;
+                color: #555;
+                margin: 3px 0;
+            }
+
+            /* Botones */
+            .btn-cancelar,
+            .btn-modificar {
+                padding: 6px 12px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 0.9rem;
+                width: fit-content;
+            }
+
+            .btn-cancelar {
+                background-color: #e74c3c;
+                color: white;
+            }
+
+            .btn-cancelar:hover {
+                background-color: #c0392b;
+            }
+
+            .btn-modificar {
+                background-color: #f1c40f;
+                color: white;
+            }
+
+            .btn-modificar:hover {
+                background-color: #d4ac0d;
+            }
+
+
             </style>
 
             <script>
@@ -148,5 +242,12 @@
                     container.classList.remove('active');
                 }
             });
+            function abrirModal() {
+                document.getElementById("modalModificar").style.display = "flex";
+            }
+            function cerrarModal() {
+                document.getElementById("modalModificar").style.display = "none";
+            }
+
             </script>
 </asp:Content> 

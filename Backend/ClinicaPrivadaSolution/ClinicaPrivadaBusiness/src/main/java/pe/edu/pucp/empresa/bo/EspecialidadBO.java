@@ -31,4 +31,8 @@ public class EspecialidadBO {
     public ArrayList<Especialidad> listarPorIdLocal(int id){
         return daoEspecialidad.listarPorIdLocal(id);
     }
+    
+    public Especialidad obtenerPorId(int idEspecialidad) {
+        return daoEspecialidad.obtenerPorId(idEspecialidad);
+    }
 }

@@ -8,12 +8,16 @@
   <xs:element name="insertarCitaMedicaResponse" type="tns:insertarCitaMedicaResponse" />
   <xs:element name="listarCitasMedicas" type="tns:listarCitasMedicas" />
   <xs:element name="listarCitasMedicasResponse" type="tns:listarCitasMedicasResponse" />
+  <xs:element name="listarCitasPorPaciente" type="tns:listarCitasPorPaciente" />
+  <xs:element name="listarCitasPorPacienteResponse" type="tns:listarCitasPorPacienteResponse" />
   <xs:element name="modificarCitaMedica" type="tns:modificarCitaMedica" />
   <xs:element name="modificarCitaMedicaPaciente" type="tns:modificarCitaMedicaPaciente" />
   <xs:element name="modificarCitaMedicaPacienteResponse" type="tns:modificarCitaMedicaPacienteResponse" />
   <xs:element name="modificarCitaMedicaResponse" type="tns:modificarCitaMedicaResponse" />
   <xs:element name="modificarCitaMedico" type="tns:modificarCitaMedico" />
   <xs:element name="modificarCitaMedicoResponse" type="tns:modificarCitaMedicoResponse" />
+  <xs:element name="obtenerCitaMedicaPorId" type="tns:obtenerCitaMedicaPorId" />
+  <xs:element name="obtenerCitaMedicaPorIdResponse" type="tns:obtenerCitaMedicaPorIdResponse" />
   <xs:element name="obtenerCitasPorFecha" type="tns:obtenerCitasPorFecha" />
   <xs:element name="obtenerCitasPorFechaResponse" type="tns:obtenerCitasPorFechaResponse" />
   <xs:complexType name="eliminarCitaMedica">
@@ -139,14 +143,11 @@
     <xs:sequence>
       <xs:element name="activo" type="xs:boolean" />
       <xs:element minOccurs="0" maxOccurs="unbounded" name="citasMedicas" nillable="true" type="tns:citaMedica" />
-      <xs:element minOccurs="0" name="fechaCreacion" type="tns:localDate" />
+      <xs:element minOccurs="0" name="fechaCreacion" type="xs:dateTime" />
       <xs:element name="idHistorial" type="xs:int" />
       <xs:element minOccurs="0" name="obsGenerales" type="xs:string" />
       <xs:element minOccurs="0" name="paciente" type="tns:paciente" />
     </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="localDate" final="extension restriction">
-    <xs:sequence />
   </xs:complexType>
   <xs:complexType name="paciente">
     <xs:complexContent mixed="false">
@@ -181,12 +182,32 @@
       <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
+  <xs:complexType name="obtenerCitaMedicaPorId">
+    <xs:sequence>
+      <xs:element name="idCitaMedica" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerCitaMedicaPorIdResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:citaMedica" />
+    </xs:sequence>
+  </xs:complexType>
   <xs:complexType name="modificarCitaMedica">
     <xs:sequence>
       <xs:element minOccurs="0" name="citaMedica" type="tns:citaMedica" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="modificarCitaMedicaResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="modificarCitaMedico">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="citaMedica" type="tns:citaMedica" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="modificarCitaMedicoResponse">
     <xs:sequence>
       <xs:element name="return" type="xs:int" />
     </xs:sequence>
@@ -201,14 +222,14 @@
       <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="modificarCitaMedico">
+  <xs:complexType name="listarCitasPorPaciente">
     <xs:sequence>
-      <xs:element minOccurs="0" name="citaMedica" type="tns:citaMedica" />
+      <xs:element minOccurs="0" name="codigoPaciente" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="modificarCitaMedicoResponse">
+  <xs:complexType name="listarCitasPorPacienteResponse">
     <xs:sequence>
-      <xs:element name="return" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="return" type="tns:citaMedica" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="obtenerCitasPorFecha">

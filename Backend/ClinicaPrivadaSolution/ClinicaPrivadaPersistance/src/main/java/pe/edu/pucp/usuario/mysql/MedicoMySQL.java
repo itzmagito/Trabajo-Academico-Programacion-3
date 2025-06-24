@@ -263,4 +263,46 @@ public class MedicoMySQL implements MedicoDAO{
 
         return medico;
     }
+    
+    @Override
+    public ArrayList<Medico> obtenerMedicosParaCitaMedica(int idLocal, int idEspecialidad, String dia) {
+        ArrayList<Medico> medicos = new ArrayList<>();
+        Map<Integer, Object> parametros = new HashMap<>();
+        parametros.put(1, idLocal);
+        parametros.put(2, idEspecialidad);
+        parametros.put(3, dia);
+
+        try {
+            ResultSet rs = DBManager.getInstance()
+                    .ejecutarProcedimientoLectura("obtener_medicos_para_cita_medica", parametros);
+
+            while (rs.next()) {
+                Medico medico = new Medico();
+                medico.setCodigoMedico(rs.getString("codigoMedico"));
+                medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
+                medico.setActivo(rs.getBoolean("activo"));
+
+                medico.setNombre(rs.getString("nombres"));
+                medico.setPrimerApellido(rs.getString("primerApellido"));
+                medico.setSegundoApellido(rs.getString("segundoApellido"));
+
+                Especialidad esp = new Especialidad();
+                esp.setIdEspecialidad(rs.getInt("idEspecialidad"));
+                esp.setNombre(rs.getString("nombreEspecialidad"));
+                medico.setEspecialidad(esp);
+
+                medicos.add(medico);
+            }
+
+            rs.close();
+        } catch (Exception ex) {
+            System.err.println("Error al obtener médicos para cita médica: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+
+        return medicos;
+    }
+
+
 }

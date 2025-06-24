@@ -28,4 +28,9 @@ public class PacienteBO {
     public Paciente obtenerPorId(String codigoPaciente) {
         return daoPaciente.obtenerPorId(codigoPaciente);
     }
+    
+    public Paciente obtenerPacienteXUser(int idUsuario) {
+        return daoPaciente.obtenerPacienteXUser(idUsuario);
+    }
+
 }

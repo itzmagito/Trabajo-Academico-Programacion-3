@@ -62,4 +62,17 @@ public class CitaMedicaWS {
         boCitaMedica = new CitaMedicaBO();
         return boCitaMedica.obtenerCitasPorFecha(fechaInicio, fechaFin);
     }
+    
+    @WebMethod(operationName = "listarCitasPorPaciente")
+    public ArrayList<CitaMedica> listarCitasPorPaciente(@WebParam(name = "codigoPaciente") String codigoPaciente) {
+        boCitaMedica = new CitaMedicaBO();
+        return boCitaMedica.listarCitasPorPaciente(codigoPaciente);
+    }
+    
+    @WebMethod(operationName = "obtenerCitaMedicaPorId")
+    public CitaMedica obtenerCitaMedicaPorId(@WebParam(name = "idCitaMedica") int idCitaMedica) {
+        boCitaMedica = new CitaMedicaBO();
+        return boCitaMedica.obtenerPorId(idCitaMedica);
+    }
+
 }

@@ -45,4 +45,13 @@ public class CitaMedicaBO {
     public ArrayList<CitaMedica> obtenerCitasPorFecha(Date fechaInicio, Date fechaFin) {
         return daoCitaMedica.obtenerCitasPorFecha(fechaInicio, fechaFin);     
     }
+    
+    public ArrayList<CitaMedica> listarCitasPorPaciente(String codigoPaciente) {
+        return daoCitaMedica.listarCitasPorPaciente(codigoPaciente);
+    }
+
+    public CitaMedica obtenerPorId(int idCitaMedica) {
+        return daoCitaMedica.obtenerPorId(idCitaMedica);
+    }
+
 }

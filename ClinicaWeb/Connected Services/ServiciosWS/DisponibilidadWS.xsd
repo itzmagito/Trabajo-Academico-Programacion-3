@@ -121,7 +121,7 @@
     <xs:sequence>
       <xs:element name="activo" type="xs:boolean" />
       <xs:element minOccurs="0" maxOccurs="unbounded" name="citasMedicas" nillable="true" type="tns:citaMedica" />
-      <xs:element minOccurs="0" name="fechaCreacion" type="tns:localDate" />
+      <xs:element minOccurs="0" name="fechaCreacion" type="xs:dateTime" />
       <xs:element name="idHistorial" type="xs:int" />
       <xs:element minOccurs="0" name="obsGenerales" type="xs:string" />
       <xs:element minOccurs="0" name="paciente" type="tns:paciente" />
@@ -160,9 +160,6 @@
       <xs:element name="id" type="xs:int" />
       <xs:element minOccurs="0" name="tipo" type="xs:string" />
     </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="localDate" final="extension restriction">
-    <xs:sequence />
   </xs:complexType>
   <xs:complexType name="usuario">
     <xs:sequence>

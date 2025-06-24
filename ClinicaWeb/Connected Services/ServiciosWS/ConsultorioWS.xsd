@@ -7,6 +7,8 @@
   <xs:element name="listarConsultorios" type="tns:listarConsultorios" />
   <xs:element name="listarConsultoriosPorIdLocal" type="tns:listarConsultoriosPorIdLocal" />
   <xs:element name="listarConsultoriosPorIdLocalResponse" type="tns:listarConsultoriosPorIdLocalResponse" />
+  <xs:element name="listarConsultoriosPorIdLocalYMedico" type="tns:listarConsultoriosPorIdLocalYMedico" />
+  <xs:element name="listarConsultoriosPorIdLocalYMedicoResponse" type="tns:listarConsultoriosPorIdLocalYMedicoResponse" />
   <xs:element name="listarConsultoriosResponse" type="tns:listarConsultoriosResponse" />
   <xs:element name="modificarConsultorio" type="tns:modificarConsultorio" />
   <xs:element name="modificarConsultorioResponse" type="tns:modificarConsultorioResponse" />
@@ -110,7 +112,7 @@
     <xs:sequence>
       <xs:element name="activo" type="xs:boolean" />
       <xs:element minOccurs="0" maxOccurs="unbounded" name="citasMedicas" nillable="true" type="tns:citaMedica" />
-      <xs:element minOccurs="0" name="fechaCreacion" type="tns:localDate" />
+      <xs:element minOccurs="0" name="fechaCreacion" type="xs:dateTime" />
       <xs:element name="idHistorial" type="xs:int" />
       <xs:element minOccurs="0" name="obsGenerales" type="xs:string" />
       <xs:element minOccurs="0" name="paciente" type="tns:paciente" />
@@ -149,9 +151,6 @@
       <xs:element name="id" type="xs:int" />
       <xs:element minOccurs="0" name="tipo" type="xs:string" />
     </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="localDate" final="extension restriction">
-    <xs:sequence />
   </xs:complexType>
   <xs:complexType name="usuario">
     <xs:sequence>
@@ -193,6 +192,17 @@
   <xs:complexType name="obtenerConsultorioPorIdResponse">
     <xs:sequence>
       <xs:element minOccurs="0" name="return" type="tns:consultorio" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="listarConsultoriosPorIdLocalYMedico">
+    <xs:sequence>
+      <xs:element name="idLocal" type="xs:int" />
+      <xs:element minOccurs="0" name="codigoMedico" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="listarConsultoriosPorIdLocalYMedicoResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="return" type="tns:consultorio" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="listarConsultoriosPorIdLocal">

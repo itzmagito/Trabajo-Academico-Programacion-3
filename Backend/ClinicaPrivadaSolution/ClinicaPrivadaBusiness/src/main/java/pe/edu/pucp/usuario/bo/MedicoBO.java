@@ -31,4 +31,7 @@ public class MedicoBO {
     public Medico obtenerMedicoXUser(int id) {
         return daoMedico.obtenerMedicoXUser(id);
     }
+    public ArrayList<Medico> obtenerMedicosParaCitaMedica(int idLocal, int idEspecialidad, String dia) {
+        return daoMedico.obtenerMedicosParaCitaMedica(idLocal, idEspecialidad, dia);
+    }
 }

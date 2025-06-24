@@ -50,4 +50,12 @@ public class ConsultorioWS {
         return boConsultorio.listarPorIdLocal(idLocal);
     }
 
+    @WebMethod(operationName = "listarConsultoriosPorIdLocalYMedico")
+    public ArrayList<Consultorio> listarConsultoriosPorIdLocalYMedico(
+            @WebParam(name = "idLocal") int idLocal,
+            @WebParam(name = "codigoMedico") String codigoMedico) {
+        boConsultorio = new ConsultorioBO();
+        return boConsultorio.listarPorIdLocalYMedico(idLocal, codigoMedico);
+    }
+
 }

@@ -437,6 +437,24 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.modificarDisponibilidadResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerEspecialidadPorIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerMedicosParaCitaMedicaResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerPacienteXUserResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarCitasPorPacienteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\ServiciosWS\ConsultorioWS.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -512,6 +530,7 @@
     <Content Include="patient\medicos.aspx" />
     <Content Include="patient\notificaciones.aspx" />
     <Content Include="patient\perfilPaciente.aspx" />
+    <Content Include="patient\reservarCita.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -898,6 +917,13 @@
     </Compile>
     <Compile Include="patient\perfilPaciente.aspx.designer.cs">
       <DependentUpon>perfilPaciente.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="patient\reservarCita.aspx.cs">
+      <DependentUpon>reservarCita.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="patient\reservarCita.aspx.designer.cs">
+      <DependentUpon>reservarCita.aspx</DependentUpon>
     </Compile>
     <Compile Include="PersonaResumen.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

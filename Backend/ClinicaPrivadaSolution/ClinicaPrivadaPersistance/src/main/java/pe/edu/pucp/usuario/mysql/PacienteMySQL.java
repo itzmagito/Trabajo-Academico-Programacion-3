@@ -42,7 +42,7 @@ public class PacienteMySQL implements PacienteDAO{
             DBManager.getInstance().ejecutarProcedimiento("insertar_persona", parametrosPersona, null);
 
             Map<Integer, Object> parametrosPaciente = new HashMap<>();
-            parametrosPaciente.put(1, paciente.getTipoSangre().getTipo());
+            parametrosPaciente.put(1, paciente.getTipoSangre().getId());
             parametrosPaciente.put(2, paciente.getPeso());
             parametrosPaciente.put(3, paciente.getAltura());
             parametrosPaciente.put(4, paciente.getDocIdentidad());
@@ -239,6 +239,57 @@ public class PacienteMySQL implements PacienteDAO{
             System.err.println("ERROR al obtener paciente: " + ex.getMessage());
         } finally {
             DBManager.getInstance().cerrarConexion();
+        }
+
+        return paciente;
+    }
+
+    @Override
+    public Paciente obtenerPacienteXUser(int idUsuario) {
+        Paciente paciente = null;
+        Map<Integer, Object> parametros = new HashMap<>();
+        parametros.put(1, idUsuario);
+
+        try {
+            rs = DBManager.getInstance().ejecutarProcedimientoLectura("obtenerDatosPacientePorUsuario", parametros);
+            System.out.println("Buscando paciente por user...");
+
+            if (rs.next()) {
+                paciente = new Paciente();
+
+                // Datos de Paciente
+                paciente.setCodigoPaciente(rs.getString("codigoPaciente"));
+                paciente.setPeso(rs.getDouble("peso"));
+                paciente.setAltura(rs.getDouble("altura"));
+                paciente.setActivo(rs.getBoolean("pacienteActivo"));
+
+                // Datos de Persona
+                paciente.setNombre(rs.getString("nombres"));
+                paciente.setPrimerApellido(rs.getString("primerApellido"));
+                paciente.setSegundoApellido(rs.getString("segundoApellido"));
+                paciente.setEmail(rs.getString("email"));
+                paciente.setTelefono(rs.getString("telefono"));
+                paciente.setDireccion(rs.getString("direccion"));
+                paciente.setFechaNacimiento(rs.getDate("fechaNacimiento"));
+                paciente.setSexo(rs.getString("genero").charAt(0));
+                paciente.setFoto(rs.getBytes("foto"));
+
+                // Relaciones si necesitas
+                Ciudad ciudad = new Ciudad();
+                ciudad.setId(rs.getInt("ciudad_id"));
+                paciente.setCiudad(ciudad);
+
+                Departamento departamento = new Departamento();
+                departamento.setId(rs.getInt("departamento_id"));
+                paciente.setDepartamento(departamento);
+
+                TipoDeSangre tipo = new TipoDeSangre();
+                tipo.setId(rs.getInt("tipoDeSangreID"));
+                paciente.setTipoSangre(tipo);
+            }
+
+        } catch (Exception e) {
+            System.err.println("Error al obtener datos del paciente: " + e.getMessage());
         }
 
         return paciente;

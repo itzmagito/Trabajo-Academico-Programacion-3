@@ -1,13 +1,13 @@
 package pe.edu.pucp.cita.model;
 
-import java.time.LocalDate;
+import java.util.Date;
 import java.util.ArrayList;
 import pe.edu.pucp.usuario.model.Paciente;
 
 public class HistorialClinico {
     private static int i=1;
     private int idHistorial;
-    private LocalDate fechaCreacion;
+    private Date fechaCreacion;
     private String obsGenerales;
     private boolean activo;
     
@@ -25,7 +25,7 @@ public class HistorialClinico {
         this.citasMedicas = new ArrayList<CitaMedica>();
     }
     
-    public HistorialClinico(LocalDate fechaCreacion, String obsGenerales) {
+    public HistorialClinico(Date fechaCreacion, String obsGenerales) {
         this.idHistorial = i;
         this.fechaCreacion = fechaCreacion;
         this.obsGenerales = obsGenerales;
@@ -41,11 +41,11 @@ public class HistorialClinico {
         this.idHistorial = idHistorial;
     }
 
-    public LocalDate getFechaCreacion() {
+    public Date getFechaCreacion() {
         return fechaCreacion;
     }
 
-    public void setFechaCreacion(LocalDate fechaCreacion) {
+    public void setFechaCreacion(Date fechaCreacion) {
         this.fechaCreacion = fechaCreacion;
     }
 
