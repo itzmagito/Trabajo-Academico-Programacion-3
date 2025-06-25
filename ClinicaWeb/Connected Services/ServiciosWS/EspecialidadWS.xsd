@@ -10,6 +10,8 @@
   <xs:element name="listarPorIdLocalResponse" type="tns:listarPorIdLocalResponse" />
   <xs:element name="modificarEspecialidad" type="tns:modificarEspecialidad" />
   <xs:element name="modificarEspecialidadResponse" type="tns:modificarEspecialidadResponse" />
+  <xs:element name="obtenerEspecialidadPorId" type="tns:obtenerEspecialidadPorId" />
+  <xs:element name="obtenerEspecialidadPorIdResponse" type="tns:obtenerEspecialidadPorIdResponse" />
   <xs:complexType name="listarPorIdLocal">
     <xs:sequence>
       <xs:element name="arg0" type="xs:int" />
@@ -101,7 +103,7 @@
     <xs:sequence>
       <xs:element name="activo" type="xs:boolean" />
       <xs:element minOccurs="0" maxOccurs="unbounded" name="citasMedicas" nillable="true" type="tns:citaMedica" />
-      <xs:element minOccurs="0" name="fechaCreacion" type="tns:localDate" />
+      <xs:element minOccurs="0" name="fechaCreacion" type="xs:dateTime" />
       <xs:element name="idHistorial" type="xs:int" />
       <xs:element minOccurs="0" name="obsGenerales" type="xs:string" />
       <xs:element minOccurs="0" name="paciente" type="tns:paciente" />
@@ -141,9 +143,6 @@
       <xs:element minOccurs="0" name="tipo" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="localDate" final="extension restriction">
-    <xs:sequence />
-  </xs:complexType>
   <xs:complexType name="usuario">
     <xs:sequence>
       <xs:element name="activo" type="xs:boolean" />
@@ -165,6 +164,16 @@
       <xs:element minOccurs="0" name="telefonoDeContacto" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
+  <xs:complexType name="insertarEspecialidad">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="especialidad" type="tns:especialidad" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="insertarEspecialidadResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
   <xs:complexType name="eliminarEspecialidad">
     <xs:sequence>
       <xs:element name="idEspecialidad" type="xs:int" />
@@ -175,14 +184,14 @@
       <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="insertarEspecialidad">
+  <xs:complexType name="obtenerEspecialidadPorId">
     <xs:sequence>
-      <xs:element minOccurs="0" name="especialidad" type="tns:especialidad" />
+      <xs:element name="idEspecialidad" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="insertarEspecialidadResponse">
+  <xs:complexType name="obtenerEspecialidadPorIdResponse">
     <xs:sequence>
-      <xs:element name="return" type="xs:int" />
+      <xs:element minOccurs="0" name="return" type="tns:especialidad" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="listarEspecialidad">

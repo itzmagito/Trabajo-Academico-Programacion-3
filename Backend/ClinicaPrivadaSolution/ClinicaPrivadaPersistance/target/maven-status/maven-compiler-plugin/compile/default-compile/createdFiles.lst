@@ -1,7 +1,6 @@
 pe\edu\pucp\empresa\mysql\CiudadMySQL.class
 pe\edu\pucp\cita\mysql\HistorialClinicoMySQL.class
 pe\edu\pucp\usuario\mysql\MedicoMySQL.class
-pe\edu\pucp\cita\dao\CitaMedicaDAO.class
 pe\edu\pucp\cita\mysql\TratamientoMySQL.class
 pe\edu\pucp\empresa\dao\DepartamentoDAO.class
 pe\edu\pucp\usuario\mysql\UsuarioMySQL.class

@@ -184,16 +184,6 @@
       <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="obtenerConsultorioPorId">
-    <xs:sequence>
-      <xs:element name="idConsultorio" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="obtenerConsultorioPorIdResponse">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="return" type="tns:consultorio" />
-    </xs:sequence>
-  </xs:complexType>
   <xs:complexType name="listarConsultoriosPorIdLocalYMedico">
     <xs:sequence>
       <xs:element name="idLocal" type="xs:int" />
@@ -203,6 +193,16 @@
   <xs:complexType name="listarConsultoriosPorIdLocalYMedicoResponse">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="return" type="tns:consultorio" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerConsultorioPorId">
+    <xs:sequence>
+      <xs:element name="idConsultorio" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerConsultorioPorIdResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:consultorio" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="listarConsultoriosPorIdLocal">

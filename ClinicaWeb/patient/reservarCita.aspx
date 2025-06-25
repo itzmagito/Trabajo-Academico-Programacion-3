@@ -148,5 +148,21 @@
     }
 </script>
 
+<!-- Modal de confirmación de cita -->
+<div class="modal fade" id="modalCitaRegistrada" tabindex="-1" role="dialog" aria-labelledby="modalCitaRegistradaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalCitaRegistradaLabel">Cita registrada</h5>
+      </div>
+      <div class="modal-body">
+        ¡Cita registrada correctamente!
+      </div>
+      <div class="modal-footer">
+        <a href="citas.aspx" class="btn btn-primary">Aceptar</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 </asp:Content>

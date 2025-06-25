@@ -17,6 +17,7 @@ namespace ClinicaWeb.patient
         private PacienteWSClient pacienteWS = new PacienteWSClient();
         private MedicoWSClient medicoWS = new MedicoWSClient();
         private DisponibilidadWSClient disponibilidadWS = new DisponibilidadWSClient();
+        private CitaMedicaWSClient citaWS = new CitaMedicaWSClient();
 
         private string SelectedEstado
         {
@@ -46,37 +47,38 @@ namespace ClinicaWeb.patient
 
             string codigoPaciente = paciente.codigoPaciente;
             var citas = citaMedicaWS.listarCitasPorPaciente(codigoPaciente);
-
-            foreach (var cita in citas)
+            if (citas != null)
             {
-                // Consultorio y Local
-                if (cita.consultorio != null && cita.consultorio.idConsultorio > 0)
+                foreach (var cita in citas)
                 {
-                    var consultorioCompleto = consultorioWS.obtenerConsultorioPorId(cita.consultorio.idConsultorio);
-                    cita.consultorio.numConsultorio = consultorioCompleto.numConsultorio;
-                    cita.consultorio.piso = consultorioCompleto.piso;
-
-                    if (consultorioCompleto.local != null && consultorioCompleto.local.idLocal > 0)
+                    // Consultorio y Local
+                    if (cita.consultorio != null && cita.consultorio.idConsultorio > 0)
                     {
-                        var localCompleto = localWS.obtenerLocalPorId(consultorioCompleto.local.idLocal);
-                        cita.consultorio.local = localCompleto;
+                        var consultorioCompleto = consultorioWS.obtenerConsultorioPorId(cita.consultorio.idConsultorio);
+                        cita.consultorio.numConsultorio = consultorioCompleto.numConsultorio;
+                        cita.consultorio.piso = consultorioCompleto.piso;
+
+                        if (consultorioCompleto.local != null && consultorioCompleto.local.idLocal > 0)
+                        {
+                            var localCompleto = localWS.obtenerLocalPorId(consultorioCompleto.local.idLocal);
+                            cita.consultorio.local = localCompleto;
+                        }
                     }
-                }
 
-                // Obtener datos completos del médico
-                if (cita.medico != null && !string.IsNullOrEmpty(cita.medico.codigoMedico))
-                {
-                    var medicoCompleto = medicoWS.obtenerMedicoPorId(cita.medico.codigoMedico);
-                    if (medicoCompleto != null)
+                    // Obtener datos completos del médico
+                    if (cita.medico != null && !string.IsNullOrEmpty(cita.medico.codigoMedico))
                     {
-                        cita.medico.nombre = medicoCompleto.nombre;
-                        cita.medico.primerApellido = medicoCompleto.primerApellido;
-                        cita.medico.segundoApellido = medicoCompleto.segundoApellido;
-                        cita.medico.especialidad = medicoCompleto.especialidad;
+                        var medicoCompleto = medicoWS.obtenerMedicoPorId(cita.medico.codigoMedico);
+                        if (medicoCompleto != null)
+                        {
+                            cita.medico.nombre = medicoCompleto.nombre;
+                            cita.medico.primerApellido = medicoCompleto.primerApellido;
+                            cita.medico.segundoApellido = medicoCompleto.segundoApellido;
+                            cita.medico.especialidad = medicoCompleto.especialidad;
+                        }
                     }
                 }
             }
-
             rptCitas.DataSource = citas;
             rptCitas.DataBind();
             ViewState["CITAS"] = citas;
@@ -160,8 +162,9 @@ namespace ClinicaWeb.patient
                     cargarHorasDisponibles(cita.medico.codigoMedico, cita.fecha);
                     ddlHoraNueva.SelectedValue = cita.hora.ToString("HH:mm");
 
-                    // Mostrar el modal
-                    ScriptManager.RegisterStartupScript(this, GetType(), "abrirModal", "abrirModal();", true);
+                    // Mostrar el modal con una clave única por cita
+                    string scriptKey = "abrirModal_" + idCita;
+                    ScriptManager.RegisterStartupScript(this, GetType(), scriptKey, "$('#modalModificar').modal('show');", true);
                 }
                 else
                 {
@@ -205,7 +208,7 @@ namespace ClinicaWeb.patient
 
                 // Refrescar citas y cerrar modal
                 cargarCitas();
-                ScriptManager.RegisterStartupScript(this, GetType(), "cerrarModal", "cerrarModal();", true);
+                ScriptManager.RegisterStartupScript(this, GetType(), "cerrarModal", "$('#modalModificar').modal('hide');", true);
             }
             catch (Exception ex)
             {
@@ -228,11 +231,19 @@ namespace ClinicaWeb.patient
                 case "FRIDAY": diaSemana = "VIERNES"; break;
                 case "SATURDAY": diaSemana = "SABADO"; break;
                 case "SUNDAY": diaSemana = "DOMINGO"; break;
+                case "MIÉRCOLES": diaSemana = "MIERCOLES"; break;
+                case "SÁBADO": diaSemana = "SABADO"; break;
             }
 
             var disponibilidades = disponibilidadWS.obtenerDisponibilidadXMedico(codigoMedico) ?? new disponibilidad[0];
             var disponiblesDia = disponibilidades.Where(d => d.dia.ToString() == diaSemana).ToList();
-
+            var citas = citaWS.listarCitasMedicas();
+            var citasDia = citas
+                .Where(c => c.medico.codigoMedico == codigoMedico && c.fecha.Date == fecha.Date && c.activo)
+                .ToList();
+            var horasOcupadas = new HashSet<string>(
+                citasDia.Select(c => c.hora.ToString("HH:mm"))
+            );
             foreach (var disp in disponiblesDia)
             {
                 DateTime inicio = disp.horaInicio;
@@ -240,7 +251,12 @@ namespace ClinicaWeb.patient
 
                 while (inicio < fin)
                 {
-                    ddlHoraNueva.Items.Add(new ListItem(inicio.ToString("HH:mm"), inicio.ToString("HH:mm")));
+                    string horaTexto = inicio.ToString("HH:mm");
+                    if (!horasOcupadas.Contains(horaTexto))
+                    {
+                        ddlHoraNueva.Items.Add(new ListItem(inicio.ToString("HH:mm"), inicio.ToString("HH:mm")));
+                    }
+                    //ddlHoraNueva.Items.Add(new ListItem(inicio.ToString("HH:mm"), inicio.ToString("HH:mm")));
                     inicio = inicio.AddMinutes(30);
                 }
             }

@@ -1,9 +1,14 @@
-﻿using System;
+﻿using ClinicaWeb.ServiciosWS;
+using SendGrid;
+using SendGrid.Helpers.Mail;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using static System.Net.WebRequestMethods;
 using SW = ClinicaWeb.ServiciosWS;
 
 namespace ClinicaWeb.patient
@@ -12,6 +17,7 @@ namespace ClinicaWeb.patient
     {
         private SW.MedicoWSClient medicoWS = new SW.MedicoWSClient();
         private SW.DisponibilidadWSClient disponibilidadWS = new SW.DisponibilidadWSClient();
+        private SW.CitaMedicaWSClient citaWS = new SW.CitaMedicaWSClient();
         protected string filtrosQuery;
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -50,6 +56,8 @@ namespace ClinicaWeb.patient
                         case "SATURDAY": diaSemana = "SABADO"; break;
                         case "SUNDAY": diaSemana = "DOMINGO"; break;
                         case "MONDAY": diaSemana = "LUNES"; break;
+                        case "MIÉRCOLES": diaSemana = "MIERCOLES"; break;
+                        case "SÁBADO": diaSemana = "SABADO"; break;
                     }
 
                     var disponibilidades = disponibilidadWS.obtenerDisponibilidadXMedico(codigoMedico) ?? new SW.disponibilidad[0];
@@ -57,6 +65,13 @@ namespace ClinicaWeb.patient
                         .Where(d => d.dia.ToString() == diaSemana)
                         .ToList();
 
+                    var citas = citaWS.listarCitasMedicas();
+                    var citasDia = citas
+                        .Where(c => c.medico.codigoMedico == codigoMedico && c.fecha.Date == fecha.Date && c.activo)
+                        .ToList();
+                    var horasOcupadas = new HashSet<string>(
+                        citasDia.Select(c => c.hora.ToString("HH:mm"))
+                    );
                     lblSinDisponibilidad.Visible = disponiblesDia.Count == 0;
 
                     var horaSeleccionada = ViewState["horaSeleccionada"]?.ToString();
@@ -70,11 +85,21 @@ namespace ClinicaWeb.patient
                         {
                             string horaTexto = inicio.ToString("HH:mm");
                             bool esSeleccionada = (horaTexto == horaSeleccionada);
-                            intervalos.Add(new { Text = horaTexto, Seleccionado = esSeleccionada });
+
+                            //intervalos.Add(new { Text = horaTexto, Seleccionado = esSeleccionada });
+                            
+                            if (!horasOcupadas.Contains(horaTexto))
+                            {
+                                intervalos.Add(new { Text = horaTexto, Seleccionado = esSeleccionada });
+                            }
                             inicio = inicio.AddMinutes(30);
                         }
                     }
+                    if (intervalos.Count() == 0)
+                    {
+                        Response.Write("<script>alert('¡El médico no tiene disponibilidades!'); window.location='agendarCita.aspx';</script>");
 
+                    }
                     rptHoras.DataSource = intervalos;
                     rptHoras.DataBind();
                 }
@@ -138,7 +163,8 @@ namespace ClinicaWeb.patient
             // var historialWS = new SW.HistorialClinicoWSClient(); // Comentado
             var usuarioWS = new SW.UsuarioWSClient();
             var pacienteWS = new SW.PacienteWSClient();
-
+            var consultorioWS = new SW.ConsultorioWSClient();
+            var localWS = new SW.LocalWSClient();
             string codigoMedico = lblCodigoMedico.Text;
             string fechaTexto = lblFecha.Text;
             string horaTexto = hfHoraSeleccionada.Value;
@@ -213,14 +239,148 @@ namespace ClinicaWeb.patient
                 historialClinico = null, // No se está asignando historial clínico
                 activo = true
             };
-
+            var medicocorreo = medicoWS.obtenerMedicoPorId(codigoMedico);
+            var consultoriocorreo = consultorioWS.obtenerConsultorioPorId(idConsultorio);
+            var localcorreo  = localWS.obtenerLocalPorId(consultoriocorreo.local.idLocal);
             citaWS.insertarCitaMedica(cita);
-
+            Task.Run(async () =>
+            {
+                await EnviarCorreoAPacienteAsync(paciente.email, paciente.nombre,
+                    fechaDate.ToString("dd/MM/yyyy"), horaDate.ToString("HH:mm"), modalidadTexto, medicocorreo.nombre, medicocorreo.primerApellido,
+                    consultoriocorreo.numConsultorio.ToString(), localcorreo.direccion);
+            });
+            Task.Run(async () =>
+            {
+                await EnviarCorreoAMedicoAsync(medicocorreo.email, paciente.nombre,
+                    fechaDate.ToString("dd/MM/yyyy"), horaDate.ToString("HH:mm"), modalidadTexto, medicocorreo.nombre, paciente.primerApellido,
+                    consultoriocorreo.numConsultorio.ToString(), localcorreo.direccion);
+            });
             // Confirmación
-            Response.Write("<script>alert('¡Cita registrada correctamente!'); window.location='citas.aspx';</script>");
+            ScriptManager.RegisterStartupScript(this, GetType(), "citaRegistrada", "$('#modalCitaRegistrada').modal('show');", true);
         }
 
+        private async Task EnviarCorreoAPacienteAsync(string correoDestino, string nombrePaciente, string fecha, string hora, string modalidad, 
+            string nombreMedico, string apellido, string consultorio, string local)
+        {
 
+            var apiKey = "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";
+            var client = new SendGridClient(apiKey);
+            var from = new EmailAddress("nelvier200@gmail.com", "NEOSALUD");
+            var subject = "Confirmación de Cita Médica - NEOSALUD";
+            var to = new EmailAddress(correoDestino, nombrePaciente);
 
+            var plainTextContent = $"Estimado(a) {nombrePaciente}, su cita médica fue registrada exitosamente.\n\n" +
+                                   $"Médico: {nombreMedico} + {apellido}\n" +
+                                   $"Fecha: {fecha}\n" +
+                                   $"Hora: {hora}\n" +
+                                   $"Modalidad: {modalidad}\n";
+
+            if (modalidad.ToUpper() == "PRESENCIAL")
+            {
+                plainTextContent += $"Local: {local}\nConsultorio: {consultorio}";
+            }
+            else if (modalidad.ToUpper() == "VIRTUAL")
+            {
+                plainTextContent += $"Link de Zoom: https://zoom.com";
+            }
+
+            var htmlContent = $@"
+                    <div style='font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; background-color: #f9f9f9;'>
+                        <h2 style='color: #2c3e50;'>📅 Confirmación de Cita Médica</h2>
+                        <p>Estimado(a), <strong>{nombrePaciente}</strong>.</p>
+                        <p>Le informamos que su registro de cita médica se realizó exitosamente, con la siguiente información:</p>
+
+                        <div style='background-color: #ffffff; padding: 15px; border: 1px solid #dcdcdc; border-radius: 6px; margin-top: 20px; line-height: 1.6;'>
+                        <p><strong>👨‍⚕️ Médico:</strong> {nombreMedico} {apellido}</p>
+                        <p><strong>📅 Fecha:</strong> {fecha}</p>
+                        <p><strong>🕒 Hora:</strong> {hora}</p>
+                        <p><strong>🔁 Modalidad:</strong> <span style='color: {(modalidad.ToUpper() == "PRESENCIAL" ? "green" : "#d32f2f")};'>{modalidad}</span></p>";
+
+            if (modalidad.ToUpper() == "PRESENCIAL")
+            {
+                htmlContent += $@"
+                        <p><strong>📍 Local:</strong> {local}</p>
+                        <p><strong>🚪 Consultorio:</strong> {consultorio}</p>";
+            }
+            else if (modalidad.ToUpper() == "VIRTUAL")
+            {
+                htmlContent += $@"
+                    <p><strong>🔗 Link de Zoom:</strong> <a href='https://zoom.com' target='_blank' style='color: #1976d2;'>https://zoom.com</a></p>";
+            }
+
+            htmlContent += @"
+                    </div>
+                    <p style='margin-top: 30px;'>Atentamente,</p>
+                    <p><strong>NeoSalud</strong></p>
+                    <p style='font-size: 0.9em; color: #888;'>Este es un mensaje automático, por favor no responder.</p>
+                </div>";
+
+            var msg = MailHelper.CreateSingleEmail(from, to, subject, plainTextContent, htmlContent);
+            var response = await client.SendEmailAsync(msg);
+
+            Console.WriteLine($"Resultado: {response.StatusCode}");
+        }
+        private async Task EnviarCorreoAMedicoAsync(string correoDestino, string nombrePaciente, string fecha, string hora, string modalidad,
+                   string nombreMedico, string apellido, string consultorio, string local)
+        {
+
+            var apiKey = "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";
+            var client = new SendGridClient(apiKey);
+            var from = new EmailAddress("nelvier200@gmail.com", "NEOSALUD");
+            var subject = "Confirmación de Cita Médica - NEOSALUD";
+            var to = new EmailAddress(correoDestino, nombrePaciente);
+
+            var plainTextContent = $"Estimado(a) {nombreMedico}, su cita médica fue registrada exitosamente.\n\n" +
+                                   $"Paciente: {nombrePaciente} + {apellido}\n" +
+                                   $"Fecha: {fecha}\n" +
+                                   $"Hora: {hora}\n" +
+                                   $"Modalidad: {modalidad}\n";
+
+            if (modalidad.ToUpper() == "PRESENCIAL")
+            {
+                plainTextContent += $"Local: {local}\nConsultorio: {consultorio}";
+            }
+            else if (modalidad.ToUpper() == "VIRTUAL")
+            {
+                plainTextContent += $"Link de Zoom: https://zoom.com";
+            }
+
+            var htmlContent = $@"
+                    <div style='font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; background-color: #f9f9f9;'>
+                        <h2 style='color: #2c3e50;'>📅 Confirmación de Cita Médica</h2>
+                        <p>Estimado(a), <strong>{nombreMedico}</strong>.</p>
+                        <p>Le informamos que se acaba de registrar una cita médica, con la siguiente información:</p>
+
+                        <div style='background-color: #ffffff; padding: 15px; border: 1px solid #dcdcdc; border-radius: 6px; margin-top: 20px; line-height: 1.6;'>
+                        <p><strong>👨‍⚕️ Paciente:</strong> {nombrePaciente} {apellido}</p>
+                        <p><strong>📅 Fecha:</strong> {fecha}</p>
+                        <p><strong>🕒 Hora:</strong> {hora}</p>
+                        <p><strong>🔁 Modalidad:</strong> <span style='color: {(modalidad.ToUpper() == "PRESENCIAL" ? "green" : "#d32f2f")};'>{modalidad}</span></p>";
+
+            if (modalidad.ToUpper() == "PRESENCIAL")
+            {
+                htmlContent += $@"
+                        <p><strong>📍 Local:</strong> {local}</p>
+                        <p><strong>🚪 Consultorio:</strong> {consultorio}</p>";
+            }
+            else if (modalidad.ToUpper() == "VIRTUAL")
+            {
+                htmlContent += $@"
+                    <p><strong>🔗 Link de Zoom:</strong> <a href='https://zoom.com' target='_blank' style='color: #1976d2;'>https://zoom.com</a></p>";
+            }
+
+            htmlContent += @"
+                    </div>
+                    <p style='margin-top: 30px;'>Atentamente,</p>
+                    <p><strong>NeoSalud</strong></p>
+                    <p style='font-size: 0.9em; color: #888;'>Este es un mensaje automático, por favor no responder.</p>
+                </div>";
+
+            var msg = MailHelper.CreateSingleEmail(from, to, subject, plainTextContent, htmlContent);
+            var response = await client.SendEmailAsync(msg);
+
+            Console.WriteLine($"Resultado: {response.StatusCode}");
+        }
     }
+
 }

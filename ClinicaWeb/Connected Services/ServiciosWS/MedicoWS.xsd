@@ -12,6 +12,18 @@
   <xs:element name="obtenerMedicoPorIdResponse" type="tns:obtenerMedicoPorIdResponse" />
   <xs:element name="obtenerMedicoXUser" type="tns:obtenerMedicoXUser" />
   <xs:element name="obtenerMedicoXUserResponse" type="tns:obtenerMedicoXUserResponse" />
+  <xs:element name="obtenerMedicosParaCitaMedica" type="tns:obtenerMedicosParaCitaMedica" />
+  <xs:element name="obtenerMedicosParaCitaMedicaResponse" type="tns:obtenerMedicosParaCitaMedicaResponse" />
+  <xs:complexType name="eliminarMedico">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="idMedico" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="eliminarMedicoResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
   <xs:complexType name="insertarMedico">
     <xs:sequence>
       <xs:element minOccurs="0" name="medico" type="tns:medico" />
@@ -110,7 +122,7 @@
     <xs:sequence>
       <xs:element name="activo" type="xs:boolean" />
       <xs:element minOccurs="0" maxOccurs="unbounded" name="citasMedicas" nillable="true" type="tns:citaMedica" />
-      <xs:element minOccurs="0" name="fechaCreacion" type="tns:localDate" />
+      <xs:element minOccurs="0" name="fechaCreacion" type="xs:dateTime" />
       <xs:element name="idHistorial" type="xs:int" />
       <xs:element minOccurs="0" name="obsGenerales" type="xs:string" />
       <xs:element minOccurs="0" name="paciente" type="tns:paciente" />
@@ -150,9 +162,6 @@
       <xs:element minOccurs="0" name="tipo" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="localDate" final="extension restriction">
-    <xs:sequence />
-  </xs:complexType>
   <xs:complexType name="usuario">
     <xs:sequence>
       <xs:element name="activo" type="xs:boolean" />
@@ -177,16 +186,6 @@
       <xs:element minOccurs="0" name="return" type="tns:medico" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="eliminarMedico">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="idMedico" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="eliminarMedicoResponse">
-    <xs:sequence>
-      <xs:element name="return" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
   <xs:complexType name="obtenerMedicoXUser">
     <xs:sequence>
       <xs:element name="idMedico" type="xs:int" />
@@ -195,6 +194,18 @@
   <xs:complexType name="obtenerMedicoXUserResponse">
     <xs:sequence>
       <xs:element minOccurs="0" name="return" type="tns:medico" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerMedicosParaCitaMedica">
+    <xs:sequence>
+      <xs:element name="idLocal" type="xs:int" />
+      <xs:element name="idEspecialidad" type="xs:int" />
+      <xs:element minOccurs="0" name="dia" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerMedicosParaCitaMedicaResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="return" type="tns:medico" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="listarMedico">

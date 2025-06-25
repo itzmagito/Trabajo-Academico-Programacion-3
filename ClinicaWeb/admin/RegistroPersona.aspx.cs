@@ -414,7 +414,7 @@ namespace ClinicaWeb.admin
                 boMedico.insertarMedico(medico);
                 Task.Run(async () =>
                 {
-                    await EnviarCorreoCredencialesAsync(paciente.email, paciente.nombre,
+                    await EnviarCorreoCredencialesAsync(medico.email, medico.nombre,
                         Session["usuarioUsername"].ToString(), Session["usuarioPassword"].ToString(), Session["rolSeleccionado"].ToString());
                 });
                 MostrarMensaje("Médico registrado exitosamente", true);
@@ -469,7 +469,7 @@ namespace ClinicaWeb.admin
                 boAdministrador.insertarAdministrador(admin);
                 Task.Run(async () =>
                 {
-                    await EnviarCorreoCredencialesAsync(paciente.email, paciente.nombre,
+                    await EnviarCorreoCredencialesAsync(admin.email, admin.nombre,
                         Session["usuarioUsername"].ToString(), Session["usuarioPassword"].ToString(), Session["rolSeleccionado"].ToString());
                 });
                 MostrarMensaje("Administrador registrado exitosamente", true);

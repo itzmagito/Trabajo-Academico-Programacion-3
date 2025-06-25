@@ -36,7 +36,7 @@
                         </div>
 
                         <!-- Título y grilla de médicos -->
-                        <h2 class="titulo-medicos">Médicos Disponibles</h2>
+                        <h2 class="titulo-medicos">Médicos</h2>
 
                         <div class="grid-medicos">
                             <asp:Repeater ID="rptMedicos" runat="server">

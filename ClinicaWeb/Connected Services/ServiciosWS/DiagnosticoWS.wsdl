@@ -11,6 +11,12 @@
   <message name="listarDiagnosticosResponse">
     <part name="parameters" element="tns:listarDiagnosticosResponse" />
   </message>
+  <message name="obtenerDiagnosticosPorFecha">
+    <part name="parameters" element="tns:obtenerDiagnosticosPorFecha" />
+  </message>
+  <message name="obtenerDiagnosticosPorFechaResponse">
+    <part name="parameters" element="tns:obtenerDiagnosticosPorFechaResponse" />
+  </message>
   <message name="insertarDiagnostico">
     <part name="parameters" element="tns:insertarDiagnostico" />
   </message>
@@ -35,16 +41,14 @@
   <message name="obtenerDiagnosticoPorIdResponse">
     <part name="parameters" element="tns:obtenerDiagnosticoPorIdResponse" />
   </message>
-  <message name="obtenerDiagnosticosPorFecha">
-    <part name="parameters" element="tns:obtenerDiagnosticosPorFecha" />
-  </message>
-  <message name="obtenerDiagnosticosPorFechaResponse">
-    <part name="parameters" element="tns:obtenerDiagnosticosPorFechaResponse" />
-  </message>
   <portType name="DiagnosticoWS">
     <operation name="listarDiagnosticos">
       <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/listarDiagnosticosRequest" message="tns:listarDiagnosticos" />
       <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/listarDiagnosticosResponse" message="tns:listarDiagnosticosResponse" />
+    </operation>
+    <operation name="obtenerDiagnosticosPorFecha">
+      <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaRequest" message="tns:obtenerDiagnosticosPorFecha" />
+      <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaResponse" message="tns:obtenerDiagnosticosPorFechaResponse" />
     </operation>
     <operation name="insertarDiagnostico">
       <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/insertarDiagnosticoRequest" message="tns:insertarDiagnostico" />
@@ -62,14 +66,19 @@
       <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdRequest" message="tns:obtenerDiagnosticoPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdResponse" message="tns:obtenerDiagnosticoPorIdResponse" />
     </operation>
-    <operation name="obtenerDiagnosticosPorFecha">
-      <input wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaRequest" message="tns:obtenerDiagnosticosPorFecha" />
-      <output wsam:Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaResponse" message="tns:obtenerDiagnosticosPorFechaResponse" />
-    </operation>
   </portType>
   <binding name="DiagnosticoWSPortBinding" type="tns:DiagnosticoWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
     <operation name="listarDiagnosticos">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="obtenerDiagnosticosPorFecha">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -106,15 +115,6 @@
       </output>
     </operation>
     <operation name="obtenerDiagnosticoPorId">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="obtenerDiagnosticosPorFecha">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

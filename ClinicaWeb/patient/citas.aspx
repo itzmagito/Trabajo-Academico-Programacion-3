@@ -69,26 +69,33 @@
                     </asp:Repeater>
                 </div>
                     <!-- Modal para modificar cita -->
-                    <div id="modalModificar" class="modal" style="display: none;">
-                        <div class="modal-contenido">
-                            <h2>Modificar Cita</h2>
-                            <asp:HiddenField ID="hfIdCitaModificar" runat="server" />
-
-                            <label for="ddlModalidad">Modalidad:</label>
-                            <asp:DropDownList ID="ddlModalidad" runat="server" CssClass="input-modalidad">
-                                <asp:ListItem Text="PRESENCIAL" Value="PRESENCIAL" />
-                                <asp:ListItem Text="VIRTUAL" Value="VIRTUAL" />
-                            </asp:DropDownList>
-
-                            <label for="ddlHoraNueva">Hora:</label>
-                            <asp:DropDownList ID="ddlHoraNueva" runat="server" CssClass="input-hora"></asp:DropDownList>
-
-                            <div class="modal-botones">
-                                <asp:Button ID="btnGuardarCambios" runat="server" Text="Guardar Cambios" CssClass="btn-guardar" OnClick="btnGuardarCambios_Click" />
-                                <button type="button" onclick="cerrarModal()">Cancelar</button>
-                            </div>
-                        </div>
-                    </div>
+<!-- Modal Bootstrap para modificar cita -->
+<div class="modal fade" id="modalModificar" tabindex="-1" role="dialog" aria-labelledby="modalModificarLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalModificarLabel">Modificar Cita</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <asp:HiddenField ID="hfIdCitaModificar" runat="server" />
+        <label for="ddlModalidad">Modalidad:</label>
+        <asp:DropDownList ID="ddlModalidad" runat="server" CssClass="input-modalidad">
+          <asp:ListItem Text="PRESENCIAL" Value="PRESENCIAL" />
+          <asp:ListItem Text="VIRTUAL" Value="VIRTUAL" />
+        </asp:DropDownList>
+        <label for="ddlHoraNueva">Hora:</label>
+        <asp:DropDownList ID="ddlHoraNueva" runat="server" CssClass="input-hora"></asp:DropDownList>
+      </div>
+      <div class="modal-footer">
+        <asp:Button ID="btnGuardarCambios" runat="server" Text="Guardar Cambios" CssClass="btn btn-primary" OnClick="btnGuardarCambios_Click" />
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
 
                 </div>
 
@@ -242,12 +249,6 @@
                     container.classList.remove('active');
                 }
             });
-            function abrirModal() {
-                document.getElementById("modalModificar").style.display = "flex";
-            }
-            function cerrarModal() {
-                document.getElementById("modalModificar").style.display = "none";
-            }
 
             </script>
 </asp:Content> 

@@ -11,12 +11,6 @@
   <message name="listarTratamientosResponse">
     <part name="parameters" element="tns:listarTratamientosResponse" />
   </message>
-  <message name="obtenerTratamientoPorId">
-    <part name="parameters" element="tns:obtenerTratamientoPorId" />
-  </message>
-  <message name="obtenerTratamientoPorIdResponse">
-    <part name="parameters" element="tns:obtenerTratamientoPorIdResponse" />
-  </message>
   <message name="modificarTratamiento">
     <part name="parameters" element="tns:modificarTratamiento" />
   </message>
@@ -29,6 +23,12 @@
   <message name="eliminarTratamientoResponse">
     <part name="parameters" element="tns:eliminarTratamientoResponse" />
   </message>
+  <message name="obtenerTratamientoPorId">
+    <part name="parameters" element="tns:obtenerTratamientoPorId" />
+  </message>
+  <message name="obtenerTratamientoPorIdResponse">
+    <part name="parameters" element="tns:obtenerTratamientoPorIdResponse" />
+  </message>
   <message name="insertarTratamiento">
     <part name="parameters" element="tns:insertarTratamiento" />
   </message>
@@ -40,10 +40,6 @@
       <input wsam:Action="http://services.pucp.edu.pe/TratamientoWS/listarTratamientosRequest" message="tns:listarTratamientos" />
       <output wsam:Action="http://services.pucp.edu.pe/TratamientoWS/listarTratamientosResponse" message="tns:listarTratamientosResponse" />
     </operation>
-    <operation name="obtenerTratamientoPorId">
-      <input wsam:Action="http://services.pucp.edu.pe/TratamientoWS/obtenerTratamientoPorIdRequest" message="tns:obtenerTratamientoPorId" />
-      <output wsam:Action="http://services.pucp.edu.pe/TratamientoWS/obtenerTratamientoPorIdResponse" message="tns:obtenerTratamientoPorIdResponse" />
-    </operation>
     <operation name="modificarTratamiento">
       <input wsam:Action="http://services.pucp.edu.pe/TratamientoWS/modificarTratamientoRequest" message="tns:modificarTratamiento" />
       <output wsam:Action="http://services.pucp.edu.pe/TratamientoWS/modificarTratamientoResponse" message="tns:modificarTratamientoResponse" />
@@ -51,6 +47,10 @@
     <operation name="eliminarTratamiento">
       <input wsam:Action="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoRequest" message="tns:eliminarTratamiento" />
       <output wsam:Action="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoResponse" message="tns:eliminarTratamientoResponse" />
+    </operation>
+    <operation name="obtenerTratamientoPorId">
+      <input wsam:Action="http://services.pucp.edu.pe/TratamientoWS/obtenerTratamientoPorIdRequest" message="tns:obtenerTratamientoPorId" />
+      <output wsam:Action="http://services.pucp.edu.pe/TratamientoWS/obtenerTratamientoPorIdResponse" message="tns:obtenerTratamientoPorIdResponse" />
     </operation>
     <operation name="insertarTratamiento">
       <input wsam:Action="http://services.pucp.edu.pe/TratamientoWS/insertarTratamientoRequest" message="tns:insertarTratamiento" />
@@ -68,15 +68,6 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="obtenerTratamientoPorId">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
     <operation name="modificarTratamiento">
       <soap:operation soapAction="" />
       <input>
@@ -87,6 +78,15 @@
       </output>
     </operation>
     <operation name="eliminarTratamiento">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="obtenerTratamientoPorId">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

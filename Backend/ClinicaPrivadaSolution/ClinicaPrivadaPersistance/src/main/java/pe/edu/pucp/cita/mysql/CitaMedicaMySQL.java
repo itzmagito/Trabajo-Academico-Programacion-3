@@ -93,7 +93,7 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
                 // Asignar los valores desde el ResultSet a los atributos del objeto CitaMedica
                 cita.setIdCita(rs.getInt("idCitaMedica"));
                 cita.setFecha(rs.getDate("fecha"));
-                cita.setHora(rs.getDate("hora"));
+                cita.setHora(rs.getTime("hora"));
                 cita.setPrecio(rs.getDouble("precio"));
                 // Manejamos con ENUM
                 cita.setEstado(EstadoCita.valueOf(rs.getString("estado")));
