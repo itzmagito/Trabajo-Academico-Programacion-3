@@ -4,6 +4,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import pe.edu.pucp.cita.dao.DiagnosticoDAO;
@@ -15,34 +16,39 @@ public class DiagnosticoMySQL implements DiagnosticoDAO{
     private ResultSet rs;
     @Override
     public int insertar(Diagnostico diagnostico) {
-        Map<Integer, Object> parametrosEntrada = new HashMap<>();
-        Map<Integer, Object> parametrosSalida = new HashMap<>();
-        
-        parametrosEntrada.put(1, diagnostico.getIdDiagnostico());
-        parametrosEntrada.put(2, diagnostico.getDescripcionDiagnostico());
-        parametrosEntrada.put(3, diagnostico.getFecha());
-        
-        DBManager.getInstance().ejecutarProcedimiento("insertar_diagnostico", parametrosEntrada, parametrosSalida);
-        
-        diagnostico.setIdDiagnostico((int) parametrosSalida.get(1));
-        
-        System.out.println("Se ha registrado el diagnóstico correctamente.");
-        
-        return diagnostico.getIdDiagnostico();
+        int resultado = 0;
+        try {
+            Map<Integer, Object> parametrosEntrada = new HashMap<>();
+
+
+            parametrosEntrada.put(1, diagnostico.getCitaMedica().getIdCita());
+            parametrosEntrada.put(2, diagnostico.getDescripcionDiagnostico());
+            parametrosEntrada.put(3, diagnostico.getFecha());
+            
+            resultado = DBManager.getInstance().ejecutarProcedimiento("insertar_diagnostico", parametrosEntrada, null);
+
+        } catch (Exception ex) {
+            System.out.println("ERROR en DiagnosticoMySQL -> insertar: " + ex.getMessage());
+        }
+        return resultado;
     }
 
     @Override
     public int modificar(Diagnostico diagnostico) {
-        Map<Integer, Object> parametrosEntrada = new HashMap<>();
-        
-        parametrosEntrada.put(1, diagnostico.getIdDiagnostico());
-        parametrosEntrada.put(2, diagnostico.getDescripcionDiagnostico());
-        parametrosEntrada.put(3, diagnostico.getFecha()); 
-        
-        int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_diagnostico", parametrosEntrada, null);
-        
-        System.out.println("Se ha realizado la modificación del diagnóstico.");
-        
+        int resultado = 0;
+        try {
+            Map<Integer, Object> parametrosEntrada = new HashMap<>();
+            
+            // El ID del diagnóstico es el mismo que el de la cita
+            parametrosEntrada.put(1, diagnostico.getIdDiagnostico());
+            parametrosEntrada.put(2, diagnostico.getDescripcionDiagnostico());
+            parametrosEntrada.put(3, diagnostico.getFecha());
+            
+            resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_diagnostico", parametrosEntrada, null);
+
+        } catch (Exception ex) {
+            System.out.println("ERROR en DiagnosticoMySQL -> modificar: " + ex.getMessage());
+        }
         return resultado;
     }
     
@@ -71,7 +77,7 @@ public class DiagnosticoMySQL implements DiagnosticoDAO{
                 
                 diagnostico.setIdDiagnostico(rs.getInt("idDiagnostico"));
                 diagnostico.setDescripcionDiagnostico(rs.getString("descripcionDiagnostico"));
-                diagnostico.setFecha(rs.getDate("fecha").toLocalDate());
+                diagnostico.setFecha(rs.getDate("fecha"));
                 diagnostico.setActivo(true);
                 
                 diagnosticos.add(diagnostico);
@@ -91,25 +97,25 @@ public class DiagnosticoMySQL implements DiagnosticoDAO{
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
         parametrosEntrada.put(1, idCita);
         rs = DBManager.getInstance().ejecutarProcedimientoLectura("obtener_diagnostico_por_id", parametrosEntrada);
-        System.out.println("Lectura de diagnostico...");
-        try{
-            if(rs.next()){
+        try {
+            if (rs.next()) {
                 diagnostico = new Diagnostico();
-                diagnostico.setIdDiagnostico(rs.getInt("id_area"));
+                // CORRECCIÓN: Se usa la columna correcta 'idDiagnostico'
+                diagnostico.setIdDiagnostico(rs.getInt("idDiagnostico"));
                 diagnostico.setDescripcionDiagnostico(rs.getString("descripcionDiagnostico"));
-                diagnostico.setFecha(rs.getDate("fecha").toLocalDate());
-                diagnostico.setActivo(true);
+                diagnostico.setFecha(rs.getDate("fecha"));
+                diagnostico.setActivo(rs.getBoolean("activo"));
             }
-        }catch(SQLException ex){
+        } catch (SQLException ex) {
             System.out.println("ERROR: " + ex.getMessage());
-        }finally{
+        } finally {
             DBManager.getInstance().cerrarConexion();
         }
         return diagnostico;
     }
     
     @Override
-    public ArrayList<Diagnostico> obtenerDiagnosticosPorFecha(LocalDate fechaInicio, LocalDate fechaFin) {
+    public ArrayList<Diagnostico> obtenerDiagnosticosPorFecha(Date fechaInicio, Date fechaFin) {
         ArrayList<Diagnostico> diagnosticos = new ArrayList<>();
 
         // Crear el mapa para los parámetros de entrada
@@ -127,7 +133,7 @@ public class DiagnosticoMySQL implements DiagnosticoDAO{
                 Diagnostico diagnostico = new Diagnostico();
                 diagnostico.setIdDiagnostico(rs.getInt("idDiagnostico"));
                 diagnostico.setDescripcionDiagnostico(rs.getString("descripcionDiagnostico"));
-                diagnostico.setFecha(rs.getDate("fecha").toLocalDate());
+                diagnostico.setFecha(rs.getDate("fecha"));
                 diagnostico.setActivo(rs.getBoolean("activo"));
 
                 diagnosticos.add(diagnostico);
