@@ -5,6 +5,7 @@ import jakarta.jws.WebMethod;
 import jakarta.jws.WebParam;
 import java.util.ArrayList;
 import java.time.LocalDate;
+import java.util.Date;
 import pe.edu.pucp.cita.bo.DiagnosticoBO;
 import pe.edu.pucp.cita.model.Diagnostico;
 
@@ -46,8 +47,8 @@ public class DiagnosticoWS {
     
     @WebMethod(operationName = "obtenerDiagnosticosPorFecha")
     public ArrayList<Diagnostico> obtenerDiagnosticosPorFecha(
-            @WebParam(name = "fechaInicio")LocalDate fechaInicio, 
-            @WebParam(name = "fechaFin")LocalDate fechaFin){
+            @WebParam(name = "fechaInicio")Date fechaInicio, 
+            @WebParam(name = "fechaFin")Date fechaFin){
         boDiagnostico = new DiagnosticoBO();
         return boDiagnostico.obtenerDiagnosticosPorFecha(fechaInicio, fechaFin);
     }
