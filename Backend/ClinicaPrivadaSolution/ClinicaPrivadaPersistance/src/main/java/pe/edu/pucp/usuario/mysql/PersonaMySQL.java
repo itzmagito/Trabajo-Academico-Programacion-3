@@ -200,6 +200,31 @@ public class PersonaMySQL implements PersonaDAO{
     }
 
     @Override
+    public String obtenerDocIdentidadXIdUser(int idUsuario) {
+        try {
+            Map<Integer, Object> parametrosEntrada = new HashMap<>();
+            Map<Integer, Object> parametrosSalida = new HashMap<>();
+
+            
+            parametrosEntrada.put(1, idUsuario);
+            
+            parametrosSalida.put(2, Types.VARCHAR);
+            
+
+            // Ejecutar el procedimiento
+            DBManager.getInstance().ejecutarProcedimiento("ObtenerDocIdentidadPersona", parametrosEntrada, parametrosSalida);
+
+            // Obtener el resultado desde el parámetro de salida
+            String docId = (String) parametrosSalida.get(2);
+            return docId;
+
+        } catch (Exception e) {
+            System.err.println("Error al obtener el documento de identidad: " + e.getMessage());
+            return null;
+        }
+    }
+    
+    @Override
     public byte[] obtenerFotoXUser(int idUser) {
         try {
             Map<Integer, Object> parametrosEntrada = new HashMap<>();
@@ -233,6 +258,4 @@ public class PersonaMySQL implements PersonaDAO{
             return null;
         }
     }
-
-
 }

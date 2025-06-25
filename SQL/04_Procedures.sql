@@ -1501,6 +1501,18 @@ END $$
 
 DELIMITER $$
 
+CREATE PROCEDURE ObtenerDocIdentidadPersona (
+    IN p_idUsuario INT,
+    OUT p_docIdentidad VARCHAR(50)
+)
+BEGIN
+    SELECT docIdentidad INTO p_docIdentidad 
+    FROM Persona
+    WHERE idUsuario = p_idUsuario;
+END $$
+
+DELIMITER $$
+
 CREATE PROCEDURE obtenerFotoPersona(
     IN p_idUsuario INT,
     OUT p_foto MEDIUMBLOB

@@ -200,3 +200,5 @@ DROP PROCEDURE IF EXISTS obtener_proxima_cita_por_paciente;
 DROP PROCEDURE IF EXISTS obtener_proxima_cita_por_medico;
 DROP PROCEDURE IF EXISTS listar_citas_futuras_por_paciente;
 DROP PROCEDURE IF EXISTS listar_citas_futuras_por_medico;
+
+DROP PROCEDURE IF EXISTS ObtenerDocIdentidadPersona;

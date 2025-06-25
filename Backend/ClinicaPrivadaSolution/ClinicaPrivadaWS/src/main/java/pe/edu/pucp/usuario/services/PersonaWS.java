@@ -54,6 +54,12 @@ public class PersonaWS {
         boPersona = new PersonaBO();
         return boPersona.obtenerNombreXIdUser(idUser);
     }
+    @WebMethod(operationName = "obtenerDocIdentidadXIdUser")
+    public String obtenerDocIdentidadXIdUser(
+            @WebParam(name = "idUsuario") int idUser){
+        boPersona = new PersonaBO();
+        return boPersona.obtenerDocIdentidadXIdUser(idUser);
+    }
     @WebMethod(operationName = "obtenerFotoXUser")
     public byte[] obtenerFotoXUser(
             @WebParam(name = "docIdentidad") int idUser){

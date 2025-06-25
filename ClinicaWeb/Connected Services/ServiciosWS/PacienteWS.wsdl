@@ -5,17 +5,17 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/PacienteWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
-  <message name="obtenerPacientePorId">
-    <part name="parameters" element="tns:obtenerPacientePorId" />
-  </message>
-  <message name="obtenerPacientePorIdResponse">
-    <part name="parameters" element="tns:obtenerPacientePorIdResponse" />
-  </message>
   <message name="insertarPaciente">
     <part name="parameters" element="tns:insertarPaciente" />
   </message>
   <message name="insertarPacienteResponse">
     <part name="parameters" element="tns:insertarPacienteResponse" />
+  </message>
+  <message name="eliminarPaciente">
+    <part name="parameters" element="tns:eliminarPaciente" />
+  </message>
+  <message name="eliminarPacienteResponse">
+    <part name="parameters" element="tns:eliminarPacienteResponse" />
   </message>
   <message name="modificarPaciente">
     <part name="parameters" element="tns:modificarPaciente" />
@@ -29,20 +29,26 @@
   <message name="listarPacienteResponse">
     <part name="parameters" element="tns:listarPacienteResponse" />
   </message>
-  <message name="eliminarPaciente">
-    <part name="parameters" element="tns:eliminarPaciente" />
+  <message name="obtenerPacienteXUser">
+    <part name="parameters" element="tns:obtenerPacienteXUser" />
   </message>
-  <message name="eliminarPacienteResponse">
-    <part name="parameters" element="tns:eliminarPacienteResponse" />
+  <message name="obtenerPacienteXUserResponse">
+    <part name="parameters" element="tns:obtenerPacienteXUserResponse" />
+  </message>
+  <message name="obtenerPacientePorId">
+    <part name="parameters" element="tns:obtenerPacientePorId" />
+  </message>
+  <message name="obtenerPacientePorIdResponse">
+    <part name="parameters" element="tns:obtenerPacientePorIdResponse" />
   </message>
   <portType name="PacienteWS">
-    <operation name="obtenerPacientePorId">
-      <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/obtenerPacientePorIdRequest" message="tns:obtenerPacientePorId" />
-      <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/obtenerPacientePorIdResponse" message="tns:obtenerPacientePorIdResponse" />
-    </operation>
     <operation name="insertarPaciente">
       <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/insertarPacienteRequest" message="tns:insertarPaciente" />
       <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/insertarPacienteResponse" message="tns:insertarPacienteResponse" />
+    </operation>
+    <operation name="eliminarPaciente">
+      <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteRequest" message="tns:eliminarPaciente" />
+      <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteResponse" message="tns:eliminarPacienteResponse" />
     </operation>
     <operation name="modificarPaciente">
       <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/modificarPacienteRequest" message="tns:modificarPaciente" />
@@ -52,14 +58,18 @@
       <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteRequest" message="tns:listarPaciente" />
       <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteResponse" message="tns:listarPacienteResponse" />
     </operation>
-    <operation name="eliminarPaciente">
-      <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteRequest" message="tns:eliminarPaciente" />
-      <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteResponse" message="tns:eliminarPacienteResponse" />
+    <operation name="obtenerPacienteXUser">
+      <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/obtenerPacienteXUserRequest" message="tns:obtenerPacienteXUser" />
+      <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/obtenerPacienteXUserResponse" message="tns:obtenerPacienteXUserResponse" />
+    </operation>
+    <operation name="obtenerPacientePorId">
+      <input wsam:Action="http://services.pucp.edu.pe/PacienteWS/obtenerPacientePorIdRequest" message="tns:obtenerPacientePorId" />
+      <output wsam:Action="http://services.pucp.edu.pe/PacienteWS/obtenerPacientePorIdResponse" message="tns:obtenerPacientePorIdResponse" />
     </operation>
   </portType>
   <binding name="PacienteWSPortBinding" type="tns:PacienteWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-    <operation name="obtenerPacientePorId">
+    <operation name="insertarPaciente">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -68,7 +78,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="insertarPaciente">
+    <operation name="eliminarPaciente">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -95,7 +105,16 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="eliminarPaciente">
+    <operation name="obtenerPacienteXUser">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="obtenerPacientePorId">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

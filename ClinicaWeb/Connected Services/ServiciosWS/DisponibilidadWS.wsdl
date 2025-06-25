@@ -5,11 +5,11 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/DisponibilidadWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
-  <message name="insertarDisponibilidad">
-    <part name="parameters" element="tns:insertarDisponibilidad" />
+  <message name="obtenerDisponibilidadXMedico">
+    <part name="parameters" element="tns:obtenerDisponibilidadXMedico" />
   </message>
-  <message name="insertarDisponibilidadResponse">
-    <part name="parameters" element="tns:insertarDisponibilidadResponse" />
+  <message name="obtenerDisponibilidadXMedicoResponse">
+    <part name="parameters" element="tns:obtenerDisponibilidadXMedicoResponse" />
   </message>
   <message name="modificarDisponibilidad">
     <part name="parameters" element="tns:modificarDisponibilidad" />
@@ -23,16 +23,16 @@
   <message name="obtenerDisponibilidadPorIdResponse">
     <part name="parameters" element="tns:obtenerDisponibilidadPorIdResponse" />
   </message>
-  <message name="obtenerDisponibilidadXMedico">
-    <part name="parameters" element="tns:obtenerDisponibilidadXMedico" />
+  <message name="insertarDisponibilidad">
+    <part name="parameters" element="tns:insertarDisponibilidad" />
   </message>
-  <message name="obtenerDisponibilidadXMedicoResponse">
-    <part name="parameters" element="tns:obtenerDisponibilidadXMedicoResponse" />
+  <message name="insertarDisponibilidadResponse">
+    <part name="parameters" element="tns:insertarDisponibilidadResponse" />
   </message>
   <portType name="DisponibilidadWS">
-    <operation name="insertarDisponibilidad">
-      <input wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadRequest" message="tns:insertarDisponibilidad" />
-      <output wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadResponse" message="tns:insertarDisponibilidadResponse" />
+    <operation name="obtenerDisponibilidadXMedico">
+      <input wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadXMedicoRequest" message="tns:obtenerDisponibilidadXMedico" />
+      <output wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadXMedicoResponse" message="tns:obtenerDisponibilidadXMedicoResponse" />
     </operation>
     <operation name="modificarDisponibilidad">
       <input wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/modificarDisponibilidadRequest" message="tns:modificarDisponibilidad" />
@@ -42,14 +42,14 @@
       <input wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadPorIdRequest" message="tns:obtenerDisponibilidadPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadPorIdResponse" message="tns:obtenerDisponibilidadPorIdResponse" />
     </operation>
-    <operation name="obtenerDisponibilidadXMedico">
-      <input wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadXMedicoRequest" message="tns:obtenerDisponibilidadXMedico" />
-      <output wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadXMedicoResponse" message="tns:obtenerDisponibilidadXMedicoResponse" />
+    <operation name="insertarDisponibilidad">
+      <input wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadRequest" message="tns:insertarDisponibilidad" />
+      <output wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadResponse" message="tns:insertarDisponibilidadResponse" />
     </operation>
   </portType>
   <binding name="DisponibilidadWSPortBinding" type="tns:DisponibilidadWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-    <operation name="insertarDisponibilidad">
+    <operation name="obtenerDisponibilidadXMedico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -76,7 +76,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="obtenerDisponibilidadXMedico">
+    <operation name="insertarDisponibilidad">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

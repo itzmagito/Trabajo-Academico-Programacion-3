@@ -120,6 +120,7 @@
     <Content Include="admin\PerfilMedico.aspx" />
     <Content Include="admin\PerfilPaciente.aspx" />
     <Content Include="admin\ModificarPersona.aspx" />
+    <Content Include="patient\VerReportePaciente.aspx" />
     <Content Include="admin\RegistroPersona.aspx" />
     <Content Include="admin\reportes.aspx" />
     <Content Include="admin\personas.aspx" />
@@ -441,6 +442,30 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.modificarDisponibilidadResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarCitasPorPacienteResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerEspecialidadPorIdResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerMedicosParaCitaMedicaResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerPacienteXUserResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.generarReportePacientesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerDocIdentidadXIdUserResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\ServiciosWS\ConsultorioWS.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -471,6 +496,10 @@
     </None>
     <None Include="Connected Services\ServiciosWS\PersonaWS.wsdl" />
     <None Include="Connected Services\ServiciosWS\PersonaWS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ServiciosWS\ReportePacienteWS.wsdl" />
+    <None Include="Connected Services\ServiciosWS\ReportePacienteWS.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ServiciosWS\servicios.disco" />
@@ -715,6 +744,13 @@
     </Compile>
     <Compile Include="admin\ModificarPersona.aspx.designer.cs">
       <DependentUpon>ModificarPersona.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="patient\VerReportePaciente.aspx.cs">
+      <DependentUpon>VerReportePaciente.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="patient\VerReportePaciente.aspx.designer.cs">
+      <DependentUpon>VerReportePaciente.aspx</DependentUpon>
     </Compile>
     <Compile Include="admin\RegistroPersona.aspx.cs">
       <DependentUpon>RegistroPersona.aspx</DependentUpon>
