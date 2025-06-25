@@ -342,3 +342,4 @@ C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\StarkbankEcdsa.dll
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\SendGrid.pdb
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\SendGrid.xml
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\roslyn\Microsoft.Managed.Core.CurrentVersions.targets
