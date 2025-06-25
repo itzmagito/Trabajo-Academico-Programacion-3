@@ -80,7 +80,62 @@ public class MedicoMySQL implements MedicoDAO{
         System.out.println("medico modificado correctamente.");
         return resultado;
     }
+     @Override
+    public ArrayList<Medico> listarTodos() {
+        ArrayList<Medico> medicos = null;
+        rs = DBManager.getInstance().ejecutarProcedimientoLectura("listar_medicos", null);
+        System.out.println("Lectura de medicos...");
+        try {
+            while (rs.next()) {
+                if(medicos == null) medicos = new ArrayList<>();
+                Medico medico = new Medico();
+                medico.setDocIdentidad(rs.getString("docIdentidad"));
+                medico.setCodigoMedico(rs.getString("docIdentidad"));
+                medico.setNombre(rs.getString("nombres"));
+                medico.setPrimerApellido(rs.getString("primerApellido"));
+                medico.setSegundoApellido(rs.getString("segundoApellido"));
+                medico.setTelefono(rs.getString("telefono"));
+                medico.setDireccion(rs.getString("direccion"));
+                medico.setEmail(rs.getString("email"));
+                medico.setFechaNacimiento(rs.getDate("fechaNacimiento"));
+                medico.setSexo(rs.getString("genero").charAt(0));
+                medico.setFoto(rs.getBytes("foto"));
+                medico.setNumeroColegiatura(rs.getString("numeroColegiatura"));
+                
+                Ciudad ciudad = new Ciudad();
+                ciudad.setId(rs.getInt("ciudad_id"));
+                ciudad.setNombre(rs.getString("ciudad_nombre"));
+                medico.setCiudad(ciudad);
+                
+                Departamento departamento = new Departamento();
+                departamento.setId(rs.getInt("departamento_id"));
+                departamento.setNombre(rs.getString("departamento_nombre"));
+                medico.setDepartamento(departamento);
+                
+                medico.setActivo(rs.getBoolean("activo"));
+                
+                Especialidad especialidad = new Especialidad();
+                especialidad.setIdEspecialidad(rs.getInt("idEspecialidad"));
+                especialidad.setNombre(rs.getString("nombreEspecialidad"));
+                medico.setEspecialidad(especialidad);
+                
+                /*
+                Usuario usuario = new Usuario();
+                usuario.setUsername(rs.getString("username"));
+                medico.setUsuario(usuario);
+                */
 
+                //admin.setCodigoAdministrador(rs.getString("docIdentidad")); 
+
+                medicos.add(medico);
+            }
+        } catch (Exception ex) {
+            System.out.println("ERROR: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+        return medicos;
+    }
 
     @Override
     public int eliminar(String codigoMedico) {
