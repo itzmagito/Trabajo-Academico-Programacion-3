@@ -30,6 +30,9 @@ public class PersonaBO {
     public String obtenerNombreXIdUser(int idUser) {
         return daoPaciente.obtenerNombreXIdUser(idUser);
     }
+    public String obtenerDocIdentidadXIdUser(int idUser) {
+        return daoPaciente.obtenerDocIdentidadXIdUser(idUser);
+    }
     public byte[] obtenerFotoXUser(int idUser) {
         return daoPaciente.obtenerFotoXUser(idUser);
     }

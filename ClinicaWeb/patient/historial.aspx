@@ -1,13 +1,13 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/patient/PacienteMaster.master" AutoEventWireup="true" CodeBehind="historial.aspx.cs" Inherits="ClinicaWeb.patient.historial" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
             <div class="dashboard-contenido">
                 <div class="encabezado-dashboard">
                     <h1>Historial Médico</h1>
-                    <button class="btn-descargar">
-                        <i class="fas fa-download"></i>
-                        Descargar Historial
-                    </button>
+                    <a href="VerReportePaciente.aspx" target="_blank" class="btn btn-primary d-inline-flex align-items-center">
+                        <i class="fas fa-download me-2"></i> Descargar Historial
+                    </a>
                 </div>
 
                 <!-- Información General -->

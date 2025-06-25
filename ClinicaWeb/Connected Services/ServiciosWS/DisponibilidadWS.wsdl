@@ -11,12 +11,6 @@
   <message name="obtenerDisponibilidadXMedicoResponse">
     <part name="parameters" element="tns:obtenerDisponibilidadXMedicoResponse" />
   </message>
-  <message name="insertarDisponibilidad">
-    <part name="parameters" element="tns:insertarDisponibilidad" />
-  </message>
-  <message name="insertarDisponibilidadResponse">
-    <part name="parameters" element="tns:insertarDisponibilidadResponse" />
-  </message>
   <message name="modificarDisponibilidad">
     <part name="parameters" element="tns:modificarDisponibilidad" />
   </message>
@@ -29,14 +23,16 @@
   <message name="obtenerDisponibilidadPorIdResponse">
     <part name="parameters" element="tns:obtenerDisponibilidadPorIdResponse" />
   </message>
+  <message name="insertarDisponibilidad">
+    <part name="parameters" element="tns:insertarDisponibilidad" />
+  </message>
+  <message name="insertarDisponibilidadResponse">
+    <part name="parameters" element="tns:insertarDisponibilidadResponse" />
+  </message>
   <portType name="DisponibilidadWS">
     <operation name="obtenerDisponibilidadXMedico">
       <input wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadXMedicoRequest" message="tns:obtenerDisponibilidadXMedico" />
       <output wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadXMedicoResponse" message="tns:obtenerDisponibilidadXMedicoResponse" />
-    </operation>
-    <operation name="insertarDisponibilidad">
-      <input wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadRequest" message="tns:insertarDisponibilidad" />
-      <output wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadResponse" message="tns:insertarDisponibilidadResponse" />
     </operation>
     <operation name="modificarDisponibilidad">
       <input wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/modificarDisponibilidadRequest" message="tns:modificarDisponibilidad" />
@@ -45,6 +41,10 @@
     <operation name="obtenerDisponibilidadPorId">
       <input wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadPorIdRequest" message="tns:obtenerDisponibilidadPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadPorIdResponse" message="tns:obtenerDisponibilidadPorIdResponse" />
+    </operation>
+    <operation name="insertarDisponibilidad">
+      <input wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadRequest" message="tns:insertarDisponibilidad" />
+      <output wsam:Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadResponse" message="tns:insertarDisponibilidadResponse" />
     </operation>
   </portType>
   <binding name="DisponibilidadWSPortBinding" type="tns:DisponibilidadWS">
@@ -58,15 +58,6 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="insertarDisponibilidad">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
     <operation name="modificarDisponibilidad">
       <soap:operation soapAction="" />
       <input>
@@ -77,6 +68,15 @@
       </output>
     </operation>
     <operation name="obtenerDisponibilidadPorId">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="insertarDisponibilidad">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
