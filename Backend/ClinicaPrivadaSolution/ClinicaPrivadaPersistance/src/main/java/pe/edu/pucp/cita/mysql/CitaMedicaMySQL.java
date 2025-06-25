@@ -26,7 +26,9 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
     private ResultSet rs;
     
     @Override
-    public int insertar(CitaMedica citaMedica) {
+public int insertar(CitaMedica citaMedica) {
+    int resultado = 0; // Inicia en 0 (fallo) por defecto
+    try {
         Map<Integer, Object> parametrosEntrada = new HashMap<>();
 
         parametrosEntrada.put(1, citaMedica.getFecha());
@@ -37,19 +39,29 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
         parametrosEntrada.put(6, citaMedica.getPaciente().getCodigoPaciente());
         parametrosEntrada.put(7, citaMedica.getMedico().getCodigoMedico());
         parametrosEntrada.put(8, citaMedica.getConsultorio().getIdConsultorio());
+        
         Integer idHistorial = null;
         if (citaMedica.getHistorialClinico() != null) {
             idHistorial = citaMedica.getHistorialClinico().getIdHistorial();
         }
         parametrosEntrada.put(9, idHistorial);
 
-        DBManager.getInstance().ejecutarProcedimiento(
+        // AHORA SÍ CAPTURAMOS EL RESULTADO REAL
+        resultado = DBManager.getInstance().ejecutarProcedimiento(
             "insertar_cita_medica", parametrosEntrada, null
         );
 
-        System.out.println("Se ha realizado el registro de la cita");
-        return 1; 
+        if(resultado > 0) {
+            System.out.println("Se ha realizado el registro de la cita correctamente.");
+        }
+
+    } catch (Exception ex) {
+        System.out.println("ERROR GRAVE en CitaMedicaMySQL al insertar: " + ex.getMessage());
+        return 0; // En caso de cualquier excepción, devuelve 0
     }
+    // Devolvemos el resultado real (0 si falló, 1 si tuvo éxito)
+    return resultado;
+}
     
         @Override
     public int modificar(CitaMedica citaMedica) {
@@ -93,7 +105,7 @@ public class CitaMedicaMySQL implements CitaMedicaDAO{
                 // Asignar los valores desde el ResultSet a los atributos del objeto CitaMedica
                 cita.setIdCita(rs.getInt("idCitaMedica"));
                 cita.setFecha(rs.getDate("fecha"));
-                cita.setHora(rs.getTime("hora"));
+                cita.setHora(rs.getDate("hora"));
                 cita.setPrecio(rs.getDouble("precio"));
                 // Manejamos con ENUM
                 cita.setEstado(EstadoCita.valueOf(rs.getString("estado")));

@@ -1,11 +1,12 @@
 package pe.edu.pucp.cita.model;
 
 import java.time.LocalDate;
+import java.util.Date;
 
 public class Diagnostico {
     private int idDiagnostico;
     private String descripcionDiagnostico;
-    private LocalDate fecha;
+    private Date fecha;
     private boolean activo;
     
     //Relaciones
@@ -14,16 +15,16 @@ public class Diagnostico {
     //Constructores
     public Diagnostico() {}
 	
-    public Diagnostico( String descripcionDiagnostico, LocalDate fecha) {
+    public Diagnostico( String descripcionDiagnostico, Date fecha) {
         this.descripcionDiagnostico = descripcionDiagnostico;
         this.fecha = fecha;
     }
 
-    public LocalDate getFecha() {
+    public Date getFecha() {
         return this.fecha;
     }
 
-    public void setFecha(LocalDate fecha) {
+    public void setFecha(Date fecha) {
         this.fecha = fecha;
     }
 

@@ -82,6 +82,14 @@ namespace ClinicaWeb.doctor
         protected void IrDashboard(object sender, EventArgs e) => Response.Redirect("dashboard.aspx");
         protected void IrAgenda(object sender, EventArgs e) => Response.Redirect("agenda.aspx");
         protected void IrPacientes(object sender, EventArgs e) => Response.Redirect("pacientes.aspx");
+        protected void IrDiagnosticos(object sender, EventArgs e)
+        {
+            Response.Redirect("~/doctor/GestionDiagnosticos.aspx");
+        }
+        protected void IrHistorial(object sender, EventArgs e)
+        {
+            Response.Redirect("~/doctor/GestionHistorialClinico.aspx");
+        }
         protected void IrHorarios(object sender, EventArgs e) => Response.Redirect("horarios.aspx");
         protected void IrReportes(object sender, EventArgs e) => Response.Redirect("reportes.aspx");
         protected void IrNotificaciones(object sender, EventArgs e)

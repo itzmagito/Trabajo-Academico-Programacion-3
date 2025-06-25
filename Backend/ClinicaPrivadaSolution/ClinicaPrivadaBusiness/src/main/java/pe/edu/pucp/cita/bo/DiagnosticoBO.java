@@ -6,6 +6,7 @@ import pe.edu.pucp.cita.mysql.DiagnosticoMySQL;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Date;
 
 public class DiagnosticoBO {
 
@@ -35,7 +36,7 @@ public class DiagnosticoBO {
         return daoDiagnostico.obtenerPorId(idDiagnostico);
     }
 
-    public ArrayList<Diagnostico> obtenerDiagnosticosPorFecha(LocalDate fechaInicio, LocalDate fechaFin) {
+    public ArrayList<Diagnostico> obtenerDiagnosticosPorFecha(Date fechaInicio, Date fechaFin) {
         return daoDiagnostico.obtenerDiagnosticosPorFecha(fechaInicio, fechaFin);
     }
 }

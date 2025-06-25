@@ -41,10 +41,23 @@
                                 <span>Pacientes</span>
                             </asp:LinkButton>
                         </li>
+                        <li class="menu-item" id="menuDiagnosticos">
+                            <asp:LinkButton runat="server" ID="btnDiagnosticos" CssClass="menu-link" OnClick="IrDiagnosticos">
+                                <i class="fas fa-notes-medical"></i>
+                                <span>Diagnósticos</span>
+                            </asp:LinkButton>
+                        </li>
                         <li class="menu-item" id="menuHorarios">
                             <asp:LinkButton runat="server" ID="btnHorarios" CssClass="menu-link" OnClick="IrHorarios">
                                 <i class="fas fa-clock"></i>
                                 <span>Horarios</span>
+                            </asp:LinkButton>
+                        </li>
+
+                        <li class="menu-item" id="menuHistorial">
+                            <asp:LinkButton runat="server" ID="btnHistorial" CssClass="menu-link" OnClick="IrHistorial">
+                                <i class="fas fa-history"></i>
+                                <span>Historial Clínico</span>
                             </asp:LinkButton>
                         </li>
                         <li class="menu-item" id="menuReportes">
