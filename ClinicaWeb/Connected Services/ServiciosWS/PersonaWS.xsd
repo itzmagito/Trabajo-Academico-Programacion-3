@@ -168,16 +168,6 @@
       <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="obtenerFotoXUser">
-    <xs:sequence>
-      <xs:element name="docIdentidad" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="obtenerFotoXUserResponse">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="return" nillable="true" type="xs:base64Binary" />
-    </xs:sequence>
-  </xs:complexType>
   <xs:complexType name="eliminarPersona">
     <xs:sequence>
       <xs:element minOccurs="0" name="docIdentidad" type="xs:string" />
@@ -186,6 +176,16 @@
   <xs:complexType name="eliminarPersonaResponse">
     <xs:sequence>
       <xs:element name="return" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerFotoXUser">
+    <xs:sequence>
+      <xs:element name="docIdentidad" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="obtenerFotoXUserResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" nillable="true" type="xs:base64Binary" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="obtenerPersonaPorDocIndentidad">

@@ -327,3 +327,11 @@ D:\GitHub\AltF4\ClinicaWeb\bin\roslyn\System.Buffers.dll
 D:\GitHub\AltF4\ClinicaWeb\bin\roslyn\System.Memory.dll
 D:\GitHub\AltF4\ClinicaWeb\bin\roslyn\System.Numerics.Vectors.dll
 D:\GitHub\AltF4\ClinicaWeb\bin\roslyn\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\roslyn\Microsoft.Managed.Core.CurrentVersions.targets
+C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\roslyn\System.Buffers.dll
+C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\roslyn\System.Memory.dll
+C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\roslyn\System.Numerics.Vectors.dll
+C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\roslyn\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\SendGrid.pdb
+C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\SendGrid.xml

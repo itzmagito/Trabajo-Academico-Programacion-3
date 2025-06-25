@@ -12,16 +12,6 @@
   <xs:element name="obtenerPacientePorIdResponse" type="tns:obtenerPacientePorIdResponse" />
   <xs:element name="obtenerPacienteXUser" type="tns:obtenerPacienteXUser" />
   <xs:element name="obtenerPacienteXUserResponse" type="tns:obtenerPacienteXUserResponse" />
-  <xs:complexType name="eliminarPaciente">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="idPaciente" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="eliminarPacienteResponse">
-    <xs:sequence>
-      <xs:element name="return" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
   <xs:complexType name="obtenerPacienteXUser">
     <xs:sequence>
       <xs:element name="idUsuario" type="xs:int" />
@@ -172,6 +162,16 @@
       <xs:element minOccurs="0" name="password" type="xs:string" />
       <xs:element minOccurs="0" name="rol" type="tns:rol" />
       <xs:element minOccurs="0" name="username" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="eliminarPaciente">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="idPaciente" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="eliminarPacienteResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="listarPaciente">
