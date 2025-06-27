@@ -5,6 +5,12 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/EspecialidadWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
+  <message name="obtenerEspecialidadPorId">
+    <part name="parameters" element="tns:obtenerEspecialidadPorId" />
+  </message>
+  <message name="obtenerEspecialidadPorIdResponse">
+    <part name="parameters" element="tns:obtenerEspecialidadPorIdResponse" />
+  </message>
   <message name="eliminarEspecialidad">
     <part name="parameters" element="tns:eliminarEspecialidad" />
   </message>
@@ -16,12 +22,6 @@
   </message>
   <message name="modificarEspecialidadResponse">
     <part name="parameters" element="tns:modificarEspecialidadResponse" />
-  </message>
-  <message name="obtenerEspecialidadPorId">
-    <part name="parameters" element="tns:obtenerEspecialidadPorId" />
-  </message>
-  <message name="obtenerEspecialidadPorIdResponse">
-    <part name="parameters" element="tns:obtenerEspecialidadPorIdResponse" />
   </message>
   <message name="insertarEspecialidad">
     <part name="parameters" element="tns:insertarEspecialidad" />
@@ -42,6 +42,10 @@
     <part name="parameters" element="tns:listarEspecialidadResponse" />
   </message>
   <portType name="EspecialidadWS">
+    <operation name="obtenerEspecialidadPorId">
+      <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/obtenerEspecialidadPorIdRequest" message="tns:obtenerEspecialidadPorId" />
+      <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/obtenerEspecialidadPorIdResponse" message="tns:obtenerEspecialidadPorIdResponse" />
+    </operation>
     <operation name="eliminarEspecialidad">
       <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/eliminarEspecialidadRequest" message="tns:eliminarEspecialidad" />
       <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/eliminarEspecialidadResponse" message="tns:eliminarEspecialidadResponse" />
@@ -49,10 +53,6 @@
     <operation name="modificarEspecialidad">
       <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/modificarEspecialidadRequest" message="tns:modificarEspecialidad" />
       <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/modificarEspecialidadResponse" message="tns:modificarEspecialidadResponse" />
-    </operation>
-    <operation name="obtenerEspecialidadPorId">
-      <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/obtenerEspecialidadPorIdRequest" message="tns:obtenerEspecialidadPorId" />
-      <output wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/obtenerEspecialidadPorIdResponse" message="tns:obtenerEspecialidadPorIdResponse" />
     </operation>
     <operation name="insertarEspecialidad">
       <input wsam:Action="http://services.pucp.edu.pe/EspecialidadWS/insertarEspecialidadRequest" message="tns:insertarEspecialidad" />
@@ -69,6 +69,15 @@
   </portType>
   <binding name="EspecialidadWSPortBinding" type="tns:EspecialidadWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="obtenerEspecialidadPorId">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
     <operation name="eliminarEspecialidad">
       <soap:operation soapAction="" />
       <input>
@@ -79,15 +88,6 @@
       </output>
     </operation>
     <operation name="modificarEspecialidad">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="obtenerEspecialidadPorId">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

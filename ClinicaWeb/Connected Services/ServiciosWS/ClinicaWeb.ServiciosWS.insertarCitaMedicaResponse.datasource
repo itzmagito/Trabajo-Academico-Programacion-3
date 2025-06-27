@@ -6,5 +6,5 @@
     cause the file to be unrecognizable by the program.
 -->
 <GenericObjectDataSource DisplayName="insertarCitaMedicaResponse" Version="1.0" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
-   <TypeInfo>ClinicaWeb.ServiciosWS.insertarCitaMedicaResponse</TypeInfo>
+   <TypeInfo>ClinicaWeb.ServiciosWS.insertarCitaMedicaResponse, Connected Services.ServiciosWS.Reference.cs.dll, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
 </GenericObjectDataSource>

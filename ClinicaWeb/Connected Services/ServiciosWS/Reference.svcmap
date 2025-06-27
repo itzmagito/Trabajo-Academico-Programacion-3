@@ -33,10 +33,8 @@
     <MetadataFile FileName="servicios.disco" MetadataType="Disco" ID="d7897ffa-c505-401d-8678-b13c18d296f3" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/servicios.disco" />
     <MetadataFile FileName="DiagnosticoWS.xsd" MetadataType="Schema" ID="61d10c92-bf4d-44b2-81e5-0c4b8b5f80ff" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/DiagnosticoWS?xsd=1" />
     <MetadataFile FileName="EspecialidadWS.wsdl" MetadataType="Wsdl" ID="f41015eb-3dfe-4a7a-9cbb-bab130da5e76" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/EspecialidadWS?WSDL" />
-    <MetadataFile FileName="ReporteMedicosWS.xsd" MetadataType="Schema" ID="466e99b2-3ad8-449e-9981-5c7334fa079b" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/ReporteMedicosWS?xsd=1" />
     <MetadataFile FileName="PersonaWS.xsd" MetadataType="Schema" ID="0c1d5823-fd6b-46b7-9c73-2f92b505155d" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/PersonaWS?xsd=1" />
     <MetadataFile FileName="PersonaWS.wsdl" MetadataType="Wsdl" ID="8883f1be-03fc-4fd2-bb6b-cb6423c9e75e" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/PersonaWS?WSDL" />
-    <MetadataFile FileName="ReporteMedicosWS.wsdl" MetadataType="Wsdl" ID="9e23dbcf-2fbf-48c5-bffd-456f2ad941f3" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/ReporteMedicosWS?WSDL" />
     <MetadataFile FileName="DisponibilidadWS.wsdl" MetadataType="Wsdl" ID="049eb544-3a33-4264-babb-9d09ba5773ec" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/DisponibilidadWS?WSDL" />
     <MetadataFile FileName="HistorialClinicoWS.xsd" MetadataType="Schema" ID="45ad779e-b64c-42b1-aa46-bc5190db9e9d" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/HistorialClinicoWS?xsd=1" />
     <MetadataFile FileName="AdministradorWS.xsd" MetadataType="Schema" ID="bbc76a4e-6c9f-4360-8370-87205a9cdc57" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/AdministradorWS?xsd=1" />

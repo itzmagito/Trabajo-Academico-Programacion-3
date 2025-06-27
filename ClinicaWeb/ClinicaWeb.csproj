@@ -466,9 +466,6 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerDocIdentidadXIdUserResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.generarReporteMedicoResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <None Include="Connected Services\ServiciosWS\ConsultorioWS.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -499,10 +496,6 @@
     </None>
     <None Include="Connected Services\ServiciosWS\PersonaWS.wsdl" />
     <None Include="Connected Services\ServiciosWS\PersonaWS.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ServiciosWS\ReporteMedicosWS.wsdl" />
-    <None Include="Connected Services\ServiciosWS\ReporteMedicosWS.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ServiciosWS\ReportePacienteWS.wsdl" />
