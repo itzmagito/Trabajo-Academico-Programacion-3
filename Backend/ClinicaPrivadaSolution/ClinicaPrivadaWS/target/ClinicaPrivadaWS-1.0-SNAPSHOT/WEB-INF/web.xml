@@ -17,4 +17,15 @@
         <servlet-name>ReporteCitasXPaciente</servlet-name>
         <url-pattern>/ReporteCitasXPaciente</url-pattern>
     </servlet-mapping>
+	
+	<servlet>
+		<servlet-name>ReporteAtencionXMedico</servlet-name>
+		<servlet-class>pe.edu.pucp.servlets.ReporteAtencionXMedico</servlet-class>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>ReporteAtencionXMedico</servlet-name>
+		<url-pattern>/ReporteAtencionXMedico</url-pattern>
+	</servlet-mapping>
+
 </web-app>

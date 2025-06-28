@@ -7,7 +7,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.awt.Image;
 import java.net.URL;
-import java.net.URLDecoder;
 import java.sql.Connection;
 import java.util.HashMap;
 import javax.swing.ImageIcon;
@@ -25,10 +24,10 @@ public class ReporteAtencionXMedico extends HttpServlet {
         
         try {
             //Referenciamos el archivo Jasper
-            JasperReport jr = (JasperReport) JRLoader.loadObject(getClass().getResourceAsStream("/pe/edu/pucp/reportes/ReporteMedicos.jasper"));
+            JasperReport jr = (JasperReport) JRLoader.loadObject(getClass().getResourceAsStream("/pe/edu/pucp/reportes/RepMed.jasper"));
             //Establecemos los parametros que necesita el reporte
             HashMap parametros = new HashMap();
-            parametros.put("codMedico", "12345678");
+            parametros.put("codigoMedico", "12345678");
             URL rutaLogo = getClass().getResource("/pe/edu/pucp/reportes/logoNeoSalud.png");
             Image logo = (new ImageIcon(rutaLogo)).getImage();
              
@@ -45,6 +44,7 @@ public class ReporteAtencionXMedico extends HttpServlet {
             DBManager.getInstance().cerrarConexion();
         }
     }
+    
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
