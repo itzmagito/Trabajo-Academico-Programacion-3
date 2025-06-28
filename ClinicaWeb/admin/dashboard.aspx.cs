@@ -12,7 +12,7 @@ namespace ClinicaWeb.admin
         {
             if (!IsPostBack)
             {
-                CargarHorarios();
+               // CargarHorarios();
             }
             rptHorarios.ItemCommand += rptHorarios_ItemCommand;
             rptDisponibilidades.ItemCommand += rptDisponibilidades_ItemCommand;

@@ -5,11 +5,11 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/CitaMedicaWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
-  <message name="listarCitasPorPaciente">
-    <part name="parameters" element="tns:listarCitasPorPaciente" />
+  <message name="modificarCitaMedico">
+    <part name="parameters" element="tns:modificarCitaMedico" />
   </message>
-  <message name="listarCitasPorPacienteResponse">
-    <part name="parameters" element="tns:listarCitasPorPacienteResponse" />
+  <message name="modificarCitaMedicoResponse">
+    <part name="parameters" element="tns:modificarCitaMedicoResponse" />
   </message>
   <message name="obtenerCitaMedicaPorId">
     <part name="parameters" element="tns:obtenerCitaMedicaPorId" />
@@ -23,11 +23,11 @@
   <message name="modificarCitaMedicaResponse">
     <part name="parameters" element="tns:modificarCitaMedicaResponse" />
   </message>
-  <message name="modificarCitaMedico">
-    <part name="parameters" element="tns:modificarCitaMedico" />
+  <message name="listarCitasPorPaciente">
+    <part name="parameters" element="tns:listarCitasPorPaciente" />
   </message>
-  <message name="modificarCitaMedicoResponse">
-    <part name="parameters" element="tns:modificarCitaMedicoResponse" />
+  <message name="listarCitasPorPacienteResponse">
+    <part name="parameters" element="tns:listarCitasPorPacienteResponse" />
   </message>
   <message name="obtenerCitasPorFecha">
     <part name="parameters" element="tns:obtenerCitasPorFecha" />
@@ -41,6 +41,12 @@
   <message name="cancelarCitaMedicaResponse">
     <part name="parameters" element="tns:cancelarCitaMedicaResponse" />
   </message>
+  <message name="listarCitasMedicas">
+    <part name="parameters" element="tns:listarCitasMedicas" />
+  </message>
+  <message name="listarCitasMedicasResponse">
+    <part name="parameters" element="tns:listarCitasMedicasResponse" />
+  </message>
   <message name="insertarCitaMedica">
     <part name="parameters" element="tns:insertarCitaMedica" />
   </message>
@@ -53,12 +59,6 @@
   <message name="eliminarCitaMedicaResponse">
     <part name="parameters" element="tns:eliminarCitaMedicaResponse" />
   </message>
-  <message name="listarCitasMedicas">
-    <part name="parameters" element="tns:listarCitasMedicas" />
-  </message>
-  <message name="listarCitasMedicasResponse">
-    <part name="parameters" element="tns:listarCitasMedicasResponse" />
-  </message>
   <message name="modificarCitaMedicaPaciente">
     <part name="parameters" element="tns:modificarCitaMedicaPaciente" />
   </message>
@@ -66,9 +66,9 @@
     <part name="parameters" element="tns:modificarCitaMedicaPacienteResponse" />
   </message>
   <portType name="CitaMedicaWS">
-    <operation name="listarCitasPorPaciente">
-      <input wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasPorPacienteRequest" message="tns:listarCitasPorPaciente" />
-      <output wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasPorPacienteResponse" message="tns:listarCitasPorPacienteResponse" />
+    <operation name="modificarCitaMedico">
+      <input wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicoRequest" message="tns:modificarCitaMedico" />
+      <output wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicoResponse" message="tns:modificarCitaMedicoResponse" />
     </operation>
     <operation name="obtenerCitaMedicaPorId">
       <input wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitaMedicaPorIdRequest" message="tns:obtenerCitaMedicaPorId" />
@@ -78,9 +78,9 @@
       <input wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaRequest" message="tns:modificarCitaMedica" />
       <output wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaResponse" message="tns:modificarCitaMedicaResponse" />
     </operation>
-    <operation name="modificarCitaMedico">
-      <input wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicoRequest" message="tns:modificarCitaMedico" />
-      <output wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicoResponse" message="tns:modificarCitaMedicoResponse" />
+    <operation name="listarCitasPorPaciente">
+      <input wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasPorPacienteRequest" message="tns:listarCitasPorPaciente" />
+      <output wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasPorPacienteResponse" message="tns:listarCitasPorPacienteResponse" />
     </operation>
     <operation name="obtenerCitasPorFecha">
       <input wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitasPorFechaRequest" message="tns:obtenerCitasPorFecha" />
@@ -90,6 +90,10 @@
       <input wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/cancelarCitaMedicaRequest" message="tns:cancelarCitaMedica" />
       <output wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/cancelarCitaMedicaResponse" message="tns:cancelarCitaMedicaResponse" />
     </operation>
+    <operation name="listarCitasMedicas">
+      <input wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasMedicasRequest" message="tns:listarCitasMedicas" />
+      <output wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasMedicasResponse" message="tns:listarCitasMedicasResponse" />
+    </operation>
     <operation name="insertarCitaMedica">
       <input wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/insertarCitaMedicaRequest" message="tns:insertarCitaMedica" />
       <output wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/insertarCitaMedicaResponse" message="tns:insertarCitaMedicaResponse" />
@@ -98,10 +102,6 @@
       <input wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/eliminarCitaMedicaRequest" message="tns:eliminarCitaMedica" />
       <output wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/eliminarCitaMedicaResponse" message="tns:eliminarCitaMedicaResponse" />
     </operation>
-    <operation name="listarCitasMedicas">
-      <input wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasMedicasRequest" message="tns:listarCitasMedicas" />
-      <output wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasMedicasResponse" message="tns:listarCitasMedicasResponse" />
-    </operation>
     <operation name="modificarCitaMedicaPaciente">
       <input wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaPacienteRequest" message="tns:modificarCitaMedicaPaciente" />
       <output wsam:Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaPacienteResponse" message="tns:modificarCitaMedicaPacienteResponse" />
@@ -109,7 +109,7 @@
   </portType>
   <binding name="CitaMedicaWSPortBinding" type="tns:CitaMedicaWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-    <operation name="listarCitasPorPaciente">
+    <operation name="modificarCitaMedico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -136,7 +136,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="modificarCitaMedico">
+    <operation name="listarCitasPorPaciente">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -163,6 +163,15 @@
         <soap:body use="literal" />
       </output>
     </operation>
+    <operation name="listarCitasMedicas">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
     <operation name="insertarCitaMedica">
       <soap:operation soapAction="" />
       <input>
@@ -173,15 +182,6 @@
       </output>
     </operation>
     <operation name="eliminarCitaMedica">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="listarCitasMedicas">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

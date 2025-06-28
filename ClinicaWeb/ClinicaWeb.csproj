@@ -120,6 +120,8 @@
     <Content Include="admin\PerfilMedico.aspx" />
     <Content Include="admin\PerfilPaciente.aspx" />
     <Content Include="admin\ModificarPersona.aspx" />
+    <Content Include="admin\ReporteAtencionXMedicos.aspx" />
+    <Content Include="agregarUsuarioPac.aspx" />
     <Content Include="patient\VerReportePaciente.aspx" />
     <Content Include="admin\RegistroPersona.aspx" />
     <Content Include="admin\reportes.aspx" />
@@ -466,6 +468,9 @@
     <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.obtenerDocIdentidadXIdUserResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ServiciosWS\ClinicaWeb.ServiciosWS.generarReporteMedicoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\ServiciosWS\ConsultorioWS.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -496,6 +501,10 @@
     </None>
     <None Include="Connected Services\ServiciosWS\PersonaWS.wsdl" />
     <None Include="Connected Services\ServiciosWS\PersonaWS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ServiciosWS\ReporteMedicoWS.wsdl" />
+    <None Include="Connected Services\ServiciosWS\ReporteMedicoWS.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ServiciosWS\ReportePacienteWS.wsdl" />
@@ -574,6 +583,7 @@
     </None>
     <Content Include="patient\PacienteMaster.Master" />
     <Content Include="doctor\DoctorMaster.Master" />
+    <Content Include="RegistroPersonalPaciente.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -744,6 +754,20 @@
     </Compile>
     <Compile Include="admin\ModificarPersona.aspx.designer.cs">
       <DependentUpon>ModificarPersona.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\ReporteAtencionXMedicos.aspx.cs">
+      <DependentUpon>ReporteAtencionXMedicos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\ReporteAtencionXMedicos.aspx.designer.cs">
+      <DependentUpon>ReporteAtencionXMedicos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="agregarUsuarioPac.aspx.cs">
+      <DependentUpon>agregarUsuarioPac.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="agregarUsuarioPac.aspx.designer.cs">
+      <DependentUpon>agregarUsuarioPac.aspx</DependentUpon>
     </Compile>
     <Compile Include="patient\VerReportePaciente.aspx.cs">
       <DependentUpon>VerReportePaciente.aspx</DependentUpon>
@@ -941,6 +965,13 @@
     </Compile>
     <Compile Include="PersonaResumen.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RegistroPersonalPaciente.aspx.cs">
+      <DependentUpon>RegistroPersonalPaciente.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RegistroPersonalPaciente.aspx.designer.cs">
+      <DependentUpon>RegistroPersonalPaciente.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

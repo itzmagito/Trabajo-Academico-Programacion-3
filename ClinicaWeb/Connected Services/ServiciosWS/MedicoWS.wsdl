@@ -11,17 +11,17 @@
   <message name="insertarMedicoResponse">
     <part name="parameters" element="tns:insertarMedicoResponse" />
   </message>
-  <message name="eliminarMedico">
-    <part name="parameters" element="tns:eliminarMedico" />
-  </message>
-  <message name="eliminarMedicoResponse">
-    <part name="parameters" element="tns:eliminarMedicoResponse" />
-  </message>
   <message name="modificarMedico">
     <part name="parameters" element="tns:modificarMedico" />
   </message>
   <message name="modificarMedicoResponse">
     <part name="parameters" element="tns:modificarMedicoResponse" />
+  </message>
+  <message name="eliminarMedico">
+    <part name="parameters" element="tns:eliminarMedico" />
+  </message>
+  <message name="eliminarMedicoResponse">
+    <part name="parameters" element="tns:eliminarMedicoResponse" />
   </message>
   <message name="obtenerMedicoXUser">
     <part name="parameters" element="tns:obtenerMedicoXUser" />
@@ -52,13 +52,13 @@
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/insertarMedicoRequest" message="tns:insertarMedico" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/insertarMedicoResponse" message="tns:insertarMedicoResponse" />
     </operation>
-    <operation name="eliminarMedico">
-      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoRequest" message="tns:eliminarMedico" />
-      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoResponse" message="tns:eliminarMedicoResponse" />
-    </operation>
     <operation name="modificarMedico">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoRequest" message="tns:modificarMedico" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoResponse" message="tns:modificarMedicoResponse" />
+    </operation>
+    <operation name="eliminarMedico">
+      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoRequest" message="tns:eliminarMedico" />
+      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoResponse" message="tns:eliminarMedicoResponse" />
     </operation>
     <operation name="obtenerMedicoXUser">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoXUserRequest" message="tns:obtenerMedicoXUser" />
@@ -88,7 +88,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="eliminarMedico">
+    <operation name="modificarMedico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -97,7 +97,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="modificarMedico">
+    <operation name="eliminarMedico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

@@ -32,6 +32,8 @@
                     <h1>Iniciar Sesión</h1>
                 </div>
                 <form class="formulario-login" runat="server">
+                    <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+                    
                     <div class="grupo-formulario">
                         <label for="usuario">
                             <i class="fas fa-user"></i>
@@ -51,9 +53,15 @@
                             <input type="checkbox" name="recordarme" runat="server">
                             Recordarme
                         </label>
-                        <a href="#" class="olvidaste-contraseña">¿Olvidaste tu contraseña?</a>
+                        <a href="agregarUsuarioPac.aspx" class="olvidaste-contraseña">Registrese</a>
                     </div>
                     <asp:Button ID="btnLogin" runat="server" Text="Ingresar" CssClass="boton-login" OnClick="btnLogin_Click" />
+                    
+                    <!-- Mensaje de registro exitoso -->
+                    <div id="mensajeRegistroExitoso" class="mensaje-exitoso" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <span>¡Registro completado exitosamente! Ya puede iniciar sesión con sus credenciales.</span>
+                    </div>
                 </form>
             </div>
         </div>
@@ -74,5 +82,21 @@
             <p>&copy; 2025 NeoSalud. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <script type="text/javascript">
+        // Mostrar mensaje de registro exitoso si viene de registro
+        window.onload = function() {
+            var urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('registro') === 'exitoso') {
+                var mensaje = document.getElementById('mensajeRegistroExitoso');
+                if (mensaje) {
+                    mensaje.style.display = 'block';
+                    setTimeout(function() {
+                        mensaje.style.display = 'none';
+                    }, 5000);
+                }
+            }
+        };
+    </script>
 </body>
 </html>
