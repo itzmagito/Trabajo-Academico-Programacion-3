@@ -30,9 +30,11 @@
     <MetadataFile FileName="CiudadWS.xsd" MetadataType="Schema" ID="f0fe9904-5483-4bde-bfa8-7c0121cebe08" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/CiudadWS?xsd=1" />
     <MetadataFile FileName="ReportePacienteWS.wsdl" MetadataType="Wsdl" ID="de63e000-8f1a-4b5c-b91c-ac6d58852532" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/ReportePacienteWS?WSDL" />
     <MetadataFile FileName="ConsultorioWS.wsdl" MetadataType="Wsdl" ID="afe50238-152e-410d-a4aa-18b2e5a519bd" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/ConsultorioWS?WSDL" />
+    <MetadataFile FileName="ReporteDiagnosticosWS.xsd" MetadataType="Schema" ID="3825e68b-4c9a-4614-bb03-58d3fcbba88a" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/ReporteDiagnosticosWS?xsd=1" />
     <MetadataFile FileName="servicios.disco" MetadataType="Disco" ID="d7897ffa-c505-401d-8678-b13c18d296f3" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/servicios.disco" />
     <MetadataFile FileName="DiagnosticoWS.xsd" MetadataType="Schema" ID="61d10c92-bf4d-44b2-81e5-0c4b8b5f80ff" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/DiagnosticoWS?xsd=1" />
     <MetadataFile FileName="EspecialidadWS.wsdl" MetadataType="Wsdl" ID="f41015eb-3dfe-4a7a-9cbb-bab130da5e76" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/EspecialidadWS?WSDL" />
+    <MetadataFile FileName="ReporteDiagnosticosWS.wsdl" MetadataType="Wsdl" ID="d82a9d09-50d8-429f-ad11-ceb8f2fdc5e7" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/ReporteDiagnosticosWS?WSDL" />
     <MetadataFile FileName="PersonaWS.xsd" MetadataType="Schema" ID="0c1d5823-fd6b-46b7-9c73-2f92b505155d" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/PersonaWS?xsd=1" />
     <MetadataFile FileName="PersonaWS.wsdl" MetadataType="Wsdl" ID="8883f1be-03fc-4fd2-bb6b-cb6423c9e75e" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/PersonaWS?WSDL" />
     <MetadataFile FileName="DisponibilidadWS.wsdl" MetadataType="Wsdl" ID="049eb544-3a33-4264-babb-9d09ba5773ec" SourceId="1" SourceUrl="http://localhost:8080/ClinicaPrivadaWS/DisponibilidadWS?WSDL" />

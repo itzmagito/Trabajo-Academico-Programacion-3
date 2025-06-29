@@ -5,12 +5,6 @@
       <xsd:import schemaLocation="http://localhost:8080/ClinicaPrivadaWS/ConsultorioWS?xsd=1" namespace="http://services.pucp.edu.pe" />
     </xsd:schema>
   </types>
-  <message name="modificarConsultorio">
-    <part name="parameters" element="tns:modificarConsultorio" />
-  </message>
-  <message name="modificarConsultorioResponse">
-    <part name="parameters" element="tns:modificarConsultorioResponse" />
-  </message>
   <message name="insertarConsultorio">
     <part name="parameters" element="tns:insertarConsultorio" />
   </message>
@@ -29,6 +23,18 @@
   <message name="obtenerConsultorioPorIdResponse">
     <part name="parameters" element="tns:obtenerConsultorioPorIdResponse" />
   </message>
+  <message name="modificarConsultorio">
+    <part name="parameters" element="tns:modificarConsultorio" />
+  </message>
+  <message name="modificarConsultorioResponse">
+    <part name="parameters" element="tns:modificarConsultorioResponse" />
+  </message>
+  <message name="listarConsultoriosPorIdLocalYMedico">
+    <part name="parameters" element="tns:listarConsultoriosPorIdLocalYMedico" />
+  </message>
+  <message name="listarConsultoriosPorIdLocalYMedicoResponse">
+    <part name="parameters" element="tns:listarConsultoriosPorIdLocalYMedicoResponse" />
+  </message>
   <message name="listarConsultorios">
     <part name="parameters" element="tns:listarConsultorios" />
   </message>
@@ -41,17 +47,7 @@
   <message name="listarConsultoriosPorIdLocalResponse">
     <part name="parameters" element="tns:listarConsultoriosPorIdLocalResponse" />
   </message>
-  <message name="listarConsultoriosPorIdLocalYMedico">
-    <part name="parameters" element="tns:listarConsultoriosPorIdLocalYMedico" />
-  </message>
-  <message name="listarConsultoriosPorIdLocalYMedicoResponse">
-    <part name="parameters" element="tns:listarConsultoriosPorIdLocalYMedicoResponse" />
-  </message>
   <portType name="ConsultorioWS">
-    <operation name="modificarConsultorio">
-      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioRequest" message="tns:modificarConsultorio" />
-      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioResponse" message="tns:modificarConsultorioResponse" />
-    </operation>
     <operation name="insertarConsultorio">
       <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioRequest" message="tns:insertarConsultorio" />
       <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioResponse" message="tns:insertarConsultorioResponse" />
@@ -64,6 +60,14 @@
       <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdRequest" message="tns:obtenerConsultorioPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdResponse" message="tns:obtenerConsultorioPorIdResponse" />
     </operation>
+    <operation name="modificarConsultorio">
+      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioRequest" message="tns:modificarConsultorio" />
+      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioResponse" message="tns:modificarConsultorioResponse" />
+    </operation>
+    <operation name="listarConsultoriosPorIdLocalYMedico">
+      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalYMedicoRequest" message="tns:listarConsultoriosPorIdLocalYMedico" />
+      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalYMedicoResponse" message="tns:listarConsultoriosPorIdLocalYMedicoResponse" />
+    </operation>
     <operation name="listarConsultorios">
       <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosRequest" message="tns:listarConsultorios" />
       <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosResponse" message="tns:listarConsultoriosResponse" />
@@ -72,22 +76,9 @@
       <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalRequest" message="tns:listarConsultoriosPorIdLocal" />
       <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalResponse" message="tns:listarConsultoriosPorIdLocalResponse" />
     </operation>
-    <operation name="listarConsultoriosPorIdLocalYMedico">
-      <input wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalYMedicoRequest" message="tns:listarConsultoriosPorIdLocalYMedico" />
-      <output wsam:Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalYMedicoResponse" message="tns:listarConsultoriosPorIdLocalYMedicoResponse" />
-    </operation>
   </portType>
   <binding name="ConsultorioWSPortBinding" type="tns:ConsultorioWS">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-    <operation name="modificarConsultorio">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
     <operation name="insertarConsultorio">
       <soap:operation soapAction="" />
       <input>
@@ -115,6 +106,24 @@
         <soap:body use="literal" />
       </output>
     </operation>
+    <operation name="modificarConsultorio">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="listarConsultoriosPorIdLocalYMedico">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
     <operation name="listarConsultorios">
       <soap:operation soapAction="" />
       <input>
@@ -125,15 +134,6 @@
       </output>
     </operation>
     <operation name="listarConsultoriosPorIdLocal">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
-    <operation name="listarConsultoriosPorIdLocalYMedico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />

@@ -8,6 +8,7 @@ D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe
 D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EmpresaWS.java
 D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EspecialidadWS.java
 D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\LocalWS.java
+D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\reportes\services\ReporteDiagnosticosWS.java
 D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\reportes\services\ReportePacienteWS.java
 D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\servlets\ReporteAtencionXMedico.java
 D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\servlets\ReporteCitasXPaciente.java

@@ -17,11 +17,11 @@
   <message name="modificarAdministradorResponse">
     <part name="parameters" element="tns:modificarAdministradorResponse" />
   </message>
-  <message name="listarAdministrador">
-    <part name="parameters" element="tns:listarAdministrador" />
+  <message name="obtenerAdministradorPorId">
+    <part name="parameters" element="tns:obtenerAdministradorPorId" />
   </message>
-  <message name="listarAdministradorResponse">
-    <part name="parameters" element="tns:listarAdministradorResponse" />
+  <message name="obtenerAdministradorPorIdResponse">
+    <part name="parameters" element="tns:obtenerAdministradorPorIdResponse" />
   </message>
   <message name="eliminarAdministrador">
     <part name="parameters" element="tns:eliminarAdministrador" />
@@ -29,11 +29,11 @@
   <message name="eliminarAdministradorResponse">
     <part name="parameters" element="tns:eliminarAdministradorResponse" />
   </message>
-  <message name="obtenerAdministradorPorId">
-    <part name="parameters" element="tns:obtenerAdministradorPorId" />
+  <message name="listarAdministrador">
+    <part name="parameters" element="tns:listarAdministrador" />
   </message>
-  <message name="obtenerAdministradorPorIdResponse">
-    <part name="parameters" element="tns:obtenerAdministradorPorIdResponse" />
+  <message name="listarAdministradorResponse">
+    <part name="parameters" element="tns:listarAdministradorResponse" />
   </message>
   <portType name="AdministradorWS">
     <operation name="insertarAdministrador">
@@ -44,17 +44,17 @@
       <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/modificarAdministradorRequest" message="tns:modificarAdministrador" />
       <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/modificarAdministradorResponse" message="tns:modificarAdministradorResponse" />
     </operation>
-    <operation name="listarAdministrador">
-      <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorRequest" message="tns:listarAdministrador" />
-      <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorResponse" message="tns:listarAdministradorResponse" />
+    <operation name="obtenerAdministradorPorId">
+      <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdRequest" message="tns:obtenerAdministradorPorId" />
+      <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdResponse" message="tns:obtenerAdministradorPorIdResponse" />
     </operation>
     <operation name="eliminarAdministrador">
       <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/eliminarAdministradorRequest" message="tns:eliminarAdministrador" />
       <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/eliminarAdministradorResponse" message="tns:eliminarAdministradorResponse" />
     </operation>
-    <operation name="obtenerAdministradorPorId">
-      <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdRequest" message="tns:obtenerAdministradorPorId" />
-      <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdResponse" message="tns:obtenerAdministradorPorIdResponse" />
+    <operation name="listarAdministrador">
+      <input wsam:Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorRequest" message="tns:listarAdministrador" />
+      <output wsam:Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorResponse" message="tns:listarAdministradorResponse" />
     </operation>
   </portType>
   <binding name="AdministradorWSPortBinding" type="tns:AdministradorWS">
@@ -77,7 +77,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="listarAdministrador">
+    <operation name="obtenerAdministradorPorId">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
@@ -95,7 +95,7 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="obtenerAdministradorPorId">
+    <operation name="listarAdministrador">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
