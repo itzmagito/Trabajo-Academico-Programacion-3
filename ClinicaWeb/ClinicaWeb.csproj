@@ -117,6 +117,7 @@
     <Content Include="admin\agregar-usuario.aspx" />
     <Content Include="admin\configuracion.aspx" />
     <Content Include="admin\dashboard.aspx" />
+    <Content Include="admin\RepDiagnosticos.aspx" />
     <Content Include="admin\especialidades.aspx" />
     <Content Include="admin\GestionHistorialClinico.aspx" />
     <Content Include="admin\HistorialClinicoPaciente.aspx" />
@@ -1035,6 +1036,13 @@
     </Compile>
     <Compile Include="admin\dashboard.aspx.designer.cs">
       <DependentUpon>dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\RepDiagnosticos.aspx.cs">
+      <DependentUpon>RepDiagnosticos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admin\RepDiagnosticos.aspx.designer.cs">
+      <DependentUpon>RepDiagnosticos.aspx</DependentUpon>
     </Compile>
     <Compile Include="admin\especialidades.aspx.cs">
       <DependentUpon>especialidades.aspx</DependentUpon>

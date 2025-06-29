@@ -29,12 +29,6 @@
   <message name="obtenerMedicoPorIdResponse">
     <part name="parameters" element="tns:obtenerMedicoPorIdResponse" />
   </message>
-  <message name="eliminarMedico">
-    <part name="parameters" element="tns:eliminarMedico" />
-  </message>
-  <message name="eliminarMedicoResponse">
-    <part name="parameters" element="tns:eliminarMedicoResponse" />
-  </message>
   <message name="listarMedico">
     <part name="parameters" element="tns:listarMedico" />
   </message>
@@ -46,6 +40,12 @@
   </message>
   <message name="modificarMedicoResponse">
     <part name="parameters" element="tns:modificarMedicoResponse" />
+  </message>
+  <message name="eliminarMedico">
+    <part name="parameters" element="tns:eliminarMedico" />
+  </message>
+  <message name="eliminarMedicoResponse">
+    <part name="parameters" element="tns:eliminarMedicoResponse" />
   </message>
   <portType name="MedicoWS">
     <operation name="obtenerMedicosParaCitaMedica">
@@ -64,10 +64,6 @@
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdRequest" message="tns:obtenerMedicoPorId" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdResponse" message="tns:obtenerMedicoPorIdResponse" />
     </operation>
-    <operation name="eliminarMedico">
-      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoRequest" message="tns:eliminarMedico" />
-      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoResponse" message="tns:eliminarMedicoResponse" />
-    </operation>
     <operation name="listarMedico">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/listarMedicoRequest" message="tns:listarMedico" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/listarMedicoResponse" message="tns:listarMedicoResponse" />
@@ -75,6 +71,10 @@
     <operation name="modificarMedico">
       <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoRequest" message="tns:modificarMedico" />
       <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoResponse" message="tns:modificarMedicoResponse" />
+    </operation>
+    <operation name="eliminarMedico">
+      <input wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoRequest" message="tns:eliminarMedico" />
+      <output wsam:Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoResponse" message="tns:eliminarMedicoResponse" />
     </operation>
   </portType>
   <binding name="MedicoWSPortBinding" type="tns:MedicoWS">
@@ -115,15 +115,6 @@
         <soap:body use="literal" />
       </output>
     </operation>
-    <operation name="eliminarMedico">
-      <soap:operation soapAction="" />
-      <input>
-        <soap:body use="literal" />
-      </input>
-      <output>
-        <soap:body use="literal" />
-      </output>
-    </operation>
     <operation name="listarMedico">
       <soap:operation soapAction="" />
       <input>
@@ -134,6 +125,15 @@
       </output>
     </operation>
     <operation name="modificarMedico">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="eliminarMedico">
       <soap:operation soapAction="" />
       <input>
         <soap:body use="literal" />
