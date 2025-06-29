@@ -25,15 +25,6 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarDiagnosticoResponse> modificarDiagnosticoAsync(ClinicaWeb.ServiciosWS.modificarDiagnosticoRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdRequest", ReplyAction="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdResponse obtenerDiagnosticoPorId(ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdRequest", ReplyAction="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdResponse> obtenerDiagnosticoPorIdAsync(ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest request);
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DiagnosticoWS/eliminarDiagnosticoRequest", ReplyAction="http://services.pucp.edu.pe/DiagnosticoWS/eliminarDiagnosticoResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -52,13 +43,13 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarDiagnosticoResponse> insertarDiagnosticoAsync(ClinicaWeb.ServiciosWS.insertarDiagnosticoRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaRequest", ReplyAction="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaResponse")]
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdRequest", ReplyAction="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.obtenerDiagnosticosPorFechaResponse obtenerDiagnosticosPorFecha(ClinicaWeb.ServiciosWS.obtenerDiagnosticosPorFechaRequest request);
+        ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdResponse obtenerDiagnosticoPorId(ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaRequest", ReplyAction="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDiagnosticosPorFechaResponse> obtenerDiagnosticosPorFechaAsync(ClinicaWeb.ServiciosWS.obtenerDiagnosticosPorFechaRequest request);
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdRequest", ReplyAction="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticoPorIdResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdResponse> obtenerDiagnosticoPorIdAsync(ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DiagnosticoWS/listarDiagnosticosRequest", ReplyAction="http://services.pucp.edu.pe/DiagnosticoWS/listarDiagnosticosResponse")]
@@ -68,10 +59,19 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DiagnosticoWS/listarDiagnosticosRequest", ReplyAction="http://services.pucp.edu.pe/DiagnosticoWS/listarDiagnosticosResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarDiagnosticosResponse> listarDiagnosticosAsync(ClinicaWeb.ServiciosWS.listarDiagnosticosRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaRequest", ReplyAction="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.obtenerDiagnosticosPorFechaResponse obtenerDiagnosticosPorFecha(ClinicaWeb.ServiciosWS.obtenerDiagnosticosPorFechaRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaRequest", ReplyAction="http://services.pucp.edu.pe/DiagnosticoWS/obtenerDiagnosticosPorFechaResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDiagnosticosPorFechaResponse> obtenerDiagnosticosPorFechaAsync(ClinicaWeb.ServiciosWS.obtenerDiagnosticosPorFechaRequest request);
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -173,7 +173,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -401,7 +401,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -503,7 +503,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -647,7 +647,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -721,7 +721,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -781,7 +781,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -855,7 +855,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -999,7 +999,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://services.pucp.edu.pe")]
     public enum dia {
@@ -1027,7 +1027,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1078,7 +1078,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1169,7 +1169,7 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(administrador))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(medico))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(paciente))]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1411,7 +1411,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1527,7 +1527,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1592,7 +1592,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1652,7 +1652,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1754,7 +1754,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://services.pucp.edu.pe")]
     public enum rol {
@@ -1770,7 +1770,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1793,7 +1793,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1923,7 +1923,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://services.pucp.edu.pe")]
     public enum estadoCita {
@@ -1939,7 +1939,7 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://services.pucp.edu.pe")]
     public enum modalidad {
@@ -1983,42 +1983,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         public modificarDiagnosticoResponse(int @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerDiagnosticoPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class obtenerDiagnosticoPorIdRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int idDiagnostico;
-        
-        public obtenerDiagnosticoPorIdRequest() {
-        }
-        
-        public obtenerDiagnosticoPorIdRequest(int idDiagnostico) {
-            this.idDiagnostico = idDiagnostico;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerDiagnosticoPorIdResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class obtenerDiagnosticoPorIdResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.diagnostico @return;
-        
-        public obtenerDiagnosticoPorIdResponse() {
-        }
-        
-        public obtenerDiagnosticoPorIdResponse(ClinicaWeb.ServiciosWS.diagnostico @return) {
             this.@return = @return;
         }
     }
@@ -2098,6 +2062,70 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerDiagnosticoPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerDiagnosticoPorIdRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int idDiagnostico;
+        
+        public obtenerDiagnosticoPorIdRequest() {
+        }
+        
+        public obtenerDiagnosticoPorIdRequest(int idDiagnostico) {
+            this.idDiagnostico = idDiagnostico;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerDiagnosticoPorIdResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerDiagnosticoPorIdResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.diagnostico @return;
+        
+        public obtenerDiagnosticoPorIdResponse() {
+        }
+        
+        public obtenerDiagnosticoPorIdResponse(ClinicaWeb.ServiciosWS.diagnostico @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarDiagnosticos", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarDiagnosticosRequest {
+        
+        public listarDiagnosticosRequest() {
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarDiagnosticosResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarDiagnosticosResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.diagnostico[] @return;
+        
+        public listarDiagnosticosResponse() {
+        }
+        
+        public listarDiagnosticosResponse(ClinicaWeb.ServiciosWS.diagnostico[] @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerDiagnosticosPorFecha", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
     public partial class obtenerDiagnosticosPorFechaRequest {
         
@@ -2132,34 +2160,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         public obtenerDiagnosticosPorFechaResponse(ClinicaWeb.ServiciosWS.diagnostico[] @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarDiagnosticos", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarDiagnosticosRequest {
-        
-        public listarDiagnosticosRequest() {
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarDiagnosticosResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarDiagnosticosResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.diagnostico[] @return;
-        
-        public listarDiagnosticosResponse() {
-        }
-        
-        public listarDiagnosticosResponse(ClinicaWeb.ServiciosWS.diagnostico[] @return) {
             this.@return = @return;
         }
     }
@@ -2215,29 +2215,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdResponse ClinicaWeb.ServiciosWS.DiagnosticoWS.obtenerDiagnosticoPorId(ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest request) {
-            return base.Channel.obtenerDiagnosticoPorId(request);
-        }
-        
-        public ClinicaWeb.ServiciosWS.diagnostico obtenerDiagnosticoPorId(int idDiagnostico) {
-            ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest();
-            inValue.idDiagnostico = idDiagnostico;
-            ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdResponse retVal = ((ClinicaWeb.ServiciosWS.DiagnosticoWS)(this)).obtenerDiagnosticoPorId(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdResponse> ClinicaWeb.ServiciosWS.DiagnosticoWS.obtenerDiagnosticoPorIdAsync(ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest request) {
-            return base.Channel.obtenerDiagnosticoPorIdAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdResponse> obtenerDiagnosticoPorIdAsync(int idDiagnostico) {
-            ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest();
-            inValue.idDiagnostico = idDiagnostico;
-            return ((ClinicaWeb.ServiciosWS.DiagnosticoWS)(this)).obtenerDiagnosticoPorIdAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.eliminarDiagnosticoResponse ClinicaWeb.ServiciosWS.DiagnosticoWS.eliminarDiagnostico(ClinicaWeb.ServiciosWS.eliminarDiagnosticoRequest request) {
             return base.Channel.eliminarDiagnostico(request);
         }
@@ -2284,6 +2261,50 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdResponse ClinicaWeb.ServiciosWS.DiagnosticoWS.obtenerDiagnosticoPorId(ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest request) {
+            return base.Channel.obtenerDiagnosticoPorId(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.diagnostico obtenerDiagnosticoPorId(int idDiagnostico) {
+            ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest();
+            inValue.idDiagnostico = idDiagnostico;
+            ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdResponse retVal = ((ClinicaWeb.ServiciosWS.DiagnosticoWS)(this)).obtenerDiagnosticoPorId(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdResponse> ClinicaWeb.ServiciosWS.DiagnosticoWS.obtenerDiagnosticoPorIdAsync(ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest request) {
+            return base.Channel.obtenerDiagnosticoPorIdAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdResponse> obtenerDiagnosticoPorIdAsync(int idDiagnostico) {
+            ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerDiagnosticoPorIdRequest();
+            inValue.idDiagnostico = idDiagnostico;
+            return ((ClinicaWeb.ServiciosWS.DiagnosticoWS)(this)).obtenerDiagnosticoPorIdAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.listarDiagnosticosResponse ClinicaWeb.ServiciosWS.DiagnosticoWS.listarDiagnosticos(ClinicaWeb.ServiciosWS.listarDiagnosticosRequest request) {
+            return base.Channel.listarDiagnosticos(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.diagnostico[] listarDiagnosticos() {
+            ClinicaWeb.ServiciosWS.listarDiagnosticosRequest inValue = new ClinicaWeb.ServiciosWS.listarDiagnosticosRequest();
+            ClinicaWeb.ServiciosWS.listarDiagnosticosResponse retVal = ((ClinicaWeb.ServiciosWS.DiagnosticoWS)(this)).listarDiagnosticos(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarDiagnosticosResponse> ClinicaWeb.ServiciosWS.DiagnosticoWS.listarDiagnosticosAsync(ClinicaWeb.ServiciosWS.listarDiagnosticosRequest request) {
+            return base.Channel.listarDiagnosticosAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarDiagnosticosResponse> listarDiagnosticosAsync() {
+            ClinicaWeb.ServiciosWS.listarDiagnosticosRequest inValue = new ClinicaWeb.ServiciosWS.listarDiagnosticosRequest();
+            return ((ClinicaWeb.ServiciosWS.DiagnosticoWS)(this)).listarDiagnosticosAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.obtenerDiagnosticosPorFechaResponse ClinicaWeb.ServiciosWS.DiagnosticoWS.obtenerDiagnosticosPorFecha(ClinicaWeb.ServiciosWS.obtenerDiagnosticosPorFechaRequest request) {
             return base.Channel.obtenerDiagnosticosPorFecha(request);
         }
@@ -2307,32 +2328,20 @@ namespace ClinicaWeb.ServiciosWS {
             inValue.fechaFin = fechaFin;
             return ((ClinicaWeb.ServiciosWS.DiagnosticoWS)(this)).obtenerDiagnosticosPorFechaAsync(inValue);
         }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.listarDiagnosticosResponse ClinicaWeb.ServiciosWS.DiagnosticoWS.listarDiagnosticos(ClinicaWeb.ServiciosWS.listarDiagnosticosRequest request) {
-            return base.Channel.listarDiagnosticos(request);
-        }
-        
-        public ClinicaWeb.ServiciosWS.diagnostico[] listarDiagnosticos() {
-            ClinicaWeb.ServiciosWS.listarDiagnosticosRequest inValue = new ClinicaWeb.ServiciosWS.listarDiagnosticosRequest();
-            ClinicaWeb.ServiciosWS.listarDiagnosticosResponse retVal = ((ClinicaWeb.ServiciosWS.DiagnosticoWS)(this)).listarDiagnosticos(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarDiagnosticosResponse> ClinicaWeb.ServiciosWS.DiagnosticoWS.listarDiagnosticosAsync(ClinicaWeb.ServiciosWS.listarDiagnosticosRequest request) {
-            return base.Channel.listarDiagnosticosAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarDiagnosticosResponse> listarDiagnosticosAsync() {
-            ClinicaWeb.ServiciosWS.listarDiagnosticosRequest inValue = new ClinicaWeb.ServiciosWS.listarDiagnosticosRequest();
-            return ((ClinicaWeb.ServiciosWS.DiagnosticoWS)(this)).listarDiagnosticosAsync(inValue);
-        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://services.pucp.edu.pe", ConfigurationName="ServiciosWS.LocalWS")]
     public interface LocalWS {
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/LocalWS/eliminarLocalRequest", ReplyAction="http://services.pucp.edu.pe/LocalWS/eliminarLocalResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.eliminarLocalResponse eliminarLocal(ClinicaWeb.ServiciosWS.eliminarLocalRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/LocalWS/eliminarLocalRequest", ReplyAction="http://services.pucp.edu.pe/LocalWS/eliminarLocalResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarLocalResponse> eliminarLocalAsync(ClinicaWeb.ServiciosWS.eliminarLocalRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/LocalWS/insertarLocalRequest", ReplyAction="http://services.pucp.edu.pe/LocalWS/insertarLocalResponse")]
@@ -2342,6 +2351,15 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/LocalWS/insertarLocalRequest", ReplyAction="http://services.pucp.edu.pe/LocalWS/insertarLocalResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarLocalResponse> insertarLocalAsync(ClinicaWeb.ServiciosWS.insertarLocalRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/LocalWS/listarLocalesRequest", ReplyAction="http://services.pucp.edu.pe/LocalWS/listarLocalesResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.listarLocalesResponse listarLocales(ClinicaWeb.ServiciosWS.listarLocalesRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/LocalWS/listarLocalesRequest", ReplyAction="http://services.pucp.edu.pe/LocalWS/listarLocalesResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarLocalesResponse> listarLocalesAsync(ClinicaWeb.ServiciosWS.listarLocalesRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/LocalWS/obtenerLocalPorIdRequest", ReplyAction="http://services.pucp.edu.pe/LocalWS/obtenerLocalPorIdResponse")]
@@ -2360,24 +2378,42 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/LocalWS/modificarLocalRequest", ReplyAction="http://services.pucp.edu.pe/LocalWS/modificarLocalResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarLocalResponse> modificarLocalAsync(ClinicaWeb.ServiciosWS.modificarLocalRequest request);
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarLocal", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarLocalRequest {
         
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/LocalWS/listarLocalesRequest", ReplyAction="http://services.pucp.edu.pe/LocalWS/listarLocalesResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.listarLocalesResponse listarLocales(ClinicaWeb.ServiciosWS.listarLocalesRequest request);
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int idLocal;
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/LocalWS/listarLocalesRequest", ReplyAction="http://services.pucp.edu.pe/LocalWS/listarLocalesResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarLocalesResponse> listarLocalesAsync(ClinicaWeb.ServiciosWS.listarLocalesRequest request);
+        public eliminarLocalRequest() {
+        }
         
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/LocalWS/eliminarLocalRequest", ReplyAction="http://services.pucp.edu.pe/LocalWS/eliminarLocalResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.eliminarLocalResponse eliminarLocal(ClinicaWeb.ServiciosWS.eliminarLocalRequest request);
+        public eliminarLocalRequest(int idLocal) {
+            this.idLocal = idLocal;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarLocalResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarLocalResponse {
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/LocalWS/eliminarLocalRequest", ReplyAction="http://services.pucp.edu.pe/LocalWS/eliminarLocalResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarLocalResponse> eliminarLocalAsync(ClinicaWeb.ServiciosWS.eliminarLocalRequest request);
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int @return;
+        
+        public eliminarLocalResponse() {
+        }
+        
+        public eliminarLocalResponse(int @return) {
+            this.@return = @return;
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2412,6 +2448,34 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         public insertarLocalResponse(int @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarLocales", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarLocalesRequest {
+        
+        public listarLocalesRequest() {
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarLocalesResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarLocalesResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.local[] @return;
+        
+        public listarLocalesResponse() {
+        }
+        
+        public listarLocalesResponse(ClinicaWeb.ServiciosWS.local[] @return) {
             this.@return = @return;
         }
     }
@@ -2488,70 +2552,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
     }
     
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarLocales", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarLocalesRequest {
-        
-        public listarLocalesRequest() {
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarLocalesResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarLocalesResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.local[] @return;
-        
-        public listarLocalesResponse() {
-        }
-        
-        public listarLocalesResponse(ClinicaWeb.ServiciosWS.local[] @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarLocal", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarLocalRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int idLocal;
-        
-        public eliminarLocalRequest() {
-        }
-        
-        public eliminarLocalRequest(int idLocal) {
-            this.idLocal = idLocal;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarLocalResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarLocalResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int @return;
-        
-        public eliminarLocalResponse() {
-        }
-        
-        public eliminarLocalResponse(int @return) {
-            this.@return = @return;
-        }
-    }
-    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface LocalWSChannel : ClinicaWeb.ServiciosWS.LocalWS, System.ServiceModel.IClientChannel {
     }
@@ -2580,6 +2580,29 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.eliminarLocalResponse ClinicaWeb.ServiciosWS.LocalWS.eliminarLocal(ClinicaWeb.ServiciosWS.eliminarLocalRequest request) {
+            return base.Channel.eliminarLocal(request);
+        }
+        
+        public int eliminarLocal(int idLocal) {
+            ClinicaWeb.ServiciosWS.eliminarLocalRequest inValue = new ClinicaWeb.ServiciosWS.eliminarLocalRequest();
+            inValue.idLocal = idLocal;
+            ClinicaWeb.ServiciosWS.eliminarLocalResponse retVal = ((ClinicaWeb.ServiciosWS.LocalWS)(this)).eliminarLocal(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarLocalResponse> ClinicaWeb.ServiciosWS.LocalWS.eliminarLocalAsync(ClinicaWeb.ServiciosWS.eliminarLocalRequest request) {
+            return base.Channel.eliminarLocalAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarLocalResponse> eliminarLocalAsync(int idLocal) {
+            ClinicaWeb.ServiciosWS.eliminarLocalRequest inValue = new ClinicaWeb.ServiciosWS.eliminarLocalRequest();
+            inValue.idLocal = idLocal;
+            return ((ClinicaWeb.ServiciosWS.LocalWS)(this)).eliminarLocalAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.insertarLocalResponse ClinicaWeb.ServiciosWS.LocalWS.insertarLocal(ClinicaWeb.ServiciosWS.insertarLocalRequest request) {
             return base.Channel.insertarLocal(request);
         }
@@ -2600,6 +2623,27 @@ namespace ClinicaWeb.ServiciosWS {
             ClinicaWeb.ServiciosWS.insertarLocalRequest inValue = new ClinicaWeb.ServiciosWS.insertarLocalRequest();
             inValue.local = local;
             return ((ClinicaWeb.ServiciosWS.LocalWS)(this)).insertarLocalAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.listarLocalesResponse ClinicaWeb.ServiciosWS.LocalWS.listarLocales(ClinicaWeb.ServiciosWS.listarLocalesRequest request) {
+            return base.Channel.listarLocales(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.local[] listarLocales() {
+            ClinicaWeb.ServiciosWS.listarLocalesRequest inValue = new ClinicaWeb.ServiciosWS.listarLocalesRequest();
+            ClinicaWeb.ServiciosWS.listarLocalesResponse retVal = ((ClinicaWeb.ServiciosWS.LocalWS)(this)).listarLocales(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarLocalesResponse> ClinicaWeb.ServiciosWS.LocalWS.listarLocalesAsync(ClinicaWeb.ServiciosWS.listarLocalesRequest request) {
+            return base.Channel.listarLocalesAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarLocalesResponse> listarLocalesAsync() {
+            ClinicaWeb.ServiciosWS.listarLocalesRequest inValue = new ClinicaWeb.ServiciosWS.listarLocalesRequest();
+            return ((ClinicaWeb.ServiciosWS.LocalWS)(this)).listarLocalesAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -2646,50 +2690,6 @@ namespace ClinicaWeb.ServiciosWS {
             ClinicaWeb.ServiciosWS.modificarLocalRequest inValue = new ClinicaWeb.ServiciosWS.modificarLocalRequest();
             inValue.local = local;
             return ((ClinicaWeb.ServiciosWS.LocalWS)(this)).modificarLocalAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.listarLocalesResponse ClinicaWeb.ServiciosWS.LocalWS.listarLocales(ClinicaWeb.ServiciosWS.listarLocalesRequest request) {
-            return base.Channel.listarLocales(request);
-        }
-        
-        public ClinicaWeb.ServiciosWS.local[] listarLocales() {
-            ClinicaWeb.ServiciosWS.listarLocalesRequest inValue = new ClinicaWeb.ServiciosWS.listarLocalesRequest();
-            ClinicaWeb.ServiciosWS.listarLocalesResponse retVal = ((ClinicaWeb.ServiciosWS.LocalWS)(this)).listarLocales(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarLocalesResponse> ClinicaWeb.ServiciosWS.LocalWS.listarLocalesAsync(ClinicaWeb.ServiciosWS.listarLocalesRequest request) {
-            return base.Channel.listarLocalesAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarLocalesResponse> listarLocalesAsync() {
-            ClinicaWeb.ServiciosWS.listarLocalesRequest inValue = new ClinicaWeb.ServiciosWS.listarLocalesRequest();
-            return ((ClinicaWeb.ServiciosWS.LocalWS)(this)).listarLocalesAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.eliminarLocalResponse ClinicaWeb.ServiciosWS.LocalWS.eliminarLocal(ClinicaWeb.ServiciosWS.eliminarLocalRequest request) {
-            return base.Channel.eliminarLocal(request);
-        }
-        
-        public int eliminarLocal(int idLocal) {
-            ClinicaWeb.ServiciosWS.eliminarLocalRequest inValue = new ClinicaWeb.ServiciosWS.eliminarLocalRequest();
-            inValue.idLocal = idLocal;
-            ClinicaWeb.ServiciosWS.eliminarLocalResponse retVal = ((ClinicaWeb.ServiciosWS.LocalWS)(this)).eliminarLocal(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarLocalResponse> ClinicaWeb.ServiciosWS.LocalWS.eliminarLocalAsync(ClinicaWeb.ServiciosWS.eliminarLocalRequest request) {
-            return base.Channel.eliminarLocalAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarLocalResponse> eliminarLocalAsync(int idLocal) {
-            ClinicaWeb.ServiciosWS.eliminarLocalRequest inValue = new ClinicaWeb.ServiciosWS.eliminarLocalRequest();
-            inValue.idLocal = idLocal;
-            return ((ClinicaWeb.ServiciosWS.LocalWS)(this)).eliminarLocalAsync(inValue);
         }
     }
     
@@ -2831,6 +2831,15 @@ namespace ClinicaWeb.ServiciosWS {
     public interface ConsultorioWS {
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.obtenerConsultorioPorIdResponse obtenerConsultorioPorId(ClinicaWeb.ServiciosWS.obtenerConsultorioPorIdRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerConsultorioPorIdResponse> obtenerConsultorioPorIdAsync(ClinicaWeb.ServiciosWS.obtenerConsultorioPorIdRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -2838,6 +2847,15 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/insertarConsultorioResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarConsultorioResponse> insertarConsultorioAsync(ClinicaWeb.ServiciosWS.insertarConsultorioRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.modificarConsultorioResponse modificarConsultorio(ClinicaWeb.ServiciosWS.modificarConsultorioRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarConsultorioResponse> modificarConsultorioAsync(ClinicaWeb.ServiciosWS.modificarConsultorioRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/eliminarConsultorioRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/eliminarConsultorioResponse")]
@@ -2849,22 +2867,22 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarConsultorioResponse> eliminarConsultorioAsync(ClinicaWeb.ServiciosWS.eliminarConsultorioRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdResponse")]
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.obtenerConsultorioPorIdResponse obtenerConsultorioPorId(ClinicaWeb.ServiciosWS.obtenerConsultorioPorIdRequest request);
+        ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse listarConsultoriosPorIdLocal(ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/obtenerConsultorioPorIdResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerConsultorioPorIdResponse> obtenerConsultorioPorIdAsync(ClinicaWeb.ServiciosWS.obtenerConsultorioPorIdRequest request);
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse> listarConsultoriosPorIdLocalAsync(ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioResponse")]
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.modificarConsultorioResponse modificarConsultorio(ClinicaWeb.ServiciosWS.modificarConsultorioRequest request);
+        ClinicaWeb.ServiciosWS.listarConsultoriosResponse listarConsultorios(ClinicaWeb.ServiciosWS.listarConsultoriosRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/modificarConsultorioResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarConsultorioResponse> modificarConsultorioAsync(ClinicaWeb.ServiciosWS.modificarConsultorioRequest request);
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarConsultoriosResponse> listarConsultoriosAsync(ClinicaWeb.ServiciosWS.listarConsultoriosRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalYMedicoRequ" +
@@ -2878,24 +2896,42 @@ namespace ClinicaWeb.ServiciosWS {
             "est", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalYMedicoResp" +
             "onse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoResponse> listarConsultoriosPorIdLocalYMedicoAsync(ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoRequest request);
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerConsultorioPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerConsultorioPorIdRequest {
         
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.listarConsultoriosResponse listarConsultorios(ClinicaWeb.ServiciosWS.listarConsultoriosRequest request);
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int idConsultorio;
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarConsultoriosResponse> listarConsultoriosAsync(ClinicaWeb.ServiciosWS.listarConsultoriosRequest request);
+        public obtenerConsultorioPorIdRequest() {
+        }
         
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse listarConsultoriosPorIdLocal(ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest request);
+        public obtenerConsultorioPorIdRequest(int idConsultorio) {
+            this.idConsultorio = idConsultorio;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerConsultorioPorIdResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerConsultorioPorIdResponse {
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalRequest", ReplyAction="http://services.pucp.edu.pe/ConsultorioWS/listarConsultoriosPorIdLocalResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse> listarConsultoriosPorIdLocalAsync(ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest request);
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.consultorio @return;
+        
+        public obtenerConsultorioPorIdResponse() {
+        }
+        
+        public obtenerConsultorioPorIdResponse(ClinicaWeb.ServiciosWS.consultorio @return) {
+            this.@return = @return;
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2930,6 +2966,42 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         public insertarConsultorioResponse(int @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarConsultorio", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class modificarConsultorioRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.consultorio consultorio;
+        
+        public modificarConsultorioRequest() {
+        }
+        
+        public modificarConsultorioRequest(ClinicaWeb.ServiciosWS.consultorio consultorio) {
+            this.consultorio = consultorio;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarConsultorioResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class modificarConsultorioResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int @return;
+        
+        public modificarConsultorioResponse() {
+        }
+        
+        public modificarConsultorioResponse(int @return) {
             this.@return = @return;
         }
     }
@@ -2973,35 +3045,35 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerConsultorioPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class obtenerConsultorioPorIdRequest {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarConsultoriosPorIdLocal", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarConsultoriosPorIdLocalRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int idConsultorio;
+        public int idLocal;
         
-        public obtenerConsultorioPorIdRequest() {
+        public listarConsultoriosPorIdLocalRequest() {
         }
         
-        public obtenerConsultorioPorIdRequest(int idConsultorio) {
-            this.idConsultorio = idConsultorio;
+        public listarConsultoriosPorIdLocalRequest(int idLocal) {
+            this.idLocal = idLocal;
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerConsultorioPorIdResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class obtenerConsultorioPorIdResponse {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarConsultoriosPorIdLocalResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarConsultoriosPorIdLocalResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.consultorio @return;
+        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.consultorio[] @return;
         
-        public obtenerConsultorioPorIdResponse() {
+        public listarConsultoriosPorIdLocalResponse() {
         }
         
-        public obtenerConsultorioPorIdResponse(ClinicaWeb.ServiciosWS.consultorio @return) {
+        public listarConsultoriosPorIdLocalResponse(ClinicaWeb.ServiciosWS.consultorio[] @return) {
             this.@return = @return;
         }
     }
@@ -3009,35 +3081,27 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarConsultorio", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class modificarConsultorioRequest {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarConsultorios", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarConsultoriosRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.consultorio consultorio;
-        
-        public modificarConsultorioRequest() {
-        }
-        
-        public modificarConsultorioRequest(ClinicaWeb.ServiciosWS.consultorio consultorio) {
-            this.consultorio = consultorio;
+        public listarConsultoriosRequest() {
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarConsultorioResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class modificarConsultorioResponse {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarConsultoriosResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarConsultoriosResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int @return;
+        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.consultorio[] @return;
         
-        public modificarConsultorioResponse() {
+        public listarConsultoriosResponse() {
         }
         
-        public modificarConsultorioResponse(int @return) {
+        public listarConsultoriosResponse(ClinicaWeb.ServiciosWS.consultorio[] @return) {
             this.@return = @return;
         }
     }
@@ -3083,70 +3147,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
     }
     
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarConsultorios", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarConsultoriosRequest {
-        
-        public listarConsultoriosRequest() {
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarConsultoriosResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarConsultoriosResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.consultorio[] @return;
-        
-        public listarConsultoriosResponse() {
-        }
-        
-        public listarConsultoriosResponse(ClinicaWeb.ServiciosWS.consultorio[] @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarConsultoriosPorIdLocal", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarConsultoriosPorIdLocalRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int idLocal;
-        
-        public listarConsultoriosPorIdLocalRequest() {
-        }
-        
-        public listarConsultoriosPorIdLocalRequest(int idLocal) {
-            this.idLocal = idLocal;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarConsultoriosPorIdLocalResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarConsultoriosPorIdLocalResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.consultorio[] @return;
-        
-        public listarConsultoriosPorIdLocalResponse() {
-        }
-        
-        public listarConsultoriosPorIdLocalResponse(ClinicaWeb.ServiciosWS.consultorio[] @return) {
-            this.@return = @return;
-        }
-    }
-    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface ConsultorioWSChannel : ClinicaWeb.ServiciosWS.ConsultorioWS, System.ServiceModel.IClientChannel {
     }
@@ -3175,52 +3175,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.insertarConsultorioResponse ClinicaWeb.ServiciosWS.ConsultorioWS.insertarConsultorio(ClinicaWeb.ServiciosWS.insertarConsultorioRequest request) {
-            return base.Channel.insertarConsultorio(request);
-        }
-        
-        public int insertarConsultorio(ClinicaWeb.ServiciosWS.consultorio consultorio) {
-            ClinicaWeb.ServiciosWS.insertarConsultorioRequest inValue = new ClinicaWeb.ServiciosWS.insertarConsultorioRequest();
-            inValue.consultorio = consultorio;
-            ClinicaWeb.ServiciosWS.insertarConsultorioResponse retVal = ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).insertarConsultorio(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarConsultorioResponse> ClinicaWeb.ServiciosWS.ConsultorioWS.insertarConsultorioAsync(ClinicaWeb.ServiciosWS.insertarConsultorioRequest request) {
-            return base.Channel.insertarConsultorioAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarConsultorioResponse> insertarConsultorioAsync(ClinicaWeb.ServiciosWS.consultorio consultorio) {
-            ClinicaWeb.ServiciosWS.insertarConsultorioRequest inValue = new ClinicaWeb.ServiciosWS.insertarConsultorioRequest();
-            inValue.consultorio = consultorio;
-            return ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).insertarConsultorioAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.eliminarConsultorioResponse ClinicaWeb.ServiciosWS.ConsultorioWS.eliminarConsultorio(ClinicaWeb.ServiciosWS.eliminarConsultorioRequest request) {
-            return base.Channel.eliminarConsultorio(request);
-        }
-        
-        public int eliminarConsultorio(int idConsultorio) {
-            ClinicaWeb.ServiciosWS.eliminarConsultorioRequest inValue = new ClinicaWeb.ServiciosWS.eliminarConsultorioRequest();
-            inValue.idConsultorio = idConsultorio;
-            ClinicaWeb.ServiciosWS.eliminarConsultorioResponse retVal = ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).eliminarConsultorio(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarConsultorioResponse> ClinicaWeb.ServiciosWS.ConsultorioWS.eliminarConsultorioAsync(ClinicaWeb.ServiciosWS.eliminarConsultorioRequest request) {
-            return base.Channel.eliminarConsultorioAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarConsultorioResponse> eliminarConsultorioAsync(int idConsultorio) {
-            ClinicaWeb.ServiciosWS.eliminarConsultorioRequest inValue = new ClinicaWeb.ServiciosWS.eliminarConsultorioRequest();
-            inValue.idConsultorio = idConsultorio;
-            return ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).eliminarConsultorioAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.obtenerConsultorioPorIdResponse ClinicaWeb.ServiciosWS.ConsultorioWS.obtenerConsultorioPorId(ClinicaWeb.ServiciosWS.obtenerConsultorioPorIdRequest request) {
             return base.Channel.obtenerConsultorioPorId(request);
         }
@@ -3241,6 +3195,29 @@ namespace ClinicaWeb.ServiciosWS {
             ClinicaWeb.ServiciosWS.obtenerConsultorioPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerConsultorioPorIdRequest();
             inValue.idConsultorio = idConsultorio;
             return ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).obtenerConsultorioPorIdAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.insertarConsultorioResponse ClinicaWeb.ServiciosWS.ConsultorioWS.insertarConsultorio(ClinicaWeb.ServiciosWS.insertarConsultorioRequest request) {
+            return base.Channel.insertarConsultorio(request);
+        }
+        
+        public int insertarConsultorio(ClinicaWeb.ServiciosWS.consultorio consultorio) {
+            ClinicaWeb.ServiciosWS.insertarConsultorioRequest inValue = new ClinicaWeb.ServiciosWS.insertarConsultorioRequest();
+            inValue.consultorio = consultorio;
+            ClinicaWeb.ServiciosWS.insertarConsultorioResponse retVal = ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).insertarConsultorio(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarConsultorioResponse> ClinicaWeb.ServiciosWS.ConsultorioWS.insertarConsultorioAsync(ClinicaWeb.ServiciosWS.insertarConsultorioRequest request) {
+            return base.Channel.insertarConsultorioAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarConsultorioResponse> insertarConsultorioAsync(ClinicaWeb.ServiciosWS.consultorio consultorio) {
+            ClinicaWeb.ServiciosWS.insertarConsultorioRequest inValue = new ClinicaWeb.ServiciosWS.insertarConsultorioRequest();
+            inValue.consultorio = consultorio;
+            return ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).insertarConsultorioAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -3267,28 +3244,49 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoResponse ClinicaWeb.ServiciosWS.ConsultorioWS.listarConsultoriosPorIdLocalYMedico(ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoRequest request) {
-            return base.Channel.listarConsultoriosPorIdLocalYMedico(request);
+        ClinicaWeb.ServiciosWS.eliminarConsultorioResponse ClinicaWeb.ServiciosWS.ConsultorioWS.eliminarConsultorio(ClinicaWeb.ServiciosWS.eliminarConsultorioRequest request) {
+            return base.Channel.eliminarConsultorio(request);
         }
         
-        public ClinicaWeb.ServiciosWS.consultorio[] listarConsultoriosPorIdLocalYMedico(int idLocal, string codigoMedico) {
-            ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoRequest inValue = new ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoRequest();
-            inValue.idLocal = idLocal;
-            inValue.codigoMedico = codigoMedico;
-            ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoResponse retVal = ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).listarConsultoriosPorIdLocalYMedico(inValue);
+        public int eliminarConsultorio(int idConsultorio) {
+            ClinicaWeb.ServiciosWS.eliminarConsultorioRequest inValue = new ClinicaWeb.ServiciosWS.eliminarConsultorioRequest();
+            inValue.idConsultorio = idConsultorio;
+            ClinicaWeb.ServiciosWS.eliminarConsultorioResponse retVal = ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).eliminarConsultorio(inValue);
             return retVal.@return;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoResponse> ClinicaWeb.ServiciosWS.ConsultorioWS.listarConsultoriosPorIdLocalYMedicoAsync(ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoRequest request) {
-            return base.Channel.listarConsultoriosPorIdLocalYMedicoAsync(request);
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarConsultorioResponse> ClinicaWeb.ServiciosWS.ConsultorioWS.eliminarConsultorioAsync(ClinicaWeb.ServiciosWS.eliminarConsultorioRequest request) {
+            return base.Channel.eliminarConsultorioAsync(request);
         }
         
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoResponse> listarConsultoriosPorIdLocalYMedicoAsync(int idLocal, string codigoMedico) {
-            ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoRequest inValue = new ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoRequest();
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarConsultorioResponse> eliminarConsultorioAsync(int idConsultorio) {
+            ClinicaWeb.ServiciosWS.eliminarConsultorioRequest inValue = new ClinicaWeb.ServiciosWS.eliminarConsultorioRequest();
+            inValue.idConsultorio = idConsultorio;
+            return ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).eliminarConsultorioAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse ClinicaWeb.ServiciosWS.ConsultorioWS.listarConsultoriosPorIdLocal(ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest request) {
+            return base.Channel.listarConsultoriosPorIdLocal(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.consultorio[] listarConsultoriosPorIdLocal(int idLocal) {
+            ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest inValue = new ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest();
             inValue.idLocal = idLocal;
-            inValue.codigoMedico = codigoMedico;
-            return ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).listarConsultoriosPorIdLocalYMedicoAsync(inValue);
+            ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse retVal = ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).listarConsultoriosPorIdLocal(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse> ClinicaWeb.ServiciosWS.ConsultorioWS.listarConsultoriosPorIdLocalAsync(ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest request) {
+            return base.Channel.listarConsultoriosPorIdLocalAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse> listarConsultoriosPorIdLocalAsync(int idLocal) {
+            ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest inValue = new ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest();
+            inValue.idLocal = idLocal;
+            return ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).listarConsultoriosPorIdLocalAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -3313,26 +3311,28 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse ClinicaWeb.ServiciosWS.ConsultorioWS.listarConsultoriosPorIdLocal(ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest request) {
-            return base.Channel.listarConsultoriosPorIdLocal(request);
+        ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoResponse ClinicaWeb.ServiciosWS.ConsultorioWS.listarConsultoriosPorIdLocalYMedico(ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoRequest request) {
+            return base.Channel.listarConsultoriosPorIdLocalYMedico(request);
         }
         
-        public ClinicaWeb.ServiciosWS.consultorio[] listarConsultoriosPorIdLocal(int idLocal) {
-            ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest inValue = new ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest();
+        public ClinicaWeb.ServiciosWS.consultorio[] listarConsultoriosPorIdLocalYMedico(int idLocal, string codigoMedico) {
+            ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoRequest inValue = new ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoRequest();
             inValue.idLocal = idLocal;
-            ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse retVal = ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).listarConsultoriosPorIdLocal(inValue);
+            inValue.codigoMedico = codigoMedico;
+            ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoResponse retVal = ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).listarConsultoriosPorIdLocalYMedico(inValue);
             return retVal.@return;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse> ClinicaWeb.ServiciosWS.ConsultorioWS.listarConsultoriosPorIdLocalAsync(ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest request) {
-            return base.Channel.listarConsultoriosPorIdLocalAsync(request);
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoResponse> ClinicaWeb.ServiciosWS.ConsultorioWS.listarConsultoriosPorIdLocalYMedicoAsync(ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoRequest request) {
+            return base.Channel.listarConsultoriosPorIdLocalYMedicoAsync(request);
         }
         
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalResponse> listarConsultoriosPorIdLocalAsync(int idLocal) {
-            ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest inValue = new ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalRequest();
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoResponse> listarConsultoriosPorIdLocalYMedicoAsync(int idLocal, string codigoMedico) {
+            ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoRequest inValue = new ClinicaWeb.ServiciosWS.listarConsultoriosPorIdLocalYMedicoRequest();
             inValue.idLocal = idLocal;
-            return ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).listarConsultoriosPorIdLocalAsync(inValue);
+            inValue.codigoMedico = codigoMedico;
+            return ((ClinicaWeb.ServiciosWS.ConsultorioWS)(this)).listarConsultoriosPorIdLocalYMedicoAsync(inValue);
         }
     }
     
@@ -4054,6 +4054,15 @@ namespace ClinicaWeb.ServiciosWS {
     public interface PersonaWS {
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadResponse obtenerPersonaPorDocIndentidad(ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadResponse> obtenerPersonaPorDocIndentidadAsync(ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/obtenerDocIdentidadXIdUserRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/obtenerDocIdentidadXIdUserResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -4081,13 +4090,13 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarPersonaResponse> insertarPersonaAsync(ClinicaWeb.ServiciosWS.insertarPersonaRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/listarPersonaRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/listarPersonaResponse")]
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/modificarPersonaRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/modificarPersonaResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.listarPersonaResponse listarPersona(ClinicaWeb.ServiciosWS.listarPersonaRequest request);
+        ClinicaWeb.ServiciosWS.modificarPersonaResponse modificarPersona(ClinicaWeb.ServiciosWS.modificarPersonaRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/listarPersonaRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/listarPersonaResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarPersonaResponse> listarPersonaAsync(ClinicaWeb.ServiciosWS.listarPersonaRequest request);
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/modificarPersonaRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/modificarPersonaResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarPersonaResponse> modificarPersonaAsync(ClinicaWeb.ServiciosWS.modificarPersonaRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/eliminarPersonaResponse")]
@@ -4099,13 +4108,13 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarPersonaResponse> eliminarPersonaAsync(ClinicaWeb.ServiciosWS.eliminarPersonaRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/modificarPersonaRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/modificarPersonaResponse")]
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/listarPersonaRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/listarPersonaResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.modificarPersonaResponse modificarPersona(ClinicaWeb.ServiciosWS.modificarPersonaRequest request);
+        ClinicaWeb.ServiciosWS.listarPersonaResponse listarPersona(ClinicaWeb.ServiciosWS.listarPersonaRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/modificarPersonaRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/modificarPersonaResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarPersonaResponse> modificarPersonaAsync(ClinicaWeb.ServiciosWS.modificarPersonaRequest request);
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/listarPersonaRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/listarPersonaResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarPersonaResponse> listarPersonaAsync(ClinicaWeb.ServiciosWS.listarPersonaRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/obtenerFotoXUserRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/obtenerFotoXUserResponse")]
@@ -4115,15 +4124,42 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/obtenerFotoXUserRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/obtenerFotoXUserResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerFotoXUserResponse> obtenerFotoXUserAsync(ClinicaWeb.ServiciosWS.obtenerFotoXUserRequest request);
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerPersonaPorDocIndentidad", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerPersonaPorDocIndentidadRequest {
         
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadResponse obtenerPersonaPorDocIndentidad(ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest request);
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public string docIdentidad;
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadRequest", ReplyAction="http://services.pucp.edu.pe/PersonaWS/obtenerPersonaPorDocIndentidadResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadResponse> obtenerPersonaPorDocIndentidadAsync(ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest request);
+        public obtenerPersonaPorDocIndentidadRequest() {
+        }
+        
+        public obtenerPersonaPorDocIndentidadRequest(string docIdentidad) {
+            this.docIdentidad = docIdentidad;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerPersonaPorDocIndentidadResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerPersonaPorDocIndentidadResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int @return;
+        
+        public obtenerPersonaPorDocIndentidadResponse() {
+        }
+        
+        public obtenerPersonaPorDocIndentidadResponse(int @return) {
+            this.@return = @return;
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4237,27 +4273,35 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarPersona", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarPersonaRequest {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarPersona", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class modificarPersonaRequest {
         
-        public listarPersonaRequest() {
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.persona persona;
+        
+        public modificarPersonaRequest() {
+        }
+        
+        public modificarPersonaRequest(ClinicaWeb.ServiciosWS.persona persona) {
+            this.persona = persona;
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarPersonaResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarPersonaResponse {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarPersonaResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class modificarPersonaResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.persona[] @return;
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int @return;
         
-        public listarPersonaResponse() {
+        public modificarPersonaResponse() {
         }
         
-        public listarPersonaResponse(ClinicaWeb.ServiciosWS.persona[] @return) {
+        public modificarPersonaResponse(int @return) {
             this.@return = @return;
         }
     }
@@ -4301,35 +4345,27 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarPersona", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class modificarPersonaRequest {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarPersona", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarPersonaRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.persona persona;
-        
-        public modificarPersonaRequest() {
-        }
-        
-        public modificarPersonaRequest(ClinicaWeb.ServiciosWS.persona persona) {
-            this.persona = persona;
+        public listarPersonaRequest() {
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarPersonaResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class modificarPersonaResponse {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarPersonaResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarPersonaResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int @return;
+        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.persona[] @return;
         
-        public modificarPersonaResponse() {
+        public listarPersonaResponse() {
         }
         
-        public modificarPersonaResponse(int @return) {
+        public listarPersonaResponse(ClinicaWeb.ServiciosWS.persona[] @return) {
             this.@return = @return;
         }
     }
@@ -4370,42 +4406,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
     }
     
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerPersonaPorDocIndentidad", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class obtenerPersonaPorDocIndentidadRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public string docIdentidad;
-        
-        public obtenerPersonaPorDocIndentidadRequest() {
-        }
-        
-        public obtenerPersonaPorDocIndentidadRequest(string docIdentidad) {
-            this.docIdentidad = docIdentidad;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerPersonaPorDocIndentidadResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class obtenerPersonaPorDocIndentidadResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int @return;
-        
-        public obtenerPersonaPorDocIndentidadResponse() {
-        }
-        
-        public obtenerPersonaPorDocIndentidadResponse(int @return) {
-            this.@return = @return;
-        }
-    }
-    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface PersonaWSChannel : ClinicaWeb.ServiciosWS.PersonaWS, System.ServiceModel.IClientChannel {
     }
@@ -4431,6 +4431,29 @@ namespace ClinicaWeb.ServiciosWS {
         
         public PersonaWSClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
                 base(binding, remoteAddress) {
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadResponse ClinicaWeb.ServiciosWS.PersonaWS.obtenerPersonaPorDocIndentidad(ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest request) {
+            return base.Channel.obtenerPersonaPorDocIndentidad(request);
+        }
+        
+        public int obtenerPersonaPorDocIndentidad(string docIdentidad) {
+            ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest inValue = new ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest();
+            inValue.docIdentidad = docIdentidad;
+            ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadResponse retVal = ((ClinicaWeb.ServiciosWS.PersonaWS)(this)).obtenerPersonaPorDocIndentidad(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadResponse> ClinicaWeb.ServiciosWS.PersonaWS.obtenerPersonaPorDocIndentidadAsync(ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest request) {
+            return base.Channel.obtenerPersonaPorDocIndentidadAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadResponse> obtenerPersonaPorDocIndentidadAsync(string docIdentidad) {
+            ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest inValue = new ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest();
+            inValue.docIdentidad = docIdentidad;
+            return ((ClinicaWeb.ServiciosWS.PersonaWS)(this)).obtenerPersonaPorDocIndentidadAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -4503,24 +4526,26 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.listarPersonaResponse ClinicaWeb.ServiciosWS.PersonaWS.listarPersona(ClinicaWeb.ServiciosWS.listarPersonaRequest request) {
-            return base.Channel.listarPersona(request);
+        ClinicaWeb.ServiciosWS.modificarPersonaResponse ClinicaWeb.ServiciosWS.PersonaWS.modificarPersona(ClinicaWeb.ServiciosWS.modificarPersonaRequest request) {
+            return base.Channel.modificarPersona(request);
         }
         
-        public ClinicaWeb.ServiciosWS.persona[] listarPersona() {
-            ClinicaWeb.ServiciosWS.listarPersonaRequest inValue = new ClinicaWeb.ServiciosWS.listarPersonaRequest();
-            ClinicaWeb.ServiciosWS.listarPersonaResponse retVal = ((ClinicaWeb.ServiciosWS.PersonaWS)(this)).listarPersona(inValue);
+        public int modificarPersona(ClinicaWeb.ServiciosWS.persona persona) {
+            ClinicaWeb.ServiciosWS.modificarPersonaRequest inValue = new ClinicaWeb.ServiciosWS.modificarPersonaRequest();
+            inValue.persona = persona;
+            ClinicaWeb.ServiciosWS.modificarPersonaResponse retVal = ((ClinicaWeb.ServiciosWS.PersonaWS)(this)).modificarPersona(inValue);
             return retVal.@return;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarPersonaResponse> ClinicaWeb.ServiciosWS.PersonaWS.listarPersonaAsync(ClinicaWeb.ServiciosWS.listarPersonaRequest request) {
-            return base.Channel.listarPersonaAsync(request);
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarPersonaResponse> ClinicaWeb.ServiciosWS.PersonaWS.modificarPersonaAsync(ClinicaWeb.ServiciosWS.modificarPersonaRequest request) {
+            return base.Channel.modificarPersonaAsync(request);
         }
         
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarPersonaResponse> listarPersonaAsync() {
-            ClinicaWeb.ServiciosWS.listarPersonaRequest inValue = new ClinicaWeb.ServiciosWS.listarPersonaRequest();
-            return ((ClinicaWeb.ServiciosWS.PersonaWS)(this)).listarPersonaAsync(inValue);
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarPersonaResponse> modificarPersonaAsync(ClinicaWeb.ServiciosWS.persona persona) {
+            ClinicaWeb.ServiciosWS.modificarPersonaRequest inValue = new ClinicaWeb.ServiciosWS.modificarPersonaRequest();
+            inValue.persona = persona;
+            return ((ClinicaWeb.ServiciosWS.PersonaWS)(this)).modificarPersonaAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -4547,26 +4572,24 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.modificarPersonaResponse ClinicaWeb.ServiciosWS.PersonaWS.modificarPersona(ClinicaWeb.ServiciosWS.modificarPersonaRequest request) {
-            return base.Channel.modificarPersona(request);
+        ClinicaWeb.ServiciosWS.listarPersonaResponse ClinicaWeb.ServiciosWS.PersonaWS.listarPersona(ClinicaWeb.ServiciosWS.listarPersonaRequest request) {
+            return base.Channel.listarPersona(request);
         }
         
-        public int modificarPersona(ClinicaWeb.ServiciosWS.persona persona) {
-            ClinicaWeb.ServiciosWS.modificarPersonaRequest inValue = new ClinicaWeb.ServiciosWS.modificarPersonaRequest();
-            inValue.persona = persona;
-            ClinicaWeb.ServiciosWS.modificarPersonaResponse retVal = ((ClinicaWeb.ServiciosWS.PersonaWS)(this)).modificarPersona(inValue);
+        public ClinicaWeb.ServiciosWS.persona[] listarPersona() {
+            ClinicaWeb.ServiciosWS.listarPersonaRequest inValue = new ClinicaWeb.ServiciosWS.listarPersonaRequest();
+            ClinicaWeb.ServiciosWS.listarPersonaResponse retVal = ((ClinicaWeb.ServiciosWS.PersonaWS)(this)).listarPersona(inValue);
             return retVal.@return;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarPersonaResponse> ClinicaWeb.ServiciosWS.PersonaWS.modificarPersonaAsync(ClinicaWeb.ServiciosWS.modificarPersonaRequest request) {
-            return base.Channel.modificarPersonaAsync(request);
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarPersonaResponse> ClinicaWeb.ServiciosWS.PersonaWS.listarPersonaAsync(ClinicaWeb.ServiciosWS.listarPersonaRequest request) {
+            return base.Channel.listarPersonaAsync(request);
         }
         
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarPersonaResponse> modificarPersonaAsync(ClinicaWeb.ServiciosWS.persona persona) {
-            ClinicaWeb.ServiciosWS.modificarPersonaRequest inValue = new ClinicaWeb.ServiciosWS.modificarPersonaRequest();
-            inValue.persona = persona;
-            return ((ClinicaWeb.ServiciosWS.PersonaWS)(this)).modificarPersonaAsync(inValue);
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarPersonaResponse> listarPersonaAsync() {
+            ClinicaWeb.ServiciosWS.listarPersonaRequest inValue = new ClinicaWeb.ServiciosWS.listarPersonaRequest();
+            return ((ClinicaWeb.ServiciosWS.PersonaWS)(this)).listarPersonaAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -4591,29 +4614,6 @@ namespace ClinicaWeb.ServiciosWS {
             inValue.docIdentidad = docIdentidad;
             return ((ClinicaWeb.ServiciosWS.PersonaWS)(this)).obtenerFotoXUserAsync(inValue);
         }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadResponse ClinicaWeb.ServiciosWS.PersonaWS.obtenerPersonaPorDocIndentidad(ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest request) {
-            return base.Channel.obtenerPersonaPorDocIndentidad(request);
-        }
-        
-        public int obtenerPersonaPorDocIndentidad(string docIdentidad) {
-            ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest inValue = new ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest();
-            inValue.docIdentidad = docIdentidad;
-            ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadResponse retVal = ((ClinicaWeb.ServiciosWS.PersonaWS)(this)).obtenerPersonaPorDocIndentidad(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadResponse> ClinicaWeb.ServiciosWS.PersonaWS.obtenerPersonaPorDocIndentidadAsync(ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest request) {
-            return base.Channel.obtenerPersonaPorDocIndentidadAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadResponse> obtenerPersonaPorDocIndentidadAsync(string docIdentidad) {
-            ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest inValue = new ClinicaWeb.ServiciosWS.obtenerPersonaPorDocIndentidadRequest();
-            inValue.docIdentidad = docIdentidad;
-            return ((ClinicaWeb.ServiciosWS.PersonaWS)(this)).obtenerPersonaPorDocIndentidadAsync(inValue);
-        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -4630,15 +4630,6 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarDisponibilidadResponse> modificarDisponibilidadAsync(ClinicaWeb.ServiciosWS.modificarDisponibilidadRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.insertarDisponibilidadResponse insertarDisponibilidad(ClinicaWeb.ServiciosWS.insertarDisponibilidadRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarDisponibilidadResponse> insertarDisponibilidadAsync(ClinicaWeb.ServiciosWS.insertarDisponibilidadRequest request);
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadPorIdRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadPorIdResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -4646,6 +4637,15 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadPorIdRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadPorIdResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse> obtenerDisponibilidadPorIdAsync(ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.insertarDisponibilidadResponse insertarDisponibilidad(ClinicaWeb.ServiciosWS.insertarDisponibilidadRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/insertarDisponibilidadResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarDisponibilidadResponse> insertarDisponibilidadAsync(ClinicaWeb.ServiciosWS.insertarDisponibilidadRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadXMedicoRequest", ReplyAction="http://services.pucp.edu.pe/DisponibilidadWS/obtenerDisponibilidadXMedicoResponse" +
@@ -4698,6 +4698,42 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerDisponibilidadPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerDisponibilidadPorIdRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int disponibilidad;
+        
+        public obtenerDisponibilidadPorIdRequest() {
+        }
+        
+        public obtenerDisponibilidadPorIdRequest(int disponibilidad) {
+            this.disponibilidad = disponibilidad;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerDisponibilidadPorIdResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerDisponibilidadPorIdResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.disponibilidad @return;
+        
+        public obtenerDisponibilidadPorIdResponse() {
+        }
+        
+        public obtenerDisponibilidadPorIdResponse(ClinicaWeb.ServiciosWS.disponibilidad @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(WrapperName="insertarDisponibilidad", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
     public partial class insertarDisponibilidadRequest {
         
@@ -4732,42 +4768,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         public insertarDisponibilidadResponse(int @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerDisponibilidadPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class obtenerDisponibilidadPorIdRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int disponibilidad;
-        
-        public obtenerDisponibilidadPorIdRequest() {
-        }
-        
-        public obtenerDisponibilidadPorIdRequest(int disponibilidad) {
-            this.disponibilidad = disponibilidad;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerDisponibilidadPorIdResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class obtenerDisponibilidadPorIdResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.disponibilidad @return;
-        
-        public obtenerDisponibilidadPorIdResponse() {
-        }
-        
-        public obtenerDisponibilidadPorIdResponse(ClinicaWeb.ServiciosWS.disponibilidad @return) {
             this.@return = @return;
         }
     }
@@ -4859,6 +4859,29 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse ClinicaWeb.ServiciosWS.DisponibilidadWS.obtenerDisponibilidadPorId(ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest request) {
+            return base.Channel.obtenerDisponibilidadPorId(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.disponibilidad obtenerDisponibilidadPorId(int disponibilidad) {
+            ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest();
+            inValue.disponibilidad = disponibilidad;
+            ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse retVal = ((ClinicaWeb.ServiciosWS.DisponibilidadWS)(this)).obtenerDisponibilidadPorId(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse> ClinicaWeb.ServiciosWS.DisponibilidadWS.obtenerDisponibilidadPorIdAsync(ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest request) {
+            return base.Channel.obtenerDisponibilidadPorIdAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse> obtenerDisponibilidadPorIdAsync(int disponibilidad) {
+            ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest();
+            inValue.disponibilidad = disponibilidad;
+            return ((ClinicaWeb.ServiciosWS.DisponibilidadWS)(this)).obtenerDisponibilidadPorIdAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.insertarDisponibilidadResponse ClinicaWeb.ServiciosWS.DisponibilidadWS.insertarDisponibilidad(ClinicaWeb.ServiciosWS.insertarDisponibilidadRequest request) {
             return base.Channel.insertarDisponibilidad(request);
         }
@@ -4881,29 +4904,6 @@ namespace ClinicaWeb.ServiciosWS {
             inValue.disponibilidad = disponibilidad;
             inValue.arg1 = arg1;
             return ((ClinicaWeb.ServiciosWS.DisponibilidadWS)(this)).insertarDisponibilidadAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse ClinicaWeb.ServiciosWS.DisponibilidadWS.obtenerDisponibilidadPorId(ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest request) {
-            return base.Channel.obtenerDisponibilidadPorId(request);
-        }
-        
-        public ClinicaWeb.ServiciosWS.disponibilidad obtenerDisponibilidadPorId(int disponibilidad) {
-            ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest();
-            inValue.disponibilidad = disponibilidad;
-            ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse retVal = ((ClinicaWeb.ServiciosWS.DisponibilidadWS)(this)).obtenerDisponibilidadPorId(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse> ClinicaWeb.ServiciosWS.DisponibilidadWS.obtenerDisponibilidadPorIdAsync(ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest request) {
-            return base.Channel.obtenerDisponibilidadPorIdAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdResponse> obtenerDisponibilidadPorIdAsync(int disponibilidad) {
-            ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerDisponibilidadPorIdRequest();
-            inValue.disponibilidad = disponibilidad;
-            return ((ClinicaWeb.ServiciosWS.DisponibilidadWS)(this)).obtenerDisponibilidadPorIdAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -4935,13 +4935,13 @@ namespace ClinicaWeb.ServiciosWS {
     public interface DepartamentoWS {
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoRequest", ReplyAction="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoResponse")]
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoRequest", ReplyAction="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.eliminarDepartamentoResponse eliminarDepartamento(ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest request);
+        ClinicaWeb.ServiciosWS.insertarDepartamentoResponse insertarDepartamento(ClinicaWeb.ServiciosWS.insertarDepartamentoRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoRequest", ReplyAction="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarDepartamentoResponse> eliminarDepartamentoAsync(ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest request);
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoRequest", ReplyAction="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarDepartamentoResponse> insertarDepartamentoAsync(ClinicaWeb.ServiciosWS.insertarDepartamentoRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DepartamentoWS/listarDepartamentosRequest", ReplyAction="http://services.pucp.edu.pe/DepartamentoWS/listarDepartamentosResponse")]
@@ -4953,6 +4953,15 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarDepartamentosResponse> listarDepartamentosAsync(ClinicaWeb.ServiciosWS.listarDepartamentosRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoRequest", ReplyAction="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.eliminarDepartamentoResponse eliminarDepartamento(ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoRequest", ReplyAction="http://services.pucp.edu.pe/DepartamentoWS/eliminarDepartamentoResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarDepartamentoResponse> eliminarDepartamentoAsync(ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DepartamentoWS/modificarDepartamentoRequest", ReplyAction="http://services.pucp.edu.pe/DepartamentoWS/modificarDepartamentoResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -4960,15 +4969,70 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DepartamentoWS/modificarDepartamentoRequest", ReplyAction="http://services.pucp.edu.pe/DepartamentoWS/modificarDepartamentoResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarDepartamentoResponse> modificarDepartamentoAsync(ClinicaWeb.ServiciosWS.modificarDepartamentoRequest request);
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="insertarDepartamento", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class insertarDepartamentoRequest {
         
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoRequest", ReplyAction="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.insertarDepartamentoResponse insertarDepartamento(ClinicaWeb.ServiciosWS.insertarDepartamentoRequest request);
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.departamento departamento;
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoRequest", ReplyAction="http://services.pucp.edu.pe/DepartamentoWS/insertarDepartamentoResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarDepartamentoResponse> insertarDepartamentoAsync(ClinicaWeb.ServiciosWS.insertarDepartamentoRequest request);
+        public insertarDepartamentoRequest() {
+        }
+        
+        public insertarDepartamentoRequest(ClinicaWeb.ServiciosWS.departamento departamento) {
+            this.departamento = departamento;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="insertarDepartamentoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class insertarDepartamentoResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int @return;
+        
+        public insertarDepartamentoResponse() {
+        }
+        
+        public insertarDepartamentoResponse(int @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarDepartamentos", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarDepartamentosRequest {
+        
+        public listarDepartamentosRequest() {
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarDepartamentosResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarDepartamentosResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.departamento[] @return;
+        
+        public listarDepartamentosResponse() {
+        }
+        
+        public listarDepartamentosResponse(ClinicaWeb.ServiciosWS.departamento[] @return) {
+            this.@return = @return;
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -5010,34 +5074,6 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarDepartamentos", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarDepartamentosRequest {
-        
-        public listarDepartamentosRequest() {
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarDepartamentosResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarDepartamentosResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.departamento[] @return;
-        
-        public listarDepartamentosResponse() {
-        }
-        
-        public listarDepartamentosResponse(ClinicaWeb.ServiciosWS.departamento[] @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(WrapperName="modificarDepartamento", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
     public partial class modificarDepartamentoRequest {
         
@@ -5071,42 +5107,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
     }
     
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="insertarDepartamento", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class insertarDepartamentoRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.departamento departamento;
-        
-        public insertarDepartamentoRequest() {
-        }
-        
-        public insertarDepartamentoRequest(ClinicaWeb.ServiciosWS.departamento departamento) {
-            this.departamento = departamento;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="insertarDepartamentoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class insertarDepartamentoResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int @return;
-        
-        public insertarDepartamentoResponse() {
-        }
-        
-        public insertarDepartamentoResponse(int @return) {
-            this.@return = @return;
-        }
-    }
-    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface DepartamentoWSChannel : ClinicaWeb.ServiciosWS.DepartamentoWS, System.ServiceModel.IClientChannel {
     }
@@ -5135,26 +5135,26 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.eliminarDepartamentoResponse ClinicaWeb.ServiciosWS.DepartamentoWS.eliminarDepartamento(ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest request) {
-            return base.Channel.eliminarDepartamento(request);
+        ClinicaWeb.ServiciosWS.insertarDepartamentoResponse ClinicaWeb.ServiciosWS.DepartamentoWS.insertarDepartamento(ClinicaWeb.ServiciosWS.insertarDepartamentoRequest request) {
+            return base.Channel.insertarDepartamento(request);
         }
         
-        public int eliminarDepartamento(int idDepartamento) {
-            ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest();
-            inValue.idDepartamento = idDepartamento;
-            ClinicaWeb.ServiciosWS.eliminarDepartamentoResponse retVal = ((ClinicaWeb.ServiciosWS.DepartamentoWS)(this)).eliminarDepartamento(inValue);
+        public int insertarDepartamento(ClinicaWeb.ServiciosWS.departamento departamento) {
+            ClinicaWeb.ServiciosWS.insertarDepartamentoRequest inValue = new ClinicaWeb.ServiciosWS.insertarDepartamentoRequest();
+            inValue.departamento = departamento;
+            ClinicaWeb.ServiciosWS.insertarDepartamentoResponse retVal = ((ClinicaWeb.ServiciosWS.DepartamentoWS)(this)).insertarDepartamento(inValue);
             return retVal.@return;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarDepartamentoResponse> ClinicaWeb.ServiciosWS.DepartamentoWS.eliminarDepartamentoAsync(ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest request) {
-            return base.Channel.eliminarDepartamentoAsync(request);
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarDepartamentoResponse> ClinicaWeb.ServiciosWS.DepartamentoWS.insertarDepartamentoAsync(ClinicaWeb.ServiciosWS.insertarDepartamentoRequest request) {
+            return base.Channel.insertarDepartamentoAsync(request);
         }
         
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarDepartamentoResponse> eliminarDepartamentoAsync(int idDepartamento) {
-            ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest();
-            inValue.idDepartamento = idDepartamento;
-            return ((ClinicaWeb.ServiciosWS.DepartamentoWS)(this)).eliminarDepartamentoAsync(inValue);
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarDepartamentoResponse> insertarDepartamentoAsync(ClinicaWeb.ServiciosWS.departamento departamento) {
+            ClinicaWeb.ServiciosWS.insertarDepartamentoRequest inValue = new ClinicaWeb.ServiciosWS.insertarDepartamentoRequest();
+            inValue.departamento = departamento;
+            return ((ClinicaWeb.ServiciosWS.DepartamentoWS)(this)).insertarDepartamentoAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -5179,6 +5179,29 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.eliminarDepartamentoResponse ClinicaWeb.ServiciosWS.DepartamentoWS.eliminarDepartamento(ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest request) {
+            return base.Channel.eliminarDepartamento(request);
+        }
+        
+        public int eliminarDepartamento(int idDepartamento) {
+            ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest();
+            inValue.idDepartamento = idDepartamento;
+            ClinicaWeb.ServiciosWS.eliminarDepartamentoResponse retVal = ((ClinicaWeb.ServiciosWS.DepartamentoWS)(this)).eliminarDepartamento(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarDepartamentoResponse> ClinicaWeb.ServiciosWS.DepartamentoWS.eliminarDepartamentoAsync(ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest request) {
+            return base.Channel.eliminarDepartamentoAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarDepartamentoResponse> eliminarDepartamentoAsync(int idDepartamento) {
+            ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarDepartamentoRequest();
+            inValue.idDepartamento = idDepartamento;
+            return ((ClinicaWeb.ServiciosWS.DepartamentoWS)(this)).eliminarDepartamentoAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.modificarDepartamentoResponse ClinicaWeb.ServiciosWS.DepartamentoWS.modificarDepartamento(ClinicaWeb.ServiciosWS.modificarDepartamentoRequest request) {
             return base.Channel.modificarDepartamento(request);
         }
@@ -5200,52 +5223,11 @@ namespace ClinicaWeb.ServiciosWS {
             inValue.departamento = departamento;
             return ((ClinicaWeb.ServiciosWS.DepartamentoWS)(this)).modificarDepartamentoAsync(inValue);
         }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.insertarDepartamentoResponse ClinicaWeb.ServiciosWS.DepartamentoWS.insertarDepartamento(ClinicaWeb.ServiciosWS.insertarDepartamentoRequest request) {
-            return base.Channel.insertarDepartamento(request);
-        }
-        
-        public int insertarDepartamento(ClinicaWeb.ServiciosWS.departamento departamento) {
-            ClinicaWeb.ServiciosWS.insertarDepartamentoRequest inValue = new ClinicaWeb.ServiciosWS.insertarDepartamentoRequest();
-            inValue.departamento = departamento;
-            ClinicaWeb.ServiciosWS.insertarDepartamentoResponse retVal = ((ClinicaWeb.ServiciosWS.DepartamentoWS)(this)).insertarDepartamento(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarDepartamentoResponse> ClinicaWeb.ServiciosWS.DepartamentoWS.insertarDepartamentoAsync(ClinicaWeb.ServiciosWS.insertarDepartamentoRequest request) {
-            return base.Channel.insertarDepartamentoAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarDepartamentoResponse> insertarDepartamentoAsync(ClinicaWeb.ServiciosWS.departamento departamento) {
-            ClinicaWeb.ServiciosWS.insertarDepartamentoRequest inValue = new ClinicaWeb.ServiciosWS.insertarDepartamentoRequest();
-            inValue.departamento = departamento;
-            return ((ClinicaWeb.ServiciosWS.DepartamentoWS)(this)).insertarDepartamentoAsync(inValue);
-        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://services.pucp.edu.pe", ConfigurationName="ServiciosWS.CitaMedicaWS")]
     public interface CitaMedicaWS {
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitasPorFechaRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitasPorFechaResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.obtenerCitasPorFechaResponse obtenerCitasPorFecha(ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitasPorFechaRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitasPorFechaResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerCitasPorFechaResponse> obtenerCitasPorFechaAsync(ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest request);
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitaMedicaPorIdRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitaMedicaPorIdResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse obtenerCitaMedicaPorId(ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitaMedicaPorIdRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitaMedicaPorIdResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse> obtenerCitaMedicaPorIdAsync(ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicoRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicoResponse")]
@@ -5257,13 +5239,13 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarCitaMedicoResponse> modificarCitaMedicoAsync(ClinicaWeb.ServiciosWS.modificarCitaMedicoRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaResponse")]
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitasPorFechaRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitasPorFechaResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.modificarCitaMedicaResponse modificarCitaMedica(ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest request);
+        ClinicaWeb.ServiciosWS.obtenerCitasPorFechaResponse obtenerCitasPorFecha(ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarCitaMedicaResponse> modificarCitaMedicaAsync(ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest request);
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitasPorFechaRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitasPorFechaResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerCitasPorFechaResponse> obtenerCitasPorFechaAsync(ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasPorPacienteRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasPorPacienteResponse")]
@@ -5275,6 +5257,24 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarCitasPorPacienteResponse> listarCitasPorPacienteAsync(ClinicaWeb.ServiciosWS.listarCitasPorPacienteRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitaMedicaPorIdRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitaMedicaPorIdResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse obtenerCitaMedicaPorId(ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitaMedicaPorIdRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/obtenerCitaMedicaPorIdResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse> obtenerCitaMedicaPorIdAsync(ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.modificarCitaMedicaResponse modificarCitaMedica(ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarCitaMedicaResponse> modificarCitaMedicaAsync(ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/cancelarCitaMedicaRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/cancelarCitaMedicaResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -5284,15 +5284,6 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.cancelarCitaMedicaResponse> cancelarCitaMedicaAsync(ClinicaWeb.ServiciosWS.cancelarCitaMedicaRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasMedicasRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasMedicasResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.listarCitasMedicasResponse listarCitasMedicas(ClinicaWeb.ServiciosWS.listarCitasMedicasRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasMedicasRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasMedicasResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarCitasMedicasResponse> listarCitasMedicasAsync(ClinicaWeb.ServiciosWS.listarCitasMedicasRequest request);
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/eliminarCitaMedicaRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/eliminarCitaMedicaResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -5300,6 +5291,15 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/eliminarCitaMedicaRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/eliminarCitaMedicaResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarCitaMedicaResponse> eliminarCitaMedicaAsync(ClinicaWeb.ServiciosWS.eliminarCitaMedicaRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasMedicasRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasMedicasResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.listarCitasMedicasResponse listarCitasMedicas(ClinicaWeb.ServiciosWS.listarCitasMedicasRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasMedicasRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/listarCitasMedicasResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarCitasMedicasResponse> listarCitasMedicasAsync(ClinicaWeb.ServiciosWS.listarCitasMedicasRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/insertarCitaMedicaRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/insertarCitaMedicaResponse")]
@@ -5318,6 +5318,42 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaPacienteRequest", ReplyAction="http://services.pucp.edu.pe/CitaMedicaWS/modificarCitaMedicaPacienteResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarCitaMedicaPacienteResponse> modificarCitaMedicaPacienteAsync(ClinicaWeb.ServiciosWS.modificarCitaMedicaPacienteRequest request);
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarCitaMedico", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class modificarCitaMedicoRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.citaMedica citaMedica;
+        
+        public modificarCitaMedicoRequest() {
+        }
+        
+        public modificarCitaMedicoRequest(ClinicaWeb.ServiciosWS.citaMedica citaMedica) {
+            this.citaMedica = citaMedica;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarCitaMedicoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class modificarCitaMedicoResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int @return;
+        
+        public modificarCitaMedicoResponse() {
+        }
+        
+        public modificarCitaMedicoResponse(int @return) {
+            this.@return = @return;
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -5364,6 +5400,42 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarCitasPorPaciente", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarCitasPorPacienteRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public string codigoPaciente;
+        
+        public listarCitasPorPacienteRequest() {
+        }
+        
+        public listarCitasPorPacienteRequest(string codigoPaciente) {
+            this.codigoPaciente = codigoPaciente;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarCitasPorPacienteResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarCitasPorPacienteResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.citaMedica[] @return;
+        
+        public listarCitasPorPacienteResponse() {
+        }
+        
+        public listarCitasPorPacienteResponse(ClinicaWeb.ServiciosWS.citaMedica[] @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerCitaMedicaPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
     public partial class obtenerCitaMedicaPorIdRequest {
         
@@ -5393,42 +5465,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         public obtenerCitaMedicaPorIdResponse(ClinicaWeb.ServiciosWS.citaMedica @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarCitaMedico", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class modificarCitaMedicoRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.citaMedica citaMedica;
-        
-        public modificarCitaMedicoRequest() {
-        }
-        
-        public modificarCitaMedicoRequest(ClinicaWeb.ServiciosWS.citaMedica citaMedica) {
-            this.citaMedica = citaMedica;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarCitaMedicoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class modificarCitaMedicoResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int @return;
-        
-        public modificarCitaMedicoResponse() {
-        }
-        
-        public modificarCitaMedicoResponse(int @return) {
             this.@return = @return;
         }
     }
@@ -5472,42 +5508,6 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarCitasPorPaciente", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarCitasPorPacienteRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public string codigoPaciente;
-        
-        public listarCitasPorPacienteRequest() {
-        }
-        
-        public listarCitasPorPacienteRequest(string codigoPaciente) {
-            this.codigoPaciente = codigoPaciente;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarCitasPorPacienteResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarCitasPorPacienteResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.citaMedica[] @return;
-        
-        public listarCitasPorPacienteResponse() {
-        }
-        
-        public listarCitasPorPacienteResponse(ClinicaWeb.ServiciosWS.citaMedica[] @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(WrapperName="cancelarCitaMedica", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
     public partial class cancelarCitaMedicaRequest {
         
@@ -5544,34 +5544,6 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarCitasMedicas", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarCitasMedicasRequest {
-        
-        public listarCitasMedicasRequest() {
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarCitasMedicasResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarCitasMedicasResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.citaMedica[] @return;
-        
-        public listarCitasMedicasResponse() {
-        }
-        
-        public listarCitasMedicasResponse(ClinicaWeb.ServiciosWS.citaMedica[] @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarCitaMedica", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
     public partial class eliminarCitaMedicaRequest {
         
@@ -5601,6 +5573,34 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         public eliminarCitaMedicaResponse(int @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarCitasMedicas", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarCitasMedicasRequest {
+        
+        public listarCitasMedicasRequest() {
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarCitasMedicasResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarCitasMedicasResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.citaMedica[] @return;
+        
+        public listarCitasMedicasResponse() {
+        }
+        
+        public listarCitasMedicasResponse(ClinicaWeb.ServiciosWS.citaMedica[] @return) {
             this.@return = @return;
         }
     }
@@ -5705,54 +5705,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.obtenerCitasPorFechaResponse ClinicaWeb.ServiciosWS.CitaMedicaWS.obtenerCitasPorFecha(ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest request) {
-            return base.Channel.obtenerCitasPorFecha(request);
-        }
-        
-        public ClinicaWeb.ServiciosWS.citaMedica[] obtenerCitasPorFecha(System.DateTime fechaInicio, System.DateTime fechaFin) {
-            ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest inValue = new ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest();
-            inValue.fechaInicio = fechaInicio;
-            inValue.fechaFin = fechaFin;
-            ClinicaWeb.ServiciosWS.obtenerCitasPorFechaResponse retVal = ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).obtenerCitasPorFecha(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerCitasPorFechaResponse> ClinicaWeb.ServiciosWS.CitaMedicaWS.obtenerCitasPorFechaAsync(ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest request) {
-            return base.Channel.obtenerCitasPorFechaAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerCitasPorFechaResponse> obtenerCitasPorFechaAsync(System.DateTime fechaInicio, System.DateTime fechaFin) {
-            ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest inValue = new ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest();
-            inValue.fechaInicio = fechaInicio;
-            inValue.fechaFin = fechaFin;
-            return ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).obtenerCitasPorFechaAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse ClinicaWeb.ServiciosWS.CitaMedicaWS.obtenerCitaMedicaPorId(ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest request) {
-            return base.Channel.obtenerCitaMedicaPorId(request);
-        }
-        
-        public ClinicaWeb.ServiciosWS.citaMedica obtenerCitaMedicaPorId(int idCitaMedica) {
-            ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest();
-            inValue.idCitaMedica = idCitaMedica;
-            ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse retVal = ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).obtenerCitaMedicaPorId(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse> ClinicaWeb.ServiciosWS.CitaMedicaWS.obtenerCitaMedicaPorIdAsync(ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest request) {
-            return base.Channel.obtenerCitaMedicaPorIdAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse> obtenerCitaMedicaPorIdAsync(int idCitaMedica) {
-            ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest();
-            inValue.idCitaMedica = idCitaMedica;
-            return ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).obtenerCitaMedicaPorIdAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.modificarCitaMedicoResponse ClinicaWeb.ServiciosWS.CitaMedicaWS.modificarCitaMedico(ClinicaWeb.ServiciosWS.modificarCitaMedicoRequest request) {
             return base.Channel.modificarCitaMedico(request);
         }
@@ -5776,26 +5728,28 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.modificarCitaMedicaResponse ClinicaWeb.ServiciosWS.CitaMedicaWS.modificarCitaMedica(ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest request) {
-            return base.Channel.modificarCitaMedica(request);
+        ClinicaWeb.ServiciosWS.obtenerCitasPorFechaResponse ClinicaWeb.ServiciosWS.CitaMedicaWS.obtenerCitasPorFecha(ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest request) {
+            return base.Channel.obtenerCitasPorFecha(request);
         }
         
-        public int modificarCitaMedica(ClinicaWeb.ServiciosWS.citaMedica citaMedica) {
-            ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest inValue = new ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest();
-            inValue.citaMedica = citaMedica;
-            ClinicaWeb.ServiciosWS.modificarCitaMedicaResponse retVal = ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).modificarCitaMedica(inValue);
+        public ClinicaWeb.ServiciosWS.citaMedica[] obtenerCitasPorFecha(System.DateTime fechaInicio, System.DateTime fechaFin) {
+            ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest inValue = new ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest();
+            inValue.fechaInicio = fechaInicio;
+            inValue.fechaFin = fechaFin;
+            ClinicaWeb.ServiciosWS.obtenerCitasPorFechaResponse retVal = ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).obtenerCitasPorFecha(inValue);
             return retVal.@return;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarCitaMedicaResponse> ClinicaWeb.ServiciosWS.CitaMedicaWS.modificarCitaMedicaAsync(ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest request) {
-            return base.Channel.modificarCitaMedicaAsync(request);
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerCitasPorFechaResponse> ClinicaWeb.ServiciosWS.CitaMedicaWS.obtenerCitasPorFechaAsync(ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest request) {
+            return base.Channel.obtenerCitasPorFechaAsync(request);
         }
         
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarCitaMedicaResponse> modificarCitaMedicaAsync(ClinicaWeb.ServiciosWS.citaMedica citaMedica) {
-            ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest inValue = new ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest();
-            inValue.citaMedica = citaMedica;
-            return ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).modificarCitaMedicaAsync(inValue);
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerCitasPorFechaResponse> obtenerCitasPorFechaAsync(System.DateTime fechaInicio, System.DateTime fechaFin) {
+            ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest inValue = new ClinicaWeb.ServiciosWS.obtenerCitasPorFechaRequest();
+            inValue.fechaInicio = fechaInicio;
+            inValue.fechaFin = fechaFin;
+            return ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).obtenerCitasPorFechaAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -5822,6 +5776,52 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse ClinicaWeb.ServiciosWS.CitaMedicaWS.obtenerCitaMedicaPorId(ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest request) {
+            return base.Channel.obtenerCitaMedicaPorId(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.citaMedica obtenerCitaMedicaPorId(int idCitaMedica) {
+            ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest();
+            inValue.idCitaMedica = idCitaMedica;
+            ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse retVal = ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).obtenerCitaMedicaPorId(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse> ClinicaWeb.ServiciosWS.CitaMedicaWS.obtenerCitaMedicaPorIdAsync(ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest request) {
+            return base.Channel.obtenerCitaMedicaPorIdAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdResponse> obtenerCitaMedicaPorIdAsync(int idCitaMedica) {
+            ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerCitaMedicaPorIdRequest();
+            inValue.idCitaMedica = idCitaMedica;
+            return ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).obtenerCitaMedicaPorIdAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.modificarCitaMedicaResponse ClinicaWeb.ServiciosWS.CitaMedicaWS.modificarCitaMedica(ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest request) {
+            return base.Channel.modificarCitaMedica(request);
+        }
+        
+        public int modificarCitaMedica(ClinicaWeb.ServiciosWS.citaMedica citaMedica) {
+            ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest inValue = new ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest();
+            inValue.citaMedica = citaMedica;
+            ClinicaWeb.ServiciosWS.modificarCitaMedicaResponse retVal = ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).modificarCitaMedica(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarCitaMedicaResponse> ClinicaWeb.ServiciosWS.CitaMedicaWS.modificarCitaMedicaAsync(ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest request) {
+            return base.Channel.modificarCitaMedicaAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarCitaMedicaResponse> modificarCitaMedicaAsync(ClinicaWeb.ServiciosWS.citaMedica citaMedica) {
+            ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest inValue = new ClinicaWeb.ServiciosWS.modificarCitaMedicaRequest();
+            inValue.citaMedica = citaMedica;
+            return ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).modificarCitaMedicaAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.cancelarCitaMedicaResponse ClinicaWeb.ServiciosWS.CitaMedicaWS.cancelarCitaMedica(ClinicaWeb.ServiciosWS.cancelarCitaMedicaRequest request) {
             return base.Channel.cancelarCitaMedica(request);
         }
@@ -5845,27 +5845,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.listarCitasMedicasResponse ClinicaWeb.ServiciosWS.CitaMedicaWS.listarCitasMedicas(ClinicaWeb.ServiciosWS.listarCitasMedicasRequest request) {
-            return base.Channel.listarCitasMedicas(request);
-        }
-        
-        public ClinicaWeb.ServiciosWS.citaMedica[] listarCitasMedicas() {
-            ClinicaWeb.ServiciosWS.listarCitasMedicasRequest inValue = new ClinicaWeb.ServiciosWS.listarCitasMedicasRequest();
-            ClinicaWeb.ServiciosWS.listarCitasMedicasResponse retVal = ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).listarCitasMedicas(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarCitasMedicasResponse> ClinicaWeb.ServiciosWS.CitaMedicaWS.listarCitasMedicasAsync(ClinicaWeb.ServiciosWS.listarCitasMedicasRequest request) {
-            return base.Channel.listarCitasMedicasAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarCitasMedicasResponse> listarCitasMedicasAsync() {
-            ClinicaWeb.ServiciosWS.listarCitasMedicasRequest inValue = new ClinicaWeb.ServiciosWS.listarCitasMedicasRequest();
-            return ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).listarCitasMedicasAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.eliminarCitaMedicaResponse ClinicaWeb.ServiciosWS.CitaMedicaWS.eliminarCitaMedica(ClinicaWeb.ServiciosWS.eliminarCitaMedicaRequest request) {
             return base.Channel.eliminarCitaMedica(request);
         }
@@ -5886,6 +5865,27 @@ namespace ClinicaWeb.ServiciosWS {
             ClinicaWeb.ServiciosWS.eliminarCitaMedicaRequest inValue = new ClinicaWeb.ServiciosWS.eliminarCitaMedicaRequest();
             inValue.idCitaMedica = idCitaMedica;
             return ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).eliminarCitaMedicaAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.listarCitasMedicasResponse ClinicaWeb.ServiciosWS.CitaMedicaWS.listarCitasMedicas(ClinicaWeb.ServiciosWS.listarCitasMedicasRequest request) {
+            return base.Channel.listarCitasMedicas(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.citaMedica[] listarCitasMedicas() {
+            ClinicaWeb.ServiciosWS.listarCitasMedicasRequest inValue = new ClinicaWeb.ServiciosWS.listarCitasMedicasRequest();
+            ClinicaWeb.ServiciosWS.listarCitasMedicasResponse retVal = ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).listarCitasMedicas(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarCitasMedicasResponse> ClinicaWeb.ServiciosWS.CitaMedicaWS.listarCitasMedicasAsync(ClinicaWeb.ServiciosWS.listarCitasMedicasRequest request) {
+            return base.Channel.listarCitasMedicasAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarCitasMedicasResponse> listarCitasMedicasAsync() {
+            ClinicaWeb.ServiciosWS.listarCitasMedicasRequest inValue = new ClinicaWeb.ServiciosWS.listarCitasMedicasRequest();
+            return ((ClinicaWeb.ServiciosWS.CitaMedicaWS)(this)).listarCitasMedicasAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -5940,24 +5940,6 @@ namespace ClinicaWeb.ServiciosWS {
     public interface EmpresaWS {
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/EmpresaWS/listarEmpresaRequest", ReplyAction="http://services.pucp.edu.pe/EmpresaWS/listarEmpresaResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.listarEmpresaResponse listarEmpresa(ClinicaWeb.ServiciosWS.listarEmpresaRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/EmpresaWS/listarEmpresaRequest", ReplyAction="http://services.pucp.edu.pe/EmpresaWS/listarEmpresaResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarEmpresaResponse> listarEmpresaAsync(ClinicaWeb.ServiciosWS.listarEmpresaRequest request);
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaRequest", ReplyAction="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.eliminarEmpresaResponse eliminarEmpresa(ClinicaWeb.ServiciosWS.eliminarEmpresaRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaRequest", ReplyAction="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarEmpresaResponse> eliminarEmpresaAsync(ClinicaWeb.ServiciosWS.eliminarEmpresaRequest request);
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/EmpresaWS/insertarEmpresaRequest", ReplyAction="http://services.pucp.edu.pe/EmpresaWS/insertarEmpresaResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -5974,70 +5956,24 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/EmpresaWS/modificarEmpresaRequest", ReplyAction="http://services.pucp.edu.pe/EmpresaWS/modificarEmpresaResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarEmpresaResponse> modificarEmpresaAsync(ClinicaWeb.ServiciosWS.modificarEmpresaRequest request);
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarEmpresa", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarEmpresaRequest {
         
-        public listarEmpresaRequest() {
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarEmpresaResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarEmpresaResponse {
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/EmpresaWS/listarEmpresaRequest", ReplyAction="http://services.pucp.edu.pe/EmpresaWS/listarEmpresaResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.listarEmpresaResponse listarEmpresa(ClinicaWeb.ServiciosWS.listarEmpresaRequest request);
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.empresa @return;
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/EmpresaWS/listarEmpresaRequest", ReplyAction="http://services.pucp.edu.pe/EmpresaWS/listarEmpresaResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarEmpresaResponse> listarEmpresaAsync(ClinicaWeb.ServiciosWS.listarEmpresaRequest request);
         
-        public listarEmpresaResponse() {
-        }
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaRequest", ReplyAction="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.eliminarEmpresaResponse eliminarEmpresa(ClinicaWeb.ServiciosWS.eliminarEmpresaRequest request);
         
-        public listarEmpresaResponse(ClinicaWeb.ServiciosWS.empresa @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarEmpresa", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarEmpresaRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int idEmpresa;
-        
-        public eliminarEmpresaRequest() {
-        }
-        
-        public eliminarEmpresaRequest(int idEmpresa) {
-            this.idEmpresa = idEmpresa;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarEmpresaResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarEmpresaResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int @return;
-        
-        public eliminarEmpresaResponse() {
-        }
-        
-        public eliminarEmpresaResponse(int @return) {
-            this.@return = @return;
-        }
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaRequest", ReplyAction="http://services.pucp.edu.pe/EmpresaWS/eliminarEmpresaResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarEmpresaResponse> eliminarEmpresaAsync(ClinicaWeb.ServiciosWS.eliminarEmpresaRequest request);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -6112,6 +6048,70 @@ namespace ClinicaWeb.ServiciosWS {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarEmpresa", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarEmpresaRequest {
+        
+        public listarEmpresaRequest() {
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarEmpresaResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarEmpresaResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.empresa @return;
+        
+        public listarEmpresaResponse() {
+        }
+        
+        public listarEmpresaResponse(ClinicaWeb.ServiciosWS.empresa @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarEmpresa", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarEmpresaRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int idEmpresa;
+        
+        public eliminarEmpresaRequest() {
+        }
+        
+        public eliminarEmpresaRequest(int idEmpresa) {
+            this.idEmpresa = idEmpresa;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarEmpresaResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarEmpresaResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int @return;
+        
+        public eliminarEmpresaResponse() {
+        }
+        
+        public eliminarEmpresaResponse(int @return) {
+            this.@return = @return;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface EmpresaWSChannel : ClinicaWeb.ServiciosWS.EmpresaWS, System.ServiceModel.IClientChannel {
     }
@@ -6137,50 +6137,6 @@ namespace ClinicaWeb.ServiciosWS {
         
         public EmpresaWSClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
                 base(binding, remoteAddress) {
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.listarEmpresaResponse ClinicaWeb.ServiciosWS.EmpresaWS.listarEmpresa(ClinicaWeb.ServiciosWS.listarEmpresaRequest request) {
-            return base.Channel.listarEmpresa(request);
-        }
-        
-        public ClinicaWeb.ServiciosWS.empresa listarEmpresa() {
-            ClinicaWeb.ServiciosWS.listarEmpresaRequest inValue = new ClinicaWeb.ServiciosWS.listarEmpresaRequest();
-            ClinicaWeb.ServiciosWS.listarEmpresaResponse retVal = ((ClinicaWeb.ServiciosWS.EmpresaWS)(this)).listarEmpresa(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarEmpresaResponse> ClinicaWeb.ServiciosWS.EmpresaWS.listarEmpresaAsync(ClinicaWeb.ServiciosWS.listarEmpresaRequest request) {
-            return base.Channel.listarEmpresaAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarEmpresaResponse> listarEmpresaAsync() {
-            ClinicaWeb.ServiciosWS.listarEmpresaRequest inValue = new ClinicaWeb.ServiciosWS.listarEmpresaRequest();
-            return ((ClinicaWeb.ServiciosWS.EmpresaWS)(this)).listarEmpresaAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.eliminarEmpresaResponse ClinicaWeb.ServiciosWS.EmpresaWS.eliminarEmpresa(ClinicaWeb.ServiciosWS.eliminarEmpresaRequest request) {
-            return base.Channel.eliminarEmpresa(request);
-        }
-        
-        public int eliminarEmpresa(int idEmpresa) {
-            ClinicaWeb.ServiciosWS.eliminarEmpresaRequest inValue = new ClinicaWeb.ServiciosWS.eliminarEmpresaRequest();
-            inValue.idEmpresa = idEmpresa;
-            ClinicaWeb.ServiciosWS.eliminarEmpresaResponse retVal = ((ClinicaWeb.ServiciosWS.EmpresaWS)(this)).eliminarEmpresa(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarEmpresaResponse> ClinicaWeb.ServiciosWS.EmpresaWS.eliminarEmpresaAsync(ClinicaWeb.ServiciosWS.eliminarEmpresaRequest request) {
-            return base.Channel.eliminarEmpresaAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarEmpresaResponse> eliminarEmpresaAsync(int idEmpresa) {
-            ClinicaWeb.ServiciosWS.eliminarEmpresaRequest inValue = new ClinicaWeb.ServiciosWS.eliminarEmpresaRequest();
-            inValue.idEmpresa = idEmpresa;
-            return ((ClinicaWeb.ServiciosWS.EmpresaWS)(this)).eliminarEmpresaAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -6228,11 +6184,73 @@ namespace ClinicaWeb.ServiciosWS {
             inValue.diagnostico = diagnostico;
             return ((ClinicaWeb.ServiciosWS.EmpresaWS)(this)).modificarEmpresaAsync(inValue);
         }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.listarEmpresaResponse ClinicaWeb.ServiciosWS.EmpresaWS.listarEmpresa(ClinicaWeb.ServiciosWS.listarEmpresaRequest request) {
+            return base.Channel.listarEmpresa(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.empresa listarEmpresa() {
+            ClinicaWeb.ServiciosWS.listarEmpresaRequest inValue = new ClinicaWeb.ServiciosWS.listarEmpresaRequest();
+            ClinicaWeb.ServiciosWS.listarEmpresaResponse retVal = ((ClinicaWeb.ServiciosWS.EmpresaWS)(this)).listarEmpresa(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarEmpresaResponse> ClinicaWeb.ServiciosWS.EmpresaWS.listarEmpresaAsync(ClinicaWeb.ServiciosWS.listarEmpresaRequest request) {
+            return base.Channel.listarEmpresaAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarEmpresaResponse> listarEmpresaAsync() {
+            ClinicaWeb.ServiciosWS.listarEmpresaRequest inValue = new ClinicaWeb.ServiciosWS.listarEmpresaRequest();
+            return ((ClinicaWeb.ServiciosWS.EmpresaWS)(this)).listarEmpresaAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.eliminarEmpresaResponse ClinicaWeb.ServiciosWS.EmpresaWS.eliminarEmpresa(ClinicaWeb.ServiciosWS.eliminarEmpresaRequest request) {
+            return base.Channel.eliminarEmpresa(request);
+        }
+        
+        public int eliminarEmpresa(int idEmpresa) {
+            ClinicaWeb.ServiciosWS.eliminarEmpresaRequest inValue = new ClinicaWeb.ServiciosWS.eliminarEmpresaRequest();
+            inValue.idEmpresa = idEmpresa;
+            ClinicaWeb.ServiciosWS.eliminarEmpresaResponse retVal = ((ClinicaWeb.ServiciosWS.EmpresaWS)(this)).eliminarEmpresa(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarEmpresaResponse> ClinicaWeb.ServiciosWS.EmpresaWS.eliminarEmpresaAsync(ClinicaWeb.ServiciosWS.eliminarEmpresaRequest request) {
+            return base.Channel.eliminarEmpresaAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarEmpresaResponse> eliminarEmpresaAsync(int idEmpresa) {
+            ClinicaWeb.ServiciosWS.eliminarEmpresaRequest inValue = new ClinicaWeb.ServiciosWS.eliminarEmpresaRequest();
+            inValue.idEmpresa = idEmpresa;
+            return ((ClinicaWeb.ServiciosWS.EmpresaWS)(this)).eliminarEmpresaAsync(inValue);
+        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://services.pucp.edu.pe", ConfigurationName="ServiciosWS.AdministradorWS")]
     public interface AdministradorWS {
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorRequest", ReplyAction="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.listarAdministradorResponse listarAdministrador(ClinicaWeb.ServiciosWS.listarAdministradorRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorRequest", ReplyAction="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarAdministradorResponse> listarAdministradorAsync(ClinicaWeb.ServiciosWS.listarAdministradorRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdRequest", ReplyAction="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdResponse obtenerAdministradorPorId(ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdRequest", ReplyAction="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdResponse> obtenerAdministradorPorIdAsync(ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/AdministradorWS/insertarAdministradorRequest", ReplyAction="http://services.pucp.edu.pe/AdministradorWS/insertarAdministradorResponse")]
@@ -6253,15 +6271,6 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarAdministradorResponse> modificarAdministradorAsync(ClinicaWeb.ServiciosWS.modificarAdministradorRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdRequest", ReplyAction="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdResponse obtenerAdministradorPorId(ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdRequest", ReplyAction="http://services.pucp.edu.pe/AdministradorWS/obtenerAdministradorPorIdResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdResponse> obtenerAdministradorPorIdAsync(ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest request);
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/AdministradorWS/eliminarAdministradorRequest", ReplyAction="http://services.pucp.edu.pe/AdministradorWS/eliminarAdministradorResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -6269,15 +6278,70 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/AdministradorWS/eliminarAdministradorRequest", ReplyAction="http://services.pucp.edu.pe/AdministradorWS/eliminarAdministradorResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarAdministradorResponse> eliminarAdministradorAsync(ClinicaWeb.ServiciosWS.eliminarAdministradorRequest request);
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarAdministrador", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarAdministradorRequest {
         
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorRequest", ReplyAction="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.listarAdministradorResponse listarAdministrador(ClinicaWeb.ServiciosWS.listarAdministradorRequest request);
+        public listarAdministradorRequest() {
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarAdministradorResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarAdministradorResponse {
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorRequest", ReplyAction="http://services.pucp.edu.pe/AdministradorWS/listarAdministradorResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarAdministradorResponse> listarAdministradorAsync(ClinicaWeb.ServiciosWS.listarAdministradorRequest request);
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.administrador[] @return;
+        
+        public listarAdministradorResponse() {
+        }
+        
+        public listarAdministradorResponse(ClinicaWeb.ServiciosWS.administrador[] @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerAdministradorPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerAdministradorPorIdRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public string idAdministrador;
+        
+        public obtenerAdministradorPorIdRequest() {
+        }
+        
+        public obtenerAdministradorPorIdRequest(string idAdministrador) {
+            this.idAdministrador = idAdministrador;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerAdministradorPorIdResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerAdministradorPorIdResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.administrador @return;
+        
+        public obtenerAdministradorPorIdResponse() {
+        }
+        
+        public obtenerAdministradorPorIdResponse(ClinicaWeb.ServiciosWS.administrador @return) {
+            this.@return = @return;
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -6355,42 +6419,6 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerAdministradorPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class obtenerAdministradorPorIdRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public string idAdministrador;
-        
-        public obtenerAdministradorPorIdRequest() {
-        }
-        
-        public obtenerAdministradorPorIdRequest(string idAdministrador) {
-            this.idAdministrador = idAdministrador;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerAdministradorPorIdResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class obtenerAdministradorPorIdResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.administrador @return;
-        
-        public obtenerAdministradorPorIdResponse() {
-        }
-        
-        public obtenerAdministradorPorIdResponse(ClinicaWeb.ServiciosWS.administrador @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarAdministrador", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
     public partial class eliminarAdministradorRequest {
         
@@ -6424,34 +6452,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
     }
     
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarAdministrador", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarAdministradorRequest {
-        
-        public listarAdministradorRequest() {
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarAdministradorResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarAdministradorResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.administrador[] @return;
-        
-        public listarAdministradorResponse() {
-        }
-        
-        public listarAdministradorResponse(ClinicaWeb.ServiciosWS.administrador[] @return) {
-            this.@return = @return;
-        }
-    }
-    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface AdministradorWSChannel : ClinicaWeb.ServiciosWS.AdministradorWS, System.ServiceModel.IClientChannel {
     }
@@ -6477,6 +6477,50 @@ namespace ClinicaWeb.ServiciosWS {
         
         public AdministradorWSClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
                 base(binding, remoteAddress) {
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.listarAdministradorResponse ClinicaWeb.ServiciosWS.AdministradorWS.listarAdministrador(ClinicaWeb.ServiciosWS.listarAdministradorRequest request) {
+            return base.Channel.listarAdministrador(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.administrador[] listarAdministrador() {
+            ClinicaWeb.ServiciosWS.listarAdministradorRequest inValue = new ClinicaWeb.ServiciosWS.listarAdministradorRequest();
+            ClinicaWeb.ServiciosWS.listarAdministradorResponse retVal = ((ClinicaWeb.ServiciosWS.AdministradorWS)(this)).listarAdministrador(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarAdministradorResponse> ClinicaWeb.ServiciosWS.AdministradorWS.listarAdministradorAsync(ClinicaWeb.ServiciosWS.listarAdministradorRequest request) {
+            return base.Channel.listarAdministradorAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarAdministradorResponse> listarAdministradorAsync() {
+            ClinicaWeb.ServiciosWS.listarAdministradorRequest inValue = new ClinicaWeb.ServiciosWS.listarAdministradorRequest();
+            return ((ClinicaWeb.ServiciosWS.AdministradorWS)(this)).listarAdministradorAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdResponse ClinicaWeb.ServiciosWS.AdministradorWS.obtenerAdministradorPorId(ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest request) {
+            return base.Channel.obtenerAdministradorPorId(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.administrador obtenerAdministradorPorId(string idAdministrador) {
+            ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest();
+            inValue.idAdministrador = idAdministrador;
+            ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdResponse retVal = ((ClinicaWeb.ServiciosWS.AdministradorWS)(this)).obtenerAdministradorPorId(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdResponse> ClinicaWeb.ServiciosWS.AdministradorWS.obtenerAdministradorPorIdAsync(ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest request) {
+            return base.Channel.obtenerAdministradorPorIdAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdResponse> obtenerAdministradorPorIdAsync(string idAdministrador) {
+            ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest();
+            inValue.idAdministrador = idAdministrador;
+            return ((ClinicaWeb.ServiciosWS.AdministradorWS)(this)).obtenerAdministradorPorIdAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -6526,29 +6570,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdResponse ClinicaWeb.ServiciosWS.AdministradorWS.obtenerAdministradorPorId(ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest request) {
-            return base.Channel.obtenerAdministradorPorId(request);
-        }
-        
-        public ClinicaWeb.ServiciosWS.administrador obtenerAdministradorPorId(string idAdministrador) {
-            ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest();
-            inValue.idAdministrador = idAdministrador;
-            ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdResponse retVal = ((ClinicaWeb.ServiciosWS.AdministradorWS)(this)).obtenerAdministradorPorId(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdResponse> ClinicaWeb.ServiciosWS.AdministradorWS.obtenerAdministradorPorIdAsync(ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest request) {
-            return base.Channel.obtenerAdministradorPorIdAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdResponse> obtenerAdministradorPorIdAsync(string idAdministrador) {
-            ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest inValue = new ClinicaWeb.ServiciosWS.obtenerAdministradorPorIdRequest();
-            inValue.idAdministrador = idAdministrador;
-            return ((ClinicaWeb.ServiciosWS.AdministradorWS)(this)).obtenerAdministradorPorIdAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.eliminarAdministradorResponse ClinicaWeb.ServiciosWS.AdministradorWS.eliminarAdministrador(ClinicaWeb.ServiciosWS.eliminarAdministradorRequest request) {
             return base.Channel.eliminarAdministrador(request);
         }
@@ -6569,27 +6590,6 @@ namespace ClinicaWeb.ServiciosWS {
             ClinicaWeb.ServiciosWS.eliminarAdministradorRequest inValue = new ClinicaWeb.ServiciosWS.eliminarAdministradorRequest();
             inValue.idAdministrador = idAdministrador;
             return ((ClinicaWeb.ServiciosWS.AdministradorWS)(this)).eliminarAdministradorAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.listarAdministradorResponse ClinicaWeb.ServiciosWS.AdministradorWS.listarAdministrador(ClinicaWeb.ServiciosWS.listarAdministradorRequest request) {
-            return base.Channel.listarAdministrador(request);
-        }
-        
-        public ClinicaWeb.ServiciosWS.administrador[] listarAdministrador() {
-            ClinicaWeb.ServiciosWS.listarAdministradorRequest inValue = new ClinicaWeb.ServiciosWS.listarAdministradorRequest();
-            ClinicaWeb.ServiciosWS.listarAdministradorResponse retVal = ((ClinicaWeb.ServiciosWS.AdministradorWS)(this)).listarAdministrador(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarAdministradorResponse> ClinicaWeb.ServiciosWS.AdministradorWS.listarAdministradorAsync(ClinicaWeb.ServiciosWS.listarAdministradorRequest request) {
-            return base.Channel.listarAdministradorAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarAdministradorResponse> listarAdministradorAsync() {
-            ClinicaWeb.ServiciosWS.listarAdministradorRequest inValue = new ClinicaWeb.ServiciosWS.listarAdministradorRequest();
-            return ((ClinicaWeb.ServiciosWS.AdministradorWS)(this)).listarAdministradorAsync(inValue);
         }
     }
     
@@ -6616,15 +6616,6 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarMedicoResponse> insertarMedicoAsync(ClinicaWeb.ServiciosWS.insertarMedicoRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.eliminarMedicoResponse eliminarMedico(ClinicaWeb.ServiciosWS.eliminarMedicoRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarMedicoResponse> eliminarMedicoAsync(ClinicaWeb.ServiciosWS.eliminarMedicoRequest request);
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoXUserRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoXUserResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -6634,13 +6625,22 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerMedicoXUserResponse> obtenerMedicoXUserAsync(ClinicaWeb.ServiciosWS.obtenerMedicoXUserRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/modificarMedicoResponse")]
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.modificarMedicoResponse modificarMedico(ClinicaWeb.ServiciosWS.modificarMedicoRequest request);
+        ClinicaWeb.ServiciosWS.obtenerMedicoPorIdResponse obtenerMedicoPorId(ClinicaWeb.ServiciosWS.obtenerMedicoPorIdRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/modificarMedicoResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarMedicoResponse> modificarMedicoAsync(ClinicaWeb.ServiciosWS.modificarMedicoRequest request);
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerMedicoPorIdResponse> obtenerMedicoPorIdAsync(ClinicaWeb.ServiciosWS.obtenerMedicoPorIdRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.eliminarMedicoResponse eliminarMedico(ClinicaWeb.ServiciosWS.eliminarMedicoRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/eliminarMedicoResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarMedicoResponse> eliminarMedicoAsync(ClinicaWeb.ServiciosWS.eliminarMedicoRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/listarMedicoRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/listarMedicoResponse")]
@@ -6652,13 +6652,13 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarMedicoResponse> listarMedicoAsync(ClinicaWeb.ServiciosWS.listarMedicoRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdResponse")]
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/modificarMedicoResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.obtenerMedicoPorIdResponse obtenerMedicoPorId(ClinicaWeb.ServiciosWS.obtenerMedicoPorIdRequest request);
+        ClinicaWeb.ServiciosWS.modificarMedicoResponse modificarMedico(ClinicaWeb.ServiciosWS.modificarMedicoRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/obtenerMedicoPorIdResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerMedicoPorIdResponse> obtenerMedicoPorIdAsync(ClinicaWeb.ServiciosWS.obtenerMedicoPorIdRequest request);
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/MedicoWS/modificarMedicoRequest", ReplyAction="http://services.pucp.edu.pe/MedicoWS/modificarMedicoResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarMedicoResponse> modificarMedicoAsync(ClinicaWeb.ServiciosWS.modificarMedicoRequest request);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -6746,42 +6746,6 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarMedico", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarMedicoRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public string idMedico;
-        
-        public eliminarMedicoRequest() {
-        }
-        
-        public eliminarMedicoRequest(string idMedico) {
-            this.idMedico = idMedico;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarMedicoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarMedicoResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int @return;
-        
-        public eliminarMedicoResponse() {
-        }
-        
-        public eliminarMedicoResponse(int @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerMedicoXUser", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
     public partial class obtenerMedicoXUserRequest {
         
@@ -6818,35 +6782,71 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarMedico", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class modificarMedicoRequest {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerMedicoPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerMedicoPorIdRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.medico medico;
+        public string idMedico;
         
-        public modificarMedicoRequest() {
+        public obtenerMedicoPorIdRequest() {
         }
         
-        public modificarMedicoRequest(ClinicaWeb.ServiciosWS.medico medico) {
-            this.medico = medico;
+        public obtenerMedicoPorIdRequest(string idMedico) {
+            this.idMedico = idMedico;
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarMedicoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class modificarMedicoResponse {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerMedicoPorIdResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class obtenerMedicoPorIdResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.medico @return;
+        
+        public obtenerMedicoPorIdResponse() {
+        }
+        
+        public obtenerMedicoPorIdResponse(ClinicaWeb.ServiciosWS.medico @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarMedico", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarMedicoRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public string idMedico;
+        
+        public eliminarMedicoRequest() {
+        }
+        
+        public eliminarMedicoRequest(string idMedico) {
+            this.idMedico = idMedico;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarMedicoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarMedicoResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
         public int @return;
         
-        public modificarMedicoResponse() {
+        public eliminarMedicoResponse() {
         }
         
-        public modificarMedicoResponse(int @return) {
+        public eliminarMedicoResponse(int @return) {
             this.@return = @return;
         }
     }
@@ -6882,35 +6882,35 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerMedicoPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class obtenerMedicoPorIdRequest {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarMedico", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class modificarMedicoRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public string idMedico;
+        public ClinicaWeb.ServiciosWS.medico medico;
         
-        public obtenerMedicoPorIdRequest() {
+        public modificarMedicoRequest() {
         }
         
-        public obtenerMedicoPorIdRequest(string idMedico) {
-            this.idMedico = idMedico;
+        public modificarMedicoRequest(ClinicaWeb.ServiciosWS.medico medico) {
+            this.medico = medico;
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerMedicoPorIdResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class obtenerMedicoPorIdResponse {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="modificarMedicoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class modificarMedicoResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.medico @return;
+        public int @return;
         
-        public obtenerMedicoPorIdResponse() {
+        public modificarMedicoResponse() {
         }
         
-        public obtenerMedicoPorIdResponse(ClinicaWeb.ServiciosWS.medico @return) {
+        public modificarMedicoResponse(int @return) {
             this.@return = @return;
         }
     }
@@ -6993,29 +6993,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.eliminarMedicoResponse ClinicaWeb.ServiciosWS.MedicoWS.eliminarMedico(ClinicaWeb.ServiciosWS.eliminarMedicoRequest request) {
-            return base.Channel.eliminarMedico(request);
-        }
-        
-        public int eliminarMedico(string idMedico) {
-            ClinicaWeb.ServiciosWS.eliminarMedicoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarMedicoRequest();
-            inValue.idMedico = idMedico;
-            ClinicaWeb.ServiciosWS.eliminarMedicoResponse retVal = ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).eliminarMedico(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarMedicoResponse> ClinicaWeb.ServiciosWS.MedicoWS.eliminarMedicoAsync(ClinicaWeb.ServiciosWS.eliminarMedicoRequest request) {
-            return base.Channel.eliminarMedicoAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarMedicoResponse> eliminarMedicoAsync(string idMedico) {
-            ClinicaWeb.ServiciosWS.eliminarMedicoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarMedicoRequest();
-            inValue.idMedico = idMedico;
-            return ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).eliminarMedicoAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.obtenerMedicoXUserResponse ClinicaWeb.ServiciosWS.MedicoWS.obtenerMedicoXUser(ClinicaWeb.ServiciosWS.obtenerMedicoXUserRequest request) {
             return base.Channel.obtenerMedicoXUser(request);
         }
@@ -7036,50 +7013,6 @@ namespace ClinicaWeb.ServiciosWS {
             ClinicaWeb.ServiciosWS.obtenerMedicoXUserRequest inValue = new ClinicaWeb.ServiciosWS.obtenerMedicoXUserRequest();
             inValue.idMedico = idMedico;
             return ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).obtenerMedicoXUserAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.modificarMedicoResponse ClinicaWeb.ServiciosWS.MedicoWS.modificarMedico(ClinicaWeb.ServiciosWS.modificarMedicoRequest request) {
-            return base.Channel.modificarMedico(request);
-        }
-        
-        public int modificarMedico(ClinicaWeb.ServiciosWS.medico medico) {
-            ClinicaWeb.ServiciosWS.modificarMedicoRequest inValue = new ClinicaWeb.ServiciosWS.modificarMedicoRequest();
-            inValue.medico = medico;
-            ClinicaWeb.ServiciosWS.modificarMedicoResponse retVal = ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).modificarMedico(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarMedicoResponse> ClinicaWeb.ServiciosWS.MedicoWS.modificarMedicoAsync(ClinicaWeb.ServiciosWS.modificarMedicoRequest request) {
-            return base.Channel.modificarMedicoAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarMedicoResponse> modificarMedicoAsync(ClinicaWeb.ServiciosWS.medico medico) {
-            ClinicaWeb.ServiciosWS.modificarMedicoRequest inValue = new ClinicaWeb.ServiciosWS.modificarMedicoRequest();
-            inValue.medico = medico;
-            return ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).modificarMedicoAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.listarMedicoResponse ClinicaWeb.ServiciosWS.MedicoWS.listarMedico(ClinicaWeb.ServiciosWS.listarMedicoRequest request) {
-            return base.Channel.listarMedico(request);
-        }
-        
-        public ClinicaWeb.ServiciosWS.medico[] listarMedico() {
-            ClinicaWeb.ServiciosWS.listarMedicoRequest inValue = new ClinicaWeb.ServiciosWS.listarMedicoRequest();
-            ClinicaWeb.ServiciosWS.listarMedicoResponse retVal = ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).listarMedico(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarMedicoResponse> ClinicaWeb.ServiciosWS.MedicoWS.listarMedicoAsync(ClinicaWeb.ServiciosWS.listarMedicoRequest request) {
-            return base.Channel.listarMedicoAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarMedicoResponse> listarMedicoAsync() {
-            ClinicaWeb.ServiciosWS.listarMedicoRequest inValue = new ClinicaWeb.ServiciosWS.listarMedicoRequest();
-            return ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).listarMedicoAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -7104,20 +7037,78 @@ namespace ClinicaWeb.ServiciosWS {
             inValue.idMedico = idMedico;
             return ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).obtenerMedicoPorIdAsync(inValue);
         }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.eliminarMedicoResponse ClinicaWeb.ServiciosWS.MedicoWS.eliminarMedico(ClinicaWeb.ServiciosWS.eliminarMedicoRequest request) {
+            return base.Channel.eliminarMedico(request);
+        }
+        
+        public int eliminarMedico(string idMedico) {
+            ClinicaWeb.ServiciosWS.eliminarMedicoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarMedicoRequest();
+            inValue.idMedico = idMedico;
+            ClinicaWeb.ServiciosWS.eliminarMedicoResponse retVal = ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).eliminarMedico(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarMedicoResponse> ClinicaWeb.ServiciosWS.MedicoWS.eliminarMedicoAsync(ClinicaWeb.ServiciosWS.eliminarMedicoRequest request) {
+            return base.Channel.eliminarMedicoAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarMedicoResponse> eliminarMedicoAsync(string idMedico) {
+            ClinicaWeb.ServiciosWS.eliminarMedicoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarMedicoRequest();
+            inValue.idMedico = idMedico;
+            return ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).eliminarMedicoAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.listarMedicoResponse ClinicaWeb.ServiciosWS.MedicoWS.listarMedico(ClinicaWeb.ServiciosWS.listarMedicoRequest request) {
+            return base.Channel.listarMedico(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.medico[] listarMedico() {
+            ClinicaWeb.ServiciosWS.listarMedicoRequest inValue = new ClinicaWeb.ServiciosWS.listarMedicoRequest();
+            ClinicaWeb.ServiciosWS.listarMedicoResponse retVal = ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).listarMedico(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarMedicoResponse> ClinicaWeb.ServiciosWS.MedicoWS.listarMedicoAsync(ClinicaWeb.ServiciosWS.listarMedicoRequest request) {
+            return base.Channel.listarMedicoAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarMedicoResponse> listarMedicoAsync() {
+            ClinicaWeb.ServiciosWS.listarMedicoRequest inValue = new ClinicaWeb.ServiciosWS.listarMedicoRequest();
+            return ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).listarMedicoAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.modificarMedicoResponse ClinicaWeb.ServiciosWS.MedicoWS.modificarMedico(ClinicaWeb.ServiciosWS.modificarMedicoRequest request) {
+            return base.Channel.modificarMedico(request);
+        }
+        
+        public int modificarMedico(ClinicaWeb.ServiciosWS.medico medico) {
+            ClinicaWeb.ServiciosWS.modificarMedicoRequest inValue = new ClinicaWeb.ServiciosWS.modificarMedicoRequest();
+            inValue.medico = medico;
+            ClinicaWeb.ServiciosWS.modificarMedicoResponse retVal = ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).modificarMedico(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarMedicoResponse> ClinicaWeb.ServiciosWS.MedicoWS.modificarMedicoAsync(ClinicaWeb.ServiciosWS.modificarMedicoRequest request) {
+            return base.Channel.modificarMedicoAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarMedicoResponse> modificarMedicoAsync(ClinicaWeb.ServiciosWS.medico medico) {
+            ClinicaWeb.ServiciosWS.modificarMedicoRequest inValue = new ClinicaWeb.ServiciosWS.modificarMedicoRequest();
+            inValue.medico = medico;
+            return ((ClinicaWeb.ServiciosWS.MedicoWS)(this)).modificarMedicoAsync(inValue);
+        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://services.pucp.edu.pe", ConfigurationName="ServiciosWS.HistorialClinicoWS")]
     public interface HistorialClinicoWS {
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoRequest", ReplyAction="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.eliminarHistorialClinicoResponse eliminarHistorialClinico(ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoRequest", ReplyAction="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarHistorialClinicoResponse> eliminarHistorialClinicoAsync(ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasRequest", ReplyAction="http://services.pucp.edu.pe/HistorialClinicoWS/obtenerHistorialConCitasResponse")]
@@ -7129,15 +7120,6 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerHistorialConCitasResponse> obtenerHistorialConCitasAsync(ClinicaWeb.ServiciosWS.obtenerHistorialConCitasRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoRequest", ReplyAction="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.insertarHistorialClinicoResponse insertarHistorialClinico(ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoRequest", ReplyAction="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarHistorialClinicoResponse> insertarHistorialClinicoAsync(ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest request);
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoRequest", ReplyAction="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -7145,42 +7127,24 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoRequest", ReplyAction="http://services.pucp.edu.pe/HistorialClinicoWS/modificarHistorialClinicoResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarHistorialClinicoResponse> modificarHistorialClinicoAsync(ClinicaWeb.ServiciosWS.modificarHistorialClinicoRequest request);
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarHistorialClinico", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarHistorialClinicoRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int idHistorialClinico;
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoRequest", ReplyAction="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.eliminarHistorialClinicoResponse eliminarHistorialClinico(ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest request);
         
-        public eliminarHistorialClinicoRequest() {
-        }
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoRequest", ReplyAction="http://services.pucp.edu.pe/HistorialClinicoWS/eliminarHistorialClinicoResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarHistorialClinicoResponse> eliminarHistorialClinicoAsync(ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest request);
         
-        public eliminarHistorialClinicoRequest(int idHistorialClinico) {
-            this.idHistorialClinico = idHistorialClinico;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarHistorialClinicoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarHistorialClinicoResponse {
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoRequest", ReplyAction="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.insertarHistorialClinicoResponse insertarHistorialClinico(ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest request);
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int @return;
-        
-        public eliminarHistorialClinicoResponse() {
-        }
-        
-        public eliminarHistorialClinicoResponse(int @return) {
-            this.@return = @return;
-        }
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoRequest", ReplyAction="http://services.pucp.edu.pe/HistorialClinicoWS/insertarHistorialClinicoResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarHistorialClinicoResponse> insertarHistorialClinicoAsync(ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest request);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -7222,42 +7186,6 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="insertarHistorialClinico", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class insertarHistorialClinicoRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.historialClinico historialClinico;
-        
-        public insertarHistorialClinicoRequest() {
-        }
-        
-        public insertarHistorialClinicoRequest(ClinicaWeb.ServiciosWS.historialClinico historialClinico) {
-            this.historialClinico = historialClinico;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="insertarHistorialClinicoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class insertarHistorialClinicoResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int @return;
-        
-        public insertarHistorialClinicoResponse() {
-        }
-        
-        public insertarHistorialClinicoResponse(int @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(WrapperName="modificarHistorialClinico", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
     public partial class modificarHistorialClinicoRequest {
         
@@ -7291,6 +7219,78 @@ namespace ClinicaWeb.ServiciosWS {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarHistorialClinico", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarHistorialClinicoRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int idHistorialClinico;
+        
+        public eliminarHistorialClinicoRequest() {
+        }
+        
+        public eliminarHistorialClinicoRequest(int idHistorialClinico) {
+            this.idHistorialClinico = idHistorialClinico;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarHistorialClinicoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarHistorialClinicoResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int @return;
+        
+        public eliminarHistorialClinicoResponse() {
+        }
+        
+        public eliminarHistorialClinicoResponse(int @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="insertarHistorialClinico", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class insertarHistorialClinicoRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.historialClinico historialClinico;
+        
+        public insertarHistorialClinicoRequest() {
+        }
+        
+        public insertarHistorialClinicoRequest(ClinicaWeb.ServiciosWS.historialClinico historialClinico) {
+            this.historialClinico = historialClinico;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="insertarHistorialClinicoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class insertarHistorialClinicoResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int @return;
+        
+        public insertarHistorialClinicoResponse() {
+        }
+        
+        public insertarHistorialClinicoResponse(int @return) {
+            this.@return = @return;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface HistorialClinicoWSChannel : ClinicaWeb.ServiciosWS.HistorialClinicoWS, System.ServiceModel.IClientChannel {
     }
@@ -7319,29 +7319,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.eliminarHistorialClinicoResponse ClinicaWeb.ServiciosWS.HistorialClinicoWS.eliminarHistorialClinico(ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest request) {
-            return base.Channel.eliminarHistorialClinico(request);
-        }
-        
-        public int eliminarHistorialClinico(int idHistorialClinico) {
-            ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest();
-            inValue.idHistorialClinico = idHistorialClinico;
-            ClinicaWeb.ServiciosWS.eliminarHistorialClinicoResponse retVal = ((ClinicaWeb.ServiciosWS.HistorialClinicoWS)(this)).eliminarHistorialClinico(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarHistorialClinicoResponse> ClinicaWeb.ServiciosWS.HistorialClinicoWS.eliminarHistorialClinicoAsync(ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest request) {
-            return base.Channel.eliminarHistorialClinicoAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarHistorialClinicoResponse> eliminarHistorialClinicoAsync(int idHistorialClinico) {
-            ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest();
-            inValue.idHistorialClinico = idHistorialClinico;
-            return ((ClinicaWeb.ServiciosWS.HistorialClinicoWS)(this)).eliminarHistorialClinicoAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.obtenerHistorialConCitasResponse ClinicaWeb.ServiciosWS.HistorialClinicoWS.obtenerHistorialConCitas(ClinicaWeb.ServiciosWS.obtenerHistorialConCitasRequest request) {
             return base.Channel.obtenerHistorialConCitas(request);
         }
@@ -7365,29 +7342,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.insertarHistorialClinicoResponse ClinicaWeb.ServiciosWS.HistorialClinicoWS.insertarHistorialClinico(ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest request) {
-            return base.Channel.insertarHistorialClinico(request);
-        }
-        
-        public int insertarHistorialClinico(ClinicaWeb.ServiciosWS.historialClinico historialClinico) {
-            ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest inValue = new ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest();
-            inValue.historialClinico = historialClinico;
-            ClinicaWeb.ServiciosWS.insertarHistorialClinicoResponse retVal = ((ClinicaWeb.ServiciosWS.HistorialClinicoWS)(this)).insertarHistorialClinico(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarHistorialClinicoResponse> ClinicaWeb.ServiciosWS.HistorialClinicoWS.insertarHistorialClinicoAsync(ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest request) {
-            return base.Channel.insertarHistorialClinicoAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarHistorialClinicoResponse> insertarHistorialClinicoAsync(ClinicaWeb.ServiciosWS.historialClinico historialClinico) {
-            ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest inValue = new ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest();
-            inValue.historialClinico = historialClinico;
-            return ((ClinicaWeb.ServiciosWS.HistorialClinicoWS)(this)).insertarHistorialClinicoAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.modificarHistorialClinicoResponse ClinicaWeb.ServiciosWS.HistorialClinicoWS.modificarHistorialClinico(ClinicaWeb.ServiciosWS.modificarHistorialClinicoRequest request) {
             return base.Channel.modificarHistorialClinico(request);
         }
@@ -7408,6 +7362,52 @@ namespace ClinicaWeb.ServiciosWS {
             ClinicaWeb.ServiciosWS.modificarHistorialClinicoRequest inValue = new ClinicaWeb.ServiciosWS.modificarHistorialClinicoRequest();
             inValue.historialClinico = historialClinico;
             return ((ClinicaWeb.ServiciosWS.HistorialClinicoWS)(this)).modificarHistorialClinicoAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.eliminarHistorialClinicoResponse ClinicaWeb.ServiciosWS.HistorialClinicoWS.eliminarHistorialClinico(ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest request) {
+            return base.Channel.eliminarHistorialClinico(request);
+        }
+        
+        public int eliminarHistorialClinico(int idHistorialClinico) {
+            ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest();
+            inValue.idHistorialClinico = idHistorialClinico;
+            ClinicaWeb.ServiciosWS.eliminarHistorialClinicoResponse retVal = ((ClinicaWeb.ServiciosWS.HistorialClinicoWS)(this)).eliminarHistorialClinico(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarHistorialClinicoResponse> ClinicaWeb.ServiciosWS.HistorialClinicoWS.eliminarHistorialClinicoAsync(ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest request) {
+            return base.Channel.eliminarHistorialClinicoAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarHistorialClinicoResponse> eliminarHistorialClinicoAsync(int idHistorialClinico) {
+            ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarHistorialClinicoRequest();
+            inValue.idHistorialClinico = idHistorialClinico;
+            return ((ClinicaWeb.ServiciosWS.HistorialClinicoWS)(this)).eliminarHistorialClinicoAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.insertarHistorialClinicoResponse ClinicaWeb.ServiciosWS.HistorialClinicoWS.insertarHistorialClinico(ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest request) {
+            return base.Channel.insertarHistorialClinico(request);
+        }
+        
+        public int insertarHistorialClinico(ClinicaWeb.ServiciosWS.historialClinico historialClinico) {
+            ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest inValue = new ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest();
+            inValue.historialClinico = historialClinico;
+            ClinicaWeb.ServiciosWS.insertarHistorialClinicoResponse retVal = ((ClinicaWeb.ServiciosWS.HistorialClinicoWS)(this)).insertarHistorialClinico(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarHistorialClinicoResponse> ClinicaWeb.ServiciosWS.HistorialClinicoWS.insertarHistorialClinicoAsync(ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest request) {
+            return base.Channel.insertarHistorialClinicoAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarHistorialClinicoResponse> insertarHistorialClinicoAsync(ClinicaWeb.ServiciosWS.historialClinico historialClinico) {
+            ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest inValue = new ClinicaWeb.ServiciosWS.insertarHistorialClinicoRequest();
+            inValue.historialClinico = historialClinico;
+            return ((ClinicaWeb.ServiciosWS.HistorialClinicoWS)(this)).insertarHistorialClinicoAsync(inValue);
         }
     }
     
@@ -7684,24 +7684,6 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerPacienteXUserResponse> obtenerPacienteXUserAsync(ClinicaWeb.ServiciosWS.obtenerPacienteXUserRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PacienteWS/insertarPacienteRequest", ReplyAction="http://services.pucp.edu.pe/PacienteWS/insertarPacienteResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.insertarPacienteResponse insertarPaciente(ClinicaWeb.ServiciosWS.insertarPacienteRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PacienteWS/insertarPacienteRequest", ReplyAction="http://services.pucp.edu.pe/PacienteWS/insertarPacienteResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarPacienteResponse> insertarPacienteAsync(ClinicaWeb.ServiciosWS.insertarPacienteRequest request);
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteRequest", ReplyAction="http://services.pucp.edu.pe/PacienteWS/listarPacienteResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.listarPacienteResponse listarPaciente(ClinicaWeb.ServiciosWS.listarPacienteRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteRequest", ReplyAction="http://services.pucp.edu.pe/PacienteWS/listarPacienteResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarPacienteResponse> listarPacienteAsync(ClinicaWeb.ServiciosWS.listarPacienteRequest request);
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PacienteWS/modificarPacienteRequest", ReplyAction="http://services.pucp.edu.pe/PacienteWS/modificarPacienteResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -7711,6 +7693,15 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarPacienteResponse> modificarPacienteAsync(ClinicaWeb.ServiciosWS.modificarPacienteRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PacienteWS/insertarPacienteRequest", ReplyAction="http://services.pucp.edu.pe/PacienteWS/insertarPacienteResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.insertarPacienteResponse insertarPaciente(ClinicaWeb.ServiciosWS.insertarPacienteRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PacienteWS/insertarPacienteRequest", ReplyAction="http://services.pucp.edu.pe/PacienteWS/insertarPacienteResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarPacienteResponse> insertarPacienteAsync(ClinicaWeb.ServiciosWS.insertarPacienteRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteRequest", ReplyAction="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -7718,6 +7709,15 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteRequest", ReplyAction="http://services.pucp.edu.pe/PacienteWS/eliminarPacienteResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarPacienteResponse> eliminarPacienteAsync(ClinicaWeb.ServiciosWS.eliminarPacienteRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteRequest", ReplyAction="http://services.pucp.edu.pe/PacienteWS/listarPacienteResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.listarPacienteResponse listarPaciente(ClinicaWeb.ServiciosWS.listarPacienteRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/PacienteWS/listarPacienteRequest", ReplyAction="http://services.pucp.edu.pe/PacienteWS/listarPacienteResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarPacienteResponse> listarPacienteAsync(ClinicaWeb.ServiciosWS.listarPacienteRequest request);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -7795,70 +7795,6 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="insertarPaciente", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class insertarPacienteRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.paciente paciente;
-        
-        public insertarPacienteRequest() {
-        }
-        
-        public insertarPacienteRequest(ClinicaWeb.ServiciosWS.paciente paciente) {
-            this.paciente = paciente;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="insertarPacienteResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class insertarPacienteResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int @return;
-        
-        public insertarPacienteResponse() {
-        }
-        
-        public insertarPacienteResponse(int @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarPaciente", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarPacienteRequest {
-        
-        public listarPacienteRequest() {
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="listarPacienteResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class listarPacienteResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public ClinicaWeb.ServiciosWS.paciente[] @return;
-        
-        public listarPacienteResponse() {
-        }
-        
-        public listarPacienteResponse(ClinicaWeb.ServiciosWS.paciente[] @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(WrapperName="modificarPaciente", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
     public partial class modificarPacienteRequest {
         
@@ -7895,6 +7831,42 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="insertarPaciente", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class insertarPacienteRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.paciente paciente;
+        
+        public insertarPacienteRequest() {
+        }
+        
+        public insertarPacienteRequest(ClinicaWeb.ServiciosWS.paciente paciente) {
+            this.paciente = paciente;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="insertarPacienteResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class insertarPacienteResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int @return;
+        
+        public insertarPacienteResponse() {
+        }
+        
+        public insertarPacienteResponse(int @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarPaciente", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
     public partial class eliminarPacienteRequest {
         
@@ -7924,6 +7896,34 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         public eliminarPacienteResponse(int @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarPaciente", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarPacienteRequest {
+        
+        public listarPacienteRequest() {
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="listarPacienteResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class listarPacienteResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute("return", Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public ClinicaWeb.ServiciosWS.paciente[] @return;
+        
+        public listarPacienteResponse() {
+        }
+        
+        public listarPacienteResponse(ClinicaWeb.ServiciosWS.paciente[] @return) {
             this.@return = @return;
         }
     }
@@ -8002,50 +8002,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.insertarPacienteResponse ClinicaWeb.ServiciosWS.PacienteWS.insertarPaciente(ClinicaWeb.ServiciosWS.insertarPacienteRequest request) {
-            return base.Channel.insertarPaciente(request);
-        }
-        
-        public int insertarPaciente(ClinicaWeb.ServiciosWS.paciente paciente) {
-            ClinicaWeb.ServiciosWS.insertarPacienteRequest inValue = new ClinicaWeb.ServiciosWS.insertarPacienteRequest();
-            inValue.paciente = paciente;
-            ClinicaWeb.ServiciosWS.insertarPacienteResponse retVal = ((ClinicaWeb.ServiciosWS.PacienteWS)(this)).insertarPaciente(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarPacienteResponse> ClinicaWeb.ServiciosWS.PacienteWS.insertarPacienteAsync(ClinicaWeb.ServiciosWS.insertarPacienteRequest request) {
-            return base.Channel.insertarPacienteAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarPacienteResponse> insertarPacienteAsync(ClinicaWeb.ServiciosWS.paciente paciente) {
-            ClinicaWeb.ServiciosWS.insertarPacienteRequest inValue = new ClinicaWeb.ServiciosWS.insertarPacienteRequest();
-            inValue.paciente = paciente;
-            return ((ClinicaWeb.ServiciosWS.PacienteWS)(this)).insertarPacienteAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.listarPacienteResponse ClinicaWeb.ServiciosWS.PacienteWS.listarPaciente(ClinicaWeb.ServiciosWS.listarPacienteRequest request) {
-            return base.Channel.listarPaciente(request);
-        }
-        
-        public ClinicaWeb.ServiciosWS.paciente[] listarPaciente() {
-            ClinicaWeb.ServiciosWS.listarPacienteRequest inValue = new ClinicaWeb.ServiciosWS.listarPacienteRequest();
-            ClinicaWeb.ServiciosWS.listarPacienteResponse retVal = ((ClinicaWeb.ServiciosWS.PacienteWS)(this)).listarPaciente(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarPacienteResponse> ClinicaWeb.ServiciosWS.PacienteWS.listarPacienteAsync(ClinicaWeb.ServiciosWS.listarPacienteRequest request) {
-            return base.Channel.listarPacienteAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarPacienteResponse> listarPacienteAsync() {
-            ClinicaWeb.ServiciosWS.listarPacienteRequest inValue = new ClinicaWeb.ServiciosWS.listarPacienteRequest();
-            return ((ClinicaWeb.ServiciosWS.PacienteWS)(this)).listarPacienteAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.modificarPacienteResponse ClinicaWeb.ServiciosWS.PacienteWS.modificarPaciente(ClinicaWeb.ServiciosWS.modificarPacienteRequest request) {
             return base.Channel.modificarPaciente(request);
         }
@@ -8066,6 +8022,29 @@ namespace ClinicaWeb.ServiciosWS {
             ClinicaWeb.ServiciosWS.modificarPacienteRequest inValue = new ClinicaWeb.ServiciosWS.modificarPacienteRequest();
             inValue.paciente = paciente;
             return ((ClinicaWeb.ServiciosWS.PacienteWS)(this)).modificarPacienteAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.insertarPacienteResponse ClinicaWeb.ServiciosWS.PacienteWS.insertarPaciente(ClinicaWeb.ServiciosWS.insertarPacienteRequest request) {
+            return base.Channel.insertarPaciente(request);
+        }
+        
+        public int insertarPaciente(ClinicaWeb.ServiciosWS.paciente paciente) {
+            ClinicaWeb.ServiciosWS.insertarPacienteRequest inValue = new ClinicaWeb.ServiciosWS.insertarPacienteRequest();
+            inValue.paciente = paciente;
+            ClinicaWeb.ServiciosWS.insertarPacienteResponse retVal = ((ClinicaWeb.ServiciosWS.PacienteWS)(this)).insertarPaciente(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarPacienteResponse> ClinicaWeb.ServiciosWS.PacienteWS.insertarPacienteAsync(ClinicaWeb.ServiciosWS.insertarPacienteRequest request) {
+            return base.Channel.insertarPacienteAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.insertarPacienteResponse> insertarPacienteAsync(ClinicaWeb.ServiciosWS.paciente paciente) {
+            ClinicaWeb.ServiciosWS.insertarPacienteRequest inValue = new ClinicaWeb.ServiciosWS.insertarPacienteRequest();
+            inValue.paciente = paciente;
+            return ((ClinicaWeb.ServiciosWS.PacienteWS)(this)).insertarPacienteAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -8090,20 +8069,32 @@ namespace ClinicaWeb.ServiciosWS {
             inValue.idPaciente = idPaciente;
             return ((ClinicaWeb.ServiciosWS.PacienteWS)(this)).eliminarPacienteAsync(inValue);
         }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.listarPacienteResponse ClinicaWeb.ServiciosWS.PacienteWS.listarPaciente(ClinicaWeb.ServiciosWS.listarPacienteRequest request) {
+            return base.Channel.listarPaciente(request);
+        }
+        
+        public ClinicaWeb.ServiciosWS.paciente[] listarPaciente() {
+            ClinicaWeb.ServiciosWS.listarPacienteRequest inValue = new ClinicaWeb.ServiciosWS.listarPacienteRequest();
+            ClinicaWeb.ServiciosWS.listarPacienteResponse retVal = ((ClinicaWeb.ServiciosWS.PacienteWS)(this)).listarPaciente(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarPacienteResponse> ClinicaWeb.ServiciosWS.PacienteWS.listarPacienteAsync(ClinicaWeb.ServiciosWS.listarPacienteRequest request) {
+            return base.Channel.listarPacienteAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarPacienteResponse> listarPacienteAsync() {
+            ClinicaWeb.ServiciosWS.listarPacienteRequest inValue = new ClinicaWeb.ServiciosWS.listarPacienteRequest();
+            return ((ClinicaWeb.ServiciosWS.PacienteWS)(this)).listarPacienteAsync(inValue);
+        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://services.pucp.edu.pe", ConfigurationName="ServiciosWS.TratamientoWS")]
     public interface TratamientoWS {
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoRequest", ReplyAction="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.eliminarTratamientoResponse eliminarTratamiento(ClinicaWeb.ServiciosWS.eliminarTratamientoRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoRequest", ReplyAction="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarTratamientoResponse> eliminarTratamientoAsync(ClinicaWeb.ServiciosWS.eliminarTratamientoRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/TratamientoWS/insertarTratamientoRequest", ReplyAction="http://services.pucp.edu.pe/TratamientoWS/insertarTratamientoResponse")]
@@ -8124,6 +8115,15 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.modificarTratamientoResponse> modificarTratamientoAsync(ClinicaWeb.ServiciosWS.modificarTratamientoRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoRequest", ReplyAction="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.eliminarTratamientoResponse eliminarTratamiento(ClinicaWeb.ServiciosWS.eliminarTratamientoRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoRequest", ReplyAction="http://services.pucp.edu.pe/TratamientoWS/eliminarTratamientoResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarTratamientoResponse> eliminarTratamientoAsync(ClinicaWeb.ServiciosWS.eliminarTratamientoRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/TratamientoWS/obtenerTratamientoPorIdRequest", ReplyAction="http://services.pucp.edu.pe/TratamientoWS/obtenerTratamientoPorIdResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -8140,42 +8140,6 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/TratamientoWS/listarTratamientosRequest", ReplyAction="http://services.pucp.edu.pe/TratamientoWS/listarTratamientosResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarTratamientosResponse> listarTratamientosAsync(ClinicaWeb.ServiciosWS.listarTratamientosRequest request);
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarTratamiento", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarTratamientoRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int idTratamiento;
-        
-        public eliminarTratamientoRequest() {
-        }
-        
-        public eliminarTratamientoRequest(int idTratamiento) {
-            this.idTratamiento = idTratamiento;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarTratamientoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarTratamientoResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int @return;
-        
-        public eliminarTratamientoResponse() {
-        }
-        
-        public eliminarTratamientoResponse(int @return) {
-            this.@return = @return;
-        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -8246,6 +8210,42 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         public modificarTratamientoResponse(int @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarTratamiento", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarTratamientoRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int idTratamiento;
+        
+        public eliminarTratamientoRequest() {
+        }
+        
+        public eliminarTratamientoRequest(int idTratamiento) {
+            this.idTratamiento = idTratamiento;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarTratamientoResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarTratamientoResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public int @return;
+        
+        public eliminarTratamientoResponse() {
+        }
+        
+        public eliminarTratamientoResponse(int @return) {
             this.@return = @return;
         }
     }
@@ -8342,29 +8342,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.eliminarTratamientoResponse ClinicaWeb.ServiciosWS.TratamientoWS.eliminarTratamiento(ClinicaWeb.ServiciosWS.eliminarTratamientoRequest request) {
-            return base.Channel.eliminarTratamiento(request);
-        }
-        
-        public int eliminarTratamiento(int idTratamiento) {
-            ClinicaWeb.ServiciosWS.eliminarTratamientoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarTratamientoRequest();
-            inValue.idTratamiento = idTratamiento;
-            ClinicaWeb.ServiciosWS.eliminarTratamientoResponse retVal = ((ClinicaWeb.ServiciosWS.TratamientoWS)(this)).eliminarTratamiento(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarTratamientoResponse> ClinicaWeb.ServiciosWS.TratamientoWS.eliminarTratamientoAsync(ClinicaWeb.ServiciosWS.eliminarTratamientoRequest request) {
-            return base.Channel.eliminarTratamientoAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarTratamientoResponse> eliminarTratamientoAsync(int idTratamiento) {
-            ClinicaWeb.ServiciosWS.eliminarTratamientoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarTratamientoRequest();
-            inValue.idTratamiento = idTratamiento;
-            return ((ClinicaWeb.ServiciosWS.TratamientoWS)(this)).eliminarTratamientoAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.insertarTratamientoResponse ClinicaWeb.ServiciosWS.TratamientoWS.insertarTratamiento(ClinicaWeb.ServiciosWS.insertarTratamientoRequest request) {
             return base.Channel.insertarTratamiento(request);
         }
@@ -8408,6 +8385,29 @@ namespace ClinicaWeb.ServiciosWS {
             ClinicaWeb.ServiciosWS.modificarTratamientoRequest inValue = new ClinicaWeb.ServiciosWS.modificarTratamientoRequest();
             inValue.tratamiento = tratamiento;
             return ((ClinicaWeb.ServiciosWS.TratamientoWS)(this)).modificarTratamientoAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.eliminarTratamientoResponse ClinicaWeb.ServiciosWS.TratamientoWS.eliminarTratamiento(ClinicaWeb.ServiciosWS.eliminarTratamientoRequest request) {
+            return base.Channel.eliminarTratamiento(request);
+        }
+        
+        public int eliminarTratamiento(int idTratamiento) {
+            ClinicaWeb.ServiciosWS.eliminarTratamientoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarTratamientoRequest();
+            inValue.idTratamiento = idTratamiento;
+            ClinicaWeb.ServiciosWS.eliminarTratamientoResponse retVal = ((ClinicaWeb.ServiciosWS.TratamientoWS)(this)).eliminarTratamiento(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarTratamientoResponse> ClinicaWeb.ServiciosWS.TratamientoWS.eliminarTratamientoAsync(ClinicaWeb.ServiciosWS.eliminarTratamientoRequest request) {
+            return base.Channel.eliminarTratamientoAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarTratamientoResponse> eliminarTratamientoAsync(int idTratamiento) {
+            ClinicaWeb.ServiciosWS.eliminarTratamientoRequest inValue = new ClinicaWeb.ServiciosWS.eliminarTratamientoRequest();
+            inValue.idTratamiento = idTratamiento;
+            return ((ClinicaWeb.ServiciosWS.TratamientoWS)(this)).eliminarTratamientoAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -8460,13 +8460,13 @@ namespace ClinicaWeb.ServiciosWS {
     public interface UsuarioWS {
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorIdRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorIdResponse")]
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorUsernameRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorUsernameResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdResponse eliminarUsuarioPorId(ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest request);
+        ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameResponse eliminarUsuarioPorUsername(ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorIdRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorIdResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdResponse> eliminarUsuarioPorIdAsync(ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest request);
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorUsernameRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorUsernameResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameResponse> eliminarUsuarioPorUsernameAsync(ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/obtenerUsuarioPorIdRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/obtenerUsuarioPorIdResponse")]
@@ -8478,15 +8478,6 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerUsuarioPorIdResponse> obtenerUsuarioPorIdAsync(ClinicaWeb.ServiciosWS.obtenerUsuarioPorIdRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorUsernameRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorUsernameResponse")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameResponse eliminarUsuarioPorUsername(ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorUsernameRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorUsernameResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameResponse> eliminarUsuarioPorUsernameAsync(ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest request);
-        
-        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/obtenerUsuarioPorUsernameRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/obtenerUsuarioPorUsernameResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
@@ -8496,13 +8487,13 @@ namespace ClinicaWeb.ServiciosWS {
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.obtenerUsuarioPorUsernameResponse> obtenerUsuarioPorUsernameAsync(ClinicaWeb.ServiciosWS.obtenerUsuarioPorUsernameRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/verificarUsuarioRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/verificarUsuarioResponse")]
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorIdRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorIdResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
-        ClinicaWeb.ServiciosWS.verificarUsuarioResponse verificarUsuario(ClinicaWeb.ServiciosWS.verificarUsuarioRequest request);
+        ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdResponse eliminarUsuarioPorId(ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/verificarUsuarioRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/verificarUsuarioResponse")]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.verificarUsuarioResponse> verificarUsuarioAsync(ClinicaWeb.ServiciosWS.verificarUsuarioRequest request);
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorIdRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/eliminarUsuarioPorIdResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdResponse> eliminarUsuarioPorIdAsync(ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest request);
         
         // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/insertarUsuarioRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/insertarUsuarioResponse")]
@@ -8530,40 +8521,49 @@ namespace ClinicaWeb.ServiciosWS {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/listarUsuarioRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/listarUsuarioResponse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarUsuarioResponse> listarUsuarioAsync(ClinicaWeb.ServiciosWS.listarUsuarioRequest request);
+        
+        // CODEGEN: El parámetro 'return' requiere información adicional de esquema que no se puede capturar con el modo de parámetros. El atributo específico es 'System.Xml.Serialization.XmlElementAttribute'.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/verificarUsuarioRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/verificarUsuarioResponse")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [return: System.ServiceModel.MessageParameterAttribute(Name="return")]
+        ClinicaWeb.ServiciosWS.verificarUsuarioResponse verificarUsuario(ClinicaWeb.ServiciosWS.verificarUsuarioRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/UsuarioWS/verificarUsuarioRequest", ReplyAction="http://services.pucp.edu.pe/UsuarioWS/verificarUsuarioResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.verificarUsuarioResponse> verificarUsuarioAsync(ClinicaWeb.ServiciosWS.verificarUsuarioRequest request);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarUsuarioPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarUsuarioPorIdRequest {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarUsuarioPorUsername", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarUsuarioPorUsernameRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int idUsuario;
+        public string username;
         
-        public eliminarUsuarioPorIdRequest() {
+        public eliminarUsuarioPorUsernameRequest() {
         }
         
-        public eliminarUsuarioPorIdRequest(int idUsuario) {
-            this.idUsuario = idUsuario;
+        public eliminarUsuarioPorUsernameRequest(string username) {
+            this.username = username;
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarUsuarioPorIdResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarUsuarioPorIdResponse {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarUsuarioPorUsernameResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarUsuarioPorUsernameResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
         public int @return;
         
-        public eliminarUsuarioPorIdResponse() {
+        public eliminarUsuarioPorUsernameResponse() {
         }
         
-        public eliminarUsuarioPorIdResponse(int @return) {
+        public eliminarUsuarioPorUsernameResponse(int @return) {
             this.@return = @return;
         }
     }
@@ -8607,42 +8607,6 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarUsuarioPorUsername", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarUsuarioPorUsernameRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public string username;
-        
-        public eliminarUsuarioPorUsernameRequest() {
-        }
-        
-        public eliminarUsuarioPorUsernameRequest(string username) {
-            this.username = username;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarUsuarioPorUsernameResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class eliminarUsuarioPorUsernameResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public int @return;
-        
-        public eliminarUsuarioPorUsernameResponse() {
-        }
-        
-        public eliminarUsuarioPorUsernameResponse(int @return) {
-            this.@return = @return;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(WrapperName="obtenerUsuarioPorUsername", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
     public partial class obtenerUsuarioPorUsernameRequest {
         
@@ -8679,40 +8643,35 @@ namespace ClinicaWeb.ServiciosWS {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="verificarUsuario", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class verificarUsuarioRequest {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarUsuarioPorId", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarUsuarioPorIdRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public string usuario;
+        public int idUsuario;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=1)]
-        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public string arg1;
-        
-        public verificarUsuarioRequest() {
+        public eliminarUsuarioPorIdRequest() {
         }
         
-        public verificarUsuarioRequest(string usuario, string arg1) {
-            this.usuario = usuario;
-            this.arg1 = arg1;
+        public eliminarUsuarioPorIdRequest(int idUsuario) {
+            this.idUsuario = idUsuario;
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(WrapperName="verificarUsuarioResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
-    public partial class verificarUsuarioResponse {
+    [System.ServiceModel.MessageContractAttribute(WrapperName="eliminarUsuarioPorIdResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class eliminarUsuarioPorIdResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
         [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public string @return;
+        public int @return;
         
-        public verificarUsuarioResponse() {
+        public eliminarUsuarioPorIdResponse() {
         }
         
-        public verificarUsuarioResponse(string @return) {
+        public eliminarUsuarioPorIdResponse(int @return) {
             this.@return = @return;
         }
     }
@@ -8827,6 +8786,47 @@ namespace ClinicaWeb.ServiciosWS {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="verificarUsuario", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class verificarUsuarioRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public string usuario;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=1)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public string arg1;
+        
+        public verificarUsuarioRequest() {
+        }
+        
+        public verificarUsuarioRequest(string usuario, string arg1) {
+            this.usuario = usuario;
+            this.arg1 = arg1;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="verificarUsuarioResponse", WrapperNamespace="http://services.pucp.edu.pe", IsWrapped=true)]
+    public partial class verificarUsuarioResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://services.pucp.edu.pe", Order=0)]
+        [System.Xml.Serialization.XmlElementAttribute(Form=System.Xml.Schema.XmlSchemaForm.Unqualified)]
+        public string @return;
+        
+        public verificarUsuarioResponse() {
+        }
+        
+        public verificarUsuarioResponse(string @return) {
+            this.@return = @return;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface UsuarioWSChannel : ClinicaWeb.ServiciosWS.UsuarioWS, System.ServiceModel.IClientChannel {
     }
@@ -8855,26 +8855,26 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdResponse ClinicaWeb.ServiciosWS.UsuarioWS.eliminarUsuarioPorId(ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest request) {
-            return base.Channel.eliminarUsuarioPorId(request);
+        ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameResponse ClinicaWeb.ServiciosWS.UsuarioWS.eliminarUsuarioPorUsername(ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest request) {
+            return base.Channel.eliminarUsuarioPorUsername(request);
         }
         
-        public int eliminarUsuarioPorId(int idUsuario) {
-            ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest inValue = new ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest();
-            inValue.idUsuario = idUsuario;
-            ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdResponse retVal = ((ClinicaWeb.ServiciosWS.UsuarioWS)(this)).eliminarUsuarioPorId(inValue);
+        public int eliminarUsuarioPorUsername(string username) {
+            ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest inValue = new ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest();
+            inValue.username = username;
+            ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameResponse retVal = ((ClinicaWeb.ServiciosWS.UsuarioWS)(this)).eliminarUsuarioPorUsername(inValue);
             return retVal.@return;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdResponse> ClinicaWeb.ServiciosWS.UsuarioWS.eliminarUsuarioPorIdAsync(ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest request) {
-            return base.Channel.eliminarUsuarioPorIdAsync(request);
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameResponse> ClinicaWeb.ServiciosWS.UsuarioWS.eliminarUsuarioPorUsernameAsync(ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest request) {
+            return base.Channel.eliminarUsuarioPorUsernameAsync(request);
         }
         
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdResponse> eliminarUsuarioPorIdAsync(int idUsuario) {
-            ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest inValue = new ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest();
-            inValue.idUsuario = idUsuario;
-            return ((ClinicaWeb.ServiciosWS.UsuarioWS)(this)).eliminarUsuarioPorIdAsync(inValue);
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameResponse> eliminarUsuarioPorUsernameAsync(string username) {
+            ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest inValue = new ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest();
+            inValue.username = username;
+            return ((ClinicaWeb.ServiciosWS.UsuarioWS)(this)).eliminarUsuarioPorUsernameAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -8901,29 +8901,6 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameResponse ClinicaWeb.ServiciosWS.UsuarioWS.eliminarUsuarioPorUsername(ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest request) {
-            return base.Channel.eliminarUsuarioPorUsername(request);
-        }
-        
-        public int eliminarUsuarioPorUsername(string username) {
-            ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest inValue = new ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest();
-            inValue.username = username;
-            ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameResponse retVal = ((ClinicaWeb.ServiciosWS.UsuarioWS)(this)).eliminarUsuarioPorUsername(inValue);
-            return retVal.@return;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameResponse> ClinicaWeb.ServiciosWS.UsuarioWS.eliminarUsuarioPorUsernameAsync(ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest request) {
-            return base.Channel.eliminarUsuarioPorUsernameAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameResponse> eliminarUsuarioPorUsernameAsync(string username) {
-            ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest inValue = new ClinicaWeb.ServiciosWS.eliminarUsuarioPorUsernameRequest();
-            inValue.username = username;
-            return ((ClinicaWeb.ServiciosWS.UsuarioWS)(this)).eliminarUsuarioPorUsernameAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         ClinicaWeb.ServiciosWS.obtenerUsuarioPorUsernameResponse ClinicaWeb.ServiciosWS.UsuarioWS.obtenerUsuarioPorUsername(ClinicaWeb.ServiciosWS.obtenerUsuarioPorUsernameRequest request) {
             return base.Channel.obtenerUsuarioPorUsername(request);
         }
@@ -8947,28 +8924,26 @@ namespace ClinicaWeb.ServiciosWS {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        ClinicaWeb.ServiciosWS.verificarUsuarioResponse ClinicaWeb.ServiciosWS.UsuarioWS.verificarUsuario(ClinicaWeb.ServiciosWS.verificarUsuarioRequest request) {
-            return base.Channel.verificarUsuario(request);
+        ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdResponse ClinicaWeb.ServiciosWS.UsuarioWS.eliminarUsuarioPorId(ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest request) {
+            return base.Channel.eliminarUsuarioPorId(request);
         }
         
-        public string verificarUsuario(string usuario, string arg1) {
-            ClinicaWeb.ServiciosWS.verificarUsuarioRequest inValue = new ClinicaWeb.ServiciosWS.verificarUsuarioRequest();
-            inValue.usuario = usuario;
-            inValue.arg1 = arg1;
-            ClinicaWeb.ServiciosWS.verificarUsuarioResponse retVal = ((ClinicaWeb.ServiciosWS.UsuarioWS)(this)).verificarUsuario(inValue);
+        public int eliminarUsuarioPorId(int idUsuario) {
+            ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest inValue = new ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest();
+            inValue.idUsuario = idUsuario;
+            ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdResponse retVal = ((ClinicaWeb.ServiciosWS.UsuarioWS)(this)).eliminarUsuarioPorId(inValue);
             return retVal.@return;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.verificarUsuarioResponse> ClinicaWeb.ServiciosWS.UsuarioWS.verificarUsuarioAsync(ClinicaWeb.ServiciosWS.verificarUsuarioRequest request) {
-            return base.Channel.verificarUsuarioAsync(request);
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdResponse> ClinicaWeb.ServiciosWS.UsuarioWS.eliminarUsuarioPorIdAsync(ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest request) {
+            return base.Channel.eliminarUsuarioPorIdAsync(request);
         }
         
-        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.verificarUsuarioResponse> verificarUsuarioAsync(string usuario, string arg1) {
-            ClinicaWeb.ServiciosWS.verificarUsuarioRequest inValue = new ClinicaWeb.ServiciosWS.verificarUsuarioRequest();
-            inValue.usuario = usuario;
-            inValue.arg1 = arg1;
-            return ((ClinicaWeb.ServiciosWS.UsuarioWS)(this)).verificarUsuarioAsync(inValue);
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdResponse> eliminarUsuarioPorIdAsync(int idUsuario) {
+            ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest inValue = new ClinicaWeb.ServiciosWS.eliminarUsuarioPorIdRequest();
+            inValue.idUsuario = idUsuario;
+            return ((ClinicaWeb.ServiciosWS.UsuarioWS)(this)).eliminarUsuarioPorIdAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -9040,6 +9015,31 @@ namespace ClinicaWeb.ServiciosWS {
         public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.listarUsuarioResponse> listarUsuarioAsync() {
             ClinicaWeb.ServiciosWS.listarUsuarioRequest inValue = new ClinicaWeb.ServiciosWS.listarUsuarioRequest();
             return ((ClinicaWeb.ServiciosWS.UsuarioWS)(this)).listarUsuarioAsync(inValue);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.verificarUsuarioResponse ClinicaWeb.ServiciosWS.UsuarioWS.verificarUsuario(ClinicaWeb.ServiciosWS.verificarUsuarioRequest request) {
+            return base.Channel.verificarUsuario(request);
+        }
+        
+        public string verificarUsuario(string usuario, string arg1) {
+            ClinicaWeb.ServiciosWS.verificarUsuarioRequest inValue = new ClinicaWeb.ServiciosWS.verificarUsuarioRequest();
+            inValue.usuario = usuario;
+            inValue.arg1 = arg1;
+            ClinicaWeb.ServiciosWS.verificarUsuarioResponse retVal = ((ClinicaWeb.ServiciosWS.UsuarioWS)(this)).verificarUsuario(inValue);
+            return retVal.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.verificarUsuarioResponse> ClinicaWeb.ServiciosWS.UsuarioWS.verificarUsuarioAsync(ClinicaWeb.ServiciosWS.verificarUsuarioRequest request) {
+            return base.Channel.verificarUsuarioAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.verificarUsuarioResponse> verificarUsuarioAsync(string usuario, string arg1) {
+            ClinicaWeb.ServiciosWS.verificarUsuarioRequest inValue = new ClinicaWeb.ServiciosWS.verificarUsuarioRequest();
+            inValue.usuario = usuario;
+            inValue.arg1 = arg1;
+            return ((ClinicaWeb.ServiciosWS.UsuarioWS)(this)).verificarUsuarioAsync(inValue);
         }
     }
 }

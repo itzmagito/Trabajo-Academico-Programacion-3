@@ -1,22 +1,22 @@
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\CitaMedicaWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\DiagnosticoWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\HistorialClinicoWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\TratamientoWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\CiudadWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\ConsultorioWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\DepartamentoWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EmpresaWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EspecialidadWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\LocalWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\reportes\services\ReporteDiagnosticosWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\reportes\services\ReporteMedicoWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\reportes\services\ReportePacienteWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\servlets\ReporteAtencionXMedico.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\servlets\ReporteCitasXPaciente.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\AdministradorWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\DisponibilidadWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\MedicoWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\PacienteWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\PersonaWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\TipoDeSangreWS.java
-D:\GitHub\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\UsuarioWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\CitaMedicaWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\DiagnosticoWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\HistorialClinicoWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\cita\services\TratamientoWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\CiudadWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\ConsultorioWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\DepartamentoWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EmpresaWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\EspecialidadWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\empresa\services\LocalWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\reportes\services\ReporteDiagnosticosWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\reportes\services\ReporteMedicoWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\reportes\services\ReportePacienteWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\servlets\ReporteAtencionXMedico.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\servlets\ReporteCitasXPaciente.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\AdministradorWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\DisponibilidadWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\MedicoWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\PacienteWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\PersonaWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\TipoDeSangreWS.java
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\Backend\ClinicaPrivadaSolution\ClinicaPrivadaWS\src\main\java\pe\edu\pucp\usuario\services\UsuarioWS.java

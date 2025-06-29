@@ -1,6 +1,7 @@
 ﻿using ClinicaWeb.ServiciosWS;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -12,7 +13,7 @@ namespace ClinicaWeb.admin
         {
             if (!IsPostBack)
             {
-               // CargarHorarios();
+                CargarHorarios();
             }
             rptHorarios.ItemCommand += rptHorarios_ItemCommand;
             rptDisponibilidades.ItemCommand += rptDisponibilidades_ItemCommand;
@@ -30,41 +31,42 @@ namespace ClinicaWeb.admin
             especialidad[] especialidades = boEspecialidad.listarEspecialidad();
 
             List<DoctorDisponibilidad> lista = new List<DoctorDisponibilidad>();
-
-            foreach (medico doc in doctores)
+            if (lista.Count() != 0)
             {
-                disponibilidad[] disponibilidades = boDisponibilidad.obtenerDisponibilidadXMedico(doc.docIdentidad);
-                if (disponibilidades == null)
+                foreach (medico doc in doctores)
                 {
-                    continue;
-                }
-                int pendientes = 0;
-                if (disponibilidades != null)
-                {
-                    foreach (disponibilidad disp in disponibilidades)
+                    disponibilidad[] disponibilidades = boDisponibilidad.obtenerDisponibilidadXMedico(doc.docIdentidad);
+                    if (disponibilidades == null)
                     {
-                        if (disp.activo == false) pendientes++;
+                        continue;
                     }
-                }
+                    int pendientes = 0;
+                    if (disponibilidades != null)
+                    {
+                        foreach (disponibilidad disp in disponibilidades)
+                        {
+                            if (disp.activo == false) pendientes++;
+                        }
+                    }
 
-                // Buscar la especialidad correspondiente al código del doctor
-                string nombreEspecialidad = "";
-                if (especialidades != null)
-                {
-                    especialidad esp = Array.Find(especialidades, e => e.idEspecialidad == doc.especialidad.idEspecialidad);
-                    if (esp != null)
-                        nombreEspecialidad = esp.nombre;
+                    // Buscar la especialidad correspondiente al código del doctor
+                    string nombreEspecialidad = "";
+                    if (especialidades != null)
+                    {
+                        especialidad esp = Array.Find(especialidades, e => e.idEspecialidad == doc.especialidad.idEspecialidad);
+                        if (esp != null)
+                            nombreEspecialidad = esp.nombre;
+                    }
+                    if (pendientes == 0) continue;
+                    lista.Add(new DoctorDisponibilidad
+                    {
+                        CodigoMedico = doc.docIdentidad,
+                        Nombre = doc.nombre,
+                        Especialidad = nombreEspecialidad,
+                        Pendientes = pendientes
+                    });
                 }
-                if (pendientes == 0) continue;
-                lista.Add(new DoctorDisponibilidad
-                {
-                    CodigoMedico = doc.docIdentidad,
-                    Nombre = doc.nombre,
-                    Especialidad = nombreEspecialidad,
-                    Pendientes = pendientes
-                });
             }
-
             rptHorarios.DataSource = lista;
             rptHorarios.DataBind();
         }

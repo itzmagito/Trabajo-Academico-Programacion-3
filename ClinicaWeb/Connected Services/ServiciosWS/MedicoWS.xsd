@@ -166,16 +166,6 @@
       <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
-  <xs:complexType name="eliminarMedico">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="idMedico" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="eliminarMedicoResponse">
-    <xs:sequence>
-      <xs:element name="return" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
   <xs:complexType name="obtenerMedicoPorId">
     <xs:sequence>
       <xs:element minOccurs="0" name="idMedico" type="xs:string" />
@@ -184,6 +174,16 @@
   <xs:complexType name="obtenerMedicoPorIdResponse">
     <xs:sequence>
       <xs:element minOccurs="0" name="return" type="tns:medico" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="eliminarMedico">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="idMedico" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="eliminarMedicoResponse">
+    <xs:sequence>
+      <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="obtenerMedicoXUser">
