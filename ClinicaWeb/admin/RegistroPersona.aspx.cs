@@ -511,7 +511,15 @@ namespace ClinicaWeb.admin
 
         protected void btnCancelar_Click(object sender, EventArgs e)
         {
-            Response.Redirect("~/admin/usuarios.aspx");
+            // Verificar si es registro de paciente
+            if (Session["registroPaciente"] != null && (bool)Session["registroPaciente"])
+            {
+                Response.Redirect("../InicioSesion.aspx");
+            }
+            else
+            {
+                Response.Redirect("~/admin/usuarios.aspx");
+            }
         }
 
         private void MostrarMensaje(string mensaje, bool esExito)

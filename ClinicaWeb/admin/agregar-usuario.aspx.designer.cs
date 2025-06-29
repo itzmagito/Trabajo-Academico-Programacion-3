@@ -67,6 +67,7 @@ namespace ClinicaWeb.admin
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel panelEstado;
+        protected global::System.Web.UI.WebControls.Panel panelRol;
 
         /// <summary>
         /// Control ddlEstado.
@@ -105,3 +106,4 @@ namespace ClinicaWeb.admin
         protected global::System.Web.UI.WebControls.Label lblMensajeError;
     }
 }
+

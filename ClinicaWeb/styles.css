@@ -132,12 +132,67 @@ label i {
 }
 
 input[type="text"],
-input[type="password"] {
+input[type="password"],
+.form-input {
     width: 100%;
     padding: 0.75rem;
     border: 1px solid var(--color-borde);
     border-radius: var(--border-radius);
     font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+.form-input:focus {
+    border-color: var(--color-principal);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    outline: none;
+}
+
+/* Estilos para controles Web de ASP.NET */
+.form-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: var(--color-blanco);
+    color: var(--color-texto);
+}
+
+.form-input:focus {
+    border-color: var(--color-principal);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    outline: none;
+}
+
+/* Estilos para grupos de input */
+.input-group {
+    display: flex;
+    align-items: stretch;
+}
+
+.input-group .form-input {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    flex: 1;
+}
+
+.input-group .btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-left: none;
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.input-group .btn:hover {
+    background-color: var(--color-fondo);
 }
 
 .opciones-formulario {
@@ -198,26 +253,64 @@ input[type="password"] {
 }
 
 .contenido-pie {
-    max-width: 1200px;
-    margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: var(--espaciado-lg);
+    margin-bottom: var(--espaciado-md);
 }
 
 .seccion-pie h3 {
-    color: var(--color-texto);
+    color: var(--color-principal);
     margin-bottom: var(--espaciado-sm);
 }
 
 .pie-inferior {
     text-align: center;
-    margin-top: var(--espaciado-lg);
     padding-top: var(--espaciado-md);
     border-top: 1px solid var(--color-borde);
+    color: var(--color-texto-claro);
 }
 
-/* Responsive básico */
+/* Mensajes de éxito y error */
+.mensaje-exitoso {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: var(--border-radius);
+    padding: var(--espaciado-md);
+    margin-top: var(--espaciado-md);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.mensaje-exitoso i {
+    color: #28a745;
+    font-size: 1.2rem;
+}
+
+.message-result {
+    display: block;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.message-result.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message-result.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
     .contenedor-login {
         flex-direction: column;

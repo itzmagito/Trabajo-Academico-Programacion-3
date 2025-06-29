@@ -5,6 +5,7 @@ using System.Configuration;
 using System.Web.UI;
 using ClinicaWeb.ServiciosWS;
 using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
 
 namespace ClinicaWeb
 {
@@ -44,7 +45,7 @@ namespace ClinicaWeb
             string contraseña = Request.Form["contraseña"];
 
             string resultado = ValidarCredenciales(usuario, contraseña);
-            if (resultado!=null) // Si la validación fue exitosa
+            if (resultado != null) // Si la validación fue exitosa
             {
                 // Guardar información del usuario en la sesión
                 Session["Usuario"] = usuario;
@@ -88,7 +89,7 @@ namespace ClinicaWeb
             UsuarioWSClient boUsuario = new UsuarioWSClient();
             try
             {
-                string rol=boUsuario.verificarUsuario(usuario, contraseña);
+                string rol = boUsuario.verificarUsuario(usuario, contraseña);
                 if (rol != null)
                 {
                     return rol;

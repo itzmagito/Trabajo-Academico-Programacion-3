@@ -3,7 +3,7 @@
 
             <div class="dashboard-contenido">
                 <div class="encabezado-dashboard">
-                    <h1>Bienvenido, Juan</h1>
+                    <h1>Bienvenido, <%: Session["NombrePaciente"] ?? "Paciente" %></h1>
                     <a class="btn-nueva-cita" href="agendarCita.aspx">
                         <i class="fas fa-plus"></i>
                         Nueva Cita
