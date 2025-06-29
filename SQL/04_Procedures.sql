@@ -1589,3 +1589,67 @@ begin
 	SELECT * FROM Disponibilidad
     where codigoMedico = _codigoMedico;
 END $$
+
+DELIMITER $$
+
+-- =============================================
+-- === PROCEDIMIENTOS PARA DIAGNÓSTICO       ===
+-- =============================================
+
+DROP PROCEDURE IF EXISTS `insertar_diagnostico`$$
+CREATE PROCEDURE `insertar_diagnostico`(
+    IN p_idCitaMedica INT,
+    IN p_descripcion VARCHAR(255),
+    IN p_fecha DATE
+)
+BEGIN
+    -- Se usa el ID de la cita como la PK del diagnóstico
+    INSERT INTO Diagnostico (idDiagnostico, descripcionDiagnostico, fecha, activo, idCitaMedica)
+    VALUES (p_idCitaMedica, p_descripcion, p_fecha, TRUE, p_idCitaMedica);
+END$$
+
+
+DROP PROCEDURE IF EXISTS `modificar_diagnostico`$$
+CREATE PROCEDURE `modificar_diagnostico`(
+    IN p_id_diagnostico INT,
+    IN p_descripcion VARCHAR(255),
+    IN p_fecha DATE
+)
+BEGIN
+    UPDATE Diagnostico
+    SET 
+        descripcionDiagnostico = p_descripcion,
+        fecha = p_fecha
+    WHERE idDiagnostico = p_id_diagnostico;
+END$$
+
+
+-- =============================================
+-- === PROCEDIMIENTOS PARA TRATAMIENTO       ===
+-- =============================================
+
+DROP PROCEDURE IF EXISTS `insertar_tratamiento`$$
+CREATE PROCEDURE `insertar_tratamiento`(
+    IN p_idCitaMedica INT,
+    IN p_descripcion VARCHAR(255)
+)
+BEGIN
+    -- Se usa el ID de la cita como la PK del tratamiento
+    INSERT INTO Tratamiento (idTratamiento, descripcionTratamiento, activo, idCitaMedica)
+    VALUES (p_idCitaMedica, p_descripcion, TRUE, p_idCitaMedica);
+END$$
+
+
+DROP PROCEDURE IF EXISTS `modificar_tratamiento`$$
+CREATE PROCEDURE `modificar_tratamiento`(
+    IN p_id_tratamiento INT,
+    IN p_descripcion VARCHAR(255)
+)
+BEGIN
+    UPDATE Tratamiento
+    SET 
+        descripcionTratamiento = p_descripcion
+    WHERE idTratamiento = p_id_tratamiento;
+END$$
+
+DELIMITER ;
