@@ -515,9 +515,12 @@ BEGIN
     SELECT 
         p.docIdentidad, p.nombres, p.primerApellido, p.segundoApellido,
         p.telefono, p.direccion, p.email, p.fechaNacimiento, p.genero, p.foto,
-        a.activo
+        a.activo, p.ciudad_id, p.departamento_id,
+        c.nombre as ciudad_nombre, d.nombre as departamento_nombre
     FROM Persona p
-    INNER JOIN Administrador a ON p.docIdentidad = a.codigoAdministrador;
+    INNER JOIN Administrador a ON p.docIdentidad = a.codigoAdministrador
+    INNER JOIN Ciudad c ON p.ciudad_id = c.id
+    INNER JOIN Departamento d ON p.departamento_id = d.id;
 END $$
 
 CREATE PROCEDURE obtener_administrador_por_id (
