@@ -1,5 +1,6 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/admin/AdminMaster.master" AutoEventWireup="true" CodeBehind="especialidades.aspx.cs" Inherits="ClinicaWeb.admin.especialidades" %>
 
+
 <asp:Content ID="TitleContent" ContentPlaceHolderID="TitleContent" runat="server">
     Especialidades - NeoSalud
 </asp:Content>
@@ -75,9 +76,13 @@
                                     </div>
                                 </div>
                                 <div class="especialidad-acciones">
-                                    <button class="btn-accion-principal">
+                                    <asp:HiddenField ID="hiddenEspecialidadNombre" runat="server" />
+                                    <asp:LinkButton runat="server"
+                                        CssClass="btn-accion-principal"
+                                        CommandName="VerMedicos"
+                                        CommandArgument='<%# Eval("idEspecialidad") %>'>
                                         <i class="fas fa-user-md"></i> Ver Médicos
-                                    </button>
+                                    </asp:LinkButton>
                                 </div>
                             </div>
                         </div>
@@ -86,4 +91,47 @@
             </div>
         </div>
     </main>
+
+<!-- Modal Médicos -->
+<div class="modal fade" id="modalMedicos" tabindex="-1" aria-labelledby="modalMedicosLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalMedicosLabel">Médicos de la Especialidad</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <asp:Repeater ID="rptMedicos" runat="server">
+            <HeaderTemplate>
+                <table class="table">
+                <thead>
+                    <tr>
+                    <th>Nombre completo</th>
+                    <th>Email</th>
+                    <th>Telefono</th>
+                    <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+            </HeaderTemplate>
+            <ItemTemplate>
+                <tr>
+                    <td><%# Eval("nombre") %> <%# Eval("primerApellido") %> <%# Eval("segundoApellido") %></td>
+                    <td><%# Eval("email") %></td>
+                    <td><%# Eval("telefono") %></td>
+                <td>
+                    <%# (bool)Eval("activo") ? "Activo" : "Inactivo" %>
+                </td>
+                </tr>
+            </ItemTemplate>
+            <FooterTemplate>
+                </tbody>
+                </table>
+            </FooterTemplate>
+        </asp:Repeater>
+      </div>
+    </div>
+  </div>
+</div>
+
 </asp:Content>

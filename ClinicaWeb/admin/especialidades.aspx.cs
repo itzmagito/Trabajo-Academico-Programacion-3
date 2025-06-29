@@ -45,6 +45,37 @@ namespace ClinicaWeb.admin
                 string id = e.CommandArgument.ToString();
                 Response.Redirect("nueva-especialidad.aspx?id=" + id);
             }
+            else if (e.CommandName == "VerMedicos")
+            {
+                int idEspecialidad = Convert.ToInt32(e.CommandArgument);
+                EspecialidadWSClient client = new EspecialidadWSClient();
+                var lista = client.listarEspecialidad();
+                var nombreEspecialidad= lista.Where(a => a.idEspecialidad == idEspecialidad).ToArray()[0].nombre;
+
+                CargarMedicosPorEspecialidad(idEspecialidad);
+
+                // Script para mostrar el modal y actualizar el título
+                ScriptManager.RegisterStartupScript(
+                    this,
+                    this.GetType(),
+                    "mostrarModal",
+                    $@"document.getElementById('modalMedicosLabel').innerText = 'Médicos de {nombreEspecialidad}';
+                       var modal = new bootstrap.Modal(document.getElementById('modalMedicos')); 
+                       modal.show();",
+                    true
+                );
+            }
+        }
+
+        private void CargarMedicosPorEspecialidad(int idEspecialidad)
+        {
+            MedicoWSClient client = new MedicoWSClient();
+            var medicos = client.listarMedico();
+            // Filtrar los médicos por el id de especialidad
+            var medicosFiltrados = medicos.Where(m => m.especialidad.idEspecialidad == idEspecialidad).ToArray();
+            
+            rptMedicos.DataSource = medicosFiltrados;
+            rptMedicos.DataBind();
         }
 
         protected void txtBuscar_TextChanged(object sender, EventArgs e)

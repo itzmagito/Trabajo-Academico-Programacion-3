@@ -175,11 +175,7 @@ C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\roslyn\vbc.rsp
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\roslyn\VBCSCompiler.exe
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\roslyn\VBCSCompiler.exe.config
-C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\Newtonsoft.Json.dll
-C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\System.Web.Optimization.xml
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\Antlr3.Runtime.pdb
-C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\Microsoft.AspNet.FriendlyUrls.xml
-C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\es\System.Web.Optimization.resources.dll
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\es\Microsoft.AspNet.FriendlyUrls.resources.dll
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\obj\Debug\ClinicaWeb.csproj.AssemblyReference.cache
@@ -272,10 +268,8 @@ C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\Microsoft.AspNet.FriendlyUrls.xml
 C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
 C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\es\System.Web.Optimization.resources.dll
 C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\es\Microsoft.AspNet.FriendlyUrls.resources.dll
-C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\SendGrid.dll
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\StarkbankEcdsa.dll
 C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\SendGrid.pdb
-C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\SendGrid.xml
 D:\GitHub\AltF4\ClinicaWeb\bin\SendGrid.dll
 D:\GitHub\AltF4\ClinicaWeb\bin\SendGrid.pdb
 D:\GitHub\AltF4\ClinicaWeb\bin\SendGrid.xml
@@ -322,3 +316,8 @@ C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\roslyn\vbc.exe.config
 C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\roslyn\vbc.rsp
 C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\roslyn\VBCSCompiler.exe
 C:\Users\kotem\Downloads\AltF4\ClinicaWeb\bin\roslyn\VBCSCompiler.exe.config
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\roslyn\Microsoft.Managed.Core.CurrentVersions.targets
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\roslyn\System.Buffers.dll
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\roslyn\System.Memory.dll
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\roslyn\System.Numerics.Vectors.dll
+C:\Users\andre\OneDrive\Escritorio\Programas netbeans\PROGRAMACION 3\TAGIT\AltF4\AltF4\ClinicaWeb\bin\roslyn\System.Runtime.CompilerServices.Unsafe.dll
