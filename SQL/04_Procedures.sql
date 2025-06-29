@@ -250,9 +250,10 @@ CREATE PROCEDURE modificar_medico (
     IN p_fechaNacimiento DATE,
     IN p_genero CHAR(1),
     IN p_foto MEDIUMBLOB,
-    IN p_username VARCHAR(50),
-    IN p_idEspecialidad INT,
-    IN p_numeroColegiatura VARCHAR(20)
+    IN p_ciudad INT,
+    IN p_departamento INT,
+    IN p_numeroColegiatura VARCHAR(20),
+    IN p_idEspecialidad INT
 )
 BEGIN
     UPDATE Persona
@@ -266,7 +267,8 @@ BEGIN
         fechaNacimiento = p_fechaNacimiento,
         genero = p_genero,
         foto = p_foto,
-        username = p_username
+		ciudad_id = p_ciudad,
+        departamento_id = p_departamento
     WHERE docIdentidad = p_docIdentidad;
 
     UPDATE Medico
@@ -393,6 +395,8 @@ CREATE PROCEDURE modificar_paciente (
     IN p_fechaNacimiento DATE,
     IN p_genero CHAR(1),
     IN p_foto MEDIUMBLOB,
+    IN p_ciudad INT,
+    IN p_departamento INT,
     IN p_tipoSangre INT,
     IN p_peso DOUBLE,
     IN p_altura DOUBLE
@@ -408,7 +412,9 @@ BEGIN
         email = p_email,
         fechaNacimiento = p_fechaNacimiento,
         genero = p_genero,
-        foto = p_foto
+        foto = p_foto,
+        ciudad_id = p_ciudad,
+        departamento_id = p_departamento
     WHERE docIdentidad = p_docIdentidad;
 
     UPDATE Paciente
@@ -496,7 +502,9 @@ CREATE PROCEDURE modificar_administrador (
     IN p_email VARCHAR(100),
     IN p_fechaNacimiento DATE,
     IN p_genero CHAR(1),
-    IN p_foto MEDIUMBLOB
+    IN p_foto MEDIUMBLOB,
+    IN p_ciudad INT,
+    IN p_departamento INT
 )
 BEGIN
     UPDATE Persona
@@ -509,7 +517,9 @@ BEGIN
         email = p_email,
         fechaNacimiento = p_fechaNacimiento,
         genero = p_genero,
-        foto = p_foto
+        foto = p_foto,
+        ciudad_id = p_ciudad,
+        departamento_id = p_departamento
     WHERE docIdentidad = p_docIdentidad;
 END $$
 
