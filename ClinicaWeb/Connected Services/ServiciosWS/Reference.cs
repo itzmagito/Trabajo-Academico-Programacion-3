@@ -3917,6 +3917,139 @@ namespace ClinicaWeb.ServiciosWS {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(Namespace="http://services.pucp.edu.pe", ConfigurationName="ServiciosWS.ReporteMedicoWS")]
+    public interface ReporteMedicoWS {
+        
+        // CODEGEN: Se está generando un contrato de mensaje, ya que el nombre de elemento codigoMedico del espacio de nombres  no está marcado para aceptar valores nil.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ReporteMedicoWS/generarReporteMedicoRequest", ReplyAction="http://services.pucp.edu.pe/ReporteMedicoWS/generarReporteMedicoResponse")]
+        ClinicaWeb.ServiciosWS.generarReporteMedicoResponse generarReporteMedico(ClinicaWeb.ServiciosWS.generarReporteMedicoRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ReporteMedicoWS/generarReporteMedicoRequest", ReplyAction="http://services.pucp.edu.pe/ReporteMedicoWS/generarReporteMedicoResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.generarReporteMedicoResponse> generarReporteMedicoAsync(ClinicaWeb.ServiciosWS.generarReporteMedicoRequest request);
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
+    public partial class generarReporteMedicoRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="generarReporteMedico", Namespace="http://services.pucp.edu.pe", Order=0)]
+        public ClinicaWeb.ServiciosWS.generarReporteMedicoRequestBody Body;
+        
+        public generarReporteMedicoRequest() {
+        }
+        
+        public generarReporteMedicoRequest(ClinicaWeb.ServiciosWS.generarReporteMedicoRequestBody Body) {
+            this.Body = Body;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.Runtime.Serialization.DataContractAttribute(Namespace="")]
+    public partial class generarReporteMedicoRequestBody {
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=0)]
+        public string codigoMedico;
+        
+        public generarReporteMedicoRequestBody() {
+        }
+        
+        public generarReporteMedicoRequestBody(string codigoMedico) {
+            this.codigoMedico = codigoMedico;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
+    public partial class generarReporteMedicoResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="generarReporteMedicoResponse", Namespace="http://services.pucp.edu.pe", Order=0)]
+        public ClinicaWeb.ServiciosWS.generarReporteMedicoResponseBody Body;
+        
+        public generarReporteMedicoResponse() {
+        }
+        
+        public generarReporteMedicoResponse(ClinicaWeb.ServiciosWS.generarReporteMedicoResponseBody Body) {
+            this.Body = Body;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.Runtime.Serialization.DataContractAttribute(Namespace="")]
+    public partial class generarReporteMedicoResponseBody {
+        
+        [System.Runtime.Serialization.DataMemberAttribute(Order=0)]
+        public byte[] @return;
+        
+        public generarReporteMedicoResponseBody() {
+        }
+        
+        public generarReporteMedicoResponseBody(byte[] @return) {
+            this.@return = @return;
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface ReporteMedicoWSChannel : ClinicaWeb.ServiciosWS.ReporteMedicoWS, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class ReporteMedicoWSClient : System.ServiceModel.ClientBase<ClinicaWeb.ServiciosWS.ReporteMedicoWS>, ClinicaWeb.ServiciosWS.ReporteMedicoWS {
+        
+        public ReporteMedicoWSClient() {
+        }
+        
+        public ReporteMedicoWSClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public ReporteMedicoWSClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public ReporteMedicoWSClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public ReporteMedicoWSClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.generarReporteMedicoResponse ClinicaWeb.ServiciosWS.ReporteMedicoWS.generarReporteMedico(ClinicaWeb.ServiciosWS.generarReporteMedicoRequest request) {
+            return base.Channel.generarReporteMedico(request);
+        }
+        
+        public byte[] generarReporteMedico(string codigoMedico) {
+            ClinicaWeb.ServiciosWS.generarReporteMedicoRequest inValue = new ClinicaWeb.ServiciosWS.generarReporteMedicoRequest();
+            inValue.Body = new ClinicaWeb.ServiciosWS.generarReporteMedicoRequestBody();
+            inValue.Body.codigoMedico = codigoMedico;
+            ClinicaWeb.ServiciosWS.generarReporteMedicoResponse retVal = ((ClinicaWeb.ServiciosWS.ReporteMedicoWS)(this)).generarReporteMedico(inValue);
+            return retVal.Body.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.generarReporteMedicoResponse> ClinicaWeb.ServiciosWS.ReporteMedicoWS.generarReporteMedicoAsync(ClinicaWeb.ServiciosWS.generarReporteMedicoRequest request) {
+            return base.Channel.generarReporteMedicoAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.generarReporteMedicoResponse> generarReporteMedicoAsync(string codigoMedico) {
+            ClinicaWeb.ServiciosWS.generarReporteMedicoRequest inValue = new ClinicaWeb.ServiciosWS.generarReporteMedicoRequest();
+            inValue.Body = new ClinicaWeb.ServiciosWS.generarReporteMedicoRequestBody();
+            inValue.Body.codigoMedico = codigoMedico;
+            return ((ClinicaWeb.ServiciosWS.ReporteMedicoWS)(this)).generarReporteMedicoAsync(inValue);
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://services.pucp.edu.pe", ConfigurationName="ServiciosWS.PersonaWS")]
     public interface PersonaWS {
         
