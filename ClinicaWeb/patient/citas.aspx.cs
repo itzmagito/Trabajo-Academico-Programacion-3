@@ -29,12 +29,14 @@ namespace ClinicaWeb.patient
         {
             if (!IsPostBack)
             {
-                cargarCitas();
+                SelectedEstado = "TODAS";
+                ddlFiltroEstado.SelectedValue = SelectedEstado;
+                cargarCitasFiltradas();
             }
-            marcarBotonActivo();
         }
 
-        private void cargarCitas()
+
+        private void cargarCitasFiltradas()
         {
             string username = Session["Usuario"]?.ToString();
             if (string.IsNullOrEmpty(username)) return;
@@ -46,94 +48,58 @@ namespace ClinicaWeb.patient
             if (paciente == null) return;
 
             string codigoPaciente = paciente.codigoPaciente;
-            var citas = citaMedicaWS.listarCitasPorPaciente(codigoPaciente);
-            if (citas != null)
+            var citas = citaMedicaWS.listarCitasPorPaciente(codigoPaciente)?.ToList() ?? new List<citaMedica>();
+
+            foreach (var cita in citas)
             {
-                foreach (var cita in citas)
+                // Consultorio y Local
+                if (cita.consultorio != null && cita.consultorio.idConsultorio > 0)
                 {
-                    // Consultorio y Local
-                    if (cita.consultorio != null && cita.consultorio.idConsultorio > 0)
-                    {
-                        var consultorioCompleto = consultorioWS.obtenerConsultorioPorId(cita.consultorio.idConsultorio);
-                        cita.consultorio.numConsultorio = consultorioCompleto.numConsultorio;
-                        cita.consultorio.piso = consultorioCompleto.piso;
+                    var consultorioCompleto = consultorioWS.obtenerConsultorioPorId(cita.consultorio.idConsultorio);
+                    cita.consultorio.numConsultorio = consultorioCompleto.numConsultorio;
+                    cita.consultorio.piso = consultorioCompleto.piso;
 
-                        if (consultorioCompleto.local != null && consultorioCompleto.local.idLocal > 0)
-                        {
-                            var localCompleto = localWS.obtenerLocalPorId(consultorioCompleto.local.idLocal);
-                            cita.consultorio.local = localCompleto;
-                        }
+                    if (consultorioCompleto.local != null && consultorioCompleto.local.idLocal > 0)
+                    {
+                        var localCompleto = localWS.obtenerLocalPorId(consultorioCompleto.local.idLocal);
+                        cita.consultorio.local = localCompleto;
                     }
+                }
 
-                    // Obtener datos completos del médico
-                    if (cita.medico != null && !string.IsNullOrEmpty(cita.medico.codigoMedico))
+                // Datos del médico
+                if (cita.medico != null && !string.IsNullOrEmpty(cita.medico.codigoMedico))
+                {
+                    var medicoCompleto = medicoWS.obtenerMedicoPorId(cita.medico.codigoMedico);
+                    if (medicoCompleto != null)
                     {
-                        var medicoCompleto = medicoWS.obtenerMedicoPorId(cita.medico.codigoMedico);
-                        if (medicoCompleto != null)
-                        {
-                            cita.medico.nombre = medicoCompleto.nombre;
-                            cita.medico.primerApellido = medicoCompleto.primerApellido;
-                            cita.medico.segundoApellido = medicoCompleto.segundoApellido;
-                            cita.medico.especialidad = medicoCompleto.especialidad;
-                        }
+                        cita.medico.nombre = medicoCompleto.nombre;
+                        cita.medico.primerApellido = medicoCompleto.primerApellido;
+                        cita.medico.segundoApellido = medicoCompleto.segundoApellido;
+                        cita.medico.especialidad = medicoCompleto.especialidad;
                     }
                 }
             }
-            rptCitas.DataSource = citas;
-            rptCitas.DataBind();
+
             ViewState["CITAS"] = citas;
-        }
-
-        protected void btnFiltrar_Click(object sender, EventArgs e)
-        {
-            string estadoSeleccionado = (sender as Button).CommandArgument;
-            SelectedEstado = estadoSeleccionado;
-
-            var todasLasCitas = ViewState["CITAS"] as List<citaMedica>;
-            if (todasLasCitas == null) return;
 
             List<citaMedica> citasFiltradas;
 
-            if (estadoSeleccionado == "TODAS")
+            if (SelectedEstado == "TODAS")
             {
-                citasFiltradas = todasLasCitas;
+                citasFiltradas = citas;
             }
             else
             {
-                citasFiltradas = todasLasCitas
-                    .Where(c => c.estado.ToString().Equals(estadoSeleccionado, StringComparison.OrdinalIgnoreCase))
+                citasFiltradas = citas
+                    .Where(c => c.estado.ToString().Equals(SelectedEstado, StringComparison.OrdinalIgnoreCase))
                     .ToList();
             }
 
             rptCitas.DataSource = citasFiltradas;
             rptCitas.DataBind();
-            marcarBotonActivo(); // actualizar visualmente el botón activo
         }
 
 
-        private void marcarBotonActivo()
-        {
-            btnTodas.CssClass = "btn-filtro";
-            btnProgramadas.CssClass = "btn-filtro";
-            btnRealizadas.CssClass = "btn-filtro";
-            btnCanceladas.CssClass = "btn-filtro";
-
-            switch (SelectedEstado)
-            {
-                case "PROGRAMADA":
-                    btnProgramadas.CssClass += " activo";
-                    break;
-                case "REALIZADA":
-                    btnRealizadas.CssClass += " activo";
-                    break;
-                case "CANCELADA":
-                    btnCanceladas.CssClass += " activo";
-                    break;
-                default:
-                    btnTodas.CssClass += " activo";
-                    break;
-            }
-        }
 
         protected void rptCitas_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
@@ -143,7 +109,7 @@ namespace ClinicaWeb.patient
                 if (int.TryParse(e.CommandArgument.ToString(), out idCita))
                 {
                     citaMedicaWS.cancelarCitaMedica(idCita);
-                    cargarCitas(); // Recargar las citas para reflejar el cambio
+                    cargarCitasFiltradas();
                 }
             }
         }
@@ -207,7 +173,7 @@ namespace ClinicaWeb.patient
                 ScriptManager.RegisterStartupScript(this, GetType(), "modificado", "alert('Cita modificada exitosamente.');", true);
 
                 // Refrescar citas y cerrar modal
-                cargarCitas();
+                cargarCitasFiltradas();
                 ScriptManager.RegisterStartupScript(this, GetType(), "cerrarModal", "$('#modalModificar').modal('hide');", true);
             }
             catch (Exception ex)
@@ -262,6 +228,26 @@ namespace ClinicaWeb.patient
             }
         }
 
+        protected void btnConfirmarCancelacion_Click(object sender, EventArgs e)
+        {
+            int idCita = int.Parse(hfIdCitaCancelar.Value);
+            try
+            {
+                citaMedicaWS.cancelarCitaMedica(idCita);
+                ScriptManager.RegisterStartupScript(this, GetType(), "cancelado", "alert('Cita cancelada exitosamente.');", true);
+                cargarCitasFiltradas();
+            }
+            catch (Exception ex)
+            {
+                ScriptManager.RegisterStartupScript(this, GetType(), "error", $"alert('Error al cancelar la cita: {ex.Message}');", true);
+            }
+        }
+
+        protected void ddlFiltroEstado_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            SelectedEstado = ddlFiltroEstado.SelectedValue;
+            cargarCitasFiltradas();
+        }
 
     }
 }

@@ -7,8 +7,7 @@
                     <h1>Mis Pacientes</h1>
                     <div class="acciones-pacientes">
                         <button class="btn-exportar">
-                            <i class="fas fa-download"></i>
-                            Exportar Lista
+                    <a href="ReporteAtencionXMedicos.aspx" target="_blank" class="btn-exportar">                            <i class="fas fa-download"></i> Descargar Historial                        </a>
                         </button>
                     </div>
                 </div>

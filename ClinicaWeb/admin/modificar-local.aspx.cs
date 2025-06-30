@@ -14,6 +14,7 @@ namespace ClinicaWeb.admin
         private CiudadWSClient boCiudad = new CiudadWSClient();
         private EspecialidadWSClient boEspecialidad = new EspecialidadWSClient();
         private MedicoWSClient boMedico = new MedicoWSClient();
+        private ConsultorioWSClient boConsultorio = new ConsultorioWSClient();
 
         private List<consultorio> Consultorios
         {
@@ -151,6 +152,21 @@ namespace ClinicaWeb.admin
                 System.Diagnostics.Debug.WriteLine("Error al modificar local: " + ex.Message);
             }
 
+            foreach (var consultorio in Consultorios)
+            {
+                if (consultorio.idConsultorio > 0)
+                {
+                    try
+                    {
+                        boConsultorio.modificarConsultorio(consultorio);
+                    }
+                    catch (Exception ex)
+                    {
+                        System.Diagnostics.Debug.WriteLine("Error al modificar consultorio ID " + consultorio.idConsultorio + ": " + ex.Message);
+                    }
+                }
+            }
+
             Response.Redirect("locales.aspx");
         }
 
@@ -211,6 +227,7 @@ namespace ClinicaWeb.admin
         {
             var data = Consultorios.Select((c, i) => new
             {
+                idConsultorio = c.idConsultorio,
                 numConsultorio = c.numConsultorio,
                 piso = c.piso,
                 codigoMedico = c.medico?.codigoMedico ?? "",
@@ -246,14 +263,56 @@ namespace ClinicaWeb.admin
                 GridViewRow row = gvConsultorios.Rows[i];
 
                 DropDownList ddlEstado = (DropDownList)row.FindControl("ddlEstadoConsultorio");
+                DropDownList ddlMedico = (DropDownList)row.FindControl("ddlMedicoGrid");
+                Label lblIdConsultorio = (Label)row.FindControl("lblIdConsultorio");
 
-                if (ddlEstado != null)
+                if (ddlEstado != null && ddlMedico != null)
                 {
-                    // Recuperamos el objeto Consultorio correspondiente
                     consultorio consultorioAux = Consultorios[i];
 
-                    // Convertimos el valor seleccionado a boolean
                     consultorioAux.activo = ddlEstado.SelectedValue == "1";
+
+                    if (consultorioAux.medico == null)
+                        consultorioAux.medico = new medico();
+
+                    consultorioAux.medico.codigoMedico = ddlMedico.SelectedValue;
+
+                    if (lblIdConsultorio != null && int.TryParse(lblIdConsultorio.Text, out int idCons))
+                    {
+                        consultorioAux.idConsultorio = idCons;
+                    }
+                }
+            }
+        }
+
+        protected void gvConsultorios_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                DropDownList ddlMedico = (DropDownList)e.Row.FindControl("ddlMedicoGrid");
+
+                if (ddlMedico != null)
+                {
+                    var lista = boMedico.listarMedico();
+                    ddlMedico.Items.Clear();
+
+                    ddlMedico.Items.Add(new ListItem("[Seleccione]", ""));
+
+                    foreach (var m in lista)
+                    {
+                        string nombreCompleto = $"{m.nombre} {m.primerApellido} {m.segundoApellido}";
+                        ddlMedico.Items.Add(new ListItem(nombreCompleto, m.docIdentidad));
+                    }
+
+                    // Asignar el valor actual (codigoMedico)
+                    string codigoMedicoActual = DataBinder.Eval(e.Row.DataItem, "codigoMedico")?.ToString();
+                    if (!string.IsNullOrEmpty(codigoMedicoActual))
+                    {
+                        var item = ddlMedico.Items.FindByValue(codigoMedicoActual);
+                        if (item != null)
+                            ddlMedico.ClearSelection();
+                        item.Selected = true;
+                    }
                 }
             }
         }

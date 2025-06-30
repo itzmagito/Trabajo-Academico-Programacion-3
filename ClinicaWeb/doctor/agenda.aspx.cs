@@ -51,8 +51,12 @@ namespace ClinicaWeb.doctor
 
             // Filtrar solo las del médico logueado
             var citasDelMedico = todasLasCitas
-                .Where(c => c.medico != null && c.medico.codigoMedico == med.codigoMedico)
-                .ToList();
+            .Where(c =>
+                c.medico != null &&
+                c.medico.codigoMedico == med.codigoMedico &&
+                c.estado != estadoCita.CANCELADA
+            )
+            .ToList();
 
             var citasVista = citasDelMedico.Select(c => new
             {

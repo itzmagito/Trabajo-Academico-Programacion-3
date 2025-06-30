@@ -41,6 +41,8 @@ public class ConsultorioMySQL implements ConsultorioDAO {
         parametrosEntrada.put(1, consultorio.getIdConsultorio());
         parametrosEntrada.put(2, consultorio.getNumConsultorio());
         parametrosEntrada.put(3, consultorio.getPiso());
+        parametrosEntrada.put(4, consultorio.getMedico().getCodigoMedico());
+        parametrosEntrada.put(5, consultorio.isActivo());
 
         int resultado = DBManager.getInstance().ejecutarProcedimiento("modificar_consultorio", parametrosEntrada, null);
         System.out.println("Se ha modificado el consultorio correctamente.");

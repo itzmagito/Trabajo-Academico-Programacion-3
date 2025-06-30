@@ -62,7 +62,7 @@ namespace ClinicaWeb.patient
 
                     var disponibilidades = disponibilidadWS.obtenerDisponibilidadXMedico(codigoMedico) ?? new SW.disponibilidad[0];
                     var disponiblesDia = disponibilidades
-                        .Where(d => d.dia.ToString() == diaSemana)
+                        .Where(d => d.dia.ToString() == diaSemana && d.activo)
                         .ToList();
 
                     var citas = citaWS.listarCitasMedicas();
@@ -87,7 +87,7 @@ namespace ClinicaWeb.patient
                             bool esSeleccionada = (horaTexto == horaSeleccionada);
 
                             //intervalos.Add(new { Text = horaTexto, Seleccionado = esSeleccionada });
-                            
+
                             if (!horasOcupadas.Contains(horaTexto))
                             {
                                 intervalos.Add(new { Text = horaTexto, Seleccionado = esSeleccionada });
@@ -241,7 +241,7 @@ namespace ClinicaWeb.patient
             };
             var medicocorreo = medicoWS.obtenerMedicoPorId(codigoMedico);
             var consultoriocorreo = consultorioWS.obtenerConsultorioPorId(idConsultorio);
-            var localcorreo  = localWS.obtenerLocalPorId(consultoriocorreo.local.idLocal);
+            var localcorreo = localWS.obtenerLocalPorId(consultoriocorreo.local.idLocal);
             citaWS.insertarCitaMedica(cita);
             Task.Run(async () =>
             {
@@ -259,7 +259,7 @@ namespace ClinicaWeb.patient
             ScriptManager.RegisterStartupScript(this, GetType(), "citaRegistrada", "$('#modalCitaRegistrada').modal('show');", true);
         }
 
-        private async Task EnviarCorreoAPacienteAsync(string correoDestino, string nombrePaciente, string fecha, string hora, string modalidad, 
+        private async Task EnviarCorreoAPacienteAsync(string correoDestino, string nombrePaciente, string fecha, string hora, string modalidad,
             string nombreMedico, string apellido, string consultorio, string local)
         {
 
