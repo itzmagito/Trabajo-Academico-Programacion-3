@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ClinicaWeb.ServiciosWS;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -38,9 +39,39 @@ namespace ClinicaWeb.doctor
                         break;
                 }
             }
+            if (!IsPostBack)
+            {
+                CargarMetricas();
+                //CargarUltimasCitas();
+            }
 
         }
 
+        private void CargarMetricas()
+        {
+
+            UsuarioWSClient boUsuario = new UsuarioWSClient();
+            MedicoWSClient boMedico = new MedicoWSClient();
+            CitaMedicaWSClient boCita = new CitaMedicaWSClient();
+            var citas = boCita.listarCitasMedicas();
+            int id = boUsuario.obtenerUsuarioPorUsername(Session["Usuario"]?.ToString());
+            medico med = boMedico.obtenerMedicoXUser(id);
+
+            // Fechas de prueba (déjalas como están)
+            int citasHoy = citas.Count(c => c.fecha.Date == DateTime.Today.AddDays(2) && c.medico.codigoMedico == med.codigoMedico);
+            int citasAyer = citas.Count(c => c.fecha.Date == DateTime.Today.AddDays(1) && c.medico.codigoMedico == med.codigoMedico);
+
+            int enEspera = citas.Count(c => c.estado.ToString() == "PROGRAMADA" && c.fecha.Date == DateTime.Today.AddDays(2) && c.medico.codigoMedico == med.codigoMedico);
+            int atendidosHoy = citas.Count(c => c.estado.ToString() == "REALIZADA" && c.fecha.Date == DateTime.Today.AddDays(2) && c.medico.codigoMedico == med.codigoMedico);
+            int atendidosAyer = citas.Count(c => c.estado.ToString() == "REALIZADA" && c.fecha.Date == DateTime.Today.AddDays(1) && c.medico.codigoMedico == med.codigoMedico);
+            int canceladasHoy = citas.Count(c => c.estado.ToString() == "CANCELADA" && c.fecha.Date == DateTime.Today.AddDays(2) && c.medico.codigoMedico == med.codigoMedico);
+            int canceladasAyer = citas.Count(c => c.estado.ToString() == "CANCELADA" && c.fecha.Date == DateTime.Today.AddDays(1) && c.medico.codigoMedico == med.codigoMedico);
+
+
+            lblCitasHoy.Text = citasHoy.ToString();
+            lblEnEspera.Text = enEspera.ToString();
+            lblAtendidos.Text = atendidosHoy.ToString();
+        }
         protected void IrConfiguracionCuenta(object sender, EventArgs e)
         {
             Response.Redirect("configuracionCuenta.aspx");

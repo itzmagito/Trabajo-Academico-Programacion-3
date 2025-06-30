@@ -15,39 +15,30 @@ namespace ClinicaWeb.doctor
     {
 
         /// <summary>
-        /// Control txtFecha.
+        /// Control lblCitasHoy.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtFecha;
+        protected global::System.Web.UI.WebControls.Label lblCitasHoy;
 
         /// <summary>
-        /// Control btnFiltrarFecha.
+        /// Control lblEnEspera.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnFiltrarFecha;
+        protected global::System.Web.UI.WebControls.Label lblEnEspera;
 
         /// <summary>
-        /// Control tituloFecha.
+        /// Control lblAtendidos.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl tituloFecha;
-
-        /// <summary>
-        /// Control rptCitas.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Repeater rptCitas;
+        protected global::System.Web.UI.WebControls.Label lblAtendidos;
     }
 }

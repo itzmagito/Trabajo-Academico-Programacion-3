@@ -7,21 +7,7 @@
     <div class="dashboard-contenido">
         <div class="encabezado-dashboard">
             <h1>Bienvenido, Dr. <%: Session["NombreDoctor"] ?? "Doctor" %></h1>
-            <div class="filtros-fecha">
-                <button class="btn-fecha activo">Hoy</button>
-                <button class="btn-fecha">Mañana</button>
-                <button class="btn-fecha">Esta Semana</button>
-            </div>
         </div>
-
-        <!-- Barra de búsqueda -->
-                <div class="barra-busqueda">
-            <div class="buscador">
-                <i class="fas fa-search"></i>
-                <asp:TextBox ID="TextBox1" runat="server" placeholder="Buscar paciente..." CssClass="input-buscar" AutoPostBack="true" OnTextChanged="txtBuscar_TextChanged" />
-            </div>
-        </div>
-
 
         <!-- Resumen del Día -->
         <div class="grid-metricas">
@@ -31,7 +17,7 @@
                 </div>
                 <div class="info-metrica">
                     <h3>Citas Hoy</h3>
-                    <p class="valor">8</p>
+                    <div class="valor"><asp:Label ID="lblCitasHoy" runat="server" Text="0"></asp:Label></div>
                 </div>
             </div>
             <div class="tarjeta-metrica">
@@ -40,7 +26,7 @@
                 </div>
                 <div class="info-metrica">
                     <h3>En Espera</h3>
-                    <p class="valor">2</p>
+                    <div class="valor"><asp:Label ID="lblEnEspera" runat="server" Text="0"></asp:Label></div>
                 </div>
             </div>
             <div class="tarjeta-metrica">
@@ -49,7 +35,7 @@
                 </div>
                 <div class="info-metrica">
                     <h3>Atendidos</h3>
-                    <p class="valor">4</p>
+                    <div class="valor"><asp:Label ID="lblAtendidos" runat="server" Text="0"></asp:Label></div>
                 </div>
             </div>
             <div class="tarjeta-metrica">
