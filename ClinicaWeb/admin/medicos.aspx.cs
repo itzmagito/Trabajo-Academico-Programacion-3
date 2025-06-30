@@ -163,10 +163,11 @@ namespace ClinicaWeb.admin
         protected void rptMedicos_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             string codigoMedico = e.CommandArgument.ToString();
+            Session["docIdentidadMedico"] = codigoMedico;
             if (e.CommandName == "VerPerfil")
                 Response.Redirect($"PerfilMedico.aspx?codigoMedico={codigoMedico}");
-            else if (e.CommandName == "VerAgenda")
-                Response.Redirect($"AgendaMedico.aspx?codigoMedico={codigoMedico}");
+            else if (e.CommandName == "VerHistorial")
+                Response.Redirect($"ReporteAtencionXMedicos.aspx?codigoMedico={codigoMedico}");
         }
     }
 }

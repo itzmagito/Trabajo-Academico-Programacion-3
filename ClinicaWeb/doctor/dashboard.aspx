@@ -7,6 +7,7 @@
     <div class="dashboard-contenido">
         <div class="encabezado-dashboard">
             <h1>Bienvenido, Dr. <%: Session["NombreDoctor"] ?? "Doctor" %></h1>
+            <div class="acciones-pacientes">                        <a href="ReporteAtencionXMedicos.aspx" target="_blank" class="btn-exportar">                            <i class="fas fa-download"></i> Descargar Historial                        </a>            </div>
         </div>
 
         <!-- Resumen del Día -->
@@ -44,7 +45,7 @@
                 </div>
                 <div class="info-metrica">
                     <h3>Próxima Cita</h3>
-                    <p class="valor">14:30</p>
+                    <div class="valor"><asp:Label ID="lblUltimaCita" runat="server" Text="0"></asp:Label></div>
                 </div>
             </div>
         </div>

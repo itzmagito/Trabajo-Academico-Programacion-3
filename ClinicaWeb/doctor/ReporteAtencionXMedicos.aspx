@@ -1,1 +1,1 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ReporteAtencionXMedicos.aspx.cs" Inherits="ClinicaWeb.admin.ReporteAtencionXMedicos" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ReporteAtencionXMedicos.aspx.cs" Inherits="ClinicaWeb.doctor.ReporteAtencionXMedicos" %>

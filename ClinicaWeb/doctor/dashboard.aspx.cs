@@ -57,17 +57,17 @@ namespace ClinicaWeb.doctor
             int id = boUsuario.obtenerUsuarioPorUsername(Session["Usuario"]?.ToString());
             medico med = boMedico.obtenerMedicoXUser(id);
 
+            var ultimaCita = citas.Where(c => c.medico.codigoMedico == med.codigoMedico)
+            .OrderByDescending(c => c.fecha)
+            .FirstOrDefault();
+            lblUltimaCita.Text = ultimaCita.fecha.ToString("dd-MMM ") + ultimaCita.hora.ToString("HH:mm");
+
             // Fechas de prueba (déjalas como están)
             int citasHoy = citas.Count(c => c.fecha.Date == DateTime.Today.AddDays(2) && c.medico.codigoMedico == med.codigoMedico);
-            int citasAyer = citas.Count(c => c.fecha.Date == DateTime.Today.AddDays(1) && c.medico.codigoMedico == med.codigoMedico);
-
             int enEspera = citas.Count(c => c.estado.ToString() == "PROGRAMADA" && c.fecha.Date == DateTime.Today.AddDays(2) && c.medico.codigoMedico == med.codigoMedico);
             int atendidosHoy = citas.Count(c => c.estado.ToString() == "REALIZADA" && c.fecha.Date == DateTime.Today.AddDays(2) && c.medico.codigoMedico == med.codigoMedico);
-            int atendidosAyer = citas.Count(c => c.estado.ToString() == "REALIZADA" && c.fecha.Date == DateTime.Today.AddDays(1) && c.medico.codigoMedico == med.codigoMedico);
-            int canceladasHoy = citas.Count(c => c.estado.ToString() == "CANCELADA" && c.fecha.Date == DateTime.Today.AddDays(2) && c.medico.codigoMedico == med.codigoMedico);
-            int canceladasAyer = citas.Count(c => c.estado.ToString() == "CANCELADA" && c.fecha.Date == DateTime.Today.AddDays(1) && c.medico.codigoMedico == med.codigoMedico);
-
-
+            //string mostrar = ultimaCita.fecha.ToString("dd/MM/yyyy") + ultimaCita.hora.ToString("HH:mm");
+            
             lblCitasHoy.Text = citasHoy.ToString();
             lblEnEspera.Text = enEspera.ToString();
             lblAtendidos.Text = atendidosHoy.ToString();

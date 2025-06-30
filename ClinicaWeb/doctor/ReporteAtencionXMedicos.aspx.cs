@@ -27,7 +27,7 @@ namespace ClinicaWeb.doctor
                 int id = boUsuario.obtenerUsuarioPorUsername(Session["Usuario"]?.ToString());
                 med = boMedico.obtenerMedicoXUser(id);
 
-                codMed = med.docIdentidad;
+                codMed = med.codigoMedico;
                 Session["docIdentidadMedico"] = codMed;
             }
 
@@ -35,7 +35,7 @@ namespace ClinicaWeb.doctor
 
             Response.Clear();
             Response.ContentType = "application/pdf";
-            Response.AddHeader("Content-Disposition", "inline;filename=ReporteCitasPaciente.pdf");
+            Response.AddHeader("Content-Disposition", "inline;filename=ReporteAtencionXMedicos.pdf");
             Response.BinaryWrite(reporte);
             Response.End();
         }

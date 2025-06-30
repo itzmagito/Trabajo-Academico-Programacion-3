@@ -199,6 +199,7 @@
     <Content Include="doctor\HistorialClinicoPaciente.aspx" />
     <Content Include="doctor\InsertarCitaMedica.aspx" />
     <Content Include="doctor\ModificarCitaMedica.aspx" />
+    <Content Include="doctor\ReporteAtencionXMedicos.aspx" />
     <Content Include="obj\Debug\ClinicaWeb.csproj.FileListAbsolute.txt" />
     <Content Include="obj\Debug\ClinicaWeb.dll" />
     <Content Include="obj\Debug\ClinicaWeb.pdb" />
@@ -1150,6 +1151,13 @@
       <DependentUpon>ReporteAtencionXMedicos.aspx</DependentUpon>
     </Compile>
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="doctor\ReporteAtencionXMedicos.aspx.cs">
+      <DependentUpon>ReporteAtencionXMedicos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="doctor\ReporteAtencionXMedicos.aspx.designer.cs">
+      <DependentUpon>ReporteAtencionXMedicos.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Site.Mobile.Master.cs">
       <DependentUpon>Site.Mobile.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

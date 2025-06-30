@@ -18,19 +18,8 @@ namespace ClinicaWeb.admin
         {
             boReporteMedico = new ReporteMedicoWSClient();
             boMedico = new MedicoWSClient();
-            string codMed = "";
-            if (Session["docIdentidadMedico"] == null)
-            {
-                medico med = new medico();
-                boUsuario = new UsuarioWSClient();
-                boPersona = new PersonaWSClient();
-                int id = boUsuario.obtenerUsuarioPorUsername(Session["Usuario"]?.ToString());
-                med = boMedico.obtenerMedicoXUser(id);
 
-                codMed = med.docIdentidad;
-            }
-
-            byte[] reporte = boReporteMedico.generarReporteMedico(codMed);
+            byte[] reporte = boReporteMedico.generarReporteMedico(Session["docIdentidadMedico"].ToString());
 
             Response.Clear();
             Response.ContentType = "application/pdf";

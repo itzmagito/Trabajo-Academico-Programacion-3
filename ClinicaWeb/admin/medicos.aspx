@@ -62,7 +62,7 @@
                       </div>
                     </div>
                     <div class="d-flex justify-content-center gap-2 mt-3">
-                      <asp:Button runat="server" CssClass="btn btn-primary btn-sm px-3 text-white" Text="Ver Agenda" CommandName="VerAgenda" CommandArgument='<%# Eval("docIdentidad") %>' />
+                      <asp:Button runat="server" CssClass="btn btn-primary btn-sm px-3 text-white" Text="Ver Historial" CommandName="VerHistorial" CommandArgument='<%# Eval("docIdentidad") %>' />
                       <asp:Button runat="server" CssClass="btn btn-outline-primary" Text="Ver Perfil" CommandName="VerPerfil" CommandArgument='<%# Eval("docIdentidad") %>' />
                     </div>
                   </div>

@@ -15,6 +15,9 @@ namespace ClinicaWeb.patient
         private EspecialidadWSClient especialidadWS = new EspecialidadWSClient();
         protected void Page_Load(object sender, EventArgs e)
         {
+            Session["idLocal"] = "x";
+            Session["idEspecialidad"] = "x";
+            Session["fecha"] = "x";
             if (!IsPostBack)
             {
                 cargarLocales();
@@ -160,6 +163,9 @@ namespace ClinicaWeb.patient
             rptMedicos.DataBind();
 
             lblMensaje.Visible = (medicosFiltrados == null || medicosFiltrados.Length == 0);
+            Session["idLocal"] = idLocal.ToString();
+            Session["idEspecialidad"] = idEspecialidad.ToString();
+            Session["fecha"] = fechaSeleccionada;
         }
 
         protected void AgendarCita_Command(object sender, CommandEventArgs e)
@@ -167,8 +173,11 @@ namespace ClinicaWeb.patient
             string codigoMedico = e.CommandArgument.ToString();
             string fechaSeleccionada = fecha.Value;
             string idLocalSeleccionado = ddlLocal.SelectedValue;
-
-            Response.Redirect($"reservarCita.aspx?codigoMedico={codigoMedico}&fecha={fechaSeleccionada}&idLocal={idLocalSeleccionado}");
+            if (idLocalSeleccionado != "0" && Session["idEspecialidad"].ToString() != "x" && Session["fecha"].ToString() != "x")
+            {
+                Response.Redirect($"reservarCita.aspx?codigoMedico={codigoMedico}&fecha={fechaSeleccionada}&idLocal={idLocalSeleccionado}");
+            }
+                
         }
 
 

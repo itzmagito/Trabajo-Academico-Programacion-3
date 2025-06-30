@@ -30,6 +30,14 @@
       <xs:element name="return" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
+  <xs:complexType name="listarEmpresa">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:complexType name="listarEmpresaResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:empresa" />
+    </xs:sequence>
+  </xs:complexType>
   <xs:complexType name="modificarEmpresa">
     <xs:sequence>
       <xs:element minOccurs="0" name="diagnostico" type="tns:empresa" />
@@ -38,14 +46,6 @@
   <xs:complexType name="modificarEmpresaResponse">
     <xs:sequence>
       <xs:element name="return" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="listarEmpresa">
-    <xs:sequence />
-  </xs:complexType>
-  <xs:complexType name="listarEmpresaResponse">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="return" type="tns:empresa" />
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="eliminarEmpresa">
