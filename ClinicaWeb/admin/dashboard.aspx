@@ -20,10 +20,14 @@
                         </div>
                         <div class="info-metrica">
                             <h3>Citas Hoy</h3>
-                            <div class="valor">24</div>
-                            <div class="tendencia positiva">
-                                <i class="fas fa-arrow-up"></i> 12% vs ayer
+                            <div class="valor"><asp:Label ID="lblCitasHoy" runat="server" Text="0"></asp:Label></div>
+                            <div id="divTendencia" runat="server" class='<%# litClaseTendencia.Text %>'>
+                                <i class="fas" runat="server" id="iconTendencia"></i> 
+                                <asp:Label ID="lblPorcentaje" runat="server" Text=""></asp:Label>
                             </div>
+
+                            <asp:Literal ID="litClaseTendencia" runat="server" Visible="false" />
+                            <asp:Literal ID="litIconoTendencia" runat="server" Visible="false" />
                         </div>
                     </div>
                     <div class="tarjeta-metrica">
@@ -32,10 +36,7 @@
                         </div>
                         <div class="info-metrica">
                             <h3>En Espera</h3>
-                            <div class="valor">8</div>
-                            <div class="tendencia negativa">
-                                <i class="fas fa-arrow-up"></i> 3% vs ayer
-                            </div>
+                            <div class="valor"><asp:Label ID="lblEnEspera" runat="server" Text="0"></asp:Label></div>
                         </div>
                     </div>
                     <div class="tarjeta-metrica">
@@ -44,22 +45,30 @@
                         </div>
                         <div class="info-metrica">
                             <h3>Atendidos</h3>
-                            <div class="valor">16</div>
-                            <div class="tendencia positiva">
-                                <i class="fas fa-arrow-up"></i> 8% vs ayer
+                            <div class="valor"><asp:Label ID="lblAtendidos" runat="server" Text="0"></asp:Label></div>
+                            <div id="divTendenciaAtendidos" runat="server" class='<%# litClaseTendenciaAtendidos.Text %>'>
+                                <i class="fas" runat="server" id="iconTendenciaAtendidos"></i> 
+                                <asp:Label ID="lblPorcentajeAtendidos" runat="server" Text=""></asp:Label>
                             </div>
+
+                            <asp:Literal ID="litClaseTendenciaAtendidos" runat="server" Visible="false" />
+                            <asp:Literal ID="litIconoTendenciaAtendidos" runat="server" Visible="false" />
                         </div>
                     </div>
                     <div class="tarjeta-metrica">
                         <div class="icono-metrica">
-                            <i class="fas fa-calendar-alt"></i>
+                            <i class="fa-solid fa-ban"></i>
                         </div>
                         <div class="info-metrica">
-                            <h3>Próxima Cita</h3>
-                            <div class="valor">14:30</div>
-                            <div class="tendencia">
-                                Dr. García - Cardiología
+                            <h3>Canceladas</h3>
+                            <div class="valor"><asp:Label ID="lblCanceladas" runat="server" Text="0"></asp:Label></div>
+                            <div id="divTendenciaCanceladas" runat="server" class='<%# litClaseTendenciaCanceladas.Text %>'>
+                                <i class="fas" runat="server" id="iconTendenciaCanceladas"></i> 
+                                <asp:Label ID="lblPorcentajeCanceladas" runat="server" Text=""></asp:Label>
                             </div>
+
+                            <asp:Literal ID="litClaseTendenciaCanceladas" runat="server" Visible="false" />
+                            <asp:Literal ID="litIconoTendenciaCanceladas" runat="server" Visible="false" />
                         </div>
                     </div>
                 </div>
@@ -70,104 +79,32 @@
                     <div class="seccion">
                         <div class="seccion-header">
                             <h2>Últimas Citas</h2>
-                            <div class="acciones-gestion">
-                                <button class="btn-nuevo">
-                                    <i class="fas fa-plus"></i> Nueva Cita
-                                </button>
-                                <button class="btn-filtro">
-                                    <i class="fas fa-filter"></i>
-                                </button>
-                            </div>
                         </div>
                         <div class="seccion-contenido">
-                            <div class="lista-citas">
-                                <div class="cita-item">
-                                    <div class="fecha-cita">
-                                        <span class="dia">15</span>
-                                        <span class="mes">Mar</span>
-                                        <span class="hora">14:30</span>
-                                    </div>
-                                    <div class="info-cita">
-                                        <div class="paciente-info">
-                                            <h4>Juan Pérez</h4>
-                                            <p>Consulta General</p>
-                                            <div class="medico-info">
-                                                <i class="fas fa-user-md"></i>
-                                                <span>Dr. García</span>
-                                            </div>
+                            <asp:Repeater ID="rptUltimasCitas" runat="server">
+                                <ItemTemplate>
+                                    <div class="cita-item">
+                                        <div class="fecha-cita">
+                                            <span class="dia"><%# Eval("fecha", "{0:dd}") %></span>
+                                            <span class="mes"><%# Eval("fecha", "{0:MMM}") %></span>
+                                            <span class="hora"><%# Eval("hora", "{0:HH:mm}") %></span>
                                         </div>
-                                        <div class="estado-cita">
-                                            <span class="estado completada">Completada</span>
-                                            <div class="acciones-cita">
-                                                <button class="btn-accion" title="Ver Detalles">
-                                                    <i class="fas fa-eye"></i>
-                                                </button>
-                                                <button class="btn-accion" title="Generar Reporte">
-                                                    <i class="fas fa-file-medical"></i>
-                                                </button>
+                                        <div class="info-cita">
+                                            <div class="paciente-info">
+                                                <h4><%# Eval("paciente") %></h4>
+                                                <p><%# Eval("motivo") %></p>
+                                                <div class="medico-info">
+                                                    <i class="fas fa-user-md"></i>
+                                                    <span><%# Eval("medico") %></span>
+                                                </div>
+                                            </div>
+                                            <div class="estado-cita">
+                                                <span class="estado <%# Eval("estadoCss") %>"><%# Eval("estadoTexto") %></span>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-
-                                <div class="cita-item">
-                                    <div class="fecha-cita">
-                                        <span class="dia">15</span>
-                                        <span class="mes">Mar</span>
-                                        <span class="hora">15:00</span>
-                                    </div>
-                                    <div class="info-cita">
-                                        <div class="paciente-info">
-                                            <h4>María López</h4>
-                                            <p>Control Rutina</p>
-                                            <div class="medico-info">
-                                                <i class="fas fa-user-md"></i>
-                                                <span>Dra. Martínez</span>
-                                            </div>
-                                        </div>
-                                        <div class="estado-cita">
-                                            <span class="estado confirmada">Programada</span>
-                                            <div class="acciones-cita">
-                                                <button class="btn-accion" title="Ver Detalles">
-                                                    <i class="fas fa-eye"></i>
-                                                </button>
-                                                <button class="btn-accion" title="Cancelar">
-                                                    <i class="fas fa-times"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="cita-item">
-                                    <div class="fecha-cita">
-                                        <span class="dia">15</span>
-                                        <span class="mes">Mar</span>
-                                        <span class="hora">15:30</span>
-                                    </div>
-                                    <div class="info-cita">
-                                        <div class="paciente-info">
-                                            <h4>Carlos Ruiz</h4>
-                                            <p>Revisión</p>
-                                            <div class="medico-info">
-                                                <i class="fas fa-user-md"></i>
-                                                <span>Dr. Sánchez</span>
-                                            </div>
-                                        </div>
-                                        <div class="estado-cita">
-                                            <span class="estado completada">Completada</span>
-                                            <div class="acciones-cita">
-                                                <button class="btn-accion" title="Ver Detalles">
-                                                    <i class="fas fa-eye"></i>
-                                                </button>
-                                                <button class="btn-accion" title="Generar Reporte">
-                                                    <i class="fas fa-file-medical"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                                </ItemTemplate>
+                            </asp:Repeater>
                         </div>
                     </div>
 

@@ -545,6 +545,9 @@
     .tendencia.negativa {
         color: #e74c3c;
     }
+    .tendencia.neutra {
+        color: yellow;
+    }
 
 /* Grid de Reportes */
 .grid-reportes {
