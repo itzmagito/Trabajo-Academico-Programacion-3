@@ -237,3 +237,39 @@ INSERT INTO LocalEspecialidad (idLocal, idEspecialidad) VALUES
 (2, 4),
 (3, 5),
 (3, 1);
+
+
+//
+
+-- =====================================================================
+-- === SCRIPT PARA CREAR Y ASIGNAR HISTORIALES CLÍNICOS FALTANTES    ===
+-- =====================================================================
+
+-- PASO 1: Crear historiales para todos los pacientes que aún no tienen uno.
+-- Usamos INSERT IGNORE para que no falle si un historial ya existe con el mismo ID (aunque no debería pasar si la PK es AUTO_INCREMENT).
+-- Esta consulta toma a todos los pacientes únicos de la tabla Paciente y les crea un historial.
+INSERT INTO HistorialClinico (fechaCreacion, obsGenerales, codigoPaciente, activo)
+SELECT
+    CURDATE(), -- Usa la fecha actual como fecha de creación
+    'Historial creado automáticamente por script de mantenimiento.', -- Observación por defecto
+    p.codigoPaciente, -- El código del paciente
+    TRUE -- Activo
+FROM 
+    Paciente p
+WHERE 
+    p.codigoPaciente NOT IN (SELECT hc.codigoPaciente FROM HistorialClinico hc WHERE hc.codigoPaciente IS NOT NULL);
+
+-- PASO 2: Actualizar TODAS las citas que tengan idHistorial en NULL.
+-- Esta consulta busca el idHistorial correcto para cada cita y lo actualiza.
+UPDATE 
+    CitaMedica c
+JOIN 
+    HistorialClinico hc ON c.codigoPaciente = hc.codigoPaciente
+SET 
+    c.idHistorial = hc.idHistorial
+WHERE 
+    c.idHistorial IS NULL;
+
+-- PASO 3: (Opcional) Verificar el resultado.
+-- Esta consulta te mostrará que ahora todas las citas tienen un idHistorial asignado.
+SELECT idCitaMedica, codigoPaciente, idHistorial FROM CitaMedica;
