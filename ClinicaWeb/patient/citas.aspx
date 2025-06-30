@@ -10,13 +10,17 @@
                 </div>
 
                 <!-- Filtros -->
-                <div class="filtros-citas">
-                    <div class="filtros-estado">
-                        <asp:Button ID="btnTodas" runat="server" Text="Todas" CssClass="btn-filtro activo" OnClick="btnFiltrar_Click" CommandArgument="TODAS" />
-                        <asp:Button ID="btnProgramadas" runat="server" Text="PROGRAMADA" CssClass="btn-filtro" OnClick="btnFiltrar_Click" CommandArgument="PROGRAMADA" />
-                        <asp:Button ID="btnRealizadas" runat="server" Text="REALIZADA" CssClass="btn-filtro" OnClick="btnFiltrar_Click" CommandArgument="REALIZADA" />
-                        <asp:Button ID="btnCanceladas" runat="server" Text="CANCELADA" CssClass="btn-filtro" OnClick="btnFiltrar_Click" CommandArgument="CANCELADA" />
-                    </div>
+                <div class="filtro-estado-wrapper">
+                    <label for="ddlFiltroEstado" class="filtro-label">Filtrar por:</label>
+                    <asp:DropDownList ID="ddlFiltroEstado" runat="server"
+                                      AutoPostBack="true"
+                                      OnSelectedIndexChanged="ddlFiltroEstado_SelectedIndexChanged"
+                                      CssClass="filtro-select">
+                        <asp:ListItem Text="Todas" Value="TODAS" />
+                        <asp:ListItem Text="Programadas" Value="PROGRAMADA" />
+                        <asp:ListItem Text="Realizadas" Value="REALIZADA" />
+                        <asp:ListItem Text="Canceladas" Value="CANCELADA" />
+                    </asp:DropDownList>
                 </div>
                     
                     <!-- Lista de Citas -->
@@ -51,16 +55,17 @@
                                         <asp:Button runat="server"
                                             CssClass="btn-cancelar"
                                             Text="Cancelar Cita"
-                                            CommandName="Cancelar"
-                                            CommandArgument='<%# Eval("idCita") %>'
+                                            OnClientClick='<%# "abrirModalConfirmarCancelacion(" + Eval("idCita") + "); return false;" %>'
                                             Visible='<%# Eval("estado").ToString() == "PROGRAMADA" %>' />
+
 
                                         <asp:Button runat="server"
                                             CssClass="btn-modificar"
                                             Text="Modificar Cita"
                                             CommandName="Modificar"
                                             CommandArgument='<%# Eval("idCita") %>' 
-                                            OnCommand="btnModificar_Command" />
+                                            OnCommand="btnModificar_Command"
+                                            Visible='<%# Eval("estado").ToString() == "PROGRAMADA" %>' />
                                     </div>
                                 </div>
                             </div>
@@ -92,6 +97,28 @@
       <div class="modal-footer">
         <asp:Button ID="btnGuardarCambios" runat="server" Text="Guardar Cambios" CssClass="btn btn-primary" OnClick="btnGuardarCambios_Click" />
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Bootstrap para confirmar cancelación -->
+<div class="modal fade" id="modalConfirmarCancelacion" tabindex="-1" role="dialog" aria-labelledby="modalCancelarLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cancelar Cita</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <asp:HiddenField ID="hfIdCitaCancelar" runat="server" />
+        ¿Estás seguro que deseas cancelar esta cita?
+      </div>
+      <div class="modal-footer">
+        <asp:Button ID="btnConfirmarCancelacion" runat="server" Text="Sí, Cancelar" CssClass="btn btn-danger" OnClick="btnConfirmarCancelacion_Click" />
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
       </div>
     </div>
   </div>
@@ -232,6 +259,37 @@
                 background-color: #d4ac0d;
             }
 
+            .filtro-estado-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 25px;
+                padding: 10px 15px;
+                background-color: #ffffff;
+                border-radius: 8px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+                max-width: 350px;
+            }
+
+            .filtro-label {
+                font-size: 15px;
+                color: #34495e;
+                font-weight: 500;
+            }
+
+            .filtro-select {
+                padding: 8px 12px;
+                font-size: 15px;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+                background-color: #f8f9fa;
+                transition: border-color 0.2s;
+            }
+
+            .filtro-select:focus {
+                border-color: #3498db;
+                outline: none;
+            }
 
             </style>
 
@@ -249,6 +307,9 @@
                     container.classList.remove('active');
                 }
             });
-
+            function abrirModalConfirmarCancelacion(idCita) {
+                document.getElementById('<%= hfIdCitaCancelar.ClientID %>').value = idCita;
+                    $('#modalConfirmarCancelacion').modal('show');
+                }
             </script>
 </asp:Content> 

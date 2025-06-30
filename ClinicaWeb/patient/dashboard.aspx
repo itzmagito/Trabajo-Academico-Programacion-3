@@ -13,85 +13,52 @@
                 <!-- Próxima Cita -->
                 <section class="seccion proxima-cita">
                     <h2>Tu Próxima Cita</h2>
-                    <div class="cita-detalle">
-                        <div class="info-cita-principal">
-                            <div class="fecha-hora">
-                                <i class="fas fa-calendar"></i>
-                                <span>20 de Marzo, 2024</span>
-                                <i class="fas fa-clock"></i>
-                                <span>10:30 AM</span>
+                    <asp:Panel ID="pnlProximaCita" runat="server" Visible="false">
+                        <div class="cita-detalle">
+                            <div class="info-cita-principal">
+                                <div class="fecha-hora">
+                                    <i class="fas fa-calendar"></i>
+                                    <asp:Label ID="lblFechaCita" runat="server" />
+                                    <i class="fas fa-clock"></i>
+                                    <asp:Label ID="lblHoraCita" runat="server" />
+                                </div>
+                                <h3><asp:Label ID="lblDoctorCita" runat="server" /></h3>
+                                <p class="especialidad"><asp:Label ID="lblEspecialidadCita" runat="server" /></p>
+                                <p class="local"><i class="fas fa-hospital"></i> <asp:Label ID="lblDireccionCita" runat="server" /></p>
                             </div>
-                            <h3>Consulta con Dra. Ana García</h3>
-                            <p class="especialidad">Cardiología</p>
-                            <p class="local"><i class="fas fa-hospital"></i> Clínica Central - Consultorio 302</p>
+
                         </div>
-                        <div class="acciones-cita">
-                            <button class="btn-cancelar">Cancelar Cita</button>
-                            <button class="btn-reprogramar">Reprogramar</button>
-                        </div>
-                    </div>
+                    </asp:Panel>
+                    <asp:Label ID="lblSinCitas" runat="server" Text="No tienes citas programadas próximamente." Visible="false" Style="margin-left: 3em;" CssClass="mensaje-vacio" />
                 </section>
+
 
                 <!-- Secciones de Gestión -->
                 <div class="secciones-gestion">
                     <!-- Historial de Citas -->
-                    <section class="seccion">
-                        <h2>Historial de Citas</h2>
-                        <div class="lista-citas">
-                            <div class="cita-item">
-                                <div class="fecha-cita">
-                                    <span class="dia">15</span>
-                                    <span class="mes">Mar</span>
-                                </div>
-                                <div class="info-cita">
-                                    <h4>Dr. Carlos Ruiz</h4>
-                                    <p>Control Post-operatorio</p>
-                                    <span class="estado completada">Completada</span>
-                                </div>
+                        <section class="seccion historial-citas">
+                            <h2>Historial de Citas</h2>
+                            <div class="cita-detalle">
+                                <asp:Repeater ID="rptHistorialCitas" runat="server">
+                                    <ItemTemplate>
+                                        <div class="cita-item">
+                                            <div class="fecha-cita">
+                                                <span class="dia"><%# Eval("fecha", "{0:dd}") %></span>
+                                                <span class="mes"><%# Eval("fecha", "{0:MMM}") %></span>
+                                            </div>
+                                            <div class="info-cita">
+                                                <h4><%# "Dr(a). " + Eval("medico.nombre") + " " + Eval("medico.primerApellido") %></h4>
+                                                <p><%# Eval("medico.especialidad.nombre") %></p>
+                                                <span class="estado completada">REALIZADA</span>
+                                            </div>
+                                        </div>
+                                    </ItemTemplate>
+                                </asp:Repeater>
+                                <asp:Label ID="lblSinHistorial" runat="server" Text="No hay citas realizadas aún." CssClass="mensaje-sin-citas" Style="margin-left: 3em;" Visible="false" />
                             </div>
-                            <div class="cita-item">
-                                <div class="fecha-cita">
-                                    <span class="dia">10</span>
-                                    <span class="mes">Mar</span>
-                                </div>
-                                <div class="info-cita">
-                                    <h4>Dra. María López</h4>
-                                    <p>Consulta General</p>
-                                    <span class="estado completada">Completada</span>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
+                        </section>
 
-                    <!-- Médicos Frecuentes -->
-                    <section class="seccion">
-                        <h2>Mis Médicos</h2>
-                        <div class="lista-medicos">
-                            <div class="medico-item">
-                                <img src="https://via.placeholder.com/60" alt="Médico">
-                                <div class="info-medico">
-                                    <h4>Dra. Ana García</h4>
-                                    <p>Cardiología</p>
-                                    <a class="btn-nueva-cita" href="agendarCita.aspx">
-                                        <i class="fas fa-plus"></i>
-                                        Nueva Cita
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="medico-item">
-                                <img src="https://via.placeholder.com/60" alt="Médico">
-                                <div class="info-medico">
-                                    <h4>Dr. Carlos Ruiz</h4>
-                                    <p>Traumatología</p>
-                                    <a class="btn-nueva-cita" href="agendarCita.aspx">
-                                        <i class="fas fa-plus"></i>
-                                        Nueva Cita
-                                    </a>
 
-                                </div>
-                            </div>
-                        </div>
-                    </section>
                 </div>
             </div>
 
@@ -141,20 +108,36 @@
         .dropdown-perfil.active .dropdown-content-perfil {
             display: block;
         }
+
+        .secciones-gestion {
+            width: 100%;
+        }
+
+        .secciones-gestion .seccion {
+            width: 100%;
+        }
+        .cita-detalle {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 4px rgba(0,0,0,0.05);
+            margin-top: 10px;
+        }
+
         </style>
         <script>
-        function toggleDropdownPerfil() {
-            const dropdown = document.getElementById('dropdownPerfil');
-            const container = dropdown.parentElement;
-            container.classList.toggle('active');
-        }
-        document.addEventListener('click', function(event) {
-            const dropdown = document.getElementById('dropdownPerfil');
-            if (!dropdown) return;
-            const container = dropdown.parentElement;
-            if (!container.contains(event.target)) {
-                container.classList.remove('active');
+            function toggleDropdownPerfil() {
+                const dropdown = document.getElementById('dropdownPerfil');
+                const container = dropdown.parentElement;
+                container.classList.toggle('active');
             }
-        });
+            document.addEventListener('click', function (event) {
+                const dropdown = document.getElementById('dropdownPerfil');
+                if (!dropdown) return;
+                const container = dropdown.parentElement;
+                if (!container.contains(event.target)) {
+                    container.classList.remove('active');
+                }
+            });
         </script> 
 </asp:Content>

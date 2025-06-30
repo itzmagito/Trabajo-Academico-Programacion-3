@@ -19,11 +19,14 @@
                 <input type="text" id="txtBuscarPaciente" placeholder="Buscar por paciente...">
             </div>
             <div class="filtros-estado">
-                <button class="btn-filtro activo" data-estado="TODAS">Todas</button>
-                <button class="btn-filtro" data-estado="PROGRAMADA">PROGRAMADA</button>
-                <button class="btn-filtro" data-estado="CANCELADA">CANCELADA</button>
-                <button class="btn-filtro" data-estado="REALIZADA">REALIZADA</button>
+                <label for="ddlEstadoFiltro">Estado:</label>
+                <select id="ddlEstadoFiltro" class="dropdown-filtro">
+                    <option value="TODAS">Todas</option>
+                    <option value="PROGRAMADA">PROGRAMADA</option>
+                    <option value="REALIZADA">REALIZADA</option>
+                </select>
             </div>
+
         </div>
 
         <!-- Vista de Agenda -->
@@ -82,27 +85,34 @@
                 </div>
             </div>
         </div>
+
+        <style>
+            .dropdown-filtro {
+                padding: 5px 10px;
+                font-size: 1rem;
+                border-radius: 6px;
+                border: 1px solid #ccc;
+                background-color: #fff;
+                margin-left: 10px;
+            }
+
+        </style>
+
         <script>
             document.addEventListener("DOMContentLoaded", function () {
-                const botonesFiltro = document.querySelectorAll(".btn-filtro");
+                const ddlEstado = document.getElementById("ddlEstadoFiltro");
                 const citas = document.querySelectorAll(".cita-item");
 
-                botonesFiltro.forEach(btn => {
-                    btn.addEventListener("click", function () {
-                        // Quitar clase 'activo' a todos
-                        botonesFiltro.forEach(b => b.classList.remove("activo"));
-                        this.classList.add("activo");
+                ddlEstado.addEventListener("change", function () {
+                    const estadoSeleccionado = this.value;
 
-                        const estadoSeleccionado = this.getAttribute("data-estado");
-
-                        citas.forEach(cita => {
-                            const estadoCita = cita.getAttribute("data-estado");
-                            if (estadoSeleccionado === "TODAS" || estadoCita === estadoSeleccionado) {
-                                cita.style.display = "flex";
-                            } else {
-                                cita.style.display = "none";
-                            }
-                        });
+                    citas.forEach(cita => {
+                        const estadoCita = cita.getAttribute("data-estado");
+                        if (estadoSeleccionado === "TODAS" || estadoCita === estadoSeleccionado) {
+                            cita.style.display = "flex";
+                        } else {
+                            cita.style.display = "none";
+                        }
                     });
                 });
             });

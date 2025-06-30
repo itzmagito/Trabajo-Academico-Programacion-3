@@ -88,14 +88,26 @@
                     </asp:LinkButton>
 
                     <asp:GridView ID="gvConsultorios" runat="server" AutoGenerateColumns="False"
-                    OnRowCommand="gvConsultorios_RowCommand"
-                    DataKeyNames="numConsultorio" CssClass="table table-striped">
+                        OnRowCommand="gvConsultorios_RowCommand"
+                        OnRowDataBound="gvConsultorios_RowDataBound"
+                        DataKeyNames="numConsultorio" CssClass="table table-striped">
                         <Columns>
+                            <asp:TemplateField HeaderText="ID" Visible="False">
+                                <ItemTemplate>
+                                    <asp:Label ID="lblIdConsultorio" runat="server" Text='<%# Eval("idConsultorio") %>' />
+                                </ItemTemplate>
+                            </asp:TemplateField>
+                            
                             <asp:BoundField DataField="numConsultorio" HeaderText="N° Consultorio" />
                             <asp:BoundField DataField="piso" HeaderText="Piso" />
-                            <asp:TemplateField HeaderText="Código Médico">
+                            <asp:TemplateField HeaderText="Médico">
                                 <ItemTemplate>
-                                    <%# Eval("codigoMedico") %>
+                                    <asp:TemplateField HeaderText="Médico">
+                                        <ItemTemplate>
+                                            <asp:DropDownList ID="ddlMedicoGrid" runat="server" CssClass="form-control">
+                                            </asp:DropDownList>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
                                 </ItemTemplate>
                             </asp:TemplateField>
 

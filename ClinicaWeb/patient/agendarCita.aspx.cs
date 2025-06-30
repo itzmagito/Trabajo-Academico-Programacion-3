@@ -44,6 +44,10 @@ namespace ClinicaWeb.patient
                     fecha.Value = DateTime.Now.ToString("yyyy-MM-dd");
                 }
 
+                // Restringir el rango de fechas válidas
+                fecha.Attributes["min"] = DateTime.Now.ToString("yyyy-MM-dd");
+                fecha.Attributes["max"] = DateTime.Now.AddMonths(1).ToString("yyyy-MM-dd");
+
                 // Si todos los filtros están presentes, ejecutamos búsqueda
                 if (!string.IsNullOrEmpty(local) && !string.IsNullOrEmpty(especialidad) && !string.IsNullOrEmpty(fechaSeleccionada))
                 {
