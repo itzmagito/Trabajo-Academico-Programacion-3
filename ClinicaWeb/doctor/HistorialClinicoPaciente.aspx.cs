@@ -60,24 +60,40 @@ namespace ClinicaWeb.doctor
             }
             return "Médico no encontrado";
         }
-        private void CargarDatosCompletos(string codigo)
+        protected string GetStatusBadgeClass(string status)
+        {
+            switch (status.ToLower())
+            {
+                case "completada":
+                    return "status-completed";
+                case "pendiente":
+                    return "status-pending";
+                case "cancelada":
+                    return "status-canceled";
+                default:
+                    return "bg-info text-dark";
+            }
+        }
+        private void CargarDatosCompletos(string codigoPaciente)
         {
             try
             {
-                // Cargar datos del paciente
-                paciente paciente = wsPacientes.obtenerPacientePorId(codigo);
-                if (paciente == null)
+                // 1. Buscamos el paciente por separado para asegurarnos de tener todos sus datos
+                paciente pac = wsPacientes.obtenerPacientePorId(codigoPaciente);
+                if (pac == null)
                 {
                     MostrarError("No se encontró al paciente con el código especificado.");
                     return;
                 }
-                lblNombrePaciente.Text = $"{paciente.nombre} {paciente.primerApellido} {paciente.segundoApellido}";
-                lblDniPaciente.Text = paciente.docIdentidad;
-                lblCodigoPaciente.Text = paciente.codigoPaciente;
-                lblEmailPaciente.Text = paciente.email;
 
-                // Cargar historial clínico
-                historialClinico historial = wsHistorial.obtenerHistorialConCitas(codigo);
+                // 2. Llenamos el encabezado con los datos completos del paciente
+                lblNombrePaciente.Text = $"{pac.nombre} {pac.primerApellido} {pac.segundoApellido}";
+                lblDniPaciente.Text = pac.docIdentidad;
+                lblCodigoPaciente.Text = pac.codigoPaciente;
+                lblEmailPaciente.Text = pac.email;
+
+                // 3. Cargar el historial clínico (esta parte ya estaba bien)
+                historialClinico historial = wsHistorial.obtenerHistorialConCitas(codigoPaciente);
                 if (historial != null)
                 {
                     lblObsGenerales.Text = string.IsNullOrEmpty(historial.obsGenerales) ? "Sin observaciones." : historial.obsGenerales;
@@ -88,12 +104,12 @@ namespace ClinicaWeb.doctor
                     divObs.Visible = false;
                 }
 
-                // OPTIMIZACIÓN: Cargar solo las citas de este paciente
-                citaMedica[] citas = wsCitas.listarCitasPorPaciente(codigo);
+                // 4. Cargar las citas (esta parte ya estaba bien)
+                citaMedica[] citas = wsCitas.listarCitasPorPaciente(codigoPaciente);
                 rptCitas.DataSource = citas?.OrderByDescending(c => c.fecha).ToArray();
                 rptCitas.DataBind();
 
-                pnlContenido.Visible = true; // Mostrar todo el panel si el paciente existe
+                pnlContenido.Visible = true; // Mostrar todo el panel
             }
             catch (Exception ex)
             {

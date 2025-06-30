@@ -53,58 +53,32 @@
         <!-- Agenda y Pacientes -->
         <div class="secciones-gestion">
             <!-- Agenda del Día -->
-            <section class="seccion agenda">
-                <h2>Agenda del Día</h2>
-                <div class="lista-citas">
-                    <div class="cita-item">
-                        <div class="hora-cita">09:00</div>
-                        <div class="info-cita">
-                            <h4>Juan Pérez</h4>
-                            <p>Consulta General</p>
-                            <span class="estado atendido">Atendido</span>
-                        </div>
-                    </div>
-                    <div class="cita-item">
-                        <div class="hora-cita">10:30</div>
-                        <div class="info-cita">
-                            <h4>María López</h4>
-                            <p>Control Post-operatorio</p>
-                            <span class="estado en-espera">En Espera</span>
-                        </div>
-                    </div>
-                    <div class="cita-item">
-                        <div class="hora-cita">11:00</div>
-                        <div class="info-cita">
-                            <h4>Carlos Ruiz</h4>
-                            <p>Revisión de Resultados</p>
-                            <span class="estado pendiente">Pendiente</span>
-                        </div>
-                    </div>
+            <div >
+                <div class="seccion-header">
+                    <h2>Últimas Citas</h2>
                 </div>
-            </section>
-
-            <!-- Pacientes Recientes -->
-            <section class="seccion pacientes">
-                <h2>Pacientes Recientes</h2>
-                <div class="lista-pacientes">
-                    <div class="paciente-item">
-                        <img src="https://via.placeholder.com/40" alt="Paciente">
-                        <div class="info-paciente">
-                            <h4>Ana Martínez</h4>
-                            <p>Última visita: 15/03/2024</p>
-                        </div>
-                        <button class="btn-ver">Ver</button>
-                    </div>
-                    <div class="paciente-item">
-                        <img src="https://via.placeholder.com/40" alt="Paciente">
-                        <div class="info-paciente">
-                            <h4>Roberto Sánchez</h4>
-                            <p>Última visita: 14/03/2024</p>
-                        </div>
-                        <button class="btn-ver">Ver</button>
-                    </div>
+                <div class="seccion-contenido">
+                    <asp:Repeater ID="rptUltimasCitas" runat="server">
+                        <ItemTemplate>
+                            <div class="cita-item">
+                                <div class="fecha-cita">
+                                    <span class="dia"><%# Eval("fecha", "{0:dd}") %></span>
+                                    <span class="mes"><%# Eval("fecha", "{0:MMM}") %></span>
+                                    <span class="hora"><%# Eval("hora", "{0:HH:mm}") %></span>
+                                </div>
+                                <div class="info-cita">
+                                    <div class="paciente-info">
+                                        <h4>Paciente: <%# Eval("paciente") %></h4>
+                                    </div>
+                                    <div class="estado-cita">
+                                        <span ><%# Eval("estadoTexto") %></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </ItemTemplate>
+                    </asp:Repeater>
                 </div>
-            </section>
+            </div>
         </div>
     </div>
 

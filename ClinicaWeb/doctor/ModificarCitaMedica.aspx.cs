@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Linq;
+using System.Web.UI.WebControls;
 using ClinicaWeb.ServiciosWS;
 
 namespace ClinicaWeb.doctor
@@ -6,122 +8,179 @@ namespace ClinicaWeb.doctor
     public partial class ModificarCitaMedica : System.Web.UI.Page
     {
         private CitaMedicaWSClient wsCitas = new CitaMedicaWSClient();
+        private MedicoWSClient wsMedicos = new MedicoWSClient();
+        private HistorialClinicoWSClient wsHistorial = new HistorialClinicoWSClient();
+
+        private int IdCitaActual
+        {
+            get { int.TryParse(Request.QueryString["idCitaMedica"], out int id); return id; }
+        }
+        private string CodigoPaciente
+        {
+            get { return Request.QueryString["codigo"]; }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                ddlEstado.Items.Clear();
-                ddlEstado.Items.Add("PROGRAMADA");
-                ddlEstado.Items.Add("CANCELADA");
-                ddlEstado.Items.Add("REALIZADA");
-
-                ddlModalidad.Items.Clear();
-                ddlModalidad.Items.Add("PRESENCIAL");
-                ddlModalidad.Items.Add("VIRTUAL");
-
-                // Cargar médicos en el combo (igual que en insertar)
-                var wsMedicos = new MedicoWSClient();
-                var listaMedicos = wsMedicos.listarMedico();
-                ddlMedico.Items.Clear();
-                foreach (var m in listaMedicos)
+                if (IdCitaActual == 0 || string.IsNullOrEmpty(CodigoPaciente))
                 {
-                    string nombreCompleto = m.nombre + " " + m.primerApellido + " " + m.segundoApellido;
-                    ddlMedico.Items.Add(new System.Web.UI.WebControls.ListItem(nombreCompleto, m.codigoMedico));
+                    lblMensaje.Text = "No se ha especificado la cita o el paciente correctamente.";
+                    lblMensaje.Visible = true;
+                    pnlFormulario.Visible = false;
+                    return;
                 }
-
-                string idCitaStr = Request.QueryString["idCitaMedica"];
-                int idCita = int.Parse(idCitaStr); // Lanza excepción si hay error
-                CargarDatosCita(idCita);
+                CargarDatosCita(IdCitaActual);
             }
         }
 
         private void CargarDatosCita(int idCita)
         {
-            var todasCitas = wsCitas.listarCitasMedicas();
-            var cita = Array.Find(todasCitas, c => c.idCita == idCita);
-
-            if (cita == null)
+            try
             {
-                lblMensaje.Text = "No se encontró la cita médica.";
+                var listaMedicos = wsMedicos.listarMedico();
+                ddlMedico.DataSource = listaMedicos;
+                ddlMedico.DataTextField = "nombre";
+                ddlMedico.DataValueField = "codigoMedico";
+                ddlMedico.DataBind();
+                ddlMedico.Items.Insert(0, new ListItem("Seleccione un médico...", ""));
+
+                ddlEstado.Items.Add("PROGRAMADA");
+                ddlEstado.Items.Add("CANCELADA");
+                ddlEstado.Items.Add("REALIZADA");
+                ddlModalidad.Items.Add("PRESENCIAL");
+                ddlModalidad.Items.Add("VIRTUAL");
+
+                citaMedica cita = wsCitas.obtenerCitaMedicaPorId(idCita);
+
+                if (cita == null)
+                {
+                    lblMensaje.Text = "Error: No se pudo encontrar la cita médica.";
+                    lblMensaje.Visible = true;
+                    pnlFormulario.Visible = false;
+                    return;
+                }
+
+                ViewState["CitaOriginal"] = cita;
+
+                txtFecha.Text = cita.fecha.ToString("yyyy-MM-dd");
+                txtHora.Text = cita.hora.ToString("HH:mm");
+                txtPrecio.Text = cita.precio.ToString();
+                ddlEstado.SelectedValue = cita.estado.ToString();
+                ddlModalidad.SelectedValue = cita.modalidad.ToString();
+
+                if (cita.paciente != null)
+                {
+                    txtCodigoPaciente.Text = cita.paciente.codigoPaciente ?? "";
+                }
+                if (cita.medico != null && !string.IsNullOrEmpty(cita.medico.codigoMedico))
+                {
+                    ddlMedico.SelectedValue = cita.medico.codigoMedico;
+                }
+                chkActivo.Checked = cita.activo;
+            }
+            catch (Exception ex)
+            {
+                lblMensaje.Text = "Ocurrió un error al cargar los datos: " + ex.Message;
+                lblMensaje.Visible = true;
                 pnlFormulario.Visible = false;
-                return;
             }
-
-            txtFecha.Text = cita.fecha.ToString("yyyy-MM-dd");
-            txtHora.Text = cita.hora.ToString("HH:mm"); // Solo hora y minutos
-            txtPrecio.Text = cita.precio.ToString();
-            ddlEstado.SelectedValue = cita.estado.ToString();
-            ddlModalidad.SelectedValue = cita.modalidad.ToString();
-            txtCodigoPaciente.Text = cita.paciente?.codigoPaciente ?? "";
-            if (cita.medico != null && !string.IsNullOrEmpty(cita.medico.codigoMedico))
-            {
-                var item = ddlMedico.Items.FindByValue(cita.medico.codigoMedico);
-                if (item != null) ddlMedico.ClearSelection();
-                if (item != null) item.Selected = true;
-            }
-            txtIdConsultorio.Text = cita.consultorio?.idConsultorio.ToString() ?? "";
-            txtIdHistorial.Text = cita.historialClinico?.idHistorial.ToString() ?? "";
-            chkActivo.Checked = cita.activo;
         }
 
         protected void btnGuardar_Click(object sender, EventArgs e)
         {
             try
             {
-                string idCitaStr = Request.QueryString["idCitaMedica"];
-                if (!int.TryParse(idCitaStr, out int idCita))
+                citaMedica citaOriginal = (citaMedica)ViewState["CitaOriginal"];
+                if (citaOriginal == null || citaOriginal.paciente == null)
                 {
-                    lblMensaje.Text = "ID de cita no válido.";
+                    lblMensaje.Text = "Error de sesión. No se pudo recuperar la información de la cita.";
+                    lblMensaje.Visible = true;
                     return;
                 }
 
-                DateTime fecha = DateTime.Parse(txtFecha.Text);
-                DateTime hora = DateTime.Parse(txtHora.Text); // Esto es hora en formato DateTime (fecha dummy)
-                double precio = double.Parse(txtPrecio.Text);
-                var estado = (ClinicaWeb.ServiciosWS.estadoCita)Enum.Parse(typeof(ClinicaWeb.ServiciosWS.estadoCita), ddlEstado.SelectedValue);
-                var modalidad = (ClinicaWeb.ServiciosWS.modalidad)Enum.Parse(typeof(ClinicaWeb.ServiciosWS.modalidad), ddlModalidad.SelectedValue);
-                string codigoPaciente = txtCodigoPaciente.Text;
-                string codigoMedico = ddlMedico.SelectedValue;
-                int idConsultorio = int.Parse(txtIdConsultorio.Text);
-                int idHistorial = int.Parse(txtIdHistorial.Text);
+                historialClinico historialParaGuardar = citaOriginal.historialClinico;
 
-                citaMedica cita = new citaMedica
+                // ==================================================================
+                // ===     LÓGICA PARA CREAR HISTORIAL CLÍNICO SI ES NULO         ===
+                // ==================================================================
+                if (historialParaGuardar == null || historialParaGuardar.idHistorial == 0)
                 {
-                    idCita = idCita,
-                    fecha = fecha,
+                    // Intentamos obtenerlo primero, por si acaso ya existe pero no vino con la cita
+                    historialParaGuardar = wsHistorial.obtenerHistorialConCitas(citaOriginal.paciente.codigoPaciente);
+
+                    // Si sigue siendo nulo, ahora sí lo creamos
+                    if (historialParaGuardar == null)
+                    {
+                        lblMensaje.Text = "Paciente sin historial. Creando uno nuevo automáticamente...";
+                        lblMensaje.Visible = true;
+
+                        historialClinico nuevoHistorial = new historialClinico
+                        {
+                            paciente = citaOriginal.paciente,
+                            fechaCreacion = DateTime.Now,
+                            fechaCreacionSpecified = true,
+                            obsGenerales = "Historial creado automáticamente.",
+                            citasMedicas = new citaMedica[] { citaOriginal } // Adjuntamos la cita para el backend
+                        };
+
+                        int nuevoHistorialId = wsHistorial.insertarHistorialClinico(nuevoHistorial);
+
+                        if (nuevoHistorialId <= 0)
+                        {
+                            lblMensaje.Text = "Error crítico: No se pudo crear el historial del paciente.";
+                            return;
+                        }
+
+                        // Creamos la referencia al historial recién creado
+                        historialParaGuardar = new historialClinico { idHistorial = nuevoHistorialId };
+                    }
+                }
+
+                // --- FIN DE LA NUEVA LÓGICA ---
+
+                citaMedica citaModificada = new citaMedica
+                {
+                    idCita = citaOriginal.idCita,
+                    fecha = DateTime.Parse(txtFecha.Text),
                     fechaSpecified = true,
-                    hora = hora,
+                    hora = DateTime.Parse(txtHora.Text),
                     horaSpecified = true,
-                    precio = precio,
-                    estado = estado,
+                    precio = double.Parse(txtPrecio.Text),
+                    estado = (estadoCita)Enum.Parse(typeof(estadoCita), ddlEstado.SelectedValue),
                     estadoSpecified = true,
-                    modalidad = modalidad,
+                    modalidad = (modalidad)Enum.Parse(typeof(modalidad), ddlModalidad.SelectedValue),
                     modalidadSpecified = true,
-                    paciente = new paciente { codigoPaciente = codigoPaciente },
-                    medico = new medico { codigoMedico = codigoMedico },
-                    consultorio = new consultorio { idConsultorio = idConsultorio },
-                    historialClinico = new historialClinico { idHistorial = idHistorial },
-                    activo = chkActivo.Checked
+                    activo = chkActivo.Checked,
+                    paciente = citaOriginal.paciente,
+                    consultorio = citaOriginal.consultorio,
+                    medico = new medico { codigoMedico = ddlMedico.SelectedValue },
+                    historialClinico = historialParaGuardar
                 };
 
-                int res = wsCitas.modificarCitaMedica(cita);
+                int res = wsCitas.modificarCitaMedica(citaModificada);
 
                 if (res > 0)
-                    Response.Redirect($"HistorialClinicoPaciente.aspx?codigo={cita.paciente.codigoPaciente}");
+                {
+                    Response.Redirect($"HistorialClinicoPaciente.aspx?codigo={this.CodigoPaciente}&update_success=1");
+                }
                 else
-                    lblMensaje.Text = "No se pudo modificar la cita médica.";
+                {
+                    lblMensaje.Text = "No se pudo modificar la cita.";
+                    lblMensaje.Visible = true;
+                }
             }
             catch (Exception ex)
             {
-                lblMensaje.Text = "Error al modificar la cita: " + ex.Message;
+                lblMensaje.Text = "Error al guardar los cambios: " + ex.Message;
+                lblMensaje.Visible = true;
             }
         }
 
         protected void btnCancelar_Click(object sender, EventArgs e)
         {
-            string codPaciente = txtCodigoPaciente.Text;
-            Response.Redirect($"HistorialClinicoPaciente.aspx?codigo={codPaciente}");
+            Response.Redirect($"HistorialClinicoPaciente.aspx?codigo={this.CodigoPaciente}");
         }
     }
 }

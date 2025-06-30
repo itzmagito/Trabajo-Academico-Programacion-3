@@ -105,24 +105,6 @@ namespace ClinicaWeb.admin
         protected global::System.Web.UI.WebControls.LinkButton btnLocales;
 
         /// <summary>
-        /// Control btnReportes.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnReportes;
-
-        /// <summary>
-        /// Control btnConfiguracion.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnConfiguracion;
-
-        /// <summary>
         /// Control imgAdminFoto.
         /// </summary>
         /// <remarks>
@@ -130,15 +112,6 @@ namespace ClinicaWeb.admin
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Image imgAdminFoto;
-
-        /// <summary>
-        /// Control btnPerfilAdmin.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnPerfilAdmin;
 
         /// <summary>
         /// Control btnCerrarSesion.

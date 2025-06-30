@@ -82,15 +82,12 @@ namespace ClinicaWeb.doctor
         {
             try
             {
-
+         
                 diagnostico diag = new diagnostico
                 {
                     idDiagnostico = int.Parse(hdnDiagnosticoId.Value),
                     descripcionDiagnostico = txtDiagnostico.Text,
-
                     fecha = DateTime.Now,
-
-
                     citaMedica = new citaMedica { idCita = IdCitaActual }
                 };
 
@@ -99,7 +96,7 @@ namespace ClinicaWeb.doctor
                 else
                     wsDiagnostico.insertarDiagnostico(diag);
 
-
+              
                 tratamiento trat = new tratamiento
                 {
                     idTratamiento = int.Parse(hdnTratamientoId.Value),
@@ -112,9 +109,16 @@ namespace ClinicaWeb.doctor
                 else
                     wsTratamiento.insertarTratamiento(trat);
 
-                lblMensajeExito.Text = "Diagnóstico y tratamiento guardados con éxito.";
-                lblMensajeExito.Visible = true;
+               
+                citaMedica cita = wsCita.obtenerCitaMedicaPorId(IdCitaActual);
+                if (cita != null && cita.estado == estadoCita.PROGRAMADA)
+                {
+                    cita.estado = estadoCita.REALIZADA;
+                    wsCita.modificarCitaMedica(cita);
+                }
 
+                lblMensajeExito.Text = "Diagnóstico y tratamiento guardados con éxito. Estado de cita actualizado a Realizada.";
+                lblMensajeExito.Visible = true;
             }
             catch (Exception ex)
             {

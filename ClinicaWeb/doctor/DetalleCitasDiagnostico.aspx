@@ -5,66 +5,82 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="HeadContent" runat="server">
-    <style>
-        .info-paciente-header { background-color: #f8f9fa; border-bottom: 1px solid #dee2e6; }
-        .cita-card { border-left: 4px solid #198754; } /* Verde para citas */
-        .cita-card-realizada { border-left-color: #6c757d; } /* Gris para citas realizadas */
-        .cita-card-cancelada { border-left-color: #dc3545; } /* Rojo para citas canceladas */
-    </style>
+    <link href="../css/detalle-citas.css" rel="stylesheet" />
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="container-fluid mt-4">
-        <div class="card shadow-sm">
-            <div class="card-header">
-                <h4 class="mb-0">Historial de Citas</h4>
+    <div class="detalle-container">
+        <div class="detalle-card">
+            <!-- Encabezado -->
+            <div class="detalle-header">
+                <h2><i class="fas fa-calendar-check me-2"></i>Historial de Citas</h2>
             </div>
-            <div class="card-body">
-                <asp:Panel ID="pnlError" runat="server" Visible="false">
-                    <div class="alert alert-danger">
-                        <asp:Label ID="lblMensajeError" runat="server"></asp:Label>
-                    </div>
-                </asp:Panel>
 
-                <asp:Panel ID="pnlContenido" runat="server">
-                    <div class="card mb-4 info-paciente-header">
-                        <div class="card-body">
-                            <h5 class="card-title"><asp:Label ID="lblNombrePaciente" runat="server" Text="Nombre del Paciente..."></asp:Label></h5>
-                            <p class="card-text mb-0"><strong>DNI:</strong> <asp:Label ID="lblDniPaciente" runat="server" Text="..."></asp:Label></p>
-                        </div>
-                    </div>
+            <!-- Panel de error -->
+            <asp:Panel ID="pnlError" runat="server" Visible="false" CssClass="mensaje-error">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                <asp:Label ID="lblMensajeError" runat="server"></asp:Label>
+            </asp:Panel>
 
-                    <h5>Citas Registradas</h5>
+            <!-- Contenido principal -->
+            <asp:Panel ID="pnlContenido" runat="server">
+                <!-- Información del paciente -->
+                <div class="paciente-info">
+                    <div class="paciente-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="paciente-datos">
+                        <h3><asp:Label ID="lblNombrePaciente" runat="server" Text="Nombre del Paciente..."></asp:Label></h3>
+                        <p><strong>DNI:</strong> <asp:Label ID="lblDniPaciente" runat="server" Text="..."></asp:Label></p>
+                    </div>
+                </div>
+
+                <!-- Listado de citas -->
+                <div class="citas-listado">
+                    <h4><i class="fas fa-list-ul me-2"></i>Citas Registradas</h4>
+                    
                     <asp:Repeater ID="rptCitas" runat="server" OnItemCommand="rptCitas_ItemCommand">
                         <ItemTemplate>
-                            <%-- Cambia el color del borde según el estado de la cita --%>
-                            <div class="card mb-3 cita-card <%# Eval("estado").ToString() == "REALIZADA" ? "cita-card-realizada" : (Eval("estado").ToString() == "CANCELADA" ? "cita-card-cancelada" : "") %>">
-                                <div class="card-body">
-                                    <div class="row align-items-center">
-                                        <div class="col-md-8">
-                                            <p class="mb-1"><strong>Fecha:</strong> <%# ((DateTime)Eval("fecha")).ToString("dd/MM/yyyy") %> a las <%# ((DateTime)Eval("hora")).ToString("HH:mm") %> hrs.</p>
-                                            <p class="mb-1"><small><strong>Modalidad:</strong> <%# Eval("modalidad") %></small></p>
-                                            <p class="mb-0"><small><strong>Estado:</strong> <%# Eval("estado") %></small></p>
-                                        </div>
-                                        <div class="col-md-4 text-md-end">
-                                            <asp:LinkButton runat="server" CommandName="GestionarDiagnostico" CommandArgument='<%# Eval("idCita") %>' CssClass="btn btn-success">
-                                                <i class="fas fa-file-medical-alt me-2"></i>Agregar/Ver Diagnóstico
-                                            </asp:LinkButton>
-                                        </div>
+                            <div class='cita-item <%# Eval("estado").ToString() == "REALIZADA" ? "cita-realizada" : 
+                                                  (Eval("estado").ToString() == "CANCELADA" ? "cita-cancelada" : "cita-pendiente") %>'>
+                                <div class="cita-fecha">
+                                    <div class="cita-dia"><%# ((DateTime)Eval("fecha")).ToString("dd") %></div>
+                                    <div class="cita-mes"><%# ((DateTime)Eval("fecha")).ToString("MMM") %></div>
+                                    <div class="cita-hora"><%# ((DateTime)Eval("hora")).ToString("HH:mm") %></div>
+                                </div>
+                                <div class="cita-info">
+                                    <div class="cita-detalle">
+                                        <h5><%# Eval("modalidad") %></h5>
+                                        <span class='estado-cita <%# Eval("estado").ToString() == "REALIZADA" ? "estado-realizada" : 
+                                                              (Eval("estado").ToString() == "CANCELADA" ? "estado-cancelada" : "estado-pendiente") %>'>
+                                            <%# Eval("estado") %>
+                                        </span>
+                                    </div>
+                                    <div class="cita-acciones">
+                                        <asp:LinkButton runat="server" CommandName="GestionarDiagnostico" 
+                                            CommandArgument='<%# Eval("idCita") %>' CssClass="btn-gestionar">
+                                            <i class="fas fa-file-medical-alt me-1"></i> Gestionar Diagnóstico
+                                        </asp:LinkButton>
                                     </div>
                                 </div>
                             </div>
                         </ItemTemplate>
                         <FooterTemplate>
                             <% if (rptCitas.Items.Count == 0) { %>
-                                <div class="alert alert-info text-center">Este paciente no tiene citas registradas.</div>
+                                <div class="mensaje-vacio">
+                                    <i class="fas fa-calendar-times fa-2x mb-2"></i>
+                                    <p>Este paciente no tiene citas registradas</p>
+                                </div>
                             <% } %>
                         </FooterTemplate>
                     </asp:Repeater>
-                </asp:Panel>
-            </div>
-            <div class="card-footer bg-light">
-                <asp:Button ID="btnVolver" runat="server" Text="Volver al Listado de Pacientes" CssClass="btn btn-secondary" OnClick="btnVolver_Click" />
+                </div>
+            </asp:Panel>
+
+            <!-- Pie de página -->
+            <div class="detalle-footer">
+                <asp:Button ID="btnVolver" runat="server" Text="Volver al Listado" 
+                    CssClass="btn-volver" OnClick="btnVolver_Click" />
             </div>
         </div>
     </div>

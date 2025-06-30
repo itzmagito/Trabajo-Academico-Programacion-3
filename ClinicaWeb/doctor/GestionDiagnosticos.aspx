@@ -5,97 +5,91 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="HeadContent" runat="server">
-
-    <style>
-        .badge-activo {
-            background-color: #198754;
-            color: white;
-            padding: 0.4em 0.7em;
-            border-radius: 0.35rem;
-        }
-        .badge-inactivo {
-            background-color: #6c757d;
-            color: white;
-            padding: 0.4em 0.7em;
-            border-radius: 0.35rem;
-        }
-        .paginacion {
-            display: flex;
-            justify-content: center;
-            gap: 5px;
-            margin-top: 1.5rem;
-        }
-        .paginacion .activo-pagina {
-            font-weight: bold;
-            background-color: #0d6efd;
-            color: white;
-            padding: 0.375rem 0.75rem;
-            border-radius: 0.25rem;
-        }
-    </style>
+    <link href="../css/gestion-diagnosticos.css" rel="stylesheet" />
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="container-fluid mt-4">
-        <div class="card shadow-sm">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <h4 class="mb-0">Seleccionar Paciente</h4>
-                <div class="d-flex align-items-center" style="min-width: 300px;">
-                    <asp:TextBox ID="txtBuscarId" runat="server" CssClass="form-control me-2" placeholder="Buscar por DNI del Paciente..." />
-                    <asp:LinkButton ID="btnBuscar" runat="server" CssClass="btn btn-primary" OnClick="btnBuscar_Click">
-                        <i class="fas fa-search"></i>
-                    </asp:LinkButton>
-                </div>
+    <div class="gestion-container">
+        <div class="gestion-card">
+            <!-- Encabezado principal -->
+            <div class="gestion-header">
+                <h2>Gestión de Pacientes y Diagnósticos</h2>
             </div>
-            <div class="card-body">
-                <asp:Label ID="lblMensaje" runat="server" CssClass="text-danger mb-3 d-block" />
+
+            <!-- Sección de reportes -->
+            <div class="reporte-section">
+                <h3><i class="fas fa-file-pdf me-2"></i>Generar Reporte Personal de Citas</h3>
+                <div class="filtro-fechas">
+                    <div class="filtro-group">
+                        <label for="<%=txtFechaInicio.ClientID %>">Fecha de Inicio:</label>
+                        <asp:TextBox ID="txtFechaInicio" runat="server" CssClass="form-control" TextMode="Date"></asp:TextBox>
+                    </div>
+                    <div class="filtro-group">
+                        <label for="<%=txtFechaFin.ClientID %>">Fecha de Fin:</label>
+                        <asp:TextBox ID="txtFechaFin" runat="server" CssClass="form-control" TextMode="Date"></asp:TextBox>
+                    </div>
+                    <div class="filtro-group" style="align-self: flex-end;">
+                        <asp:Button ID="btnGenerarReporte" runat="server" Text="Generar PDF" CssClass="btn-reporte" OnClick="btnGenerarReporte_Click" />
+                    </div>
+                </div>
+                <asp:Label ID="lblReporteError" runat="server" CssClass="mensaje-error" Visible="false" />
+            </div>
+            
+            <!-- Listado de pacientes -->
+            <div class="pacientes-listado">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h3><i class="fas fa-user-injured me-2"></i>Mis Pacientes Atendidos</h3>
+                    <div class="d-flex" style="max-width: 400px;">
+                        <asp:TextBox ID="txtBuscarId" runat="server" CssClass="form-control" placeholder="Buscar por DNI..." />
+                        <asp:LinkButton ID="btnBuscar" runat="server" CssClass="btn-gestionar ms-2" OnClick="btnBuscar_Click">
+                            <i class="fas fa-search"></i>
+                        </asp:LinkButton>
+                    </div>
+                </div>
+                
+                <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje-error mb-3 d-block" />
                 
                 <asp:Repeater ID="rptPacientes" runat="server" OnItemCommand="rptPacientes_ItemCommand">
                     <ItemTemplate>
-                        <div class="card mb-3">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between">
-                                    <div>
-                                        <h5 class="card-title"><%# Eval("nombre") %> <%# Eval("primerApellido") %> <%# Eval("segundoApellido") %></h5>
-                                        <p class="card-text text-muted mb-0">DNI: <%# Eval("docIdentidad") %></p>
-                                    </div>
-                                    <div class="d-flex flex-column align-items-end">
-                                        <span class='badge <%# Convert.ToBoolean(Eval("activo")) ? "badge-activo" : "badge-inactivo" %> mb-2'>
-                                            <%# Convert.ToBoolean(Eval("activo")) ? "Activo" : "Inactivo" %>
-                                        </span>
-                                        <asp:LinkButton runat="server" CommandName="Gestionar" CommandArgument='<%# Eval("docIdentidad") %>' CssClass="btn btn-success">
-                                            <i class="fas fa-notes-medical me-2"></i>Gestionar Citas y Diagnósticos
-                                        </asp:LinkButton>
-                                    </div>
+                        <div class="paciente-item">
+                            <div class="paciente-info">
+                                <div class="paciente-datos">
+                                    <h3><%# Eval("nombre") %> <%# Eval("primerApellido") %> <%# Eval("segundoApellido") %></h3>
+                                    <p><strong>DNI:</strong> <%# Eval("docIdentidad") %></p>
+                                    <span class='badge-estado <%# Convert.ToBoolean(Eval("activo")) ? "badge-activo" : "badge-inactivo" %>'>
+                                        <%# Convert.ToBoolean(Eval("activo")) ? "Activo" : "Inactivo" %>
+                                    </span>
                                 </div>
+                                <asp:LinkButton runat="server" CommandName="Gestionar" CommandArgument='<%# Eval("docIdentidad") %>' CssClass="btn-gestionar">
+                                    <i class="fas fa-notes-medical me-1"></i> Gestionar
+                                </asp:LinkButton>
                             </div>
                         </div>
                     </ItemTemplate>
                     <FooterTemplate>
                         <% if (rptPacientes.Items.Count == 0) { %>
-                            <div class="alert alert-info text-center">No se encontraron pacientes.</div>
+                            <div class="mensaje-vacio">
+                                <i class="fas fa-user-slash fa-2x mb-2"></i>
+                                <p class="mb-0">No se encontraron pacientes que usted haya atendido.</p>
+                            </div>
                         <% } %>
                     </FooterTemplate>
                 </asp:Repeater>
             </div>
-            <div class="card-footer bg-light text-center">
-                <div class="paginacion">
-                    <asp:Repeater ID="rptPaginas" runat="server" OnItemCommand="rptPaginas_ItemCommand">
-                        <ItemTemplate>
-                            <asp:PlaceHolder runat="server" Visible='<%# Convert.ToInt32(Eval("Numero")) == Convert.ToInt32(Eval("Actual")) %>'>
-                                <span class="activo-pagina"><%# Eval("Numero") %></span>
-                            </asp:PlaceHolder>
-                            <asp:LinkButton
-                                runat="server"
-                                CommandName="Paginar"
-                                CommandArgument='<%# Eval("Numero") %>'
-                                CssClass="btn btn-outline-primary"
-                                Visible='<%# Convert.ToInt32(Eval("Numero")) != Convert.ToInt32(Eval("Actual")) %>'>
-                                <%# Eval("Numero") %>
-                            </asp:LinkButton>
-                        </ItemTemplate>
-                    </asp:Repeater>
-                </div>
+
+            <!-- Paginación -->
+            <div class="paginacion-gestion">
+                <asp:Repeater ID="rptPaginas" runat="server" OnItemCommand="rptPaginas_ItemCommand">
+                    <ItemTemplate>
+                        <asp:PlaceHolder runat="server" Visible='<%# Convert.ToInt32(Eval("Numero")) == Convert.ToInt32(Eval("Actual")) %>'>
+                            <span class="activo-pagina"><%# Eval("Numero") %></span>
+                        </asp:PlaceHolder>
+                        <asp:LinkButton runat="server" CommandName="Paginar" CommandArgument='<%# Eval("Numero") %>'
+                            CssClass="btn-pagina" Visible='<%# Convert.ToInt32(Eval("Numero")) != Convert.ToInt32(Eval("Actual")) %>'>
+                            <%# Eval("Numero") %>
+                        </asp:LinkButton>
+                    </ItemTemplate>
+                </asp:Repeater>
             </div>
         </div>
     </div>

@@ -5,73 +5,98 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="HeadContent" runat="server">
+    <link href="../css/modificar-cita.css" rel="stylesheet" />
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="container mt-4">
-           <asp:Panel ID="pnlFormulario" runat="server">
-                <div class="card shadow-sm" style="max-width: 700px; margin: auto;">
-                    <div class="card-header">
-                        <h4 class="mb-0">Modificar Cita Médica</h4>
+    <div class="modificar-cita-container">
+        <asp:Panel ID="pnlFormulario" runat="server">
+            <div class="modificar-cita-card">
+                <!-- Encabezado -->
+                <div class="modificar-cita-header">
+                    <h2><i class="fas fa-calendar-edit me-2"></i>Modificar Cita Médica</h2>
+                </div>
+                
+                <!-- Cuerpo del formulario -->
+                <div class="modificar-cita-body">
+                    <!-- Mensaje de error -->
+                    <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje-error" Visible="false" />
+                    
+                    <!-- Campo Código Paciente -->
+                    <div class="form-group">
+                        <label class="form-label">Código Paciente</label>
+                        <asp:TextBox ID="txtCodigoPaciente" runat="server" CssClass="form-control" ReadOnly="true" />
                     </div>
-                    <div class="card-body">
-                        <asp:Label ID="lblMensaje" runat="server" CssClass="alert alert-danger" Visible="false" />
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Fecha:</label>
+
+                    <!-- Fila de Fecha y Hora -->
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label class="form-label">Fecha</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar-alt"></i>
                                 <asp:TextBox ID="txtFecha" runat="server" TextMode="Date" CssClass="form-control" />
                             </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Hora:</label>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label">Hora</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-clock"></i>
                                 <asp:TextBox ID="txtHora" runat="server" TextMode="Time" CssClass="form-control" />
                             </div>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label">Precio (S/):</label>
+                    </div>
+
+                    <!-- Precio -->
+                    <div class="form-group">
+                        <label class="form-label">Precio (S/)</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-money-bill-wave"></i>
                             <asp:TextBox ID="txtPrecio" runat="server" CssClass="form-control" />
                         </div>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Estado:</label>
+                    </div>
+
+                    <!-- Fila de Estado y Modalidad -->
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label class="form-label">Estado</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-info-circle"></i>
                                 <asp:DropDownList ID="ddlEstado" runat="server" CssClass="form-select" />
                             </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Modalidad:</label>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-label">Modalidad</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-laptop-house"></i>
                                 <asp:DropDownList ID="ddlModalidad" runat="server" CssClass="form-select" />
                             </div>
                         </div>
+                    </div>
 
-
-                        <div class="mb-3">
-                            <label class="form-label">Paciente (Código):</label>
-                            <asp:TextBox ID="txtCodigoPaciente" runat="server" CssClass="form-control" ReadOnly="true" />
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">ID Consultorio:</label>
-                                <asp:TextBox ID="txtIdConsultorio" runat="server" CssClass="form-control" ReadOnly="true" />
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">ID Historial Clínico:</label>
-                                <asp:TextBox ID="txtIdHistorial" runat="server" CssClass="form-control" ReadOnly="true" />
-                            </div>
-                        </div>
-
-
-                        <div class="mb-3">
-                            <label class="form-label">Médico:</label>
+                    <!-- Médico -->
+                    <div class="form-group">
+                        <label class="form-label">Médico</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user-md"></i>
                             <asp:DropDownList ID="ddlMedico" runat="server" CssClass="form-select" />
                         </div>
-                        <div class="mb-3 form-check">
-                            <asp:CheckBox ID="chkActivo" runat="server" CssClass="form-check-input" />
-                            <label class="form-check-label" for="<%=chkActivo.ClientID %>">Cita Activa</label>
-                        </div>
                     </div>
-                    <div class="card-footer text-end">
-                        <asp:Button ID="btnCancelar" runat="server" Text="Cancelar" CssClass="btn btn-secondary me-2" OnClick="btnCancelar_Click" CausesValidation="false" />
-                        <asp:Button ID="btnGuardar" runat="server" Text="Guardar Cambios" CssClass="btn btn-primary" OnClick="btnGuardar_Click" />
+
+                    <!-- Checkbox Activo -->
+                    <div class="form-check">
+                        <asp:CheckBox ID="chkActivo" runat="server" CssClass="form-check-input" />
+                        <label class="form-check-label" for="<%=chkActivo.ClientID %>">Cita Activa</label>
                     </div>
                 </div>
-            </asp:Panel>
+
+                <!-- Pie de página con botones -->
+                <div class="modificar-cita-footer">
+                    <asp:Button ID="btnCancelar" runat="server" Text="Cancelar" 
+                        CssClass="btn-cancelar" OnClick="btnCancelar_Click" CausesValidation="false" />
+                    <asp:Button ID="btnGuardar" runat="server" Text="Guardar Cambios" 
+                        CssClass="btn-guardar" OnClick="btnGuardar_Click" />
+                </div>
+            </div>
+        </asp:Panel>
     </div>
 </asp:Content>

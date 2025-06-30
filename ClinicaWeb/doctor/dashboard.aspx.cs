@@ -42,11 +42,87 @@ namespace ClinicaWeb.doctor
             if (!IsPostBack)
             {
                 CargarMetricas();
-                //CargarUltimasCitas();
+                CargarUltimasCitas();
             }
 
         }
+        private void CargarUltimasCitas()
+        {
+            CitaMedicaWSClient boCita = new CitaMedicaWSClient();
+            PacienteWSClient boPaciente = new PacienteWSClient();
+            MedicoWSClient boMedico = new MedicoWSClient();
+            EspecialidadWSClient boEspecialidad = new EspecialidadWSClient();
 
+            var citas = boCita.listarCitasMedicas();
+            var pacientes = boPaciente.listarPaciente();
+            var medicos = boMedico.listarMedico();
+            var especialidades = boEspecialidad.listarEspecialidad();
+
+            foreach (var cita in citas)
+            {
+                foreach (var pac in pacientes)
+                {
+                    if (pac.docIdentidad != cita.paciente.codigoPaciente) continue;
+                    cita.paciente = pac;
+                    break;
+                }
+                foreach (var med in medicos)
+                {
+                    if (med.docIdentidad != cita.medico.codigoMedico) continue;
+                    cita.medico = med;
+                    foreach (var esp in especialidades)
+                    {
+                        if (esp.idEspecialidad != cita.medico.especialidad.idEspecialidad) continue;
+                        cita.medico.especialidad = esp;
+                        break;
+                    }
+                    break;
+                }
+            }
+            UsuarioWSClient boUsuario = new UsuarioWSClient();
+            int id = boUsuario.obtenerUsuarioPorUsername(Session["Usuario"]?.ToString());
+            medico medicoActual = boMedico.obtenerMedicoXUser(id);
+            // Ordenamos por fecha descendente y tomamos las 5 más recientes
+            var ultimasCitas = citas
+                .Where(c => c.medico.codigoMedico == medicoActual.codigoMedico)
+                .OrderByDescending(c => c.fecha)
+                .Take(4)
+                .Select(c => new
+                {
+                    fecha = c.fecha,
+                    hora = c.hora,
+                    paciente = $"{c.paciente.nombre} {c.paciente.primerApellido}",
+                    medico = $"{c.medico.nombre} {c.medico.primerApellido}",
+                    motivo = $"{c.medico.especialidad.nombre}",
+                    estadoCss = GetCssEstado(c.estado.ToString()),
+                    estadoTexto = GetTextoEstado(c.estado.ToString())
+                })
+                .ToList();
+
+            rptUltimasCitas.DataSource = ultimasCitas;
+            rptUltimasCitas.DataBind();
+        }
+        private string GetCssEstado(string estado)
+        {
+            switch (estado)
+            {
+                case "REALIZADA": return "completada";
+                case "PROGRAMADA": return "confirmada";
+                case "CANCELADA": return "cancelada";
+                default: return "pendiente";
+            }
+        }
+
+        private string GetTextoEstado(string estado)
+        {
+            switch (estado)
+            {
+                case "REALIZADA": return "Realizada";
+                case "PROGRAMADA": return "Programada";
+                case "CANCELADA": return "Cancelada";
+                default: return "Pendiente";
+            }
+        }
         private void CargarMetricas()
         {
 

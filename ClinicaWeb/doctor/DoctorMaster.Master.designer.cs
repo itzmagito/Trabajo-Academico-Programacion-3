@@ -60,13 +60,13 @@ namespace ClinicaWeb.doctor
         protected global::System.Web.UI.WebControls.LinkButton btnAgenda;
 
         /// <summary>
-        /// Control btnPacientes.
+        /// Control btnDiagnosticos.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnPacientes;
+        protected global::System.Web.UI.WebControls.LinkButton btnDiagnosticos;
 
         /// <summary>
         /// Control btnHorarios.
@@ -78,22 +78,13 @@ namespace ClinicaWeb.doctor
         protected global::System.Web.UI.WebControls.LinkButton btnHorarios;
 
         /// <summary>
-        /// Control btnReportes.
+        /// Control btnHistorial.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnReportes;
-
-        /// <summary>
-        /// Control btnNotificaciones.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnNotificaciones;
+        protected global::System.Web.UI.WebControls.LinkButton btnHistorial;
 
         /// <summary>
         /// Control imgDoctorFoto.
@@ -103,15 +94,6 @@ namespace ClinicaWeb.doctor
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Image imgDoctorFoto;
-
-        /// <summary>
-        /// Control btnPerfilDoctor.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnPerfilDoctor;
 
         /// <summary>
         /// Control btnCerrarSesion.

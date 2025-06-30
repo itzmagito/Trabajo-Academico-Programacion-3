@@ -4,8 +4,7 @@
         <div class="perfil-doctor">
             <div class="perfil-header">
                 <div class="info-perfil">
-                    <h2>Registro de Persona</h2>
-                    <p>Complete los datos de la persona según su rol</p>
+                    <h2>Configuración de Cuenta</h2>
                 </div>
             </div>
             <div class="formulario-configuracion">

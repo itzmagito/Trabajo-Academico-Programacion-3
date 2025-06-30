@@ -1,22 +1,32 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using ClinicaWeb.ServiciosWS; // Asegúrate que este sea el nombre correcto de tu referencia de servicio
+using ClinicaWeb.ServiciosWS;
 
 namespace ClinicaWeb.doctor
 {
     public partial class GestionHistorialClinico : System.Web.UI.Page
     {
-        // Se usa el endpoint específico para evitar el error de ambigüedad.
+        // Clientes de los Web Services necesarios
         private PacienteWSClient wsPacientes = new PacienteWSClient();
-        private const int PacientesPorPagina = 3;
-        private static List<paciente> todosPacientes = new List<paciente>();
+        private CitaMedicaWSClient wsCitas = new CitaMedicaWSClient();
+        private MedicoWSClient wsMedico = new MedicoWSClient();
+        private UsuarioWSClient wsUsuario = new UsuarioWSClient();
+
+        private const int PacientesPorPagina = 5;
+        private static List<paciente> pacientesDelMedico = new List<paciente>();
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                todosPacientes.Clear();
+                if (Session["Usuario"] == null)
+                {
+                    Response.Redirect("~/InicioSesion.aspx");
+                    return;
+                }
+
+                pacientesDelMedico.Clear();
                 CargarPacientes();
             }
         }
@@ -31,36 +41,69 @@ namespace ClinicaWeb.doctor
         {
             try
             {
-                if (todosPacientes.Count == 0)
+                if (pacientesDelMedico.Count == 0 && string.IsNullOrEmpty(buscarDNI))
                 {
-                    todosPacientes = wsPacientes.listarPaciente()?.ToList() ?? new List<paciente>();
+                    string codigoMedico = Session["CodigoMedicoLogueado"]?.ToString();
+                    if (string.IsNullOrEmpty(codigoMedico))
+                    {
+                        string username = Session["Usuario"]?.ToString();
+                        if (string.IsNullOrEmpty(username)) return;
+
+                        int idUsuario = wsUsuario.obtenerUsuarioPorUsername(username);
+                        medico med = wsMedico.obtenerMedicoXUser(idUsuario);
+                        if (med == null) return;
+
+                        codigoMedico = med.codigoMedico;
+                        Session["CodigoMedicoLogueado"] = codigoMedico;
+                    }
+
+                    var todasLasCitas = wsCitas.listarCitasMedicas()?.ToList() ?? new List<citaMedica>();
+                    var citasDelMedico = todasLasCitas.Where(c => c.medico != null && c.medico.codigoMedico.Trim() == codigoMedico.Trim()).ToList();
+
+                    if (citasDelMedico.Any())
+                    {
+                        var codigosDeMisPacientes = citasDelMedico
+                            .Where(c => c.paciente != null && c.paciente.codigoPaciente != null)
+                            .Select(c => c.paciente.codigoPaciente.Trim())
+                            .Distinct()
+                            .ToList();
+
+                        var listaCompletaDePacientes = new List<paciente>();
+                        foreach (string codigo in codigosDeMisPacientes)
+                        {
+                            paciente pCompleto = wsPacientes.obtenerPacientePorId(codigo);
+                            if (pCompleto != null)
+                            {
+                                listaCompletaDePacientes.Add(pCompleto);
+                            }
+                        }
+                        pacientesDelMedico = listaCompletaDePacientes;
+                    }
                 }
 
-                IEnumerable<paciente> filtrados = todosPacientes;
+                IEnumerable<paciente> listaParaMostrar = pacientesDelMedico;
 
                 if (!string.IsNullOrEmpty(buscarDNI))
                 {
-                    // La búsqueda se hace por DNI
-                    filtrados = filtrados.Where(p => p.docIdentidad != null && p.docIdentidad.Contains(buscarDNI));
+                    listaParaMostrar = pacientesDelMedico.Where(p => p.docIdentidad != null && p.docIdentidad.Contains(buscarDNI));
                 }
 
-                int totalRegistros = filtrados.Count();
-                rptPacientes.DataSource = filtrados.Skip((PaginaActual - 1) * PacientesPorPagina).Take(PacientesPorPagina).ToList();
+                int totalRegistros = listaParaMostrar.Count();
+                rptPacientes.DataSource = listaParaMostrar.Skip((PaginaActual - 1) * PacientesPorPagina).Take(PacientesPorPagina).ToList();
                 rptPacientes.DataBind();
 
                 int totalPaginas = (int)Math.Ceiling((double)totalRegistros / PacientesPorPagina);
                 if (PaginaActual > totalPaginas && totalPaginas > 0) PaginaActual = totalPaginas;
 
                 var paginas = Enumerable.Range(1, Math.Max(1, totalPaginas))
-                                      .Select(i => new { Numero = i, Actual = PaginaActual });
+                                          .Select(i => new { Numero = i, Actual = PaginaActual });
                 rptPaginas.DataSource = paginas;
                 rptPaginas.DataBind();
-
-                lblMensaje.Text = "";
             }
             catch (Exception ex)
             {
                 lblMensaje.Text = "Error al cargar los pacientes: " + ex.Message;
+                lblMensaje.Visible = true;
             }
         }
 
@@ -72,16 +115,10 @@ namespace ClinicaWeb.doctor
 
         protected void rptPacientes_ItemCommand(object source, System.Web.UI.WebControls.RepeaterCommandEventArgs e)
         {
-            string codigoPaciente = e.CommandArgument.ToString();
-
-            // REDIRECCIÓN CORREGIDA: Usando tus nombres de página originales.
-            if (e.CommandName == "VerPerfil")
+            if (e.CommandName == "VerHistorial")
             {
-                Response.Redirect($"PerfilPaciente.aspx?codigo={codigoPaciente}");
-            }
-            else if (e.CommandName == "VerHistorial")
-            {
-                Response.Redirect($"HistorialClinicoPaciente.aspx?codigo={codigoPaciente}");
+                string pacienteDNI = e.CommandArgument.ToString();
+                Response.Redirect($"HistorialClinicoPaciente.aspx?codigo={pacienteDNI}");
             }
         }
 

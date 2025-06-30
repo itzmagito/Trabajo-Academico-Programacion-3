@@ -53,33 +53,45 @@ namespace ClinicaWeb.doctor
             }
         }
 
+        // En el archivo InsertarCitaMedica.aspx.cs
+
         protected void btnRegistrar_Click(object sender, EventArgs e)
         {
-            // --- VALIDACIÓN ---
-            // Este código ahora funcionará correctamente.
+            // --- Primero, las validaciones que ya teníamos ---
             if (string.IsNullOrEmpty(ddlMedico.SelectedValue))
             {
                 lblMensaje.Text = "Por favor, seleccione un médico de la lista.";
                 lblMensaje.Visible = true;
                 return;
             }
+            // ... (añade otras validaciones si las tienes) ...
 
-            if (string.IsNullOrWhiteSpace(txtFecha.Text) ||
-                string.IsNullOrWhiteSpace(txtHora.Text) ||
-                string.IsNullOrWhiteSpace(txtPrecio.Text) ||
-                string.IsNullOrWhiteSpace(txtIdConsultorio.Text) ||
-                string.IsNullOrWhiteSpace(txtIdHistorial.Text))
-            {
-                lblMensaje.Text = "Todos los campos son obligatorios.";
-                lblMensaje.Visible = true;
-                return;
-            }
-
-            // --- LÓGICA DE REGISTRO ---
             try
             {
                 string codigoPaciente = Request.QueryString["codigo"];
 
+                // ==================================================================
+                // ===       LÓGICA NUEVA: OBTENER EL ID DEL HISTORIAL            ===
+                // ==================================================================
+
+                // 1. Creamos un cliente para el servicio de Historial Clínico
+                HistorialClinicoWSClient wsHistorial = new HistorialClinicoWSClient();
+
+                // 2. Usamos el código del paciente para buscar su historial
+                historialClinico historial = wsHistorial.obtenerHistorialConCitas(codigoPaciente);
+
+                // 3. Validamos si el historial existe
+                if (historial == null || historial.idHistorial <= 0)
+                {
+                    lblMensaje.Text = "Error crítico: No se encontró un historial clínico para este paciente.";
+                    lblMensaje.Visible = true;
+                    return;
+                }
+
+                // --- FIN DE LA LÓGICA NUEVA ---
+
+
+                // Ahora, creamos el objeto CitaMedica usando el ID del historial que encontramos
                 citaMedica cita = new citaMedica
                 {
                     fecha = DateTime.Parse(txtFecha.Text),
@@ -94,7 +106,10 @@ namespace ClinicaWeb.doctor
                     paciente = new paciente { codigoPaciente = codigoPaciente },
                     medico = new medico { codigoMedico = ddlMedico.SelectedValue },
                     consultorio = new consultorio { idConsultorio = int.Parse(txtIdConsultorio.Text) },
-                    historialClinico = new historialClinico { idHistorial = int.Parse(txtIdHistorial.Text) },
+
+                    // Usamos el objeto historial que obtuvimos del servicio
+                    historialClinico = historial,
+
                     activo = true
                 };
 
@@ -103,14 +118,13 @@ namespace ClinicaWeb.doctor
                 if (res > 0)
                     Response.Redirect($"HistorialClinicoPaciente.aspx?codigo={codigoPaciente}&success=1");
                 else
-                    lblMensaje.Text = "No se pudo registrar la cita. Intente nuevamente.";
+                    lblMensaje.Text = "No se pudo registrar la cita.";
                 lblMensaje.Visible = true;
             }
             catch (Exception ex)
             {
-                lblMensaje.Text = "Ocurrió un error inesperado al registrar la cita.";
+                lblMensaje.Text = "Error al registrar: " + ex.Message;
                 lblMensaje.Visible = true;
-                // Puedes registrar ex.ToString() en un log para ver el error completo.
             }
         }
 

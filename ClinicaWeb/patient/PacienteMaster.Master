@@ -45,18 +45,6 @@
                                 <span>Historial Médico</span>
                             </asp:LinkButton>
                         </li>
-                        <li class="menu-item" id="menuMedicos">
-                            <asp:LinkButton runat="server" ID="btnMedicos" CssClass="menu-link" OnClick="IrMedicos">
-                                <i class="fas fa-user-md"></i>
-                                <span>Mis Médicos</span>
-                            </asp:LinkButton>
-                        </li>
-                        <li class="menu-item" id="menuNotificaciones">
-                            <asp:LinkButton runat="server" ID="btnNotificaciones" CssClass="menu-link" OnClick="IrNotificaciones">
-                                <i class="fas fa-bell"></i>
-                                <span>Notificaciones</span>
-                            </asp:LinkButton>
-                        </li>
                     </ul>
                 </nav>
             </aside>
@@ -69,10 +57,6 @@
                     </div>
                     <div class="header-right">
                         <div class="paciente-profile">
-                            <div class="notifications">
-                                <i class="fas fa-bell"></i>
-                                <span class="notification-badge">2</span>
-                            </div>
                             <div class="profile-dropdown">
                                 <button type="button" class="profile-button" onclick="toggleProfileDropdown()">
                                     <div class="profile-avatar">
@@ -89,10 +73,6 @@
                                     <i class="fas fa-chevron-down profile-arrow"></i>
                                 </button>
                                 <div id="profileDropdown" class="profile-dropdown-menu">
-                                    <asp:LinkButton ID="btnPerfilPaciente" runat="server" CssClass="dropdown-item" OnClick="IrPerfilPaciente">
-                                        <i class="fas fa-user"></i>
-                                        <span>Perfil del Paciente</span>
-                                    </asp:LinkButton>
                                     <div class="dropdown-divider"></div>
                                     <asp:LinkButton ID="btnCerrarSesion" runat="server" CssClass="dropdown-item" OnClick="CerrarSesion">
                                         <i class="fas fa-sign-out-alt"></i>

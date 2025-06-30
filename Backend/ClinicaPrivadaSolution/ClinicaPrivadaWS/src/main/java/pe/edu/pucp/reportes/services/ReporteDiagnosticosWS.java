@@ -4,6 +4,7 @@ import jakarta.jws.WebService;
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebParam;
 import java.awt.Image;
+import java.io.InputStream;
 import java.net.URL;
 import java.util.Date;
 import java.sql.Connection;
@@ -57,4 +58,48 @@ public class ReporteDiagnosticosWS {
         }
         return reporte;
     }
+    
+    @WebMethod(operationName = "generarReporteDiagnosticosMedico")
+    public byte[] generarReporteDiagnosticosMedico(
+            @WebParam(name = "codigoMedico") String codigoMedico,
+            @WebParam(name = "fechaInicio") Date fechaInicio,
+            @WebParam(name = "fechaFin") Date fechaFin) {
+        
+        byte[] reportePDF = null;
+        try {
+
+            InputStream reporteStream = ReporteDiagnosticosWS.class.getResourceAsStream("/pe/edu/pucp/reportes/ReporteDiagnosticosXMedico.jasper");
+            JasperReport jr = (JasperReport) JRLoader.loadObject(reporteStream);
+
+            HashMap<String, Object> parametros = new HashMap<>();
+            
+
+            parametros.put("P_CODIGO_MEDICO", codigoMedico);
+            parametros.put("P_FECHA_INICIO", fechaInicio);
+            parametros.put("P_FECHA_FIN", fechaFin);
+            
+            // Cargar el logo
+            URL rutaLogo = getClass().getResource("/pe/edu/pucp/reportes/logoNeoSalud.png");
+            Image logo = (new ImageIcon(rutaLogo)).getImage();
+            parametros.put("P_LOGO", logo); 
+            
+            // Obtener conexión a la BD
+            Connection con = DBManager.getInstance().getConnection();
+            
+            // Llenar el reporte 
+            JasperPrint jp = JasperFillManager.fillReport(jr, parametros, con);
+            
+            // Exportar a PDF 
+            reportePDF = JasperExportManager.exportReportToPdf(jp);
+
+        } catch (Exception ex) {
+            System.out.println("Error al generar reporte: " + ex.getMessage());
+        } finally {
+            DBManager.getInstance().cerrarConexion();
+        }
+        return reportePDF;
+    }
+    
 }
+
+

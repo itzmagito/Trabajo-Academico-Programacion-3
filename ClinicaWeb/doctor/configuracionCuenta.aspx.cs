@@ -21,32 +21,7 @@ namespace ClinicaWeb.doctor
 
         protected void btnGuardar_Click(object sender, EventArgs e)
         {
-            
-            string correo = txtCorreo.Text.Trim();
-            string passActual = txtPasswordActual.Text;
-            string passNueva = txtPasswordNueva.Text;
-            string passConfirmar = txtPasswordConfirmar.Text;
-
-            if (string.IsNullOrEmpty(correo) || string.IsNullOrEmpty(passActual) || string.IsNullOrEmpty(passNueva) || string.IsNullOrEmpty(passConfirmar))
-            {
-                lblMensaje.Text = "Por favor, completa todos los campos.";
-                lblMensaje.ForeColor = System.Drawing.Color.Red;
-                return;
-            }
-
-            if (passNueva != passConfirmar)
-            {
-                lblMensaje.Text = "Las contraseñas nuevas no coinciden.";
-                lblMensaje.ForeColor = System.Drawing.Color.Red;
-                return;
-            }
-
-            // Aquí iría la lógica real de actualización en base de datos
-            // Simulación:
-            Session["CorreoDoctor"] = correo;
-            lblMensaje.Text = "¡Datos actualizados correctamente!";
-            lblMensaje.ForeColor = System.Drawing.Color.Green;
-            
+            //...
         }
     }
 }

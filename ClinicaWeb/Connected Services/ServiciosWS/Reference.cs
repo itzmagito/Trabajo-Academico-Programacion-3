@@ -3771,6 +3771,17 @@ namespace ClinicaWeb.ServiciosWS {
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://services.pucp.edu.pe", ConfigurationName="ServiciosWS.ReporteDiagnosticosWS")]
     public interface ReporteDiagnosticosWS {
         
+        // CODEGEN: Se está generando un contrato de mensaje, ya que el nombre de elemento codigoMedico del espacio de nombres  no está marcado para aceptar valores nil.
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ReporteDiagnosticosWS/generarReporteDiagnosticosMedic" +
+            "oRequest", ReplyAction="http://services.pucp.edu.pe/ReporteDiagnosticosWS/generarReporteDiagnosticosMedic" +
+            "oResponse")]
+        ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoResponse generarReporteDiagnosticosMedico(ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ReporteDiagnosticosWS/generarReporteDiagnosticosMedic" +
+            "oRequest", ReplyAction="http://services.pucp.edu.pe/ReporteDiagnosticosWS/generarReporteDiagnosticosMedic" +
+            "oResponse")]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoResponse> generarReporteDiagnosticosMedicoAsync(ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoRequest request);
+        
         // CODEGEN: Se está generando un contrato de mensaje, ya que el nombre de elemento nombreEspecialidad del espacio de nombres  no está marcado para aceptar valores nil.
         [System.ServiceModel.OperationContractAttribute(Action="http://services.pucp.edu.pe/ReporteDiagnosticosWS/generarReporteDiagnosticosReque" +
             "st", ReplyAction="http://services.pucp.edu.pe/ReporteDiagnosticosWS/generarReporteDiagnosticosRespo" +
@@ -3781,6 +3792,82 @@ namespace ClinicaWeb.ServiciosWS {
             "st", ReplyAction="http://services.pucp.edu.pe/ReporteDiagnosticosWS/generarReporteDiagnosticosRespo" +
             "nse")]
         System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.generarReporteDiagnosticosResponse> generarReporteDiagnosticosAsync(ClinicaWeb.ServiciosWS.generarReporteDiagnosticosRequest request);
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
+    public partial class generarReporteDiagnosticosMedicoRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="generarReporteDiagnosticosMedico", Namespace="http://services.pucp.edu.pe", Order=0)]
+        public ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoRequestBody Body;
+        
+        public generarReporteDiagnosticosMedicoRequest() {
+        }
+        
+        public generarReporteDiagnosticosMedicoRequest(ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoRequestBody Body) {
+            this.Body = Body;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.Runtime.Serialization.DataContractAttribute(Namespace="")]
+    public partial class generarReporteDiagnosticosMedicoRequestBody {
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=0)]
+        public string codigoMedico;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(Order=1)]
+        public System.DateTime fechaInicio;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(Order=2)]
+        public System.DateTime fechaFin;
+        
+        public generarReporteDiagnosticosMedicoRequestBody() {
+        }
+        
+        public generarReporteDiagnosticosMedicoRequestBody(string codigoMedico, System.DateTime fechaInicio, System.DateTime fechaFin) {
+            this.codigoMedico = codigoMedico;
+            this.fechaInicio = fechaInicio;
+            this.fechaFin = fechaFin;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
+    public partial class generarReporteDiagnosticosMedicoResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="generarReporteDiagnosticosMedicoResponse", Namespace="http://services.pucp.edu.pe", Order=0)]
+        public ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoResponseBody Body;
+        
+        public generarReporteDiagnosticosMedicoResponse() {
+        }
+        
+        public generarReporteDiagnosticosMedicoResponse(ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoResponseBody Body) {
+            this.Body = Body;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+    [System.Runtime.Serialization.DataContractAttribute(Namespace="")]
+    public partial class generarReporteDiagnosticosMedicoResponseBody {
+        
+        [System.Runtime.Serialization.DataMemberAttribute(Order=0)]
+        public byte[] @return;
+        
+        public generarReporteDiagnosticosMedicoResponseBody() {
+        }
+        
+        public generarReporteDiagnosticosMedicoResponseBody(byte[] @return) {
+            this.@return = @return;
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -3884,6 +3971,35 @@ namespace ClinicaWeb.ServiciosWS {
         
         public ReporteDiagnosticosWSClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
                 base(binding, remoteAddress) {
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoResponse ClinicaWeb.ServiciosWS.ReporteDiagnosticosWS.generarReporteDiagnosticosMedico(ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoRequest request) {
+            return base.Channel.generarReporteDiagnosticosMedico(request);
+        }
+        
+        public byte[] generarReporteDiagnosticosMedico(string codigoMedico, System.DateTime fechaInicio, System.DateTime fechaFin) {
+            ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoRequest inValue = new ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoRequest();
+            inValue.Body = new ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoRequestBody();
+            inValue.Body.codigoMedico = codigoMedico;
+            inValue.Body.fechaInicio = fechaInicio;
+            inValue.Body.fechaFin = fechaFin;
+            ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoResponse retVal = ((ClinicaWeb.ServiciosWS.ReporteDiagnosticosWS)(this)).generarReporteDiagnosticosMedico(inValue);
+            return retVal.Body.@return;
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoResponse> ClinicaWeb.ServiciosWS.ReporteDiagnosticosWS.generarReporteDiagnosticosMedicoAsync(ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoRequest request) {
+            return base.Channel.generarReporteDiagnosticosMedicoAsync(request);
+        }
+        
+        public System.Threading.Tasks.Task<ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoResponse> generarReporteDiagnosticosMedicoAsync(string codigoMedico, System.DateTime fechaInicio, System.DateTime fechaFin) {
+            ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoRequest inValue = new ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoRequest();
+            inValue.Body = new ClinicaWeb.ServiciosWS.generarReporteDiagnosticosMedicoRequestBody();
+            inValue.Body.codigoMedico = codigoMedico;
+            inValue.Body.fechaInicio = fechaInicio;
+            inValue.Body.fechaFin = fechaFin;
+            return ((ClinicaWeb.ServiciosWS.ReporteDiagnosticosWS)(this)).generarReporteDiagnosticosMedicoAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
