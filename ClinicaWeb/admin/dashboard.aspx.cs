@@ -104,14 +104,14 @@ namespace ClinicaWeb.admin
             var citas = boCita.listarCitasMedicas();
 
             // Fechas de prueba (déjalas como están)
-            int citasHoy = citas.Count(c => c.fecha.Date == DateTime.Today.AddDays(2));
-            int citasAyer = citas.Count(c => c.fecha.Date == DateTime.Today.AddDays(1));
+            int citasHoy = citas.Count(c => c.fecha.Date == DateTime.Today);
+            int citasAyer = citas.Count(c => c.fecha.Date == DateTime.Today.AddDays(-1));
 
-            int enEspera = citas.Count(c => c.estado.ToString() == "PROGRAMADA" && c.fecha.Date == DateTime.Today.AddDays(2));
-            int atendidosHoy = citas.Count(c => c.estado.ToString() == "REALIZADA" && c.fecha.Date == DateTime.Today.AddDays(2));
-            int atendidosAyer = citas.Count(c => c.estado.ToString() == "REALIZADA" && c.fecha.Date == DateTime.Today.AddDays(1));
-            int canceladasHoy = citas.Count(c => c.estado.ToString() == "CANCELADA" && c.fecha.Date == DateTime.Today.AddDays(2));
-            int canceladasAyer = citas.Count(c => c.estado.ToString() == "CANCELADA" && c.fecha.Date == DateTime.Today.AddDays(1));
+            int enEspera = citas.Count(c => c.estado.ToString() == "PROGRAMADA" && c.fecha.Date == DateTime.Today);
+            int atendidosHoy = citas.Count(c => c.estado.ToString() == "REALIZADA" && c.fecha.Date == DateTime.Today);
+            int atendidosAyer = citas.Count(c => c.estado.ToString() == "REALIZADA" && c.fecha.Date == DateTime.Today.AddDays(-1));
+            int canceladasHoy = citas.Count(c => c.estado.ToString() == "CANCELADA" && c.fecha.Date == DateTime.Today);
+            int canceladasAyer = citas.Count(c => c.estado.ToString() == "CANCELADA" && c.fecha.Date == DateTime.Today.AddDays(-1));
 
             // Porcentaje de cambio para citas totales
             double porcentajeCambio = 0;

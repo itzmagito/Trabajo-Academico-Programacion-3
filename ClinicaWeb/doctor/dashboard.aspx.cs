@@ -139,9 +139,9 @@ namespace ClinicaWeb.doctor
             lblUltimaCita.Text = ultimaCita.fecha.ToString("dd-MMM ") + ultimaCita.hora.ToString("HH:mm");
 
             // Fechas de prueba (déjalas como están)
-            int citasHoy = citas.Count(c => c.fecha.Date == DateTime.Today.AddDays(2) && c.medico.codigoMedico == med.codigoMedico);
-            int enEspera = citas.Count(c => c.estado.ToString() == "PROGRAMADA" && c.fecha.Date == DateTime.Today.AddDays(2) && c.medico.codigoMedico == med.codigoMedico);
-            int atendidosHoy = citas.Count(c => c.estado.ToString() == "REALIZADA" && c.fecha.Date == DateTime.Today.AddDays(2) && c.medico.codigoMedico == med.codigoMedico);
+            int citasHoy = citas.Count(c => c.fecha.Date == DateTime.Today && c.medico.codigoMedico == med.codigoMedico);
+            int enEspera = citas.Count(c => c.estado.ToString() == "PROGRAMADA" && c.fecha.Date == DateTime.Today && c.medico.codigoMedico == med.codigoMedico);
+            int atendidosHoy = citas.Count(c => c.estado.ToString() == "REALIZADA" && c.fecha.Date == DateTime.Today && c.medico.codigoMedico == med.codigoMedico);
             //string mostrar = ultimaCita.fecha.ToString("dd/MM/yyyy") + ultimaCita.hora.ToString("HH:mm");
             
             lblCitasHoy.Text = citasHoy.ToString();
