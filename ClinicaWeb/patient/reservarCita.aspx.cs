@@ -263,7 +263,8 @@ namespace ClinicaWeb.patient
             string nombreMedico, string apellido, string consultorio, string local)
         {
 
-            var apiKey = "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";
+            var apiKey = "API_KEY_AQUI";
+
             var client = new SendGridClient(apiKey);
             var from = new EmailAddress("nelvier200@gmail.com", "NEOSALUD");
             var subject = "Confirmación de Cita Médica - NEOSALUD";

@@ -531,7 +531,8 @@ namespace ClinicaWeb.admin
 
         private async Task EnviarCorreoCredencialesAsync(string correoDestino,string nombreDestino,string usuario,string contrasena, string rol) {
 
-            var apiKey = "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";
+            string apiKey = "API_KEY_AQUI";
+
             var client = new SendGridClient(apiKey);
 
             var from = new EmailAddress("nelvier200@gmail.com", "NEOSALUD");
